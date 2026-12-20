@@ -1,6 +1,6 @@
 # Molecular Fragment Dynamics revisited
 
-[Read the paper (PDF, 42 MB)](paper/main.pdf) · [Reproduction guide](paper/REPRODUCE.md) · [Data guide in German](thesis2/material.md)
+[Read the paper (PDF, 51 MB)](paper/main.pdf) · [Reproduction guide](paper/REPRODUCE.md) · [Data guide in German](thesis2/material.md)
 
 Molecular Fragment Dynamics (MFD) is a form of dissipative particle dynamics
 in which each bead represents a molecule or a chemical fragment. This
