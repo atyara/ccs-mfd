@@ -1,0 +1,6 @@
+Pyrrole: pyrrole, 10 atoms, charge +0, radii cosmo
+  step   1  E = -210.25935793 Eh  |g|max = 0.00974
+  step   2  E = -210.25954003 Eh  |g|max = 0.00886
+  step   3  E = -210.25980121 Eh  |g|max = 0.00374
+  step   4  E = -210.25987362 Eh  |g|max = 0.00083
+Pyrrole done: 4 steps, 86 s, area 106.78 A^2, sigma -0.0161 ... +0.0101, outlying charge +0.0248 e

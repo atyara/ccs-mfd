@@ -1,0 +1,14 @@
+{
+ "run": "runs/p/edge_noborn_800_s1",
+ "gamma_mN_m": 1.7146160076227779,
+ "gamma_sem": 0.13253338890087962,
+ "box_nm": 24.463581047584395,
+ "membrane_share": 0.4113074585115253,
+ "rank": 1,
+ "rank_share": 1.0,
+ "steps": 100000,
+ "shape": "ribbon",
+ "width_nm": 10.062053346772654,
+ "lambda_pN": 41.94564766796541,
+ "lambda_sem": 3.2422413008876907
+}

@@ -1,0 +1,756 @@
+[
+  {
+    "name": "r1_3",
+    "arm": "recheck",
+    "seed": 1,
+    "folder": "runs/recheck/oln_r4",
+    "step": 3000,
+    "site": [
+      0.18973934901257294,
+      0.6961246621138775,
+      0.4872822144326094
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 2,
+      "dmpc": 4,
+      "sodium": 4,
+      "water": 20,
+      "tails": 106
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 3,
+      "sodium": 3,
+      "water": 33,
+      "tails": 79
+    },
+    "primary": true
+  },
+  {
+    "name": "r1_23",
+    "arm": "recheck",
+    "seed": 1,
+    "folder": "runs/recheck/oln_r4",
+    "step": 23000,
+    "site": [
+      0.6174244929300643,
+      0.5480834066380951,
+      0.49888229183697125
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 3,
+      "dmpc": 2,
+      "sodium": 4,
+      "water": 21,
+      "tails": 98
+    },
+    "initial": {
+      "oleate": 3,
+      "dmpc": 3,
+      "sodium": 4,
+      "water": 39,
+      "tails": 71
+    },
+    "primary": true
+  },
+  {
+    "name": "r2_13",
+    "arm": "recheck",
+    "seed": 2,
+    "folder": "runs/recheck/oln_r4_s2",
+    "step": 13000,
+    "site": [
+      0.6494512072180489,
+      0.2174857307573129,
+      0.49321192638518674
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 0,
+      "dmpc": 0,
+      "sodium": 0,
+      "water": 1,
+      "tails": 149
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 2,
+      "sodium": 3,
+      "water": 28,
+      "tails": 91
+    },
+    "primary": true
+  },
+  {
+    "name": "r3_119",
+    "arm": "recheck",
+    "seed": 3,
+    "folder": "runs/recheck/oln_r4_s3",
+    "step": 119000,
+    "site": [
+      0.650360713605538,
+      0.5880218530947751,
+      0.4939106899784522
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 4,
+      "dmpc": 0,
+      "sodium": 3,
+      "water": 8,
+      "tails": 125
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 0,
+      "sodium": 4,
+      "water": 28,
+      "tails": 83
+    },
+    "primary": true
+  },
+  {
+    "name": "t4_6",
+    "arm": "tension",
+    "seed": 4,
+    "folder": "runs/oleate/s4",
+    "step": 6000,
+    "site": [
+      0.7876050299041798,
+      0.15788726275000675,
+      0.47360227114895526
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 5,
+      "dmpc": 1,
+      "sodium": 5,
+      "water": 21,
+      "tails": 109
+    },
+    "initial": {
+      "oleate": 11,
+      "dmpc": 3,
+      "sodium": 10,
+      "water": 46,
+      "tails": 67
+    },
+    "primary": true
+  },
+  {
+    "name": "t5_366",
+    "arm": "tension",
+    "seed": 5,
+    "folder": "runs/oleate/s5",
+    "step": 366000,
+    "site": [
+      0.10182484870480098,
+      0.5326594797610247,
+      0.4834809773055139
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 0,
+      "dmpc": 2,
+      "sodium": 2,
+      "water": 10,
+      "tails": 123
+    },
+    "initial": {
+      "oleate": 7,
+      "dmpc": 7,
+      "sodium": 6,
+      "water": 63,
+      "tails": 32
+    },
+    "primary": true
+  },
+  {
+    "name": "t6_58",
+    "arm": "tension",
+    "seed": 6,
+    "folder": "runs/oleate/s6",
+    "step": 58000,
+    "site": [
+      0.276359130002509,
+      0.9174424244630873,
+      0.5256882833204942
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 5,
+      "dmpc": 4,
+      "sodium": 4,
+      "water": 13,
+      "tails": 100
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 1,
+      "sodium": 5,
+      "water": 17,
+      "tails": 107
+    },
+    "primary": true
+  },
+  {
+    "name": "t6_398",
+    "arm": "tension",
+    "seed": 6,
+    "folder": "runs/oleate/s6",
+    "step": 398000,
+    "site": [
+      0.4186128528462149,
+      0.9500013224532844,
+      0.5203002060011845
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 0,
+      "dmpc": 0,
+      "sodium": 3,
+      "water": 10,
+      "tails": 126
+    },
+    "initial": {
+      "oleate": 3,
+      "dmpc": 5,
+      "sodium": 4,
+      "water": 32,
+      "tails": 83
+    },
+    "primary": true
+  },
+  {
+    "name": "t7_60",
+    "arm": "tension",
+    "seed": 7,
+    "folder": "runs/oleate/s7",
+    "step": 60000,
+    "site": [
+      0.8046391205499769,
+      0.13868155434779664,
+      0.5087727392139091
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 6,
+      "dmpc": 0,
+      "sodium": 8,
+      "water": 24,
+      "tails": 95
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 1,
+      "sodium": 6,
+      "water": 32,
+      "tails": 80
+    },
+    "primary": true
+  },
+  {
+    "name": "t7_207",
+    "arm": "tension",
+    "seed": 7,
+    "folder": "runs/oleate/s7",
+    "step": 207000,
+    "site": [
+      0.39313214528396695,
+      0.38032340995946756,
+      0.5099200687146337
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 3,
+      "dmpc": 0,
+      "sodium": 2,
+      "water": 13,
+      "tails": 119
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 3,
+      "sodium": 3,
+      "water": 23,
+      "tails": 93
+    },
+    "primary": true
+  },
+  {
+    "name": "t7_389",
+    "arm": "tension",
+    "seed": 7,
+    "folder": "runs/oleate/s7",
+    "step": 389000,
+    "site": [
+      0.9850331431367993,
+      0.40841947692481495,
+      0.5126694679615537
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 2,
+      "dmpc": 0,
+      "sodium": 1,
+      "water": 10,
+      "tails": 128
+    },
+    "initial": {
+      "oleate": 4,
+      "dmpc": 3,
+      "sodium": 4,
+      "water": 29,
+      "tails": 78
+    },
+    "primary": true
+  },
+  {
+    "name": "t7_412",
+    "arm": "tension",
+    "seed": 7,
+    "folder": "runs/oleate/s7",
+    "step": 412000,
+    "site": [
+      0.8195646122068339,
+      0.9450102350551358,
+      0.4962860146779234
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 1,
+      "dmpc": 0,
+      "sodium": 1,
+      "water": 3,
+      "tails": 134
+    },
+    "initial": {
+      "oleate": 3,
+      "dmpc": 4,
+      "sodium": 3,
+      "water": 27,
+      "tails": 99
+    },
+    "primary": true
+  },
+  {
+    "name": "t7_473",
+    "arm": "tension",
+    "seed": 7,
+    "folder": "runs/oleate/s7",
+    "step": 473000,
+    "site": [
+      0.18441086350795155,
+      0.48846999696723625,
+      0.5200897469194096
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 4,
+      "dmpc": 0,
+      "sodium": 1,
+      "water": 6,
+      "tails": 126
+    },
+    "initial": {
+      "oleate": 4,
+      "dmpc": 1,
+      "sodium": 3,
+      "water": 28,
+      "tails": 91
+    },
+    "primary": true
+  },
+  {
+    "name": "t8_405",
+    "arm": "tension",
+    "seed": 8,
+    "folder": "runs/oleate/s8",
+    "step": 405000,
+    "site": [
+      0.00476515930331354,
+      0.5989661059243394,
+      0.5578982019780357
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 2,
+      "dmpc": 1,
+      "sodium": 1,
+      "water": 16,
+      "tails": 113
+    },
+    "initial": {
+      "oleate": 8,
+      "dmpc": 4,
+      "sodium": 9,
+      "water": 46,
+      "tails": 63
+    },
+    "primary": true
+  },
+  {
+    "name": "t9_59",
+    "arm": "tension",
+    "seed": 9,
+    "folder": "runs/oleate/s9",
+    "step": 59000,
+    "site": [
+      0.21363829120740213,
+      0.18976541361429758,
+      0.5264808413340368
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 3,
+      "dmpc": 3,
+      "sodium": 2,
+      "water": 13,
+      "tails": 113
+    },
+    "initial": {
+      "oleate": 1,
+      "dmpc": 4,
+      "sodium": 3,
+      "water": 29,
+      "tails": 96
+    },
+    "primary": true
+  },
+  {
+    "name": "t9_254",
+    "arm": "tension",
+    "seed": 9,
+    "folder": "runs/oleate/s9",
+    "step": 254000,
+    "site": [
+      0.2879030908645833,
+      0.1217505191804241,
+      0.492804453454339
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 0,
+      "dmpc": 1,
+      "sodium": 1,
+      "water": 7,
+      "tails": 133
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 1,
+      "sodium": 5,
+      "water": 35,
+      "tails": 86
+    },
+    "primary": true
+  },
+  {
+    "name": "t9_312",
+    "arm": "tension",
+    "seed": 9,
+    "folder": "runs/oleate/s9",
+    "step": 312000,
+    "site": [
+      0.8992557310947717,
+      0.40436961334102095,
+      0.5500579177146189
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 0,
+      "dmpc": 0,
+      "sodium": 1,
+      "water": 3,
+      "tails": 135
+    },
+    "initial": {
+      "oleate": 6,
+      "dmpc": 6,
+      "sodium": 4,
+      "water": 63,
+      "tails": 29
+    },
+    "primary": true
+  },
+  {
+    "name": "t10_133",
+    "arm": "tension",
+    "seed": 10,
+    "folder": "runs/oleate/s10",
+    "step": 133000,
+    "site": [
+      0.21452893116989769,
+      0.4991814697673559,
+      0.4660857984030129
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 4,
+      "dmpc": 0,
+      "sodium": 4,
+      "water": 16,
+      "tails": 111
+    },
+    "initial": {
+      "oleate": 5,
+      "dmpc": 3,
+      "sodium": 6,
+      "water": 39,
+      "tails": 66
+    },
+    "primary": true
+  },
+  {
+    "name": "t10_135",
+    "arm": "tension",
+    "seed": 10,
+    "folder": "runs/oleate/s10",
+    "step": 135000,
+    "site": [
+      0.6948838586977136,
+      0.23567072119198446,
+      0.49843426295600823
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 8,
+      "dmpc": 0,
+      "sodium": 6,
+      "water": 14,
+      "tails": 109
+    },
+    "initial": {
+      "oleate": 8,
+      "dmpc": 4,
+      "sodium": 6,
+      "water": 40,
+      "tails": 80
+    },
+    "primary": true
+  },
+  {
+    "name": "t11_288",
+    "arm": "tension",
+    "seed": 11,
+    "folder": "runs/oleate/s11",
+    "step": 288000,
+    "site": [
+      0.47386950794095434,
+      0.42263757558785936,
+      0.5026820681807009
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 2,
+      "dmpc": 0,
+      "sodium": 3,
+      "water": 8,
+      "tails": 126
+    },
+    "initial": {
+      "oleate": 3,
+      "dmpc": 3,
+      "sodium": 4,
+      "water": 28,
+      "tails": 91
+    },
+    "primary": true
+  },
+  {
+    "name": "t11_365",
+    "arm": "tension",
+    "seed": 11,
+    "folder": "runs/oleate/s11",
+    "step": 365000,
+    "site": [
+      0.6816863931201731,
+      0.22772120875889376,
+      0.5035099947087164
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 1,
+      "dmpc": 0,
+      "sodium": 0,
+      "water": 6,
+      "tails": 133
+    },
+    "initial": {
+      "oleate": 8,
+      "dmpc": 2,
+      "sodium": 7,
+      "water": 49,
+      "tails": 55
+    },
+    "primary": true
+  },
+  {
+    "name": "f4_61",
+    "arm": "fixed",
+    "seed": 4,
+    "folder": "runs/oleate/fixed_s4",
+    "step": 61000,
+    "site": [
+      0.031293310889728664,
+      0.7269554595984129,
+      0.508690358326199
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 8,
+      "dmpc": 2,
+      "sodium": 3,
+      "water": 27,
+      "tails": 88
+    },
+    "initial": {
+      "oleate": 6,
+      "dmpc": 3,
+      "sodium": 5,
+      "water": 40,
+      "tails": 75
+    },
+    "primary": false
+  },
+  {
+    "name": "f5_89",
+    "arm": "fixed",
+    "seed": 5,
+    "folder": "runs/oleate/fixed_s5",
+    "step": 89000,
+    "site": [
+      0.8148040783289024,
+      0.950534256241997,
+      0.4972407595559511
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 2,
+      "dmpc": 2,
+      "sodium": 3,
+      "water": 10,
+      "tails": 125
+    },
+    "initial": {
+      "oleate": 3,
+      "dmpc": 3,
+      "sodium": 6,
+      "water": 18,
+      "tails": 104
+    },
+    "primary": false
+  },
+  {
+    "name": "f8_22",
+    "arm": "fixed",
+    "seed": 8,
+    "folder": "runs/oleate/fixed_s8",
+    "step": 22000,
+    "site": [
+      0.4847716274634135,
+      0.5308230814621019,
+      0.4890684547607096
+    ],
+    "already_open": false,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 6,
+      "dmpc": 0,
+      "sodium": 3,
+      "water": 16,
+      "tails": 109
+    },
+    "initial": {
+      "oleate": 12,
+      "dmpc": 5,
+      "sodium": 11,
+      "water": 73,
+      "tails": 9
+    },
+    "primary": false
+  },
+  {
+    "name": "f9_25",
+    "arm": "fixed",
+    "seed": 9,
+    "folder": "runs/oleate/fixed_s9",
+    "step": 25000,
+    "site": [
+      0.052627300990438566,
+      0.9445348317645043,
+      0.5187468865280839
+    ],
+    "already_open": false,
+    "parent_opens": false,
+    "prior": {
+      "oleate": 0,
+      "dmpc": 2,
+      "sodium": 2,
+      "water": 11,
+      "tails": 119
+    },
+    "initial": {
+      "oleate": 2,
+      "dmpc": 1,
+      "sodium": 4,
+      "water": 14,
+      "tails": 104
+    },
+    "primary": false
+  },
+  {
+    "name": "f9_98",
+    "arm": "fixed",
+    "seed": 9,
+    "folder": "runs/oleate/fixed_s9",
+    "step": 98000,
+    "site": [
+      0.7907718834118652,
+      0.17905889628134858,
+      0.49849379115342896
+    ],
+    "already_open": true,
+    "parent_opens": true,
+    "prior": {
+      "oleate": 5,
+      "dmpc": 1,
+      "sodium": 4,
+      "water": 18,
+      "tails": 104
+    },
+    "initial": {
+      "oleate": 15,
+      "dmpc": 1,
+      "sodium": 14,
+      "water": 69,
+      "tails": 10
+    },
+    "primary": false
+  }
+]

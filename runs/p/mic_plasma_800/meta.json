@@ -1,0 +1,10 @@
+{
+  "title": "Plasma bilayer, 800 lipids, 197130 water",
+  "box": [41.52964782714844, 41.52964782714844, 41.52964782714844],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "MeAcNH", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06544399384564609,
+  "frame_every": 200,
+  "water_stride": 25,
+  "barostat": "off"
+}

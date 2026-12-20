@@ -1,0 +1,11 @@
+protein: 1 Ins with centres 5.3 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 3.7 r_c above), 100000 water; k_BB = 2, bb-range all, potentials per molecule [1275]; box 37.25 x 37.25 x 27.65 r_c = 28.0 x 28.0 x 20.8 nm, r_c = 7.516 A
+== Protein (thesis 7): 1 Ins with centres 5.3 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 3.7 r_c above), 100000 water, k_BB = 2, bb-range all
+N = 115125 beads, box = 37.252^3 r_c (28.0 nm), 101001 molecules, 15401 bonds, 10 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.516 A, 1 step = 86.7 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step   15887/50000  3175.4 steps/s  T = 1.0308  eta 11 s
+step   31300/50000  3127.0 steps/s  T = 1.0291  eta 6 s
+step   47180/50000  3142.6 steps/s  T = 1.0280  eta 1 s
+step   50000/50000  3141.2 steps/s  T = 1.0331  eta 0 s
+done: 50000 steps in 15.9 s (3141.1 steps/s, 361.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/prot/ins_wt

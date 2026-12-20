@@ -1,0 +1,17 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+800 ions, 22800 beads in 19.66 x 19.66 x 19.66 r_c; permittivities all 74.20 (water); Gamma_0 = 94.884, tolerance 1e-4
+mesh 40 x 40 x 40 (spacing 0.492 0.492 0.492); engine: 2 iterations from zero to the residual 2.13e-6 (construction of the engine 1.94 s)
+uniform permittivity against the mesh Ewald sum of the engine:
+  energy 439.26082 | Ewald mesh 439.26074 (relative difference 1.74e-7)
+  forces on the charged beads: 800 beads, rms force 0.61666, rms difference 5.04e-7 (relative 8.17e-7), largest difference 3.81e-6
+  largest |f| on an uncharged bead 2.98e-8
+  virial -48.7219 -59.4652 -30.8298 | Ewald mesh -48.7218 -59.4652 -30.8298
+against the reference on the CPU (double precision, 1 iterations, 0.0 s; permittivity of the nodes 74.20 to 74.20):
+  energy 439.26082 | reference 439.26055 (relative difference 6.12e-7)
+  forces on the charged beads: 800 beads, rms force 0.61666, rms difference 6.48e-7 (relative 1.05e-6), largest difference 2.89e-6
+  forces on the uncharged beads: 22000 beads, rms force 0.00000, rms difference 4.02e-10 (relative 7.96e7), largest difference 2.98e-8
+  forces on all beads: 22800 beads, rms force 0.11551, rms difference 1.21e-7 (relative 1.05e-6), largest difference 2.89e-6
+  (part of the reference through the permittivity, against zero): 22800 beads, rms force 0.00000, rms difference 5.19e-18 (relative 1.00e0), largest difference 1.26e-16
+  net force of the engine 1.6e-5 3.2e-7 -4.7e-6; of the reference before its mean is taken out -2.7e-3 1.1e-2 2.8e-3
+  virial -48.7219 -59.4652 -30.8298 | reference -48.7218 -59.4651 -30.8298

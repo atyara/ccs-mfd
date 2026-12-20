@@ -1,0 +1,35 @@
+{
+ "run": "runs/p/zn_anch_mix_Ile",
+ "walls": true,
+ "species": [
+  "His",
+  "Ile"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Ile": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.062039619468886226,
+ "t_end_us": 2.481584778755449,
+ "end": {
+  "z_surf": 2.373379185795784,
+  "pulled": 0.0,
+  "zone_His": 0.04800000000000001,
+  "contact_His": 0.03700000000000001,
+  "tails_His": 0.0415,
+  "zoneall_His": 0.06150000000000001,
+  "contactall_His": 0.05450000000000001,
+  "deep_His": 0.023,
+  "zone_Ile": 0.154,
+  "contact_Ile": 0.14450000000000002,
+  "tails_Ile": 0.15050000000000002,
+  "zoneall_Ile": 0.154,
+  "contactall_Ile": 0.14450000000000002,
+  "deep_Ile": 0.13899999999999998,
+  "cluster": 1.1560000000000001,
+  "largest": 2.65
+ },
+ "frames": 201
+}

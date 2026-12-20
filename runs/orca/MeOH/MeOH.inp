@@ -1,0 +1,30 @@
+# MeOH: methanol (CO), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C     -0.369525    -0.019474     0.029600
+O      0.968699    -0.112179     0.482220
+H     -1.041325    -0.278760     0.851231
+H     -0.574638     1.002947    -0.297055
+H     -0.524200    -0.715833    -0.798217
+H      1.540990     0.123299    -0.267779
+*

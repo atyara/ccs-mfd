@@ -1,0 +1,300 @@
+{
+ "title": "DMPC=1,C12EO6=4 self-assembly (random), 1200 lipids, 250000 water",
+ "rc_A": 5.909760727369907,
+ "n_molecules": 1200,
+ "n_lipid": 240,
+ "n_detergent": 960,
+ "n_agg": 8,
+ "free": 0,
+ "aggregates": [
+  {
+   "n": 254,
+   "lipid": 40,
+   "detergent": 214,
+   "axes_nm": [
+    1.0450531043603417,
+    1.6057158627525117,
+    1.8257008523722773
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 216,
+   "lipid": 55,
+   "detergent": 161,
+   "axes_nm": [
+    1.097708419894051,
+    1.5086454272712457,
+    1.6309271903222113
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 192,
+   "lipid": 42,
+   "detergent": 150,
+   "axes_nm": [
+    1.137241159860157,
+    1.3184496318530277,
+    1.5437696113455777
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 190,
+   "lipid": 38,
+   "detergent": 152,
+   "axes_nm": [
+    1.1741036905757387,
+    1.2162949009636226,
+    1.5534479052925272
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 138,
+   "lipid": 22,
+   "detergent": 116,
+   "axes_nm": [
+    1.0367736244725962,
+    1.1421657838968637,
+    1.3197380216931647
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 91,
+   "lipid": 18,
+   "detergent": 73,
+   "axes_nm": [
+    0.9233105458521483,
+    0.9804466898925484,
+    1.1991427770049197
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 88,
+   "lipid": 19,
+   "detergent": 69,
+   "axes_nm": [
+    0.9323779263342222,
+    1.0069539518604769,
+    1.1408858125370376
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 31,
+   "lipid": 6,
+   "detergent": 25,
+   "axes_nm": [
+    0.6267714072173808,
+    0.7141085223702868,
+    0.7935383548912638
+   ],
+   "shape": "globule"
+  }
+ ],
+ "largest": 254,
+ "largest_shape": "globule",
+ "largest_axes_nm": [
+  1.0450531043603417,
+  1.6057158627525117,
+  1.8257008523722773
+ ],
+ "largest_lipid_fraction": 0.15748031496062992,
+ "lipid_in_largest": 0.16666666666666666,
+ "mean_size": 150.0,
+ "flatness": 0.7180877272153272,
+ "cavity": 0,
+ "largest_kind": "micelle",
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 0,
+   "largest": 0,
+   "kind": "none"
+  },
+  {
+   "t_us": 0.6453386199987255,
+   "n_agg": 50,
+   "largest": 46,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.290677239997451,
+   "n_agg": 36,
+   "largest": 76,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.9360158599961768,
+   "n_agg": 28,
+   "largest": 82,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 2.581354479994902,
+   "n_agg": 22,
+   "largest": 136,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.226693099993628,
+   "n_agg": 19,
+   "largest": 136,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.8720317199923535,
+   "n_agg": 18,
+   "largest": 138,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 4.517370339991079,
+   "n_agg": 16,
+   "largest": 210,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.162708959989804,
+   "n_agg": 12,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.80804757998853,
+   "n_agg": 12,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 6.453386199987256,
+   "n_agg": 12,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.098724819985981,
+   "n_agg": 12,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.744063439984707,
+   "n_agg": 11,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 8.389402059983434,
+   "n_agg": 11,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 9.034740679982159,
+   "n_agg": 11,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 9.680079299980884,
+   "n_agg": 10,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 10.325417919979609,
+   "n_agg": 10,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 10.970756539978334,
+   "n_agg": 10,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 11.61609515997706,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 12.261433779975787,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 12.906772399974512,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 13.552111019973237,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 14.197449639971962,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 14.842788259970689,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 15.488126879969414,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 16.13346549996814,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 16.778804119966868,
+   "n_agg": 9,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 17.424142739965593,
+   "n_agg": 8,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 18.069481359964318,
+   "n_agg": 8,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 18.714819979963043,
+   "n_agg": 8,
+   "largest": 254,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 19.360158599961768,
+   "n_agg": 8,
+   "largest": 254,
+   "kind": "micelle"
+  }
+ ]
+}

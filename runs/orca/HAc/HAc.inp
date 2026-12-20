@@ -1,0 +1,32 @@
+# HAc: acetic acid (CC(O)=O), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C     -0.958585    -0.050148    -0.082350
+C      0.486968     0.279491     0.091657
+O      1.280691    -0.796724    -0.059393
+O      0.956453     1.375925     0.342231
+H     -1.264710    -0.782174     0.669012
+H     -1.131686    -0.437264    -1.089471
+H     -1.554835     0.857031     0.050481
+H      2.185703    -0.446137     0.077834
+*

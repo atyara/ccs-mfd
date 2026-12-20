@@ -1,0 +1,31 @@
+# HAcN: acetate (CC(=O)[O-]), charge -1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz -1 1
+C     -0.638850    -0.005427    -0.048833
+C      0.875623     0.001130     0.065374
+O      1.438478    -1.104759    -0.165735
+O      1.378297     1.116780     0.378106
+H     -1.013938    -0.996601    -0.321358
+H     -0.955699     0.707275    -0.816094
+H     -1.083911     0.281602     0.908540
+*

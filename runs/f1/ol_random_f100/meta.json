@@ -1,0 +1,10 @@
+{
+  "title": "OLA=0.0,OLN=1.0 self-assembly (random), 1500 lipids, 248500 water",
+  "box": [44.36699295043945, 44.36699295043945, 44.36699295043945],
+  "types": ["H2O", "HAcN", "Et", "Pr", "CisButene", "Me", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06527560701172763,
+  "frame_every": 2000,
+  "water_stride": 200,
+  "barostat": "off"
+}

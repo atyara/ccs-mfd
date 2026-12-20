@@ -1,0 +1,19 @@
+== ER bilayer, 800 lipids, 200000 water
+N = 214840 beads, box = 41.527^3 r_c (30.2 nm), 200800 molecules, 14160 bonds, 1760 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.279 A, 1 step = 80.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    3200/20000  627.6 steps/s  T = 1.0457  eta 27 s
+step    5467/20000  541.3 steps/s  T = 1.0469  eta 27 s
+step    7700/20000  505.2 steps/s  T = 1.0479  eta 24 s
+step    9983/20000  493.0 steps/s  T = 1.0467  eta 20 s
+step   12200/20000  480.7 steps/s  T = 1.0486  eta 16 s
+step   14467/20000  476.1 steps/s  T = 1.0467  eta 12 s
+step   16700/20000  469.6 steps/s  T = 1.0471  eta 7 s
+step   18900/20000  465.6 steps/s  T = 1.0479  eta 2 s
+step   20000/20000  464.0 steps/s  T = 1.0471  eta 0 s
+done: 20000 steps in 43.1 s (464.0 steps/s, 99.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 45.4, total (head flanks) 72.9, head-head 56.7, water 50% 300.8
+area per lipid: 4.311 r_c^2 per leaflet = 228.4 A^2  (thesis convention L^2/N: 114.2 A^2)
+transmembrane exchange: 319 lipids in the other leaflet, 2473 transitions
+output written to runs/mic_er_800
+runs/mic_er_800: t = 1.62 us, 1 aggregates, largest 800 (network, rank 2, hole 0.553, cavity 0), micelles 0, liposomes 0, tubes 0 | network:800:0

@@ -1,0 +1,66 @@
+C10E6: 1500 per interface, box 43.235 x 43.235 x 144.084 r_c (30.0 x 100.0 nm), water slab z = 18.55-125.54, r_c = 6.939 A, DME proxy EtOH, air repulsion 50, Me-air 30
+== C10E6 x 1500 per interface at water-air (double slab), 600000 water, 160000 air
+N = 808000 beads, box = 43.235^3 r_c (30.0 nm), 763000 molecules, 45000 bonds, 0 charged, backend = CPU (32 threads, AVX2/FMA)
+units: r_c = 6.939 A, 1 step = 80.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     349/20000  69.7 steps/s  T = 1.0120  eta 282 s
+step     700/20000  69.7 steps/s  T = 1.0093  eta 277 s
+step    1051/20000  69.8 steps/s  T = 1.0075  eta 271 s
+step    1402/20000  69.9 steps/s  T = 1.0065  eta 266 s
+step    1753/20000  69.9 steps/s  T = 1.0068  eta 261 s
+step    2100/20000  69.8 steps/s  T = 1.0023  eta 256 s
+step    2450/20000  69.8 steps/s  T = 1.0044  eta 251 s
+step    2802/20000  69.9 steps/s  T = 1.0031  eta 246 s
+step    3154/20000  69.9 steps/s  T = 1.0056  eta 241 s
+step    3504/20000  69.9 steps/s  T = 1.0039  eta 236 s
+step    3857/20000  70.0 steps/s  T = 1.0019  eta 231 s
+step    4186/20000  69.6 steps/s  T = 1.0046  eta 227 s
+step    4532/20000  69.6 steps/s  T = 1.0040  eta 222 s
+step    4877/20000  69.5 steps/s  T = 1.0040  eta 218 s
+step    5227/20000  69.5 steps/s  T = 1.0026  eta 212 s
+step    5582/20000  69.6 steps/s  T = 1.0041  eta 207 s
+step    5937/20000  69.7 steps/s  T = 1.0044  eta 202 s
+step    6292/20000  69.8 steps/s  T = 1.0028  eta 196 s
+step    6646/20000  69.8 steps/s  T = 1.0026  eta 191 s
+step    6990/20000  69.8 steps/s  T = 1.0043  eta 186 s
+step    7340/20000  69.8 steps/s  T = 1.0045  eta 181 s
+step    7689/20000  69.8 steps/s  T = 1.0017  eta 176 s
+step    8034/20000  69.7 steps/s  T = 1.0025  eta 172 s
+step    8388/20000  69.8 steps/s  T = 1.0038  eta 166 s
+step    8740/20000  69.8 steps/s  T = 1.0035  eta 161 s
+step    9092/20000  69.8 steps/s  T = 1.0036  eta 156 s
+step    9439/20000  69.8 steps/s  T = 1.0025  eta 151 s
+step    9789/20000  69.8 steps/s  T = 1.0051  eta 146 s
+step   10134/20000  69.8 steps/s  T = 1.0035  eta 141 s
+step   10484/20000  69.8 steps/s  T = 1.0015  eta 136 s
+step   10836/20000  69.8 steps/s  T = 1.0034  eta 131 s
+step   11186/20000  69.8 steps/s  T = 1.0059  eta 126 s
+step   11532/20000  69.8 steps/s  T = 1.0029  eta 121 s
+step   11885/20000  69.8 steps/s  T = 1.0026  eta 116 s
+step   12234/20000  69.8 steps/s  T = 1.0019  eta 111 s
+step   12579/20000  69.8 steps/s  T = 1.0045  eta 106 s
+step   12928/20000  69.8 steps/s  T = 1.0046  eta 101 s
+step   13276/20000  69.7 steps/s  T = 1.0024  eta 96 s
+step   13625/20000  69.7 steps/s  T = 1.0016  eta 91 s
+step   13973/20000  69.7 steps/s  T = 1.0039  eta 86 s
+step   14320/20000  69.7 steps/s  T = 1.0020  eta 81 s
+step   14673/20000  69.7 steps/s  T = 1.0013  eta 76 s
+step   15021/20000  69.7 steps/s  T = 1.0036  eta 71 s
+step   15374/20000  69.8 steps/s  T = 1.0032  eta 66 s
+step   15721/20000  69.7 steps/s  T = 1.0035  eta 61 s
+step   16068/20000  69.7 steps/s  T = 1.0026  eta 56 s
+step   16418/20000  69.7 steps/s  T = 1.0027  eta 51 s
+step   16771/20000  69.8 steps/s  T = 1.0015  eta 46 s
+step   17116/20000  69.7 steps/s  T = 1.0015  eta 41 s
+step   17469/20000  69.8 steps/s  T = 1.0016  eta 36 s
+step   17819/20000  69.8 steps/s  T = 1.0022  eta 31 s
+step   18170/20000  69.8 steps/s  T = 1.0049  eta 26 s
+step   18513/20000  69.7 steps/s  T = 1.0015  eta 21 s
+step   18860/20000  69.7 steps/s  T = 1.0014  eta 16 s
+step   19208/20000  69.7 steps/s  T = 1.0015  eta 11 s
+step   19559/20000  69.7 steps/s  T = 1.0035  eta 6 s
+step   19908/20000  69.7 steps/s  T = 1.0028  eta 1 s
+step   20000/20000  69.7 steps/s  T = 1.0024  eta 0 s
+done: 20000 steps in 286.9 s (69.7 steps/s, 56.3 M bead-steps/s); per step [ms]: bin 1.420 sort 0.720 gather 2.787 pair+bond 9.246 elec 0.000
+output written to runs/surfma30_c10_1500
+runs/surfma30_c10_1500: gamma 1.075 +- 0.024, coverage 1.090/nm2, micelles 0.2 (52 mol., persistent 0), Me FWHM 2.32 nm, tails in water 0.33, reach into air 1.8 nm

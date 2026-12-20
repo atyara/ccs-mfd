@@ -1,0 +1,63 @@
+ions: net charge of the solutes +0, 1605 salt pairs (150 mM)
+Zn(Ri)2: 100 His + 100 Phe above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 19.3 r_c; box 49.59 x 49.59 x 40.14 r_c = 28.0 x 28.0 x 22.7 nm, r_c = 5.646 A, walls in z: true
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+== Zn(Ri)2 (thesis 7.3): 100 His + 100 Phe above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 19.3 r_c
+N = 296168 beads, box = 49.591^3 r_c (28.0 nm), 281568 molecules, 14600 bonds, 3610 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 62.6 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+anchored: the last bead of 10368 Wall molecules is fixed for the whole run
+fixed phase: 800 beads (tag 8) frozen for 5000 steps
+step     800/40000  155.4 steps/s  T = 1.0435  eta 252 s
+step    1651/40000  162.5 steps/s  T = 1.0438  eta 236 s
+step    2500/40000  159.9 steps/s  T = 1.0470  eta 235 s
+step    3359/40000  162.7 steps/s  T = 1.0391  eta 225 s
+step    4194/40000  161.9 steps/s  T = 1.0407  eta 221 s
+fixed phase ended at step 5000
+step    5048/40000  162.0 steps/s  T = 1.0422  eta 216 s
+step    5900/40000  161.0 steps/s  T = 1.0415  eta 212 s
+step    6759/40000  162.3 steps/s  T = 1.0417  eta 205 s
+step    7600/40000  161.4 steps/s  T = 1.0429  eta 201 s
+step    8455/40000  162.3 steps/s  T = 1.0413  eta 194 s
+step    9300/40000  161.6 steps/s  T = 1.0381  eta 190 s
+step   10158/40000  162.4 steps/s  T = 1.0413  eta 184 s
+step   11000/40000  161.7 steps/s  T = 1.0404  eta 179 s
+step   11851/40000  162.3 steps/s  T = 1.0411  eta 173 s
+step   12700/40000  161.7 steps/s  T = 1.0390  eta 169 s
+step   13552/40000  162.2 steps/s  T = 1.0403  eta 163 s
+step   14400/40000  161.7 steps/s  T = 1.0389  eta 158 s
+step   15250/40000  162.1 steps/s  T = 1.0403  eta 153 s
+step   16100/40000  161.7 steps/s  T = 1.0381  eta 148 s
+step   16950/40000  162.0 steps/s  T = 1.0405  eta 142 s
+step   17800/40000  161.6 steps/s  T = 1.0418  eta 137 s
+step   18648/40000  161.9 steps/s  T = 1.0393  eta 132 s
+step   19499/40000  161.9 steps/s  T = 1.0380  eta 127 s
+step   20347/40000  161.9 steps/s  T = 1.0425  eta 121 s
+step   21192/40000  161.8 steps/s  T = 1.0425  eta 116 s
+step   22000/40000  161.5 steps/s  T = 1.0405  eta 111 s
+step   22849/40000  161.8 steps/s  T = 1.0388  eta 106 s
+step   23700/40000  161.5 steps/s  T = 1.0430  eta 101 s
+step   24551/40000  161.8 steps/s  T = 1.0411  eta 96 s
+step   25400/40000  161.5 steps/s  T = 1.0404  eta 90 s
+step   26259/40000  161.8 steps/s  T = 1.0430  eta 85 s
+step   27100/40000  161.6 steps/s  T = 1.0407  eta 80 s
+step   27955/40000  161.8 steps/s  T = 1.0382  eta 74 s
+step   28800/40000  161.6 steps/s  T = 1.0399  eta 69 s
+step   29655/40000  161.9 steps/s  T = 1.0406  eta 64 s
+step   30500/40000  161.7 steps/s  T = 1.0423  eta 59 s
+step   31356/40000  161.9 steps/s  T = 1.0386  eta 53 s
+step   32200/40000  161.7 steps/s  T = 1.0407  eta 48 s
+step   33057/40000  162.0 steps/s  T = 1.0414  eta 43 s
+step   33900/40000  161.8 steps/s  T = 1.0436  eta 38 s
+step   34763/40000  162.0 steps/s  T = 1.0416  eta 32 s
+step   35600/40000  161.8 steps/s  T = 1.0392  eta 27 s
+step   36463/40000  162.1 steps/s  T = 1.0420  eta 22 s
+step   37300/40000  161.9 steps/s  T = 1.0394  eta 17 s
+step   38155/40000  162.1 steps/s  T = 1.0409  eta 11 s
+step   39000/40000  161.9 steps/s  T = 1.0404  eta 6 s
+step   39861/40000  162.1 steps/s  T = 1.0421  eta 1 s
+step   40000/40000  161.9 steps/s  T = 1.0418  eta 0 s
+done: 40000 steps in 247.0 s (161.9 steps/s, 48.0 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m5/znw_mix_Phe

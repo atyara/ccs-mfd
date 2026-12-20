@@ -1,0 +1,58 @@
+ions: net charge of the solutes +0, 1669 salt pairs (150 mM)
+Zn(Ri)2: 100 His8 (25 beads) as rods 8.9-21.3 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall; box 49.59 x 49.59 x 41.73 r_c = 28.0 x 28.0 x 23.6 nm, r_c = 5.646 A, walls in z: true
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+== Zn(Ri)2 (thesis 7.3): 100 His8 (25 beads) as rods 8.9-21.3 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall
+N = 307900 beads, box = 49.591^3 r_c (28.0 nm), 272460 molecules, 35440 bonds, 3538 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 64.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+step    1448/50000  289.6 steps/s  T = 1.0319  eta 168 s
+step    2891/50000  285.0 steps/s  T = 1.0340  eta 165 s
+step    4000/50000  258.9 steps/s  T = 1.0366  eta 178 s
+step    5000/50000  244.3 steps/s  T = 1.0347  eta 184 s
+step    6068/50000  238.2 steps/s  T = 1.0308  eta 184 s
+step    7100/50000  231.4 steps/s  T = 1.0332  eta 185 s
+step    8170/50000  228.8 steps/s  T = 1.0338  eta 183 s
+step    9267/50000  226.5 steps/s  T = 1.0335  eta 180 s
+step   10294/50000  222.9 steps/s  T = 1.0343  eta 178 s
+step   11371/50000  221.2 steps/s  T = 1.0328  eta 175 s
+step   12400/50000  219.1 steps/s  T = 1.0318  eta 172 s
+step   13480/50000  218.8 steps/s  T = 1.0355  eta 167 s
+step   14564/50000  218.0 steps/s  T = 1.0329  eta 163 s
+step   15600/50000  216.6 steps/s  T = 1.0319  eta 159 s
+step   16675/50000  216.5 steps/s  T = 1.0337  eta 154 s
+step   17751/50000  215.9 steps/s  T = 1.0313  eta 149 s
+step   18800/50000  215.0 steps/s  T = 1.0298  eta 145 s
+step   19877/50000  215.0 steps/s  T = 1.0333  eta 140 s
+step   20958/50000  214.6 steps/s  T = 1.0326  eta 135 s
+step   22000/50000  213.8 steps/s  T = 1.0316  eta 131 s
+step   23083/50000  213.9 steps/s  T = 1.0339  eta 126 s
+step   24165/50000  213.7 steps/s  T = 1.0349  eta 121 s
+step   25200/50000  213.0 steps/s  T = 1.0311  eta 116 s
+step   26279/50000  213.1 steps/s  T = 1.0333  eta 111 s
+step   27356/50000  212.9 steps/s  T = 1.0333  eta 106 s
+step   28400/50000  212.4 steps/s  T = 1.0342  eta 102 s
+step   29482/50000  212.5 steps/s  T = 1.0334  eta 97 s
+step   30560/50000  212.3 steps/s  T = 1.0357  eta 92 s
+step   31600/50000  211.8 steps/s  T = 1.0357  eta 87 s
+step   32684/50000  212.0 steps/s  T = 1.0314  eta 82 s
+step   33763/50000  211.8 steps/s  T = 1.0335  eta 77 s
+step   34800/50000  211.4 steps/s  T = 1.0337  eta 72 s
+step   35883/50000  211.5 steps/s  T = 1.0329  eta 67 s
+step   36959/50000  211.4 steps/s  T = 1.0320  eta 62 s
+step   38000/50000  211.0 steps/s  T = 1.0347  eta 57 s
+step   39082/50000  211.1 steps/s  T = 1.0343  eta 52 s
+step   40162/50000  211.0 steps/s  T = 1.0331  eta 47 s
+step   41200/50000  210.7 steps/s  T = 1.0342  eta 42 s
+step   42279/50000  210.8 steps/s  T = 1.0327  eta 37 s
+step   43358/50000  210.7 steps/s  T = 1.0337  eta 32 s
+step   44400/50000  210.4 steps/s  T = 1.0368  eta 27 s
+step   45469/50000  210.5 steps/s  T = 1.0327  eta 22 s
+step   46585/50000  210.6 steps/s  T = 1.0330  eta 16 s
+step   48000/50000  212.0 steps/s  T = 1.0351  eta 9 s
+step   49400/50000  213.4 steps/s  T = 1.0342  eta 3 s
+step   50000/50000  214.0 steps/s  T = 1.0368  eta 0 s
+done: 50000 steps in 233.6 s (214.0 steps/s, 65.9 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m3/zn_his8

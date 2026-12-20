@@ -1,0 +1,20 @@
+{
+  "title": "DMPC vesicle fusion: membrane 4000, vesicle 2200/1800, cargo 45000, water 800000",
+  "n_beads": 973000,
+  "n_lipids": 8000,
+  "box_dpd": [68.7063980102539, 68.7063980102539, 68.7063980102539],
+  "rc_angstrom": 7.417306035802079,
+  "step_ns": 0.08540366068230128,
+  "steps": 40000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 110.5223647,
+  "steps_per_second": 361.9176997214574,
+  "threads": 32,
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 8000,
+  "box_final": [83.68111419677734, 83.68111419677734, 46.316646575927734],
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps, gamma0 = 2 kT/r_c^2"
+}

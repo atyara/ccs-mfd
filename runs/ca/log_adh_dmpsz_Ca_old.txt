@@ -1,0 +1,6 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+
+thread 'main' (74116) panicked at src\bin\mfd.rs:540:5:
+too little water outside the bilayers for this box
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

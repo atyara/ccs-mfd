@@ -1,0 +1,107 @@
+\floatbarrier
+% =====================================================================
+\section{Conclusions}\label{sec:conclusion}
+% =====================================================================
+
+\begin{enumerate}
+  \item The MFD method of the thesis can be re-implemented from its text and from public parameter
+        files. On one graphics card the original membrane system runs in ten seconds, and the fusion
+        of a vesicle with a membrane, a million beads, in about two minutes. Of the thirteen
+        experiments three are reproduced in number, nine in trend, and the flip-flop rate is not
+        reproduced.
+  \item The comparison uncovers conditions the original results depend on. The membrane of the thesis
+        is held by its box at about \qty{24}{\milli\newton\per\metre}. A relaxed sheet
+        did not fuse in our runs. The transition in the tension scan lay between
+        7.5 and \qty{11}{\milli\newton\per\metre}. Membrane simulations should report
+        the tension or control it explicitly.
+  \item Four changes without an adjusted parameter (length unit from the real bead volume, geometric
+        bond lengths, Ewald sum over charge clouds, explicit ions) bring the area of a DMPC bilayer
+        from 77 to \qty{62}{\angstrom\squared} with the repulsions of 2014, compared with
+        \qty{60.6}{\angstrom\squared} measured at \qty{303}{\kelvin}. Calmodulin already
+        retained its crystallographic backbone radius with the original backbone springs.
+  \item A particle set from COSMO-SAC, with our own sigma profiles, a many-body Born term and nine
+        fragment classes anchored on measured activity coefficients, replaces the force-field
+        campaign by a calculation of \qty{0.3}{\second}. It gives \qty{59.4}{\angstrom\squared} for
+        DMPC. No lipid changed leaflet in the reference bilayer and no ion crossed
+        in the run without an imposed imbalance.
+  \item On six laboratory findings outside the thesis the model shows two fully (electroporation,
+        soap against oil), three in part (the pH switch of a fatty acid, the charge selectivity of
+        pexiganan without its pore, the shape sequence of a membrane with detergent without the final
+        break-up) and fails on one (adhesion by calcium). The detergent result does not rest
+        on single runs. At four oleates per DMPC six of eight periodic sheets opened within
+        \num{500000} steps, four of them only after the original observation window of
+        \num{150000} steps; between three and six oleates per DMPC the number of sheets open at
+        that time, two to four of eight, showed no clear trend with composition. Restarts from
+        the same configurations show that a water path grows where water and charged heads
+        displace the chains around it and closes when the chains return. The number of heads
+        does not decide it: at five oleates per DMPC a path with six heads grew while one with
+        thirteen closed (\cref{sec:oleate,sec:bridges,sec:composition}).
+  \item Repeated with the new set, the thirteen experiments of the thesis show where it is not
+        yet a replacement for the original one. What geometry and springs decide is unchanged, and
+        the membrane is tighter. But peptides hold less to membranes and surfaces:
+        fewer kalata~B1 peptides remain at the membrane, and histidine peptides generally bind
+        less to the zinc film. Under strain
+        the membrane tears at about \qty{41}{\milli\newton\per\metre} before a vesicle fuses with
+        it. Without the Born term it fuses. With the term, the leaflets do not merge
+        before rupture and the estimated line tension of an open edge is
+        \qty{28}{\pico\newton}. Two DMPC bilayers under
+        \qty{27}{\atm} of osmotic pressure keep 14.4 water molecules per lipid between them
+        (measured 13.0). Removing the term at the same solute fraction or reverting to
+        the original repulsions leads to extensive lipid mixing. In the zinc experiments,
+        varying the assumed permittivities changed the bound fraction of His$_8$
+        from about \qty{21}{\percent} to between 15 and \qty{28}{\percent}.
+  \item The reference model lacks specific calcium affinity, uses a single permittivity
+        in the long-range sum and does not reproduce ordered chains. Where two
+        preparations of one mixture end in different states (the fatty acid at intermediate
+        charge as a sheet or as micelles, lipid and detergent as one aggregate or as separate
+        micelles), both persist to the end of the runs, and the runs do not say which is
+        stable. The cause of the changes in
+        peptide adsorption remains open. The distribution coefficients of neutral
+        side-chain analogs reveal discrepancies, but the alcohol--alkane correction does
+        little to restore kalata~B1 adsorption.
+  \item Four steps towards a more realistic model were each put to a measurement
+        (\cref{sec:tests}). The stiffness of the real alkyl chain, built in, raises the area of the
+        DMPC bilayer to \qty{70}{\angstrom\squared}: the area of \qty{59.4}{\angstrom\squared}
+        rests on bond springs that leave bonded beads \qty{6.35}{\angstrom} apart, and is not a
+        prediction of chain packing. Local permittivities give an estimated DMPC capacitance
+        of 1.39 and \qty{1.52}{\micro\farad\per\centi\metre\squared} in the two runs with all
+        water beads saved, compared with 0.51 measured
+        for POPC. The pressure between DMPC bilayers agrees with the extrapolated curve at
+        short range (12.1 molecules of water per lipid at \qty{58}{\atm}) and exceeds the
+        reconstructed curve between 16 and 21 molecules per lipid. Confining the Born energy
+        to one cut-off radius leaves this excess. Removing the pair term alone raises the
+        pressure at 16 to 18 molecules per lipid from $30\pm6$ to $61\pm\qty{15}{\atm}$.
+        A stiff bond between phosphate and choline, which the soft
+        spring leaves \qty{7.2}{\angstrom} apart instead of 4.5, removes the outer end of the
+        tail in one run; the larger part is unexplained.
+  \item Three of these open points were built into the engine as options (\cref{sec:built}).
+        With the pairs calcium--phosphate and calcium--carboxylate anchored on the measured
+        association of calcium with dimethyl phosphate and acetate, \qty{92}{\percent} of the
+        calcium ions at a DMPS membrane lie at a phosphate and the apparent binding constant
+        spans the measured one. Two DMPS bilayers still take up water, 15 molecules per lipid
+        after a million steps against 17 with the values of the set. In eight of 29 runs chains
+        connect the two bilayers: in five of ten with the anchored pairs, in none of nine with
+        the values of the set, and in three of ten with sodium. Solving the Poisson equation with the local
+        permittivity at every step lowers the capacitance of the DMPC bilayer from 14.8 to
+        \qty{0.94}{\micro\farad\per\centi\metre\squared} (0.51 measured for POPC); ions
+        cross above a potential step of about \qty{0.5}{\volt}, and the tension-free area changes
+        by less than \qty{1}{\percent}. Chains with the real geometry and with the volume and
+        tension of the liquid alkane give \qty{65}{\angstrom\squared} for DMPC, an area modulus
+        of \qty{235}{\milli\newton\per\metre} (243 measured), two thirds of the measured chain
+        order and an ordered phase of DPPC, which appears 45 to \qty{75}{\kelvin} below the
+        measured transition and is not the gel. This variant changes two repulsions of the set
+        and is a diagnosis, not a replacement.
+\end{enumerate}
+
+The work that follows from this is clear in outline. The position-dependent permittivity in the
+Ewald sum is built; the remaining factor of two to the measured capacitance, the dependence on mesh
+and system size and the repetition of the experiments with it are open. Calcium that binds as
+measured does not make membranes adhere, so the next tests are the repulsion between two anionic
+bilayers at low hydration and how often chains connect them with each counter-ion. Ordered phases need more than angle potentials and the right tension:
+chains that gain energy by packing densely. A chain model that gives area, elasticity and order
+at once exists only outside the particle set; reconciling it with repulsions derived from
+activity coefficients is the largest of the open tasks. Bond
+springs that hold bonded beads at their real distance, in the chains and in the head group, are the
+common root of two findings of \cref{sec:tests}. Stiffening these bonds changes both the
+bilayer area and the resistance to bridging. Independent starts measure the scatter in
+finite-time outcomes. Ranking the competing states requires their relative free energies.

@@ -1,0 +1,35 @@
+{
+ "run": "runs/p/zn_film_mix_Trp",
+ "walls": true,
+ "species": [
+  "His",
+  "Trp"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Trp": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06463911588384633,
+ "t_end_us": 2.5855646353538533,
+ "end": {
+  "z_surf": 5.0587595999240875,
+  "pulled": 56.75,
+  "zone_His": 0.057500000000000016,
+  "contact_His": 0.06350000000000001,
+  "tails_His": 0.08050000000000002,
+  "zoneall_His": 0.07500000000000002,
+  "contactall_His": 0.08800000000000001,
+  "deep_His": 0.005,
+  "zone_Trp": 0.11850000000000001,
+  "contact_Trp": 0.1315,
+  "tails_Trp": 0.13400000000000004,
+  "zoneall_Trp": 0.11850000000000001,
+  "contactall_Trp": 0.1315,
+  "deep_Trp": 0.031000000000000007,
+  "cluster": 1.1369999999999998,
+  "largest": 2.7
+ },
+ "frames": 201
+}

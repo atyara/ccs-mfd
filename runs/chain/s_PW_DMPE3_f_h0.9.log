@@ -1,0 +1,36 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+box by volume: the lipid beads count as 7370.4 beads of 68.8 A^3 (6144 beads)
+branch: runs/chain/s_PW_DMPE3_f_h0.85/traj.bin step 20000, topology seed 1, fresh velocities and noise with seed 7, local step 0
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.1063; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, DMPN): 1.00 -> 19.48 (uncharged parents)
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  MeNH2P: R = 2.45 A (cavity of the ion), Born energy in a vacuum 109.9 kT, shell 1 holds 58 % of it; neighbour permittivity 9.40 (MeNH2)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  permittivities: H2O 74.20, MeNH2P 9.40, DMPN 21.26, MeAc 7.07, Pr 1.67
+cross terms: Flory-Huggins parameter of the set per bead volume (--volume-rule site)
+bead volumes per fragment (pressure of the water beads p = 23.63):
+  Pr: 89.4 A^3, pure density 2.309, a_ii 23.03 -> 70.00, a(H2O) 43.85 -> 67.20
+  a(Pr, H2O): 67.20 -> 210.00 (--pair-aij)
+chains (data/chains_bend_k_268.txt): 4096 bonds and 0 springs across a bonded triple with the parameters of the real chain
+  3072 bending terms from 2 tables
+  bend Pr-Pr-Pr: U / kT at 180, 150, 120, 90 degrees 0.00 0.80 1.87 5.35
+  bend Pr-Pr-MeAc: U / kT at 180, 150, 120, 90 degrees 0.00 0.74 1.68 4.61
+  bead repulsion taken out of 4096 bonded pairs and 3072 pairs across a triple (--exclude 13)
+  bond Pr-Pr: r0 = 0.5810 r_c, k = 493.2
+  bond Pr-MeAc: r0 = 0.6629 r_c, k = 341.9
+== DMPE3 bilayer, 512 lipids, 20480 water
+N = 26624 beads, box = 21.526 x 21.526 x 20.034 r_c (12.7 x 12.7 x 11.8 nm), 20992 molecules, 8704 bonds, 1024 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 37.9 ps (MFsim/thesis convention), dt = 0.02, lambda = 0.65, kT* = 0.9000, gamma = 5.000
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+step   16529/20000  3305.7 steps/s  T = 0.8991  eta 1 s
+step   20000/20000  3273.5 steps/s  T = 0.8925  eta 0 s
+done: 20000 steps in 6.1 s (3273.5 steps/s, 87.2 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 27.0, total (head flanks) 45.4, head-head NaN, water 50% 28.6
+area per lipid: 1.843 r_c^2 per leaflet = 64.4 A^2  (thesis convention L^2/N: 32.2 A^2)
+transmembrane exchange: 0 lipids in the other leaflet, 0 transitions
+output written to runs/chain/s_PW_DMPE3_f_h0.9

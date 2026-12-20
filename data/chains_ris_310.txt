@@ -1,0 +1,9 @@
+# Bonded terms of an alkyl chain of Et beads from the real chain at 310 K (tools/ris_stiffness.py:
+# rotational isomeric states, E_gauche 500 cal/mol, pentane effect 2000 cal/mol), for mfd --chains.
+# bond A B r0/A k/(kT/A^2): k is the largest the time step of 0.04 integrates (150 in engine units; the real
+#   chain would have 51 kT/A^2), r0 shortened so that the bead repulsion leaves the real mean distance
+# angle A B C r0/A k/(kT/A^2): spring between the outer beads of a bonded triple, fitted to the mean and the
+#   variance of that distance in the real chain
+# Trial of 2026-12-14, not part of the model: the DMPC bilayer gets 69 A^2 per lipid with it (measured 60).
+bond Et Et 1.95 4.13
+angle Et Et Et 4.566 3.200

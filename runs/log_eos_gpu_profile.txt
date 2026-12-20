@@ -1,0 +1,6 @@
+N = 225600, L = 42.209, backend = CUDA (NVIDIA RTX A4000)
+<kT> = 1.0012   <p> = 23.654
+momentum = [-0.01422392825844554, 0.0017387594284627994, -0.010379089363823368]
+validation run: 1000 steps + 50 observable evaluations in 0.46 s (0.02 s waiting in observables)
+timing run: 1000 steps in 0.454 s -> 2203.1 steps/s, 497.0 M particle-steps/s
+per step [ms]: drift+bin 0.082  sort 0.042  gather 0.084  pair 0.234  elec 0.000  kick 0.000  total 0.443

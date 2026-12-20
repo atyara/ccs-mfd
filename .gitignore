@@ -1,0 +1,12 @@
+/target
+
+# Keep full trajectories, restart checkpoints and local branch coordinates on disk.
+# Retain the derived measurements, figure inputs and viewer snapshots in Git.
+/runs/**/*.bin
+/runs/**/local.npz
+/runs/**/*.exe
+
+__pycache__/
+*.pyc
+.claude/settings.local.json
+/.claude/worktrees/

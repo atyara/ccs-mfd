@@ -1,0 +1,75 @@
+C6E6: 1000 per interface, box 58.480 x 58.480 x 76.414 r_c (30.0 x 39.2 nm), water slab z = 8.97-67.45, r_c = 5.130 A, DME proxy EtOH, air repulsion 50, Me-air 43.9
+== C6E6 x 1000 per interface at water-air (double slab), 600000 water, 160000 air
+N = 784000 beads, box = 58.480^3 r_c (30.0 nm), 762000 molecules, 22000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.130 A, 1 step = 59.3 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     430/20000  84.0 steps/s  T = 1.0051  eta 233 s
+step     730/20000  71.9 steps/s  T = 1.0029  eta 268 s
+step    1030/20000  67.8 steps/s  T = 1.0021  eta 280 s
+step    1340/20000  65.8 steps/s  T = 1.0028  eta 283 s
+step    1640/20000  64.6 steps/s  T = 1.0010  eta 284 s
+step    1940/20000  63.8 steps/s  T = 1.0023  eta 283 s
+step    2240/20000  63.2 steps/s  T = 1.0023  eta 281 s
+step    2530/20000  62.5 steps/s  T = 1.0023  eta 280 s
+step    2830/20000  62.2 steps/s  T = 1.0013  eta 276 s
+step    3130/20000  61.9 steps/s  T = 1.0009  eta 273 s
+step    3430/20000  61.7 steps/s  T = 1.0027  eta 269 s
+step    3730/20000  61.5 steps/s  T = 1.0030  eta 264 s
+step    4030/20000  61.4 steps/s  T = 1.0018  eta 260 s
+step    4330/20000  61.3 steps/s  T = 1.0009  eta 256 s
+step    4630/20000  61.2 steps/s  T = 1.0001  eta 251 s
+step    4930/20000  61.1 steps/s  T = 1.0018  eta 247 s
+step    5230/20000  61.0 steps/s  T = 1.0024  eta 242 s
+step    5530/20000  60.9 steps/s  T = 1.0042  eta 238 s
+step    5830/20000  60.9 steps/s  T = 1.0021  eta 233 s
+step    6130/20000  60.8 steps/s  T = 1.0011  eta 228 s
+step    6430/20000  60.7 steps/s  T = 1.0007  eta 223 s
+step    6730/20000  60.7 steps/s  T = 1.0019  eta 219 s
+step    7030/20000  60.6 steps/s  T = 1.0030  eta 214 s
+step    7330/20000  60.6 steps/s  T = 1.0016  eta 209 s
+step    7630/20000  60.6 steps/s  T = 1.0009  eta 204 s
+step    7930/20000  60.5 steps/s  T = 1.0024  eta 199 s
+step    8230/20000  60.5 steps/s  T = 1.0016  eta 195 s
+step    8530/20000  60.5 steps/s  T = 1.0017  eta 190 s
+step    8830/20000  60.4 steps/s  T = 1.0027  eta 185 s
+step    9130/20000  60.4 steps/s  T = 1.0028  eta 180 s
+step    9430/20000  60.4 steps/s  T = 1.0025  eta 175 s
+step    9730/20000  60.3 steps/s  T = 1.0032  eta 170 s
+step   10030/20000  60.3 steps/s  T = 1.0038  eta 165 s
+step   10330/20000  60.3 steps/s  T = 1.0019  eta 160 s
+step   10630/20000  60.3 steps/s  T = 1.0025  eta 155 s
+step   10930/20000  60.3 steps/s  T = 1.0027  eta 151 s
+step   11230/20000  60.2 steps/s  T = 1.0013  eta 146 s
+step   11530/20000  60.2 steps/s  T = 1.0014  eta 141 s
+step   11830/20000  60.2 steps/s  T = 1.0026  eta 136 s
+step   12130/20000  60.2 steps/s  T = 1.0022  eta 131 s
+step   12430/20000  60.2 steps/s  T = 1.0027  eta 126 s
+step   12730/20000  60.2 steps/s  T = 1.0019  eta 121 s
+step   13030/20000  60.2 steps/s  T = 1.0022  eta 116 s
+step   13330/20000  60.2 steps/s  T = 1.0023  eta 111 s
+step   13630/20000  60.1 steps/s  T = 1.0003  eta 106 s
+step   13930/20000  60.1 steps/s  T = 1.0015  eta 101 s
+step   14230/20000  60.1 steps/s  T = 1.0029  eta 96 s
+step   14530/20000  60.1 steps/s  T = 1.0038  eta 91 s
+step   14830/20000  60.1 steps/s  T = 1.0008  eta 86 s
+step   15130/20000  60.1 steps/s  T = 1.0014  eta 81 s
+step   15430/20000  60.1 steps/s  T = 1.0019  eta 76 s
+step   15730/20000  60.1 steps/s  T = 1.0012  eta 71 s
+step   16030/20000  60.1 steps/s  T = 1.0013  eta 66 s
+step   16330/20000  60.1 steps/s  T = 1.0018  eta 61 s
+step   16630/20000  60.1 steps/s  T = 1.0022  eta 56 s
+step   16930/20000  60.0 steps/s  T = 1.0025  eta 51 s
+step   17230/20000  60.0 steps/s  T = 1.0022  eta 46 s
+step   17530/20000  60.0 steps/s  T = 1.0024  eta 41 s
+step   17830/20000  60.0 steps/s  T = 1.0018  eta 36 s
+step   18130/20000  60.0 steps/s  T = 1.0019  eta 31 s
+step   18430/20000  60.0 steps/s  T = 1.0006  eta 26 s
+step   18730/20000  60.0 steps/s  T = 1.0018  eta 21 s
+step   19030/20000  60.0 steps/s  T = 1.0039  eta 16 s
+step   19330/20000  60.0 steps/s  T = 1.0009  eta 11 s
+step   19630/20000  60.0 steps/s  T = 1.0013  eta 6 s
+step   19930/20000  60.0 steps/s  T = 1.0026  eta 1 s
+step   20000/20000  60.0 steps/s  T = 1.0016  eta 0 s
+done: 20000 steps in 333.6 s (60.0 steps/s, 47.0 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m5/surf_c6_1000
+runs/m5/surf_c6_1000: gamma 3.799 +- 0.009, coverage 1.109/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 0.60 nm, tails in water 0.00, reach into air 0.6 nm, detached 0.0

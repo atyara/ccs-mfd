@@ -1,0 +1,27 @@
+ions: net charge of the solutes -300, 1316 salt pairs (150 mM)
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+  a(TriMeNP, TriMeNP): 50.00 -> 23.03 (uncharged parents)
+  a(TriMeNP, DMPN): 1.00 -> 18.25 (uncharged parents)
+  a(TriMeNP, MeNH2P): 50.00 -> 20.08 (uncharged parents)
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, MeNH2P): 1.00 -> 10.62 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+== Mito bilayer, 600 lipids, 197068 water
+N = 211700 beads, box = 41.324^3 r_c (24.4 nm), 200600 molecules, 11160 bonds, 4192 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 65.1 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    2400/20000  473.5 steps/s  T = 1.0395  eta 37 s
+step    4800/20000  474.8 steps/s  T = 1.0442  eta 32 s
+step    7400/20000  489.6 steps/s  T = 1.0466  eta 26 s
+step    9800/20000  486.8 steps/s  T = 1.0438  eta 21 s
+step   12200/20000  484.5 steps/s  T = 1.0427  eta 16 s
+step   14600/20000  483.0 steps/s  T = 1.0415  eta 11 s
+step   16999/20000  482.4 steps/s  T = 1.0426  eta 6 s
+step   19379/20000  480.6 steps/s  T = 1.0424  eta 1 s
+step   20000/20000  479.1 steps/s  T = 1.0435  eta 0 s
+done: 20000 steps in 41.7 s (479.1 steps/s, 101.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 34.5, total (head flanks) 56.6, head-head 42.5, water 50% 243.0
+area per lipid: 5.692 r_c^2 per leaflet = 198.8 A^2  (thesis convention L^2/N: 99.4 A^2)
+transmembrane exchange: 268 lipids in the other leaflet, 2344 transitions
+output written to runs/m3/mic_mito_600
+runs/m3/mic_mito_600: t = 1.30 us, 1 aggregates, largest 600 (tube, rank 1, hole nan, cavity 0), micelles 0, liposomes 0, tubes 1 | tube:600:0

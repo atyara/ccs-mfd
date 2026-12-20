@@ -1,0 +1,5 @@
+H2O: water, 3 atoms, charge +0, radii cosmo
+  step   1  E = -76.47488954 Eh  |g|max = 0.00603
+  step   2  E = -76.47491179 Eh  |g|max = 0.00426
+  step   3  E = -76.47493515 Eh  |g|max = 0.00018
+H2O done: 3 steps, 9 s, area 43.16 A^2, sigma -0.0160 ... +0.0171, outlying charge +0.0124 e

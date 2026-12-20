@@ -1,0 +1,9 @@
+Pyrazole: pyrazole, 9 atoms, charge +0, radii cosmo
+  step   1  E = -226.30650858 Eh  |g|max = 0.01209
+  step   2  E = -226.30683951 Eh  |g|max = 0.00970
+  step   3  E = -226.30709848 Eh  |g|max = 0.00419
+  step   4  E = -226.30715785 Eh  |g|max = 0.00340
+  step   5  E = -226.30718130 Eh  |g|max = 0.00174
+  step   6  E = -226.30718967 Eh  |g|max = 0.00162
+  step   7  E = -226.30719844 Eh  |g|max = 0.00074
+Pyrazole done: 7 steps, 118 s, area 102.34 A^2, sigma -0.0172 ... +0.0177, outlying charge +0.0224 e

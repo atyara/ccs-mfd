@@ -1,0 +1,14 @@
+micelle: 200 lipids, radius 6.34 r_c, centre z = 16.68, membrane z = 28.27 (half slab 4.25)
+== DMPC micelle meets membrane: membrane 1600, micelle 200, water 200000
+N = 228800 beads, box = 42.408^3 r_c (31.4 nm), 201800 molecules, 27000 bonds, 3600 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.404 A, 1 step = 85.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    6400/40000  1272.4 steps/s  T = 1.0527  eta 26 s
+step   12792/40000  1275.2 steps/s  T = 1.0523  eta 21 s
+step   18956/40000  1258.4 steps/s  T = 1.0502  eta 17 s
+step   25500/40000  1266.5 steps/s  T = 1.0515  eta 11 s
+step   31966/40000  1271.6 steps/s  T = 1.0527  eta 6 s
+step   38467/40000  1275.0 steps/s  T = 1.0536  eta 1 s
+step   40000/40000  1274.1 steps/s  T = 1.0540  eta 0 s
+done: 40000 steps in 31.4 s (1274.1 steps/s, 291.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/micelle_s2

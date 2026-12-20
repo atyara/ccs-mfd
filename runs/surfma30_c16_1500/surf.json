@@ -1,0 +1,23 @@
+{
+ "run": "runs/surfma30_c16_1500_gpu",
+ "gamma_raw": 0.7369561046667564,
+ "gamma_sem": 0.0302888566556035,
+ "rc": 6.961331647471325,
+ "step_ns": 0.0804144768513581,
+ "area_nm2": 900.000019681527,
+ "n_per_interface": 1500,
+ "coverage": 0.935277757324784,
+ "micelles": 1.7,
+ "in_micelles": 757.5,
+ "persistent_in_micelles": 388,
+ "tail_fwhm_nm": 2.662709355157782,
+ "frames": 10,
+ "tails_in_water": 0.30169999999999997,
+ "tail_reach_nm": 3.6581611845098516,
+ "detached": 0.0,
+ "gibbs": [
+  -57.279247017405524,
+  55.7274568179826
+ ],
+ "slab_nm": 78.66771437857065
+}

@@ -1,0 +1,176 @@
+% =====================================================================
+\section{Reproducing the runs}\label{sec:app-runs}
+% =====================================================================
+
+\paragraph{Engine.}
+For new runs use \code{cargo build --release --features cudarc --bin mfd} in a fresh
+checkout. The scripts use \code{target/release} or the path set in \code{MFD}.
+We used single-precision kernels on one RTX~A4000. Archive analysis requires
+local trajectories excluded from version control. Skip the build and simulation
+steps to preserve executable hashes and trajectories.
+
+\paragraph{Settings.}
+\Cref{tab:flags} lists the switches that distinguish the three generations. A run without any of
+them uses the conventions of the thesis.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Switches of the engine for the revised model and the new particle set.}
+  \label{tab:flags}
+  \begin{tabularx}{\textwidth}{@{}l X@{}}
+    \toprule
+    switch & meaning \\
+    \midrule
+    \code{--bead-volume 68.8} & length unit from the real volume of a bead in \si{\angstrom\cubed}
+       (\cref{eq:rc-new}) \\
+    \code{--bonds geom} & bond lengths from the number of heavy atoms (\cref{eq:bond}) \\
+    \code{--elec ewald} & Gaussian charge clouds, mesh Ewald sum, Bjerrum length of water
+       (\cref{eq:ewald}) \\
+    \code{--ions} $c$ & counter-ions and salt at the concentration $c$ in \si{\milli\molar} \\
+    \code{--set} \emph{file} & particle set; the file names the bead volume it was made for \\
+    \code{--born local} & Born energy and pair term with the local permittivity
+       (\cref{eq:born,eq:bornpair}) \\
+    \code{--barostat tension} & constant volume, area adjusted to zero (or a given) tension \\
+    \code{--type-volumes} & own density for each bead type (\cref{sec:rev-vol}) \\
+    \code{--gamma-ss}, \code{--gamma-sw} & friction between solute beads and between solute and water \\
+    \code{--wall-beads} \emph{type} & solid surface of frozen beads \\
+    \code{--bb-inter} $d$ & contact springs between chains closer than $d$ in the structure \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{options of \cref{sec:built}, not part of the reference model}} \\
+    \code{--pair @}\emph{file} & repulsion of single pairs; \code{data/ion\_pairs\_ca.txt} holds
+       the two calcium pairs of \cref{sec:b-ca} \\
+    \code{--eps local} & long-range sum with the local permittivity (\cref{eq:b-poisson});
+       \code{--eps-tol} residual, \code{--eps-profile} $n$ potential along the normal every $n$
+       steps; \code{--eps uniform}: the same solver with the permittivity of water \\
+    \code{--chains} \emph{file} & bonded terms of the chains: bonds, springs across a triple,
+       tabulated angle potentials \\
+    \code{--exclude 12|13} & no bead repulsion within bonded pairs (and triples) \\
+    \code{--volume-rule site} & cross terms of \code{--type-volumes} with the Flory--Huggins
+       parameter of the set per bead volume \\
+    \code{--type-aii}, \code{--pair-aij} & like-bead repulsion of a type and repulsion of a pair,
+       set directly \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Particle set.}
+The set \set{AA\_C08} is written by
+\begin{quote}\small
+\code{python tools/cosmo\_aij.py write data/cosmo\_pyscf data/AA\_V01\_GlyZ.txt}\\
+\code{\ \ data/AA\_C08\_v68.8.txt --bead-volume 68.8 --born local --anchor on}
+\end{quote}
+from the sigma profiles in \code{data/cosmo\_pyscf}. With \code{--anchor off} all 1770 repulsion
+pairs reproduce \set{AA\_C07} at all three temperatures. The current generator also supplies
+permittivities for imidazole and guanidine, absent in the archived \set{AA\_C07} file.
+The \code{anchors} command of the same tool lists the inputs to \cref{tab:anchors}.
+
+\paragraph{Runs and analysis.}
+The runs of \cref{sec:new} are started by \code{runs/run\_f.sh} (argument \code{z} for the three
+reference runs, then \code{a} to \code{g} separately, with \code{NL=2128} for \code{c} and \code{d}) and
+evaluated by \code{runs/analyse\_f.sh}; the counter-test with a free edge by \code{runs/run\_g.sh} and
+\code{runs/run\_g2.sh}. Run \code{tools/export\_f.py} for \code{thesis2/results.json}
+and \code{tools/paper\_tables.py} for the tables of \cref{sec:new}.
+The figures are drawn by \code{tools/f\_figs.py}, \code{tools/f\_bilder.py},
+\code{tools/paper\_old.py} and \code{tools/paper\_plates\_old.py} with the environment variable
+\code{MFD\_LANG=en}. The last of these also draws the pictures of the proteins, the histidine
+peptides and insulin with the original parameters (\code{old\_proteins}, \code{old\_zinc},
+\code{old\_insulin}) from the snapshots of \code{tools/export\_rest.py}.
+\code{tools/paper\_overview.py} draws the three figures that need no run: the fragment scheme
+(\cref{fig:fragments}), the comparison of the two sets (\cref{fig:set-compare}) and the
+distribution coefficients (\cref{fig:partition}).
+
+The thirteen experiments of the thesis with \set{AA\_C08} (\cref{sec:thesis-new}) are started by
+\code{runs/run\_p.sh} and \code{runs/run\_p2.sh}, the fusion runs with parts of the Born term by
+\code{runs/run\_p3.sh} and the edge-tension runs by \code{runs/run\_p4.sh} (evaluated by
+\code{tools/edge\_tension.py} and \code{tools/paper\_born.py}) and the two bilayers under osmotic
+stress by \code{runs/run\_q.sh} (subcommand \code{osmotic}; evaluated by
+\code{tools/osmotic\_analysis.py} and \code{tools/paper\_osmotic.py}), with the set written for the bead volume of each
+system (\code{--bead-volume} 45, 54.4, 55, 60 and 68.8 in the command above). The engine adds the zinc
+acetate bead to any set; the environment variable \code{MFD\_ZNAC\_EPS} sets its permittivity.
+\code{tools/paper\_c08.py} reads these runs and those with the original repulsions by the same rules
+into \code{thesis2/p\_results.json}; \code{tools/paper\_c08\_table.py} writes
+\cref{tab:p-compare,tab:p-controls} from it, and \code{tools/paper\_c08\_figs.py},
+\code{tools/p\_snaps.py} and \code{tools/paper\_plates\_c08.py} draw the figures; for the
+protein pictures of \cref{fig:p-proteins-pic} call \code{tools/p\_snaps.py} with the jobs
+\code{c08/cam}, \code{c08/hb}, \code{v01/cam} and \code{v01/hb}, then the plate \code{p\_proteins}.
+
+For \cref{sec:tests}, \code{tools/cosmo\_aij.py partition} compares the model with the
+measured distribution coefficients (\code{tools/paper\_partition.py} writes \cref{tab:partition}),
+and the option \code{--anchor-alkane on} of its \code{write} command gives \set{AA\_C09}. The
+profiles of the analogs and of cyclohexane come from \code{tools/pyscf\_profiles.py}.
+\code{tools/ris\_stiffness.py} enumerates the states of the alkyl chain and fits the springs,
+\code{data/chains\_ris\_310.txt} holds them for the engine option \code{--chains}, and
+\code{tools/chain\_stats.py} measures the distances in a run. \code{runs/run\_r.sh} lists the runs
+with the chain variants, kalata~B1 and calmodulin; the long two-bilayer runs of the pressure curve
+are further calls of \code{runs/run\_q.sh}, evaluated by \code{tools/paper\_curve.py}. The
+control runs of \cref{tab:p-range} are its variants \code{nopair}, \code{innerall},
+\code{outerall}, \code{innernopair}, \code{inner}, \code{outer} and \code{pnstiff} (engine
+options \code{--born-pairs off}, \code{--born-shells} and \code{--chains
+data/chains\_pn\_stiff.txt}), evaluated by \code{tools/paper\_range.py};
+\code{tools/gap\_contacts.py} measures how far the head groups of the facing leaflets reach.
+For the original estimates in \cref{sec:t-eps} run \code{python tools/capacitance.py runs/r/t\_k4 runs/f0/dmpc}.
+The option \code{--dz} sets the layer width in units of $\rc$. \Cref{sec:repeats} gives the commands
+for full-solvent repeats. For lipid assignments in the long osmotic run use
+\code{python tools/osmotic\_residence.py}. \Cref{sec:oleate,sec:bridges,sec:composition}
+give the additional oleate protocols.
+
+For \cref{sec:built}: the subcommand \code{electrolyte} simulates the salt of free beads,
+\code{runs/run\_ca.sh} holds its call, \code{runs/ca\_base.sh}, \code{runs/ca\_check.sh} and
+\code{runs/ca\_check2.sh} the runs of \cref{tab:b-assoc}, and \code{tools/ion\_assoc.py} reads the
+association constants and fits the two repulsions. \code{runs/ca\_mem.sh},
+\code{runs/ca\_adh2.sh} and \code{runs/ca\_fus.sh} start the membrane, the two bilayers and the
+vesicle (\code{tools/ca\_binding.py}, \code{tools/ca\_gap.py}). The two bilayers are repeated
+with other seeds by \code{runs/ca\_adh2\_seeds.sh} and with the local permittivity by
+\code{runs/ca\_adh2\_eps.sh} and \code{runs/ca\_adh2\_eps2.sh}.
+\code{runs/run\_eps.sh} lists the acceptance tests of the solver (subcommand \code{epscheck})
+and all runs with the local permittivity; \code{tools/x\_analysis.py imbalance} counts the
+crossings and \code{tools/eps\_capacitance.py} reads the potential step. The tests against
+finite differences, the capacitor in series, the Born energy and the image charges are unit tests
+of \code{src/dielectric.rs} (\code{cargo test --release}). \code{tools/ris\_chain.py} writes
+the bonded terms of the real chain (\code{data/chains\_bend\_k\_*.txt}, one file per
+temperature), \code{runs/run\_chain.sh}, \code{runs/run\_chain\_slab.sh},
+\code{runs/run\_chain\_cal2.sh} and \code{runs/run\_chain\_cal3.sh} the trials and the
+calibration on the dodecane slab (\code{tools/slab\_tension.py}), \code{runs/run\_chain\_lip.sh},
+\code{runs/run\_chain\_area.sh} and \code{runs/run\_chain\_scan.sh} the lipids, the fixed areas
+and the temperature scans (\code{tools/chain\_table.py}). \code{tools/paper\_built.py} writes the
+tables and figures of the section and the record \code{thesis2/built.json}. Most of these runs
+were made with intermediate builds of the engine; the runs marked in \cref{tab:b-eps}, the two
+bilayers of \cref{tab:b-adh} and the long run of the variant PW were made with the engine as
+distributed.
+
+% not a float: it must stay in front of the references
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering\small
+  \captionof{table}{Original systems of \cref{sec:new} with \set{AA\_C08}. One step corresponds to 64 to
+    \qty{71}{\pico\second} in the convention of the thesis. Water counts include the beads
+    replaced by ions. The calcium runs include \num{4000} steps with fixed lipids.}
+  \label{tab:systems}
+  \begin{tabularx}{\textwidth}{@{}l X r r@{}}
+    \toprule
+    experiment & system & steps & runs \\
+    \midrule
+    reference membranes & the bilayers of \cref{tab:base}, tension-free & \num{100000} & 6 \\
+    fatty acid, sheet & 3600 oleic acid/oleate, \num{200000} water beads, tension-free & \num{150000} & 5 \\
+    fatty acid, dispersed & 1500 molecules, \num{250000} water beads & \num{400000} & 5 \\
+    electroporation & 2128 DMPC between walls, \qty{150}{\milli\molar} NaCl, $N$ ion pairs & \num{150000} & 8 \\
+    pexiganan & 32 peptides, 2128 lipids, \qty{150}{\milli\molar} NaCl & \num{300000} & 4 \\
+    detergent, periodic sheet & DMPC and detergent, \num{200000} water beads, tension-free & \num{150000} & 10 \\
+    detergent in water & 800 C$_{12}$E$_6$, \num{200000} water beads & \num{200000} & 1 \\
+    detergent added to DMPC & 3200 LMPC, 1600 DMPC, \num{250000} water beads & \num{300000} & 1 \\
+    detergent, free edge & 1200 molecules, \num{250000} water beads & \num{200000} & 13 \\
+    detergent, dispersed & 1200 molecules, \num{250000} water beads & \num{300000} & 4 \\
+    oil drop & 1500 dodecane on a wall, \num{200000} water beads & \num{150000}--\num{200000} & 13 \\
+    calcium & DMPS vesicle under a DMPS membrane, $10^6$ beads & \num{100000} & 3 \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}\par\medskip
+
+\paragraph{Which runs enter each comparison.}
+The counts in \cref{tab:systems} cover the initial experiments. New arrangements
+probe variability across preparations. Restarts share coordinates and several
+sites can come from the same trajectory (\cref{sec:repeats}).
+
+\paragraph{Checking the reported numbers.}
+Run \code{python tools/check\_evidence.py} from the distribution root to check
+the counts without a GPU. Coordinate analysis requires the simulation archive.
+New GPU runs at the same seed can diverge (\cref{sec:oleate}).

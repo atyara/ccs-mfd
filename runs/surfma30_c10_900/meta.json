@@ -1,0 +1,10 @@
+{
+  "title": "C10E6 x 900 per interface at water-air (double slab), 600000 water, 160000 air",
+  "box": [43.50558853149414, 43.50558853149414, 138.9170379638672],
+  "types": ["H2O", "Me", "DME", "MeOH", "N2", "O2"],
+  "rc_angstrom": 6.895665833427937,
+  "step_ns": 0.07950085684715083,
+  "frame_every": 1000,
+  "water_stride": 100,
+  "barostat": "off"
+}

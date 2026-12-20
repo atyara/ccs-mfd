@@ -1,0 +1,10 @@
+PropionicAcid: propionic acid, 11 atoms, charge +0, radii cosmo
+  step   1  E = -268.52469295 Eh  |g|max = 0.01010
+  step   2  E = -268.52515908 Eh  |g|max = 0.01433
+  step   3  E = -268.52556398 Eh  |g|max = 0.00611
+  step   4  E = -268.52586678 Eh  |g|max = 0.00390
+  step   5  E = -268.52603785 Eh  |g|max = 0.00217
+  step   6  E = -268.52611245 Eh  |g|max = 0.00183
+  step   7  E = -268.52617180 Eh  |g|max = 0.00197
+  step   8  E = -268.52619356 Eh  |g|max = 0.00099
+PropionicAcid done: 8 steps, 174 s, area 114.25 A^2, sigma -0.0184 ... +0.0138, outlying charge +0.0231 e

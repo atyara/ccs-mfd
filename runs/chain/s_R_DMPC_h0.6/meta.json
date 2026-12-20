@@ -1,0 +1,16 @@
+{
+  "title": "DMPC bilayer, 512 lipids, 20480 water",
+  "branch_pulse": "off",
+  "branch_traj": "runs/chain/s_R_DMPC_h0.45/traj.bin",
+  "branch_step": 10000,
+  "branch_seed": 7,
+  "topology_seed": 1,
+  "box": [20.915817260742188, 20.915817260742188, 21.846803665161133],
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.0740133431016453,
+  "frame_every": 1000,
+  "water_stride": 1,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

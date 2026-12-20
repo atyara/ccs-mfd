@@ -1,0 +1,18 @@
+{
+  "title": "DMPC micelle meets membrane: membrane 1600, micelle 200, water 200000",
+  "n_beads": 228800,
+  "n_lipids": 1800,
+  "box_dpd": [42.407718658447266, 42.407718658447266, 42.407718658447266],
+  "rc_angstrom": 7.40431992049211,
+  "step_ns": 0.08496620106842917,
+  "steps": 6000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 5.0630859,
+  "steps_per_second": 1185.0480356258622,
+  "threads": 32,
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1800
+}

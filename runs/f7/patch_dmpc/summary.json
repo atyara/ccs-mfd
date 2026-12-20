@@ -1,0 +1,21 @@
+{
+  "title": "DMPC self-assembly (brick), 1200 lipids, 250000 water",
+  "n_beads": 269200,
+  "n_lipids": 1200,
+  "box_dpd": [44.76974105834961, 44.76974105834961, 44.76974105834961],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06556670888923632,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1341.2721795,
+  "steps_per_second": 149.11216608888145,
+  "threads": 32,
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1200,
+  "box_final": [44.76974105834961, 44.76974105834961, 44.76974105834961],
+  "barostat": "off"
+}

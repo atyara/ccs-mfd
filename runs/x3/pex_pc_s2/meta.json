@@ -1,0 +1,10 @@
+{
+  "title": "32 Pexiganan on a DMPC membrane (2010 lipids), 196772 water, k_BB = 2",
+  "box": [42.727561950683594, 42.727561950683594, 42.727561950683594],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "MeNH2PBB", "MeAcNHBB", "Pr", "MeNH2P", "Me", "Ph", "AcNH2", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.0686842070715326,
+  "frame_every": 2000,
+  "water_stride": 100,
+  "barostat": "off"
+}

@@ -1,0 +1,33 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.156 A (eps_r = 78.36), Gamma = 1.2109; contact energy of an opposite pair -1.37 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 78.36)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  CaW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 441.2 kT, shell 1 holds 57 % of it; neighbour permittivity 78.36 (H2O)
+  HAcN: R = 2.70 A (cavity of the ion), Born energy in a vacuum 103.7 kT, shell 1 holds 54 % of it; neighbour permittivity 6.20 (HAc)
+  permittivities: H2O 78.36, CaW 78.36, HAcN 6.20
+  a(CaW, HAcN): 4.67 -> -5.00 (--pair)
+== 60 CaW and 120 HAcN in 81000 water
+N = 81180 beads, box = 30.022 x 30.022 x 30.022 r_c (17.7 x 17.7 x 17.7 nm), 81180 molecules, 0 bonds, 180 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 63.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step   13259/200000  2649.5 steps/s  T = 1.0011  eta 70 s
+step   26471/200000  2645.7 steps/s  T = 1.0036  eta 66 s
+step   39385/200000  2620.2 steps/s  T = 1.0026  eta 61 s
+step   52552/200000  2623.5 steps/s  T = 1.0040  eta 56 s
+step   65753/200000  2624.7 steps/s  T = 0.9986  eta 51 s
+step   78800/200000  2622.0 steps/s  T = 1.0010  eta 46 s
+step   92000/200000  2624.4 steps/s  T = 1.0023  eta 41 s
+step  105100/200000  2623.6 steps/s  T = 1.0036  eta 36 s
+step  118322/200000  2625.9 steps/s  T = 1.0034  eta 31 s
+step  131543/200000  2627.5 steps/s  T = 1.0049  eta 26 s
+step  144812/200000  2629.6 steps/s  T = 0.9996  eta 21 s
+step  157848/200000  2627.3 steps/s  T = 1.0003  eta 16 s
+step  171212/200000  2630.8 steps/s  T = 1.0023  eta 11 s
+step  184600/200000  2633.9 steps/s  T = 1.0011  eta 6 s
+step  195433/200000  2602.8 steps/s  T = 1.0067  eta 2 s
+step  200000/200000  2604.0 steps/s  T = 0.9996  eta 0 s
+done: 200000 steps in 76.8 s (2604.0 steps/s, 211.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/ca/scan_Ca_HAcN_a-5

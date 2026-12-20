@@ -1,0 +1,10 @@
+{
+  "title": "LMPC self-assembly (brick), 1200 lipids, 250000 water",
+  "box": [44.36699295043945, 44.36699295043945, 44.36699295043945],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeOH", "MeAc", "Et"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06477834166566912,
+  "frame_every": 2000,
+  "water_stride": 200,
+  "barostat": "off"
+}

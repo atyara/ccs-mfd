@@ -1,0 +1,41 @@
+# TetraMeNP: tetramethylammonium (the choline nitrogen has no N-H) (C[N+](C)(C)C), charge 1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 1 1
+C     -0.346237    -0.858205    -1.208286
+N      0.000000    -0.000000     0.000000
+C      0.776059     1.227534    -0.455239
+C     -1.281200     0.438597     0.694629
+C      0.851378    -0.807927     0.968896
+H     -0.957299    -0.262400    -1.892769
+H      0.584964    -1.163879    -1.694419
+H     -0.902833    -1.734429    -0.862844
+H      1.016041     1.831706     0.424694
+H      0.149932     1.795347    -1.149826
+H      1.692197     0.893869    -0.951482
+H     -1.013609     1.053359     1.559129
+H     -1.879715     1.016998    -0.015393
+H     -1.825247    -0.455033     1.014531
+H      0.278713    -1.684829     1.285116
+H      1.090346    -0.176437     1.829718
+H      1.766508    -1.114271     0.453543
+*

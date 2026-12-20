@@ -1,0 +1,557 @@
+{
+ "run": "runs/ca/adh2_dmpsz_Ca_new_s3",
+ "cation": "CaW",
+ "lipids_per_bilayer": 500,
+ "cations": 500,
+ "rows": [
+  {
+   "step": 0,
+   "plane_gap_nm": 1.2116770308717615,
+   "waters_per_lipid": 10.852053333333334,
+   "cations_between": 250,
+   "bridges": 1,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 61.99999118305581
+  },
+  {
+   "step": 5000,
+   "plane_gap_nm": 0.9989171591443843,
+   "waters_per_lipid": 10.902506666666667,
+   "cations_between": 250,
+   "bridges": 25,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.33793445414232
+  },
+  {
+   "step": 10000,
+   "plane_gap_nm": 1.0027970289700607,
+   "waters_per_lipid": 10.939200000000001,
+   "cations_between": 250,
+   "bridges": 29,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.283425340825794
+  },
+  {
+   "step": 15000,
+   "plane_gap_nm": 1.0126205295507136,
+   "waters_per_lipid": 11.030933333333333,
+   "cations_between": 250,
+   "bridges": 37,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 56.830301885688726
+  },
+  {
+   "step": 20000,
+   "plane_gap_nm": 1.0147131129176423,
+   "waters_per_lipid": 11.081386666666667,
+   "cations_between": 250,
+   "bridges": 29,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 56.739641791653305
+  },
+  {
+   "step": 25000,
+   "plane_gap_nm": 1.0438214123176581,
+   "waters_per_lipid": 11.13184,
+   "cations_between": 250,
+   "bridges": 26,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.23204861294862
+  },
+  {
+   "step": 30000,
+   "plane_gap_nm": 1.0432306030701362,
+   "waters_per_lipid": 11.17312,
+   "cations_between": 250,
+   "bridges": 38,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 56.8686806928718
+  },
+  {
+   "step": 35000,
+   "plane_gap_nm": 1.0543131899146434,
+   "waters_per_lipid": 11.168533333333334,
+   "cations_between": 250,
+   "bridges": 27,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 56.63012546471517
+  },
+  {
+   "step": 40000,
+   "plane_gap_nm": 1.0044187977619523,
+   "waters_per_lipid": 11.209813333333333,
+   "cations_between": 250,
+   "bridges": 31,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.316246436575646
+  },
+  {
+   "step": 45000,
+   "plane_gap_nm": 1.0017028020897785,
+   "waters_per_lipid": 11.269440000000001,
+   "cations_between": 250,
+   "bridges": 30,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.50557453268066
+  },
+  {
+   "step": 50000,
+   "plane_gap_nm": 1.0153088277282678,
+   "waters_per_lipid": 11.333653333333334,
+   "cations_between": 250,
+   "bridges": 29,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.493768192558434
+  },
+  {
+   "step": 55000,
+   "plane_gap_nm": 1.0060618006985478,
+   "waters_per_lipid": 11.324480000000001,
+   "cations_between": 250,
+   "bridges": 30,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.37339547828641
+  },
+  {
+   "step": 60000,
+   "plane_gap_nm": 0.9935709475225077,
+   "waters_per_lipid": 11.319893333333333,
+   "cations_between": 250,
+   "bridges": 31,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.54613832731327
+  },
+  {
+   "step": 65000,
+   "plane_gap_nm": 1.030863881381055,
+   "waters_per_lipid": 11.342826666666667,
+   "cations_between": 250,
+   "bridges": 40,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.313645013689495
+  },
+  {
+   "step": 70000,
+   "plane_gap_nm": 1.0459455391767507,
+   "waters_per_lipid": 11.397866666666667,
+   "cations_between": 250,
+   "bridges": 25,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.61098789781988
+  },
+  {
+   "step": 75000,
+   "plane_gap_nm": 1.0338751328869331,
+   "waters_per_lipid": 11.402453333333336,
+   "cations_between": 250,
+   "bridges": 48,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.17353615238955
+  },
+  {
+   "step": 80000,
+   "plane_gap_nm": 1.066047242753395,
+   "waters_per_lipid": 11.448319999999999,
+   "cations_between": 250,
+   "bridges": 27,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.31399042743717
+  },
+  {
+   "step": 85000,
+   "plane_gap_nm": 1.0446553896068267,
+   "waters_per_lipid": 11.512533333333336,
+   "cations_between": 250,
+   "bridges": 32,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.5811226983477
+  },
+  {
+   "step": 90000,
+   "plane_gap_nm": 1.0566902418361155,
+   "waters_per_lipid": 11.535466666666666,
+   "cations_between": 250,
+   "bridges": 36,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.12877158459416
+  },
+  {
+   "step": 95000,
+   "plane_gap_nm": 1.0471519808130307,
+   "waters_per_lipid": 11.581333333333333,
+   "cations_between": 250,
+   "bridges": 27,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.247301707418956
+  },
+  {
+   "step": 100000,
+   "plane_gap_nm": 1.0443169914196686,
+   "waters_per_lipid": 11.599680000000001,
+   "cations_between": 250,
+   "bridges": 25,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.664786423534125
+  },
+  {
+   "step": 105000,
+   "plane_gap_nm": 1.047203040601054,
+   "waters_per_lipid": 11.618026666666667,
+   "cations_between": 250,
+   "bridges": 26,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.145800102892984
+  },
+  {
+   "step": 110000,
+   "plane_gap_nm": 1.0046817323372823,
+   "waters_per_lipid": 11.654720000000001,
+   "cations_between": 250,
+   "bridges": 32,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.81442837500446
+  },
+  {
+   "step": 115000,
+   "plane_gap_nm": 1.0407933317545341,
+   "waters_per_lipid": 11.691413333333333,
+   "cations_between": 250,
+   "bridges": 20,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.36663500988814
+  },
+  {
+   "step": 120000,
+   "plane_gap_nm": 1.060323591335065,
+   "waters_per_lipid": 11.696,
+   "cations_between": 250,
+   "bridges": 24,
+   "mixed_chain_fraction": 8.333333333333333e-05,
+   "area_A2": 57.31027728419698
+  },
+  {
+   "step": 125000,
+   "plane_gap_nm": 1.0716615920938202,
+   "waters_per_lipid": 11.696,
+   "cations_between": 250,
+   "bridges": 25,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.299343639509566
+  },
+  {
+   "step": 130000,
+   "plane_gap_nm": 1.0315349786452945,
+   "waters_per_lipid": 11.783146666666667,
+   "cations_between": 250,
+   "bridges": 27,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.37793147908143
+  },
+  {
+   "step": 135000,
+   "plane_gap_nm": 1.0465659846984272,
+   "waters_per_lipid": 11.824426666666668,
+   "cations_between": 250,
+   "bridges": 37,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.40649080136405
+  },
+  {
+   "step": 140000,
+   "plane_gap_nm": 1.052788630626904,
+   "waters_per_lipid": 11.865706666666666,
+   "cations_between": 250,
+   "bridges": 29,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.81787593381701
+  },
+  {
+   "step": 145000,
+   "plane_gap_nm": 1.0920108124396994,
+   "waters_per_lipid": 11.939093333333334,
+   "cations_between": 250,
+   "bridges": 24,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.44148673564992
+  },
+  {
+   "step": 150000,
+   "plane_gap_nm": 1.05521337201616,
+   "waters_per_lipid": 11.971200000000001,
+   "cations_between": 250,
+   "bridges": 23,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.48841681675041
+  },
+  {
+   "step": 155000,
+   "plane_gap_nm": 1.0430303744864107,
+   "waters_per_lipid": 11.95744,
+   "cations_between": 250,
+   "bridges": 29,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.517738925394724
+  },
+  {
+   "step": 160000,
+   "plane_gap_nm": 1.0664294551036604,
+   "waters_per_lipid": 11.962026666666667,
+   "cations_between": 250,
+   "bridges": 33,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.67648036961242
+  },
+  {
+   "step": 165000,
+   "plane_gap_nm": 1.0538739616652713,
+   "waters_per_lipid": 11.975786666666666,
+   "cations_between": 250,
+   "bridges": 25,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.58142563975466
+  },
+  {
+   "step": 170000,
+   "plane_gap_nm": 1.1047911862690478,
+   "waters_per_lipid": 11.994133333333334,
+   "cations_between": 250,
+   "bridges": 21,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.830886515504424
+  },
+  {
+   "step": 175000,
+   "plane_gap_nm": 1.073835741719323,
+   "waters_per_lipid": 12.072106666666667,
+   "cations_between": 250,
+   "bridges": 26,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.90186330972354
+  },
+  {
+   "step": 180000,
+   "plane_gap_nm": 1.068514405089767,
+   "waters_per_lipid": 12.113386666666667,
+   "cations_between": 250,
+   "bridges": 26,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.492406000541315
+  },
+  {
+   "step": 185000,
+   "plane_gap_nm": 1.0641895380184019,
+   "waters_per_lipid": 12.191360000000001,
+   "cations_between": 250,
+   "bridges": 17,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.79194587439462
+  },
+  {
+   "step": 190000,
+   "plane_gap_nm": 1.0249346156298005,
+   "waters_per_lipid": 12.191360000000001,
+   "cations_between": 250,
+   "bridges": 31,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.06879317516637
+  },
+  {
+   "step": 195000,
+   "plane_gap_nm": 1.089320967747306,
+   "waters_per_lipid": 12.214293333333334,
+   "cations_between": 250,
+   "bridges": 28,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.586088874097356
+  },
+  {
+   "step": 200000,
+   "plane_gap_nm": 1.1081755310981884,
+   "waters_per_lipid": 12.27392,
+   "cations_between": 250,
+   "bridges": 24,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.03688693357319
+  },
+  {
+   "step": 205000,
+   "plane_gap_nm": 1.0624239298201348,
+   "waters_per_lipid": 12.324373333333336,
+   "cations_between": 250,
+   "bridges": 17,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.01152680447231
+  },
+  {
+   "step": 210000,
+   "plane_gap_nm": 1.066796504394443,
+   "waters_per_lipid": 12.361066666666668,
+   "cations_between": 250,
+   "bridges": 30,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.93525176537747
+  },
+  {
+   "step": 215000,
+   "plane_gap_nm": 1.087476336247809,
+   "waters_per_lipid": 12.351893333333333,
+   "cations_between": 250,
+   "bridges": 21,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.151886117998615
+  },
+  {
+   "step": 220000,
+   "plane_gap_nm": 1.094514813841641,
+   "waters_per_lipid": 12.379413333333334,
+   "cations_between": 250,
+   "bridges": 24,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.97507657853309
+  },
+  {
+   "step": 225000,
+   "plane_gap_nm": 1.077673553555448,
+   "waters_per_lipid": 12.356480000000001,
+   "cations_between": 250,
+   "bridges": 24,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.20104161103562
+  },
+  {
+   "step": 230000,
+   "plane_gap_nm": 1.0964487035947992,
+   "waters_per_lipid": 12.319786666666667,
+   "cations_between": 250,
+   "bridges": 19,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.598131928040445
+  },
+  {
+   "step": 235000,
+   "plane_gap_nm": 1.0919465170997547,
+   "waters_per_lipid": 12.333546666666667,
+   "cations_between": 250,
+   "bridges": 19,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.93687965790797
+  },
+  {
+   "step": 240000,
+   "plane_gap_nm": 1.1052093381813535,
+   "waters_per_lipid": 12.361066666666668,
+   "cations_between": 250,
+   "bridges": 21,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.82893483494036
+  },
+  {
+   "step": 245000,
+   "plane_gap_nm": 1.1000527594876024,
+   "waters_per_lipid": 12.39776,
+   "cations_between": 250,
+   "bridges": 21,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.202836396907834
+  },
+  {
+   "step": 250000,
+   "plane_gap_nm": 1.0645511835248282,
+   "waters_per_lipid": 12.411520000000001,
+   "cations_between": 250,
+   "bridges": 23,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.72114482653271
+  },
+  {
+   "step": 255000,
+   "plane_gap_nm": 1.12846166445974,
+   "waters_per_lipid": 12.489493333333334,
+   "cations_between": 250,
+   "bridges": 28,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.800238091095906
+  },
+  {
+   "step": 260000,
+   "plane_gap_nm": 1.0864180511839632,
+   "waters_per_lipid": 12.517013333333335,
+   "cations_between": 250,
+   "bridges": 23,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.01337296514738
+  },
+  {
+   "step": 265000,
+   "plane_gap_nm": 1.1153787147767444,
+   "waters_per_lipid": 12.50784,
+   "cations_between": 250,
+   "bridges": 22,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.67722752312704
+  },
+  {
+   "step": 270000,
+   "plane_gap_nm": 1.1217948193413374,
+   "waters_per_lipid": 12.567466666666666,
+   "cations_between": 250,
+   "bridges": 22,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.82913000151477
+  },
+  {
+   "step": 275000,
+   "plane_gap_nm": 1.1116132081453192,
+   "waters_per_lipid": 12.567466666666666,
+   "cations_between": 250,
+   "bridges": 18,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.44566880930114
+  },
+  {
+   "step": 280000,
+   "plane_gap_nm": 1.1176483154784491,
+   "waters_per_lipid": 12.594986666666667,
+   "cations_between": 250,
+   "bridges": 19,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.649596891853726
+  },
+  {
+   "step": 285000,
+   "plane_gap_nm": 1.1087250623767615,
+   "waters_per_lipid": 12.64544,
+   "cations_between": 250,
+   "bridges": 21,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.12254410098103
+  },
+  {
+   "step": 290000,
+   "plane_gap_nm": 1.0855361409523703,
+   "waters_per_lipid": 12.636266666666666,
+   "cations_between": 250,
+   "bridges": 20,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 57.76617334441287
+  },
+  {
+   "step": 295000,
+   "plane_gap_nm": 1.1102202153386174,
+   "waters_per_lipid": 12.70048,
+   "cations_between": 250,
+   "bridges": 19,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.09677402575178
+  },
+  {
+   "step": 300000,
+   "plane_gap_nm": 1.084632987558496,
+   "waters_per_lipid": 12.741760000000001,
+   "cations_between": 250,
+   "bridges": 24,
+   "mixed_chain_fraction": 0.0,
+   "area_A2": 58.70542727475798
+  }
+ ]
+}

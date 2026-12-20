@@ -1,0 +1,47 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v54.4.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+ions: net charge of the solutes -25, 247 salt units (150 mM), 272 NaW and 247 ClW
+protein: CaM (144 residues, 353 beads) in 49481 water; k_BB = 3, bb-range all, potentials per molecule [10296]; box 25.60 x 25.60 x 25.60 r_c = 14.0 x 14.0 x 14.0 nm, r_c = 5.465 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.73 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3828; contact energy of an opposite pair -1.50 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(MeNH2PPD1, MeNH2PPD1): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PPD1, HAcN): 1.00 -> 16.78 (uncharged parents)
+  a(MeNH2PPD1, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PPD1, GuanidineP): 50.00 -> 24.17 (uncharged parents)
+  a(MeNH2PPD1, HAcNBB): 1.00 -> 16.78 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, MeNH2P): 1.00 -> 16.78 (uncharged parents)
+  a(HAcN, GuanidineP): 1.00 -> 18.26 (uncharged parents)
+  a(HAcN, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, GuanidineP): 50.00 -> 24.17 (uncharged parents)
+  a(MeNH2P, HAcNBB): 1.00 -> 16.78 (uncharged parents)
+  a(GuanidineP, GuanidineP): 50.00 -> 23.03 (uncharged parents)
+  a(GuanidineP, HAcNBB): 1.00 -> 18.26 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  MeNH2PPD1: R = 2.45 A (cavity of the ion), Born energy in a vacuum 109.9 kT, shell 1 holds 55 % of it; neighbour permittivity 9.40 (MeNH2)
+  HAcN: R = 2.70 A (cavity of the ion), Born energy in a vacuum 99.7 kT, shell 1 holds 51 % of it; neighbour permittivity 6.20 (HAc)
+  MeNH2P: R = 2.45 A (cavity of the ion), Born energy in a vacuum 109.9 kT, shell 1 holds 55 % of it; neighbour permittivity 9.40 (MeNH2)
+  GuanidineP: R = 2.81 A (cavity of the ion), Born energy in a vacuum 95.8 kT, shell 1 holds 49 % of it; neighbour permittivity 11.50 (Guanidine)
+  HAcNBB: R = 2.70 A (cavity of the ion), Born energy in a vacuum 99.7 kT, shell 1 holds 51 % of it; neighbour permittivity 6.20 (HAc)
+  NaW: R = 2.35 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 114.7 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  ClW: R = 2.35 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 114.7 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  permittivities: H2O 74.20, MeNH2PPD1 9.40, HAcN 6.20, MeAcNHBB 178.90, Me 1.68, AcNH2 67.60, Pr 1.67, PrOH 20.10, Et 1.94, Ph 2.28, MeNH2P 9.40, MeOH 33.00, MeSH 7.62, GuanidineP 11.50, AzolidBB 8.30, MeAcNHPD2 178.90, PhOH 12.40, MeAcNHPD3 178.90, Imidazole 39.80, MeAcNHPD4 178.90, HAcNBB 6.20, NaW 74.20, ClW 74.20
+== Protein (thesis 7): CaM (144 residues, 353 beads) in 49481 water, k_BB = 3, bb-range all
+N = 50353 beads, box = 25.604^3 r_c (14.0 nm), 50001 molecules, 10648 bonds, 572 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.465 A, 1 step = 58.2 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    1650/20000  328.8 steps/s  T = 1.0477  eta 56 s
+step    4300/20000  427.6 steps/s  T = 1.0448  eta 37 s
+step    6991/20000  464.2 steps/s  T = 1.0495  eta 28 s
+step    8986/20000  446.9 steps/s  T = 1.0404  eta 25 s
+step   10650/20000  421.4 steps/s  T = 1.0467  eta 22 s
+step   12390/20000  409.1 steps/s  T = 1.0386  eta 19 s
+step   14000/20000  395.5 steps/s  T = 1.0446  eta 15 s
+step   16650/20000  412.0 steps/s  T = 1.0403  eta 8 s
+step   19400/20000  426.9 steps/s  T = 1.0390  eta 1 s
+step   20000/20000  429.6 steps/s  T = 1.0345  eta 0 s
+done: 20000 steps in 46.6 s (429.5 steps/s, 21.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/p/cam_k3_s2

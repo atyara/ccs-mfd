@@ -1,0 +1,12 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+800 ions, 22800 beads in 19.66 x 19.66 x 19.66 r_c; permittivities H2O 74.20, Et 1.94, MeAc 7.07, TriMeNP 2.44, DMPN 21.26; Gamma_0 = 94.884, tolerance 1e-5
+mesh 40 x 40 x 40 (spacing 0.492 0.492 0.492); engine: 26 iterations from zero to the residual 5.65e-6 (construction of the engine 2.12 s)
+against the reference on the CPU (double precision, 46 iterations, 0.3 s; permittivity of the nodes 1.94 to 74.20):
+  energy 4274.97723 | reference 4274.97507 (relative difference 5.06e-7)
+  forces on the charged beads: 800 beads, rms force 8.73900, rms difference 1.22e-5 (relative 1.40e-6), largest difference 1.27e-4
+  forces on the uncharged beads: 22000 beads, rms force 0.27590, rms difference 1.01e-6 (relative 3.65e-6), largest difference 3.95e-5
+  forces on all beads: 22800 beads, rms force 1.65925, rms difference 2.49e-6 (relative 1.50e-6), largest difference 1.27e-4
+  (part of the reference through the permittivity, against zero): 22800 beads, rms force 0.32858, rms difference 3.29e-1 (relative 1.00e0), largest difference 1.50e1
+  net force of the engine 8.3e-5 3.5e-5 -3.8e-5; of the reference before its mean is taken out 1.7e1 9.5e0 5.6e1
+  virial -114.8909 10.0015 -994.8533 | reference -114.8905 10.0024 -994.8531

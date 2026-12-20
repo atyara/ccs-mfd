@@ -1,0 +1,40 @@
+runs/f1/ol_random_f050: 30 aggregates, largest 108 (micelle, cavity 0), mean size 50, free 0.00; water around HAc 0.55 (buried 0.04), around HAcN 0.87; Na bound 0.33
+runs/f1/ol_random_f075: 44 aggregates, largest 72 (micelle, cavity 0), mean size 34, free 0.00; water around HAc 0.56 (buried 0.03), around HAcN 0.87; Na bound 0.40
+runs/f1/ol_random_f100: 61 aggregates, largest 42 (micelle, cavity 0), mean size 25, free 0.00; water around HAc nan (buried nan), around HAcN 0.88; Na bound 0.45
+runs/f1/ol_sheet_f000: 1 aggregates, largest 3600 (sheet, cavity 0), mean size 3600, free 0.00; water around HAc 0.05 (buried 0.90), around HAcN nan; Na bound nan
+runs/f1/ol_sheet_f025: 1 aggregates, largest 3600 (sheet, cavity 0), mean size 3600, free 0.00; water around HAc 0.13 (buried 0.69), around HAcN 0.77; Na bound 0.84
+runs/f1/ol_sheet_f075: 1 aggregates, largest 3600 (sheet, cavity 0), mean size 3600, free 0.00; water around HAc 0.32 (buried 0.23), around HAcN 0.76; Na bound 0.88
+runs/f2/imb_0: net charge above the membrane -1 -> -1, largest hole fraction 0.000 (end 0.000), ions in the core 0.00 per frame, potential step -0.04 kT/e = -0.001 V (uniform permittivity of water)
+runs/f2/imb_75: net charge above the membrane +81 -> +81, largest hole fraction 0.000 (end 0.000), ions in the core 0.03 per frame, potential step 5.25 kT/e = 0.140 V (uniform permittivity of water)
+runs/f3/pex_pcpg_s1: of 32 peptides bound 27.9 (above 23.1, below 4.7), below the phosphates 24.6, reaching the mid-plane 18.7; half bound after 0.55 us; hole fraction max 0.000, water beads at the mid-plane 0.2 (stored subset)
+runs/f3/pex_pcpg_s2: of 32 peptides bound 31.8 (above 25.8, below 6.0), below the phosphates 27.3, reaching the mid-plane 21.5; half bound after 0.41 us; hole fraction max 0.000, water beads at the mid-plane 0.2 (stored subset)
+runs/f4/c12eo6_r1: 1 aggregates, largest 2134 (sheet, hole fraction 0.000), box 42.5 -> 40.0 r_c wide, 52.5 A^2 per molecule and leaflet | sheet:2134:0
+runs/f4/lmpc_r1: 1 aggregates, largest 2134 (sheet, hole fraction 0.000), box 42.3 -> 38.7 r_c wide, 49.1 A^2 per molecule and leaflet | sheet:2134:0
+runs/f4/oln_r1: 1 aggregates, largest 2134 (sheet, hole fraction 0.000), box 42.2 -> 39.7 r_c wide, 51.5 A^2 per molecule and leaflet | sheet:2134:0
+runs/f4/oln_r2: 1 aggregates, largest 2400 (sheet, hole fraction 0.000), box 42.2 -> 41.1 r_c wide, 49.1 A^2 per molecule and leaflet | sheet:2400:0
+runs/f4/c12eo6_water: 7 aggregates, largest 180 (micelle, hole fraction nan), box 41.2 -> 41.2 r_c wide, 148.5 A^2 per molecule and leaflet | micelle:180:0;micelle:156:0;micelle:145:0;micelle:102:0;micelle:86:0;micelle:83:0;micelle:48:0
+runs/f4/lmpc_water: 46 aggregates, largest 1779 (sheet, hole fraction 0.000), box 46.8 -> 38.2 r_c wide, 21.2 A^2 per molecule and leaflet | sheet:1779:0;micelle:127:0;micelle:104:0;micelle:93:0;micelle:91:0;micelle:91:0;micelle:91:0;micelle:91:0;micelle:87:0;
+runs/f5/drop_EtOH_OLA: contact angle through the oil 141 deg, height 15.5, base radius 7.3, share of oil beads at the surface 0.042; amphiphile at the drop 0.46, at the bare surface 0.00, in the water 0.54
+runs/f5/drop_MeAc_OLN: contact angle through the oil 95 deg, height 11.0, base radius 10.6, share of oil beads at the surface 0.140; amphiphile at the drop 0.16, at the bare surface 0.02, in the water 0.82
+runs/f5/drop_MeAc_none: contact angle through the oil 94 deg, height 10.7, base radius 10.7, share of oil beads at the surface 0.144
+runs/f6/fus_CaW: distance of the centres 27.5 -> 33.0 r_c, head contacts 0, tail contacts 0, bridging cations 0, cargo beads outside the vesicle 1523; gap of the surfaces 1.3 -> 4.4 r_c, cations at a head 0.75
+x1/sheet_000        4 time points,   576 kB
+x1/sheet_025        4 time points,   600 kB
+x1/random_050       6 time points,   399 kB
+x1/random_075       6 time points,   410 kB
+x1/sheet_075        4 time points,   600 kB
+x1/random_100       6 time points,   422 kB
+x2/imb_0            5 time points,   963 kB
+x2/imb_75           5 time points,   967 kB
+x3/pcpg_s1          6 time points,  1139 kB
+x3/pcpg_s2          6 time points,  1139 kB
+x4/lmpc_r1          4 time points,   578 kB
+x4/oln_r1           4 time points,   534 kB
+x4/oln_r2           4 time points,   533 kB
+x4/c12eo6_r1        4 time points,   645 kB
+x4/lmpc_water       8 time points,  2401 kB
+x4/c12eo6_water     7 time points,   380 kB
+x5/EtOH_OLA         6 time points,   401 kB
+x5/MeAc_none        6 time points,   301 kB
+x5/MeAc_OLN         6 time points,   427 kB
+x6/CaW              5 time points,  1672 kB

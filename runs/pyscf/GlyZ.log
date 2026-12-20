@@ -1,0 +1,13 @@
+GlyZ: glycine zwitterion, 10 atoms, charge +0, radii cosmo
+  step   1  E = -284.58179551 Eh  |g|max = 0.02863
+  step   2  E = -284.58452886 Eh  |g|max = 0.02053
+  step   3  E = -284.58624931 Eh  |g|max = 0.01156
+  step   4  E = -284.58661572 Eh  |g|max = 0.00760
+  step   5  E = -284.58685755 Eh  |g|max = 0.00228
+  step   6  E = -284.58696354 Eh  |g|max = 0.00127
+  step   7  E = -284.58698693 Eh  |g|max = 0.00109
+  step   8  E = -284.58700549 Eh  |g|max = 0.00121
+  step   9  E = -284.58701539 Eh  |g|max = 0.00124
+  step  10  E = -284.58703074 Eh  |g|max = 0.00102
+  step  11  E = -284.58705326 Eh  |g|max = 0.00087
+GlyZ done: 11 steps, 80 s, area 106.57 A^2, sigma -0.0190 ... +0.0207, outlying charge +0.0212 e

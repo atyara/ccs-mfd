@@ -1,0 +1,35 @@
+# CisButene: cis-2-butene (C/C=C\C), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+end
+
+* xyz 0 1
+C      1.589883    -0.393535     0.081451
+C      0.665807     0.778369     0.006114
+C     -0.675196     0.768475    -0.052440
+C     -1.584963    -0.416958    -0.057177
+H      1.074655    -1.355978     0.087409
+H      2.191959    -0.329336     0.993253
+H      2.269615    -0.381862    -0.776353
+H      1.162266     1.748404    -0.000893
+H     -1.183387     1.731098    -0.103315
+H     -2.187445    -0.414743    -0.970967
+H     -1.058097    -1.371712    -0.005722
+H     -2.265096    -0.362221     0.798640
+*

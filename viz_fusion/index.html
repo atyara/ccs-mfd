@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesikel und Mizelle verschmelzen mit der Membran</title>
+<meta name="claude:search" content="Interaktive Auswertung zweier Molekularen-Fragmentdynamik-Simulationen (MFD/DPD), gerechnet mit einer Rust/CUDA-Engine: ein mit Wasser gefülltes DMPC-Vesikel, das wie in Kapitel 6.1.5 der Doktorarbeit mit einer DMPC-Membran verschmilzt und seine Fracht durch eine Pore abgibt, und eine DMPC-Mizelle, die in die Membran aufgenommen wird. 3D-Viewer mit Zeitregler, Bildtafeln zu den Zeitpunkten von Abb. 6.17, Vergleich mit der Thesis und Diagramme zu Pore, Fracht und Lipiden.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a lab report on two simulated events, precise and calm (sister page of the DMPC re-run)
+   IDEA   the fusion plate of the thesis (Abb. 6.17): cross-section and top view at its six time points
+   PICTURE the events themselves, live 3D bead views in the colours of chapter 6.1.5
+   COLOUR white ground (night: deep slate); membrane blue/green, vesicle/micelle orange/yellow, cargo water red
+   TYPE   Source Serif 4 for titles + Inter for text and figures
+   LAYOUT title and key figures; vesicle: viewer, plate, thesis comparison, charts; micelle: the same; setup */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1417);--ink:light-dark(#14181b,#e6ecef);--mute:light-dark(#56626b,#9aa8b1);--rule:light-dark(#dfe5e8,#25313a);--panel:light-dark(#f2f5f6,#151e23);--stage:#0b1114;--blue:#3563d6;--green:#3aa548;--orange:#ef8a1f;--yellow:#f0c419;--red:#d7263d;--olive:#8b912d;--grey:light-dark(#8a959c,#7d8a92)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:26ch}
+h2{font-size:clamp(23px,2.6vw,30px);margin-bottom:10px}
+h3{font-size:clamp(19px,2vw,23px);margin-bottom:8px}
+p{margin:0 0 12px;max-width:72ch}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.band.tight{padding-bottom:18px}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);margin-top:14px;font-size:17px}
+.kicker{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.jump{margin-top:18px;font-size:15px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 16px 4px 0}
+.kpi b{display:block;font:600 clamp(24px,2.7vw,32px)/1.1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;font-size:14px;color:var(--mute)}
+.kpis.small{margin-top:16px;border-top-width:1px}
+.kpis.small b{font-size:clamp(20px,2.2vw,26px)}
+.stageband{background:var(--stage);color:#e8eef0;padding:0}
+.stage{position:relative;height:min(70vh,680px);min-height:380px;max-width:1400px;margin:0 auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.hud{position:absolute;left:16px;top:14px;font-size:14px;line-height:1.4;pointer-events:none;text-shadow:0 1px 2px #000}
+.hud b{font-size:20px;font-variant-numeric:tabular-nums}
+.scale{position:absolute;right:18px;bottom:16px;font-size:13px;text-align:center;pointer-events:none}
+.scale i{display:block;height:3px;background:#e8eef0;margin-bottom:4px}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#b9c6cc;text-align:center;padding:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;max-width:1240px;margin:0 auto;padding:14px max(5vw,16px) 18px}
+.ctl button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #3a4850;background:#121b20;color:#e8eef0;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#e8eef0;color:#0b1114;border-color:#e8eef0}
+.ctl button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.ctl input[type=range]{flex:1 1 220px;accent-color:#e8eef0;height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#b9c6cc;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 20px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend span:not([style])::before{display:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:600}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.plate{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 10px;margin-top:22px}
+.plate figure{margin:0;display:grid;gap:6px;align-content:start;grid-row:span 3;grid-template-rows:subgrid;row-gap:6px}
+.plate canvas{width:100%;display:block;background:var(--stage);border-radius:4px}
+.plate .xs{aspect-ratio:42/26}
+.plate .sq{aspect-ratio:1}
+.plate figcaption{font-size:13px;color:var(--mute);line-height:1.35}
+.plate figcaption b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.plate .row-label{display:none}
+.rule{border-top:1px solid var(--rule)}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.bgrid figure{margin:0}
+.bgrid canvas{width:100%;aspect-ratio:84/72;display:block;background:var(--stage);border-radius:4px}
+.bgrid figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+h4.brow{margin:18px 0 0;font-size:15px}
+@media(max-width:600px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+table.cmp{width:100%;min-width:560px}
+table.cmp td:first-child{width:44%}
+table.kv{width:100%}table.kv td:first-child{white-space:nowrap;padding-right:16px}
+ul{margin:0 0 12px;padding-left:20px;max-width:72ch}
+li{margin-bottom:6px}
+a{color:inherit}
+code{font-size:14px;overflow-wrap:anywhere}
+ul.cols{max-width:none;columns:2 26em;column-gap:40px}ul.cols li{break-inside:avoid}
+.note{background:var(--panel);padding:14px 16px;border-radius:6px;font-size:15px}
+@media(max-width:900px){.plate{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stage{height:62vh}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Das wassergefüllte Vesikel aus Kapitel 6.1.5 verschmilzt wie in der Arbeit: Pore nach 0,58 µs, 92 % der Fracht auf der anderen Seite</h1>
+<p class="lede">Gerechnet mit der Rust-Engine aus der Nachrechnung der DMPC-Membran und aufgebaut wie in Kapitel 6.1.5 beschrieben: eine kubische Box von 51 nm mit 8·10⁵ Wasserfragmenten, eine Membran aus 4000 DMPC im oberen Drittel und direkt darunter, ohne Kontakt, ein Vesikel von 30 nm Durchmesser aus 2200 äußeren und 1800 inneren Lipiden, gefüllt mit 4,5·10⁴ Wasser. 310&nbsp;K, 40&#8239;000 Schritte (3,4&nbsp;µs), zwei Läufe. Weiter unten folgt eine DMPC-Mizelle, die nach demselben Muster an eine Membran gesetzt wurde.</p>
+<div class="kpis">
+<div class="kpi"><b>0,58 µs</b><span>bis sich die Pore öffnet · Thesis 0,60 µs · 2. Lauf 0,56 µs</span></div>
+<div class="kpi"><b>≈ 10 nm</b><span>weit ist die Pore nach 0,74 µs · Thesis ≈ 10 nm; ganz offen nach ≈ 1 µs</span></div>
+<div class="kpi"><b>92 %</b><span>der Fracht nach 3,4 µs auf der anderen Seite · in beiden Läufen</span></div>
+<div class="kpi"><b>134 s</b><span>Rechenzeit für 973&#8239;000 Beads über 3,4 µs auf einer GPU</span></div>
+</div>
+<p class="jump">Springen zu: <a href="#vesikel">Vesikel</a> · <a href="#vergleich">Vergleich mit der Thesis</a> · <a href="#barostat">Mit Barostat</a> · <a href="#mizelle">Mizelle</a> · <a href="#aufbau">Aufbau</a></p>
+</div></header>
+
+<section id="vesikel" aria-labelledby="v-title">
+<div class="band tight rule"><div class="wrap">
+<p class="kicker">Teil 1 · Kapitel 6.1.5</p>
+<h2 id="v-title">Das Vesikel: Kontakt, Pore, Entleerung</h2>
+<p>Die Membran liegt oben (blau/grün), das Vesikel darunter (orange/gelb), sein Wasser ist rot. Gezeigt ist eine 2,4 nm dicke Scheibe durch die Mitte des Vesikels, quer durch die ganze Box. Zuerst berühren sich die Kopfgruppen, und die Membran wölbt sich etwas nach oben. Dann verschmelzen die einander zugewandten Schichten, und die Kontaktzone wird dünner. Nach 0,58 µs reißt dort eine Pore auf. Durch sie strömt die Fracht nach oben, während sich das Vesikel zu einem offenen Kelch weitet und Teil der Membran wird.</p>
+</div></div>
+<div class="stageband" id="vv" aria-label="3D-Ansicht der Vesikelfusion">
+<div class="stage">
+<canvas data-r="gl" aria-label="Vesikel und Membran im Querschnitt; ziehen zum Drehen, Strg + Mausrad zum Zoomen"></canvas>
+<div class="hud"><b data-r="t">t = 0,00 µs</b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>10 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div>
+</div>
+<div class="ctl">
+<button data-act="play" aria-pressed="false">▶ Verlauf abspielen</button>
+<input data-act="slider" type="range" min="0" max="1" value="0" step="1" aria-label="Zeitpunkt">
+<button data-hide="8" aria-pressed="true">Fracht</button>
+<button data-hide="1" aria-pressed="true">Membranlipide</button>
+<button data-act="reset">Ansicht zurücksetzen</button>
+</div>
+<div class="legend">
+<span style="--c:var(--blue)">Membran: Kopfgruppen</span><span style="--c:var(--green)">Membran: Fettsäuren</span><span style="--c:var(--orange)">Vesikel: Kopfgruppen</span><span style="--c:var(--yellow)">Vesikel: Fettsäuren</span><span style="--c:var(--red)">Wasser im Vesikel (Fracht)</span>
+<span>Ziehen dreht, Strg + Mausrad zoomt. Ganze Box (51 nm), Scheibe von 3,2 r<sub>c</sub> ≈ 2,4 nm, äußeres Wasser ausgeblendet. Um die Porenbildung herum liegen die Bilder alle 26 ns, sonst alle 100 ns.</span>
+</div>
+</div>
+
+<div class="band"><div class="wrap">
+<h2>Zu den Zeitpunkten von Abb. 6.17</h2>
+<p>In jeder Spalte oben der Querschnitt durch die Mitte des Vesikels, darunter die Draufsicht auf die Membran wie in der Arbeit. Wasser aus dem Vesikel, das die Membran durchquert hat, liegt als roter Schleier über ihr. Bis 0,08 µs ist von oben nichts zu sehen. Ab 0,47 µs schimmern in der Mitte Fettsäuren des Vesikels durch die ausgedünnte Kontaktzone, und erstes Frachtwasser ist durch. Bei 0,94 µs strömt die Fracht durch die offene Pore. Am Ende sind die Lipide des Vesikels über die ganze obere Schicht verteilt.</p>
+<div class="plate" id="v-plate"></div>
+<p class="cap">Erster Lauf, ganze Box, gleicher Maßstab; jeweils das nächstgelegene gespeicherte Bild (alle 8,5 ns). Draufsicht: oberste Lipidbeads, darüber das Frachtwasser umso deckender, je mehr Beads über einem Bildpunkt liegen.</p>
+</div></div>
+
+<div class="band rule" id="vergleich"><div class="wrap">
+<div style="max-width:940px">
+<h2>Der Ablauf im Vergleich mit der Thesis</h2>
+<div class="tablewrap">
+<table class="cmp" aria-label="Zeitpunkte der Vesikelfusion: Thesis und beide Läufe">
+<thead><tr><th>Ereignis</th><th class="num">Thesis</th><th class="num">1. Lauf</th><th class="num">2. Lauf</th></tr></thead>
+<tbody id="v-table"></tbody>
+</table>
+</div>
+<p class="cap">Zeiten in µs nach dem Start; die Thesis nennt Zeitpunkte, an denen sie Bilder ausgewertet hat. Kopfgruppen in Kontakt: näher als 1 r<sub>c</sub>. Lipid in der Membran: Schwerpunkt der Fettsäuren näher als 2,5 r<sub>c</sub> an der lokalen Mittelfläche (mindestens 3). Membranlipide zum Vesikel: mindestens 5 mit dem Fettsäureschwerpunkt mehr als 3 r<sub>c</sub> unter der Mittelfläche. Frachtwasser drüben: mindestens 10 Beads mehr als 2,5 r<sub>c</sub> über der Mittelfläche, verfolgt in nicht zurückgefalteten Koordinaten, damit Wasser nicht zählt, das über die periodische Boxgrenze von unten nach oben gelangt. Pore: größte zusammenhängende Fläche ohne Fettsäurebead in ±1,5 r<sub>c</sub> um die Mittelfläche, als Kreisdurchmesser; „öffnet sich“ ab 5 r<sub>c</sub>² (2,5 nm).</p>
+</div>
+<h3 style="margin-top:26px">Was übereinstimmt und was nicht</h3>
+<ul class="cols">
+<li>Die Abfolge der Thesis wiederholt sich in beiden Läufen. Die Kopfgruppen berühren sich sofort, die Membran wird nach oben gedrückt, und die Lipide beginnen in beide Richtungen zu wechseln. Danach öffnet sich die Pore, sie wächst, und die Fracht entleert sich nach oben. Die Pore öffnet sich nach 0,58 und 0,56 µs; die Thesis nennt 0,60 µs.</li>
+<li>Ob die ersten Lipide schon nach 0,09 µs wechseln, wie in der Thesis und im ersten Lauf, oder erst nach 0,32 µs, ist Zufall. Die Pore öffnet sich trotzdem in beiden Läufen fast gleichzeitig.</li>
+<li>Die Thesis gibt die Porengröße mit ungefähr 10 nm an. Diese Weite erreicht die Pore hier nach 0,74 bzw. 0,68 µs. Danach weitet sie sich weiter, bis das Vesikel nach etwa 1 µs ganz offen ist; die Öffnung misst dann 21 nm. Später ist die gemessene Öffnung die Mündung der Mulde, zu der das Vesikel wird.</li>
+<li>„Vollständig zu einer einzelnen Membran verschmolzen“ ist das Vesikel hier topologisch schon nach etwa 0,9 µs. Danach bleibt eine Mulde, die bis 3,4 µs flacher wird, aber nicht verschwindet. Die Box ist seitlich fest, und die Membran muss jetzt 8000 statt 4000 Lipide unterbringen. Die Fläche dafür gewinnt sie nur, indem sie sich wölbt.</li>
+<li>Vor der Pore gibt das Vesikel Wasser durch seine Wand ab: 9 % der Fracht im ersten, 4 % im zweiten Lauf. Auch die Thesis beschreibt diese Abgabe durch Diffusion.</li>
+</ul>
+</div></div>
+
+<div class="band rule"><div class="wrap two">
+<div>
+<h3>Wie viel Fracht die andere Seite erreicht</h3>
+<div class="fig" id="c-cargo"></div>
+<p class="cap" id="cap-cargo">Anteil der 45&#8239;000 Frachtwasser, die mehr als 2,5 r<sub>c</sub> über der Mittelfläche der Membran liegen. Rot: Läufe mit den Parametern der Seite zur DMPC-Membran (durchgezogen 1., gestrichelt 2. Lauf). Grau: dieselbe Rechnung mit kürzeren Bindungen, r<sub>0</sub> = 0,5 r<sub>c</sub> (zwei Läufe) und 0,4 r<sub>c</sub> (gepunktet).</p>
+</div>
+<div>
+<h3>Wie weit sich die Pore öffnet</h3>
+<div class="fig" id="c-pore"></div>
+<p class="cap">Durchmesser des flächengleichen Kreises der größten Öffnung in der Membranebene; gestrichelt die Porengröße laut Thesis (≈ 10 nm). Grau hinterlegt: Ab hier ist das Vesikel ein offener Kelch, gemessen wird dessen Mündung.</p>
+</div>
+</div></div>
+
+<div class="band rule"><div class="wrap two">
+<div>
+<h3>Wohin die 4000 Vesikellipide gehen</h3>
+<div class="fig" id="c-lip"></div>
+<p class="cap">Vesikellipide, die in der ebenen Membran angekommen sind, getrennt nach ihrer Schicht im Vesikel. Durchgezogen 1., gestrichelt 2. Lauf. Lipide in den steilen Wänden der Mulde zählt das Kriterium nicht mit.</p>
+</div>
+<div>
+<h3>Die Schichten behalten ihre Seite</h3>
+<p>Bei einer vollständigen Fusion wird die innere Schicht des Vesikels Teil der oberen Schicht der Membran, die äußere Teil der unteren. Genau das zeigen beide Läufe. Am Ende sitzen 1030 bzw. 1037 Lipide der inneren Schicht oben und nur 112 bzw. 83 unten. Von der äußeren Schicht sind 907 bzw. 1013 unten und 22 bzw. 24 oben. Sie wandern über den Rand der Pore, nicht durch die Membran hindurch.</p>
+<p id="r0-text">Mit kürzeren Bindungen läuft es anders. Bei r<sub>0</sub> = 0,5 r<sub>c</sub> für alle Bindungen trifft das Modell den hohen Flip-Flop der Thesis (Parameterstudie auf der <a href="https://claude.ai/artifact/DUiyL4YtWScZfRMP3cM9CZ">Seite zur DMPC-Membran</a>). Dann verschmelzen zwar die zugewandten Schichten, aber in zwei Läufen öffnet sich in 3,4 µs keine Pore. Das Vesikel sinkt als Linse in die Membran, und nur 2 % der Fracht kommen auf die andere Seite. Bei r<sub>0</sub> = 0,4 r<sub>c</sub> öffnet sich die Pore erst nach 0,97 µs, und bis zum Ende ist gut die Hälfte der Fracht durch.</p>
+<p>Die Zeitpunkte der Thesis trifft also nur das Modell mit den volumenbasierten Bindungslängen, das wiederum den Flip-Flop der Thesis verfehlt. Eine einzige, für alle Bindungen gleiche Länge erklärt nicht beides.</p>
+</div>
+</div></div>
+</section>
+
+<section id="barostat" aria-labelledby="b-title">
+<div class="band rule"><div class="wrap">
+<p class="kicker">Teil 1b · Mit Barostat</p>
+<h2 id="b-title">Ohne Membranspannung keine Pore</h2>
+<div style="max-width:940px">
+<p id="b-intro">Die Box der Arbeit ist ein fester Würfel von 51 nm Kantenlänge, in dessen Membran 4000 Lipide liegen. Pro Schicht hat jedes Lipid damit 121 Å² Platz. Spannungsfrei braucht ein DMPC-Lipid in diesem Modell nur 77,6 Å² (Barostat-Lauf auf der <a href="https://claude.ai/artifact/DUiyL4YtWScZfRMP3cM9CZ">Seite zur DMPC-Membran</a>). Die Membran ist also stark gedehnt. Aus dem Drucktensor einer gleich gepackten Membran ergibt sich eine Spannung von 3,2 k<sub>B</sub>T/r<sub>c</sub>² ≈ 24 mN/m; reale Lipidmembranen reißen schon bei etwa 5–10 mN/m. Der neue Barostat passt die Box seitlich an und hält dabei ihr Volumen und die Dichte konstant. So lässt sich die Spannung der Membran vorgeben.</p>
+</div>
+<div class="tablewrap" style="max-width:1080px">
+<table class="cmp" aria-label="Vesikelfusion bei verschiedener Membranspannung">
+<thead><tr><th>Lauf</th><th class="num">Spannung</th><th class="num">Pore offen</th><th class="num">½ Fracht drüben</th><th class="num">Fracht drüben</th><th class="num">Vesikellipide in der Ebene</th><th class="num">Tiefe der Mulde</th></tr></thead>
+<tbody id="b-table"></tbody>
+</table>
+</div>
+<p class="cap" style="max-width:940px">Zeiten in µs; Pore offen: größte Öffnung mindestens 20 r<sub>c</sub>² (Durchmesser 3,7 nm) in 4 aufeinanderfolgenden Bildern. Spannung in mN/m (1 k<sub>B</sub>T/r<sub>c</sub>² ≈ 7,5 mN/m), vom Barostat vorgegeben; die feste Box stellt sie nicht ein, gemessen wurde sie an einer gleich gedehnten Membran. „Am Ende“: nach 3,4 µs, beim langen Lauf nach 10,2 µs. Vesikellipide in der Ebene: Anteil der 4000 Lipide des Vesikels, deren Fettsäuren näher als 2,5 r<sub>c</sub> an der lokalen Mittelfläche der Membran liegen. Tiefe der Mulde: wie weit Fettsäuren unter die Ebene reichen (1. Perzentil); zu Beginn hängt das Vesikel 25 nm tief.</p>
+<ul class="cols" id="b-bullets" style="margin-top:22px">
+<li><b>Die Schwelle liegt zwischen 7,5 und 11 mN/m.</b> Ab 11 mN/m öffnet sich die Pore nach 0,6 bis 0,7 µs, kaum später als in der festen Box, und nach 1,2 bis 1,3 µs ist die Hälfte der Fracht drüben. Bei 7,5 mN/m und ohne Spannung bildet sich in 3,4 µs keine Pore, ohne Spannung auch in 10 µs nicht.</li>
+<li><b>Ohne Spannung legt sich die Membran um das Vesikel.</b> Das Vesikel haftet, und Lipide der Membran wandern an seiner Seite nach unten: nach 10 µs sind es 1050. Die Box schrumpft dabei auf 38 nm Breite und wächst auf 92 nm Höhe. Durch die Kontaktzone sickern nur 5 % der Fracht auf die andere Seite, 25 % gehen durch die Wand des Vesikels nach außen.</li>
+<li><b>Mit Spannung wird die Membran nach der Fusion wieder flach.</b> Bei 11 und 15 mN/m wächst die Box auf 59 bzw. 62 nm, sobald die Vesikellipide in die Membran wandern. Nach 3,4 µs liegen 92 bzw. 95 % von ihnen in der Ebene, und die Mulde ist verschwunden. In der festen Box bleibt sie 18 nm tief. Daran ändert auch ein Barostat nichts, der ab 1,0 µs auf null Spannung regelt: Die gewölbte Membran hat nach der Fusion selbst kaum noch Spannung und drückt kaum gegen die Box.</li>
+<li><b>Einordnung.</b> Dass Fusion in DPD-Membranen an der Spannung hängt, ist aus der Literatur bekannt, etwa von Shillcock und Lipowsky (Nature Materials 2005). In Kapitel 6 der Arbeit kommt die Membranspannung nicht vor. Die Zeitpunkte von Abb. 6.17 lassen sich aber nur mit einer gedehnten Membran reproduzieren, wie sie die Box der Arbeit vorgibt.</li>
+</ul>
+</div></div>
+<div class="band rule"><div class="wrap two">
+<div>
+<h3>Fracht auf der anderen Seite</h3>
+<div class="fig" id="b-cargo"></div>
+<p class="cap">Anteil der 45&#8239;000 Frachtwasser mehr als 2,5 r<sub>c</sub> über der Mittelfläche der Membran. Rot gestrichelt: zweiter Lauf bei 15 mN/m. Grau gestrichelt: feste Box, ab 1,0 µs Barostat ohne Spannung.</p>
+</div>
+<div>
+<h3>Seitenlänge der Box</h3>
+<div class="fig" id="b-box"></div>
+<p class="cap">Seitliche Kantenlänge L<sub>x</sub> = L<sub>y</sub>. Der Barostat zieht die gedehnte Membran zusammen, bis die vorgegebene Spannung erreicht ist; die Box wird dabei höher. Nach der Fusion liegen 8000 statt 4000 Lipide in der Membran, und die Box wächst wieder.</p>
+</div>
+</div></div>
+<div class="band rule"><div class="wrap">
+<h3>Querschnitte durch die Mitte des Vesikels</h3>
+<p style="max-width:940px">Alle Bilder im gleichen Maßstab; der helle Rahmen ist die Box. Ohne Spannung wird sie schmal und hoch, bei 15 mN/m nach der Fusion breit und flach.</p>
+<div id="b-plate"></div>
+<p class="cap">Scheibe von 3,2 r<sub>c</sub> ≈ 2,4 nm Dicke, äußeres Wasser ausgeblendet, Ausschnitt 62 × 53 nm um die Membran. Farben wie oben: Membran blau/grün, Vesikel orange/gelb, Fracht rot.</p>
+</div></div>
+</section>
+
+<section id="mizelle" aria-labelledby="m-title">
+<div class="band tight rule"><div class="wrap">
+<p class="kicker">Teil 2 · ergänzend</p>
+<h2 id="m-title">Eine DMPC-Mizelle: 0,8 µs nach dem ersten Kontakt der Kerne zu 90 % aufgenommen</h2>
+<p>Aufgebaut wie das Vesikel, nur kleiner: Eine Membran aus 1600 DMPC liegt im oberen Drittel einer Box von 31,4 nm mit 2·10⁵ Wasserfragmenten. Direkt darunter sitzt ohne Kontakt eine Mizelle aus 200 DMPC-Lipiden mit 9,4 nm Durchmesser; Mizellen dieser Größe fand Kapitel 6.1.3 bei 600 Lipiden. Eine Mizelle hat kein Inneres. Sie verschmilzt nur mit der ihr zugewandten Schicht, eine Pore entsteht nicht.</p>
+<div class="kpis small">
+<div class="kpi"><b>0,48 µs</b><span>bis sich die Kerne berühren · 2. Lauf 0,92 µs</span></div>
+<div class="kpi"><b>0,54 µs</b><span>danach, bis die Hälfte in der Membran ist · in beiden Läufen</span></div>
+<div class="kpi"><b>1,41 µs</b><span>alle 200 Lipide in der Membran · 2. Lauf 2,07 µs</span></div>
+<div class="kpi"><b>2 von 200</b><span>landen in der oberen Schicht · 2. Lauf 15</span></div>
+</div>
+</div></div>
+<div class="stageband" id="mv" aria-label="3D-Ansicht der Kontaktzone zwischen Mizelle und Membran">
+<div class="stage">
+<canvas data-r="gl" aria-label="Mizelle und Membran; ziehen zum Drehen, Strg + Mausrad zum Zoomen"></canvas>
+<div class="hud"><b data-r="t">t = 0,00 µs</b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>5 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div>
+</div>
+<div class="ctl">
+<button data-act="play" aria-pressed="false">▶ Verlauf abspielen</button>
+<input data-act="slider" type="range" min="0" max="1" value="0" step="1" aria-label="Zeitpunkt">
+<button data-act="slab" aria-pressed="true">Querschnitt</button>
+<button data-hide="3" aria-pressed="true">Membranlipide</button>
+<button data-act="below" aria-pressed="false">Von unten</button>
+<button data-act="reset">Ansicht zurücksetzen</button>
+</div>
+<div class="legend">
+<span style="--c:var(--blue)">Membran: Kopfgruppen</span><span style="--c:var(--green)">Membran: Fettsäuren</span><span style="--c:var(--orange)">Mizelle: Kopfgruppen</span><span style="--c:var(--yellow)">Mizelle: Fettsäuren</span>
+<span>Ziehen dreht, Strg + Mausrad zoomt. Gezeigt ist ein Fenster von 17,8 × 17,8 nm um die Kontaktstelle, ohne Wasser. Während des Verschmelzens liegen die Bilder dichter (alle 34 ns statt 68 bzw. 102 ns).</span>
+</div>
+</div>
+
+<div class="band"><div class="wrap">
+<h3>Der Verlauf in sechs Bildern</h3>
+<p>In jeder Spalte oben ein Querschnitt durch die Mitte der Mizelle, darunter die Membran von unten, also aus Sicht der Mizelle. Zuerst berühren sich nur die Kopfgruppen, und die Mizelle drückt die Membran leicht ein. Nach 0,48 µs öffnen sich die Kopfgruppenschichten an der Kontaktstelle, und die hydrophoben Kerne verbinden sich zu einem Hals. Durch ihn fließen die Lipide der Mizelle in die untere Schicht und breiten sich dort aus: Von unten wächst der gelb-orange Fleck und franst aus.</p>
+<div class="plate" id="m-plate"></div>
+<p class="cap">Ganze Box (31,4 nm), gleicher Maßstab; Querschnitt als Scheibe von 3,2 r<sub>c</sub> ≈ 2,4 nm. Kontakt der Kerne heißt: mehr als 20 Fettsäurebeads der Mizelle liegen näher als 1 r<sub>c</sub> an Fettsäurebeads der Membran. Erster Lauf.</p>
+</div></div>
+
+<div class="band rule"><div class="wrap two">
+<div>
+<h3>Wo die 200 Lipide der Mizelle landen</h3>
+<div class="fig" id="c-loc"></div>
+<p class="cap">Ein Lipid gehört zur Membran, sobald der Schwerpunkt seiner Fettsäuren weniger als 2,5 r<sub>c</sub> von der lokalen Mittelfläche entfernt ist; zur oberen Schicht, wenn seine Kopfgruppe jenseits der Mittelfläche sitzt. Durchgezogen: erster Lauf, gestrichelt: zweiter Lauf.</p>
+</div>
+<div>
+<h3>Die Mizelle sinkt in die Membran</h3>
+<div class="fig" id="c-com"></div>
+<p class="cap">Höhe des Schwerpunkts aller Mizellenlipide über der Mittelfläche der Membran. Er startet 8,5 nm darunter und endet bei −0,8 nm, mitten in der unteren Schicht. Zufällig ist nur die Wartezeit bis zum Kontakt der Kerne; das Verschmelzen selbst verläuft in beiden Läufen fast gleich schnell.</p>
+</div>
+</div></div>
+</section>
+
+<section class="band rule" id="aufbau"><div class="wrap">
+<h2>Aufbau und Einordnung</h2>
+<div class="two">
+<div>
+<h3>Vesikel (Kap. 6.1.5)</h3>
+<table class="kv">
+<tbody>
+<tr><td>Box</td><td>68,7 r<sub>c</sub> = 51,0 nm, kubisch, periodisch; r<sub>c</sub> = 7,42 Å, 1 Schritt = 85 ps</td></tr>
+<tr><td>Membran</td><td>4000 DMPC als gestreckte Doppelschicht in einer xy-Schicht bei 2/3 der Boxhöhe</td></tr>
+<tr><td>Vesikel</td><td>2200 Lipide außen, Kopfgruppen auf einer Kugel von 15,0 nm Radius (30 nm Durchmesser); 1800 Lipide innen</td></tr>
+<tr><td>Fracht</td><td>45&#8239;000 Wasser bei ρ = 3, das ergibt eine Kugel von 11,3 nm Radius. Die Kopfgruppen der inneren Schicht liegen auf ihr, beide Schichten sind dazwischen eingepasst (Beadabstand 0,25 statt 0,5 r<sub>c</sub>).</td></tr>
+<tr><td>Abstand</td><td>1 r<sub>c</sub> zwischen den Kopfgruppen von Vesikel und Membran</td></tr>
+<tr><td>Wasser</td><td>8·10⁵ Fragmente außerhalb von Membran und Vesikel</td></tr>
+<tr><td>Lauf</td><td>100 Minimierungsschritte, dann 40&#8239;000 Schritte (3,4&nbsp;µs) bei 310&nbsp;K; Seeds 1 und 2, dazu Varianten mit r<sub>0</sub> = 0,5 und 0,4 r<sub>c</sub></td></tr>
+<tr><td>Rechenzeit</td><td>134 s pro Lauf auf der RTX A4000 (298 Schritte/s, 290 Mio. Bead-Schritte/s), inklusive 400 Trajektorienbildern</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3>Mizelle</h3>
+<table class="kv">
+<tbody>
+<tr><td>Box</td><td>42,4 r<sub>c</sub> = 31,4 nm, kubisch, periodisch; r<sub>c</sub> = 7,40 Å</td></tr>
+<tr><td>Membran</td><td>1600 DMPC wie oben, bei 2/3 der Boxhöhe</td></tr>
+<tr><td>Mizelle</td><td>200 DMPC, Kopfgruppen außen auf einer Kugel, Fettsäuren zur Mitte; Radius aus der Beadzahl bei ρ = 3 (4,7 nm), 1 r<sub>c</sub> unter der Membran</td></tr>
+<tr><td>Wasser</td><td>2·10⁵ Fragmente außerhalb von Membran und Mizelle</td></tr>
+<tr><td>Lauf</td><td>40&#8239;000 Schritte (3,4&nbsp;µs) bei 310&nbsp;K, Seeds 1 und 2; 33 s bzw. 31 s für 228&#8239;800 Beads</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="two" style="margin-top:22px">
+<div>
+<ul>
+<li>Die Thesis nennt für das Vesikel 30 nm Durchmesser und 4,5·10⁴ Wasser als Fracht. Bei normaler Dichte füllt dieses Wasser eine Kugel von 11,3 nm Radius. Bis zur Außenseite bei 15 nm bleibt dann genau Platz für eine Doppelschicht normaler Dicke. Die Angaben passen also zusammen, und der Aufbau hier folgt ihnen.</li>
+<li>Die Pore entsteht dort, wo nach der Verschmelzung der zugewandten Schichten nur noch eine dünne Trennwand liegt. Grafmüller et al. finden sie in ihrer DPD-Rechnung nach 1,3 µs; die Thesis vergleicht damit.</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>Die Mizelle gibt ihre Lipide fast alle in die untere Schicht ab. Die Membran trägt danach unten rund 1000, oben 800 Lipide. Ausgleichen könnte das nur Flip-Flop, und der ist mit den volumenbasierten Bindungslängen langsam; die Asymmetrie bleibt über die 3,4 µs bestehen. In beiden Läufen wechseln Mizellenlipide nur während des Verschmelzens in die obere Schicht (2 bzw. 15), danach keines mehr.</li>
+<li>Doppelkettiges DMPC bildet im Experiment Doppelschichten und Vesikel, keine Mizellen. Im Modell der Arbeit entstehen aber solche Mizellen (Kap. 6.1.3), deshalb sind sie hier der Ausgangspunkt.</li>
+</ul>
+</div>
+</div>
+<p class="cap">Engine und Parameter wie auf der Seite <a href="https://claude.ai/artifact/DUiyL4YtWScZfRMP3cM9CZ">DMPC-Membran neu gerechnet</a>: MFsim-Partikelsatz AA_V01 bei 310&nbsp;K, Elektrostatik nach Gl. 3.9 mit Tabelle 6.3, Δt = 0,04, λ = 0,65, harmonische Bindungen mit volumenbasierten Längen. Quellen der Parameter: <a href="https://github.com/zielesny/MFsim">github.com/zielesny/MFsim</a>, <a href="https://github.com/zielesny/Jdpd">github.com/zielesny/Jdpd</a>.</p>
+</div></section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => x.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+const ub = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+// bead colour by code = fragment type + 8 * group
+const MEM = {1: '#3aa548', 2: '#3aa548', 3: '#3563d6', 4: '#3563d6'}, VES = {1: '#f0c419', 2: '#f0c419', 3: '#ef8a1f', 4: '#ef8a1f'}, RED = '#d7263d';
+const COL_MIC = c => ((c >> 3) === 2 ? VES : MEM)[c & 7] || '#2fb9dc';           // groups: 0/1 membrane, 2 micelle
+const COL_VES = c => (c >> 3) === 3 ? RED : ((c >> 3) === 0 ? MEM : VES)[c & 7] || '#2fb9dc'; // 0 membrane, 1/2 vesicle, 3 cargo
+
+async function fetchBytes(url, onbytes) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ': ' + r.status);
+  const rd = r.body.getReader(), parts = [];
+  let n = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; onbytes(n); }
+  const all = new Uint8Array(n); let o = 0;
+  for (const p of parts) { all.set(p, o); o += p.length; }
+  return all;
+}
+const asJSON = u8 => JSON.parse(new TextDecoder().decode(u8));
+const unb64 = u8 => { const t = new TextDecoder().decode(u8).trim(); if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t); const b = atob(t), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; };
+
+/* ---------------- 3D viewer (shared by both experiments) ---------------- */
+function viewer(root, V) {
+  const q = s => root.querySelector(s), load = q('[data-r=load]');
+  const cv = q('[data-r=gl]'), gl = cv.getContext('webgl2', {antialias: true});
+  if (!gl) { load.textContent = 'WebGL2 ist in diesem Browser nicht verfügbar.'; return; }
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
+layout(location=0) in vec3 a_pos; layout(location=1) in float a_code;
+uniform mat4 u_mv, u_proj; uniform vec3 u_box; uniform float u_scale, u_slab; uniform int u_hide; uniform vec3 u_col[32];
+out vec3 v_col;
+void main(){
+  int c = int(a_code + .5), t = c & 7, g = c >> 3;
+  vec3 p = (a_pos + .5 / 256. - .5) * u_box;
+  if (((u_hide >> g) & 1) == 1 || (u_slab > 0. && abs(p.y) > u_slab)) { gl_Position = vec4(0., 0., 2., 1.); gl_PointSize = 0.; return; }
+  vec4 m = u_mv * vec4(p, 1.);
+  gl_Position = u_proj * m;
+  gl_PointSize = max(1.5, u_scale * .44 / -m.z);
+  v_col = u_col[g * 8 + t];
+}`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision mediump float; in vec3 v_col; out vec4 o;
+void main(){
+  vec2 q = gl_PointCoord * 2. - 1.; float d = dot(q, q); if (d > 1.) discard;
+  vec3 n = vec3(q.x, -q.y, sqrt(1. - d)), L = normalize(vec3(-.45, .6, .66));
+  float df = max(dot(n, L), 0.), sp = pow(max(dot(reflect(-L, n), vec3(0., 0., 1.)), 0.), 24.);
+  o = vec4((v_col * (.36 + .74 * df) + .22 * sp) * (1. - .25 * smoothstep(.7, 1., d)), 1.);
+}`));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr);
+  const U = n => gl.getUniformLocation(pr, n);
+  const cols = new Float32Array(96);
+  for (let c = 0; c < 32; c++) cols.set(hex(V.col(c)), 3 * c);
+  const box = V.win, L = Math.max(...box), cache = [];
+  const frame = i => {
+    if (!cache[i]) {
+      const f = V.get(i), va = gl.createVertexArray(); gl.bindVertexArray(va);
+      const b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, f.xyz, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+      const b2 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b2); gl.bufferData(gl.ARRAY_BUFFER, f.code, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.UNSIGNED_BYTE, false, 0, 0);
+      gl.bindVertexArray(null);
+      cache[i] = {va, n: f.n};
+    }
+    return cache[i];
+  };
+  const bSlab = q('[data-act=slab]'), bBelow = q('[data-act=below]'), hideBtns = [...root.querySelectorAll('[data-hide]')];
+  const st = {i: 0, slab: !!bSlab, yaw: 0, pitch: 0, dist: 1, play: null};
+  const hideMask = () => hideBtns.reduce((m, b) => b.getAttribute('aria-pressed') === 'true' ? m : m | +b.dataset.hide, 0);
+  const persp = (f, a, n, z) => { const t = 1 / Math.tan(f / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]; };
+  const look = (e, c, u) => {
+    const sub = (a, b) => a.map((x, i) => x - b[i]), nrm = a => { const l = Math.hypot(...a); return a.map(x => x / l); };
+    const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const z = nrm(sub(e, c)), x = nrm(cr(u, z)), y = cr(z, x);
+    return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1];
+  };
+  const FOV = 0.5;
+  function draw() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.clearColor(0.043, 0.067, 0.078, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+    const fit = (V.fit ?? 0.6) * L / Math.tan(FOV / 2) / Math.min(1, w / h), D = fit * st.dist;
+    const cp = Math.cos(st.pitch), e = [D * cp * Math.sin(st.yaw), -D * cp * Math.cos(st.yaw), D * Math.sin(st.pitch)];
+    const up = Math.abs(st.pitch) > 1.4 ? [0, 1, 0] : [0, 0, 1];
+    gl.useProgram(pr);
+    gl.uniformMatrix4fv(U('u_mv'), false, look(e, [0, 0, 0], up));
+    gl.uniformMatrix4fv(U('u_proj'), false, persp(FOV, w / h, 1, 4 * D + 4 * L));
+    gl.uniform3fv(U('u_box'), box); gl.uniform3fv(U('u_col'), cols);
+    gl.uniform1f(U('u_scale'), cv.height / Math.tan(FOV / 2)); gl.uniform1f(U('u_slab'), st.slab ? V.slab : 0);
+    gl.uniform1i(U('u_hide'), hideMask());
+    const g = frame(st.i);
+    gl.bindVertexArray(g.va); gl.drawArrays(gl.POINTS, 0, g.n);
+    const pxPerRc = h / (2 * D * Math.tan(FOV / 2));
+    q('[data-r=bar]').style.width = Math.round(V.barNm * 10 / V.rc * pxPerRc) + 'px';
+    const [a, b] = V.hud(st.i);
+    q('[data-r=t]').textContent = a; q('[data-r=s]').textContent = b;
+  }
+  let raf = 0;
+  const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+  new ResizeObserver(req).observe(cv);
+  let drag = null;
+  const setBelow = () => bBelow && bBelow.setAttribute('aria-pressed', st.pitch < -1.4);
+  const setSlab = v => { if (!bSlab) return; st.slab = v; bSlab.setAttribute('aria-pressed', v); };
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, st.yaw, st.pitch]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; st.yaw = drag[2] + (e.clientX - drag[0]) * 0.006; st.pitch = Math.max(-1.55, Math.min(1.55, drag[3] + (e.clientY - drag[1]) * 0.006)); setBelow(); req(); });
+  const upd = () => { drag = null; };
+  cv.addEventListener('pointerup', upd); cv.addEventListener('pointercancel', upd);
+  cv.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); st.dist = Math.max(0.15, Math.min(3, st.dist * Math.exp(e.deltaY * 0.001))); req(); }, {passive: false});
+  if (bSlab) bSlab.addEventListener('click', () => { setSlab(!st.slab); req(); });
+  hideBtns.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); req(); }));
+  if (bBelow) bBelow.addEventListener('click', () => {
+    if (st.pitch < -1.4) { st.pitch = 0; } else { st.pitch = -1.55; st.yaw = 0; setSlab(false); }
+    setBelow(); req();
+  });
+  q('[data-act=reset]').addEventListener('click', () => { st.yaw = 0; st.pitch = 0; st.dist = 1; setSlab(true); setBelow(); req(); });
+  const slider = q('[data-act=slider]'), bPlay = q('[data-act=play]'); slider.max = V.n - 1;
+  const setI = i => { st.i = i; slider.value = i; req(); };
+  slider.addEventListener('input', () => setI(+slider.value));
+  const stop = () => { clearInterval(st.play); st.play = null; bPlay.setAttribute('aria-pressed', 'false'); bPlay.textContent = '▶ Verlauf abspielen'; };
+  bPlay.addEventListener('click', () => {
+    if (st.play) return stop();
+    bPlay.setAttribute('aria-pressed', 'true'); bPlay.textContent = '❚❚ Pause';
+    let i = st.i >= V.n - 1 ? 0 : st.i;
+    st.play = setInterval(() => { setI(i); i++; if (i >= V.n) stop(); }, V.dt ?? 220);
+  });
+  load.remove();
+  req();
+}
+
+/* ---------------- figure plates ---------------- */
+function plateCells(host, keys, kinds) {
+  const cells = [];
+  for (const k of keys) {
+    const fig = document.createElement('figure'), cap = document.createElement('figcaption'), b = document.createElement('b');
+    b.textContent = k.title; cap.append(b, document.createElement('br'), k.label); fig.appendChild(cap);
+    for (const [cls, name] of kinds) {
+      const c = document.createElement('canvas'); c.className = cls;
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', name + ' bei ' + k.title);
+      fig.appendChild(c); cells.push([c, k, cls]);
+    }
+    host.appendChild(fig);
+  }
+  return cells;
+}
+const disc = (x, px, py, r) => { x.beginPath(); x.arc(px, py, r, 0, 6.2832); x.fill(); };
+const prep = c => {
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight; if (!w) return null;
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const x = c.getContext('2d'); x.fillStyle = '#0b1114'; x.fillRect(0, 0, c.width, c.height); return x;
+};
+const observe = (cells, paint) => { const ro = new ResizeObserver(es => es.forEach(e => { const c = cells.find(z => z[0] === e.target); if (c) paint(c); })); cells.forEach(c => ro.observe(c[0])); };
+
+// vesicle: cross-section from the slab frame, top view from the pre-rendered code image + cargo haze
+function vesPlate(J, B) {
+  const T = J.top, box = J.box;
+  const labels = ['Kopfgruppen berühren sich, die Membran wird nach oben gedrückt', 'Kontaktfläche wächst, von oben noch nichts zu sehen', 'Kontaktzone dünnt aus, erstes Frachtwasser ist durch', 'Die Pore öffnet sich', 'Pore weit offen, die Fracht strömt nach oben', 'Eine Membran mit Mulde, Vesikellipide oben verteilt'];
+  const keys = J.keys.map((k, i) => ({...k, title: fmt(k.thesis, 2) + ' µs', label: labels[i]}));
+  const cells = plateCells($('v-plate'), keys, [['sq xs-v', 'Querschnitt'], ['sq', 'Draufsicht']]);
+  const pal = new Uint8Array(256 * 3);
+  for (let c = 0; c < 32; c++) pal.set(hex(COL_VES(c)).map(v => Math.round(v * 255)), 3 * c);
+  pal.set([11, 17, 20], 0);
+  const red = hex(RED).map(v => v * 255);
+  observe(cells, ([c, k, cls]) => {
+    const x = prep(c); if (!x) return;
+    if (cls.includes('xs-v')) {
+      const f = J.frames[k.frame], n = f.n, qq = new Uint8Array(B.buffer, B.byteOffset + f.off, 3 * n), code = new Uint8Array(B.buffer, B.byteOffset + f.off + 3 * n, n);
+      const idx = Array.from({length: n}, (_, i) => i).sort((a, b) => qq[3 * a + 1] - qq[3 * b + 1]);
+      const s = c.width / 256, r = Math.max(0.9, 0.45 / box[0] * 256 * s);
+      for (const i of idx) { x.fillStyle = COL_VES(code[i]); disc(x, (qq[3 * i] + 0.5) * s, c.height - (qq[3 * i + 2] + 0.5) * s, r); }
+    } else {
+      const img = new Uint8Array(B.buffer, B.byteOffset + k.top, T * T), haze = new Uint8Array(B.buffer, B.byteOffset + k.top + T * T, T * T);
+      const off = new OffscreenCanvas(T, T), ox = off.getContext('2d'), id = ox.createImageData(T, T), d = id.data;
+      for (let p = 0; p < T * T; p++) {
+        const a = 0.85 * (1 - Math.exp(-haze[p] / 1.5)), c3 = 3 * img[p];
+        d[4 * p] = pal[c3] * (1 - a) + red[0] * a; d[4 * p + 1] = pal[c3 + 1] * (1 - a) + red[1] * a; d[4 * p + 2] = pal[c3 + 2] * (1 - a) + red[2] * a; d[4 * p + 3] = 255;
+      }
+      ox.putImageData(id, 0, 0);
+      x.imageSmoothingQuality = 'high'; x.drawImage(off, 0, 0, c.width, c.height);
+    }
+  });
+}
+
+// micelle: cross-section and view from below from the full-box key frames
+function micPlate(F) {
+  const box = F.box, code = ub(F.key_code);
+  const labels = ['Start, ohne Kontakt', 'erster Kontakt der Kerne', '10 % in der Membran', 'Hälfte in der Membran', '90 % in der Membran', 'Ende des Laufs'];
+  const keys = F.keys.map((k, i) => ({...k, title: fmt(k.t_us, 2) + ' µs', label: labels[i] || ''}));
+  const cells = plateCells($('m-plate'), keys, [['xs', 'Querschnitt'], ['sq', 'Ansicht von unten']]);
+  const decoded = new Map();
+  const get = k => { if (!decoded.has(k)) decoded.set(k, ub(k.xyz)); return decoded.get(k); };
+  observe(cells, ([c, k, cls]) => {
+    const x = prep(c); if (!x) return;
+    const q = get(k), n = code.length, idx = [];
+    if (cls === 'xs') {
+      const half = 1.6 / box[1] * 256;
+      for (let i = 0; i < n; i++) if (Math.abs(q[3 * i + 1] + 0.5 - 128) < half) idx.push(i);
+      idx.sort((a, b) => q[3 * a + 1] - q[3 * b + 1]);
+      const sx = c.width / 256, zr = 26 / box[2] * 256, sz = c.height / zr, r = Math.max(1, 0.45 / box[0] * 256 * sx);
+      for (const i of idx) { x.fillStyle = COL_MIC(code[i]); disc(x, (q[3 * i] + 0.5) * sx, c.height - ((q[3 * i + 2] + 0.5) - (128 - zr / 2)) * sz, r); }
+    } else {
+      for (let i = 0; i < n; i++) idx.push(i);
+      idx.sort((a, b) => q[3 * b + 2] - q[3 * a + 2]);
+      const s = c.width / 256, r = Math.max(0.8, 0.45 / box[0] * 256 * s);
+      for (const i of idx) { x.fillStyle = COL_MIC(code[i]); disc(x, c.width - (q[3 * i] + 0.5) * s, (q[3 * i + 1] + 0.5) * s, r); }
+    }
+  });
+}
+
+/* ---------------- SVG charts ---------------- */
+function ticks(a, b, n) {
+  const s = (b - a) / n, p = Math.pow(10, Math.floor(Math.log10(s))), m = s / p, st = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  const t = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) t.push(+v.toFixed(6)); return t;
+}
+function chart(el, o) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(s);
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = {l: 46, r: o.rpad ?? 110, t: 14, b: 42};
+    if (W < 10) return;
+    const narrow = W < 520, X = v => m.l + (v - o.x[0]) / (o.x[1] - o.x[0]) * (W - m.l - m.r), Y = v => H - m.b - (v - o.y[0]) / (o.y[1] - o.y[0]) * (H - m.t - m.b);
+    let h = '';
+    for (const b of o.bands || []) h += `<rect x="${X(b[0])}" y="${m.t}" width="${X(b[1]) - X(b[0])}" height="${H - m.b - m.t}" fill="var(--panel)"/>` + (b[2] ? `<text x="${X(b[1]) - 6}" y="${b[3] != null ? Y(b[3]) : m.t + 14}" text-anchor="end">${b[2]}</text>` : '');
+    const xt = ticks(o.x[0], o.x[1], narrow ? 4 : 7), yt = ticks(o.y[0], o.y[1], 5);
+    for (const v of yt) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, o.yd ?? 0)}</text>`;
+    for (const v of xt) h += `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${fmt(v, o.xd ?? 0)}</text>`;
+    h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.base ?? o.y[0])}" y2="${Y(o.base ?? o.y[0])}" stroke="var(--ink)"/>`;
+    h += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${o.xl}</text><text x="${m.l - 40}" y="${m.t - 2}" text-anchor="start">${o.yl}</text>`;
+    for (const a of o.hlines || []) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(a[0])}" y2="${Y(a[0])}" stroke="var(--mute)" stroke-dasharray="6 4"/><text x="${m.l + 6}" y="${Y(a[0]) - 6}">${a[1]}</text>`;
+    for (const a of o.marks || []) h += `<line x1="${X(a[0])}" x2="${X(a[0])}" y1="${m.t}" y2="${H - m.b}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${X(a[0]) + 5}" y="${m.t + 12 + (a[2] ?? 0)}">${a[1]}</text>`;
+    for (const se of o.series) {
+      const pts = se.pts.filter(p => p[0] >= o.x[0] && p[0] <= o.x[1]);
+      h += `<polyline fill="none" stroke="${se.c}" stroke-width="${se.w ?? 2.2}" ${se.dash ? `stroke-dasharray="${se.dash === true ? '5 4' : se.dash}"` : ''} stroke-linejoin="round" points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`;
+      const lp = se.at != null ? pts[se.at] : pts[pts.length - 1];
+      if (se.name && lp) h += `<text class="lab" x="${X(lp[0]) + (se.dx ?? 8)}" y="${Y(lp[1]) + (se.dy ?? 4)}" style="fill:${se.c}">${se.name}</text>`;
+    }
+    if (o.baseLabel) h += `<text x="${m.l + 6}" y="${Y(o.base ?? o.y[0]) - 6}">${o.baseLabel}</text>`;
+    s.innerHTML = h;
+  };
+  new ResizeObserver(draw).observe(s);
+}
+
+/* ---------------- vesicle ---------------- */
+function vesicle(J, B) {
+  const S = J.series, T = S.time_us, nC = J.n_cargo;
+  const at = t => { let i = 0; while (i < T.length - 1 && T[i + 1] <= t + 1e-9) i++; return i; };
+  viewer($('vv'), {
+    win: J.box, rc: J.rc, n: J.frames.length, col: COL_VES, slab: 0, barNm: 10, fit: 0.56,
+    get: i => { const f = J.frames[i]; return {n: f.n, xyz: new Uint8Array(B.buffer, B.byteOffset + f.off, 3 * f.n), code: new Uint8Array(B.buffer, B.byteOffset + f.off + 3 * f.n, f.n)}; },
+    hud: i => { const f = J.frames[i], k = at(f.t_us); return ['t = ' + fmt(f.t_us, 2) + ' µs', fmt(100 * S.cargo_trans[k] / nC, 0) + ' % der Fracht auf der anderen Seite']; },
+  });
+  vesPlate(J, B);
+  // comparison table
+  const R = [['Lauf 1', S], ['Lauf 2', J.runs.s2]];
+  const first = (s, f) => { for (let i = 0; i < s.time_us.length; i++) if (f(s, i)) return s.time_us[i]; return null; };
+  const dia = (s, i) => 2 * Math.sqrt(s.pore[i] / Math.PI) * J.rc / 10;
+  const widest = s => { let k = 0; for (let i = 0; i < s.time_us.length; i++) if (s.time_us[i] <= 2 && s.pore[i] > s.pore[k]) k = i; return k; };
+  const t2 = v => v == null ? '–' : fmt(v, 2);
+  const rows = [
+    ['Kopfgruppen berühren sich, die Membran wird nach oben gedrückt', '0,01', s => t2(first(s, (s, i) => s.head_contact[i] > 0))],
+    ['erste Vesikellipide in der Membran', '0,09', s => t2(first(s, (s, i) => s.out_mem[i] + s.in_mem[i] >= 3))],
+    ['Lipide wechseln auch von der Membran zum Vesikel', '0,47', s => t2(first(s, (s, i) => s.mem_down[i] >= 5))],
+    ['erstes Frachtwasser auf der anderen Seite', '0,47', s => t2(first(s, (s, i) => s.cargo_trans[i] >= 10))],
+    ['Pore öffnet sich', '0,60', s => t2(first(s, (s, i) => s.pore[i] >= 5))],
+    ['Pore ≈ 10 nm weit', '≈ 10 nm', s => t2(first(s, (s, i) => dia(s, i) >= 10))],
+    ['Öffnung am weitesten', 'wächst bis 0,97', s => { const k = widest(s); return fmt(s.time_us[k], 2) + ' (' + fmt(dia(s, k), 0) + ' nm)'; }],
+    ['Hälfte der Fracht auf der anderen Seite', '–', s => t2(first(s, (s, i) => s.cargo_trans[i] >= nC / 2))],
+    ['Fracht drüben am Ende (3,4 µs)', '„überwiegend“', s => fmt(100 * s.cargo_trans[s.cargo_trans.length - 1] / nC, 0) + ' %'],
+    ['eine Membran (Vesikel ganz offen)', '3,40', s => '≈ 0,9'],
+  ];
+  const tb = $('v-table');
+  for (const [name, th, fn] of rows) {
+    const tr = document.createElement('tr');
+    const td = (t, num) => { const e = document.createElement('td'); e.textContent = t; if (num) e.className = 'num'; tr.appendChild(e); };
+    td(name); td(th, true); for (const [, s] of R) td(s ? fn(s) : '–', true);
+    tb.appendChild(tr);
+  }
+  // charts
+  const tmax = T[T.length - 1];
+  const cargoSer = (s, c, extra) => ({pts: s.time_us.map((t, i) => [t, 100 * s.cargo_trans[i] / nC]), c, ...extra});
+  const cs = [cargoSer(S, 'var(--red)', {name: '1. Lauf', dy: -8}), cargoSer(J.runs.s2, 'var(--red)', {dash: true, w: 1.6, name: '2. Lauf', dy: 14})];
+  const grey = [['r05', 'r₀ = 0,5', {}], ['r05s2', '', {dash: true, w: 1.4}], ['r04', 'r₀ = 0,4', {dash: '1 3', w: 1.8}]];
+  let gy = -8;
+  for (const [key, name, ex] of grey) if (J.runs[key]) { cs.push(cargoSer(J.runs[key], 'var(--grey)', {name, dy: gy, ...ex})); if (name) gy += 16; }
+  chart($('c-cargo'), {x: [0, tmax], xd: 1, y: [0, 100], xl: 'Zeit (µs)', yl: '%', series: cs, marks: [[0.60, 'Pore laut Thesis'], [0.97, 'wächst bis 0,97 µs', 16]], rpad: 86});
+  const poreSer = (s, extra) => ({pts: s.time_us.map((t, i) => [t, dia(s, i)]), c: 'var(--ink)', ...extra});
+  const ps = [poreSer(S, {name: '1. Lauf', dy: -6}), poreSer(J.runs.s2, {dash: true, w: 1.6, name: '2. Lauf', dy: 12})];
+  if (J.runs.r05) ps.push(poreSer(J.runs.r05, {c: 'var(--grey)', w: 1.6, name: 'r₀ = 0,5', dy: 4}));
+  chart($('c-pore'), {x: [0, tmax], xd: 1, y: [0, 25], xl: 'Zeit (µs)', yl: 'nm', series: ps, hlines: [[10, '']], bands: [[1.1, tmax, 'Mündung der Mulde', 19]], marks: [[0.60, '0,60 µs'], [0.97, '0,97 µs', 16]], rpad: 76});
+  const lipSer = (s, which, c, extra) => ({pts: s.time_us.map((t, i) => [t, which === 'in' ? s.in_up[i] : s.out_mem[i] - s.out_up[i]]), c, ...extra});
+  const ls = [lipSer(S, 'in', 'var(--blue)', {name: 'innen → oben', dy: -8}), lipSer(S, 'out', 'var(--orange)', {name: 'außen → unten', dy: 14}),
+    lipSer(J.runs.s2, 'in', 'var(--blue)', {dash: true, w: 1.5}), lipSer(J.runs.s2, 'out', 'var(--orange)', {dash: true, w: 1.5})];
+  chart($('c-lip'), {x: [0, tmax], xd: 1, y: [0, 1200], xl: 'Zeit (µs)', yl: 'Lipide', series: ls, rpad: 104});
+}
+
+/* ---------------- micelle ---------------- */
+function micelle(F) {
+  const S = F.series, T = S.time_us, nm = F.rc / 10;
+  const inMem = S.proximal.map((v, i) => v + S.distal[i]);
+  const at = t => { let i = 0; while (i < T.length - 1 && T[i + 1] <= t + 1e-9) i++; return i; };
+  viewer($('mv'), {
+    win: F.win, rc: F.rc, n: F.frames.length, col: COL_MIC, slab: 1.6, barNm: 5,
+    get: i => { const f = F.frames[i]; return {n: f.n, xyz: ub(f.xyz), code: ub(f.code)}; },
+    hud: i => { const f = F.frames[i]; return ['t = ' + fmt(f.t_us, 2) + ' µs', inMem[at(f.t_us)] + ' von ' + F.n_micelle + ' Mizellenlipiden in der Membran']; },
+  });
+  micPlate(F);
+  const tmax = T[T.length - 1];
+  const loc = [
+    {pts: T.map((t, i) => [t, S.in_micelle[i]]), c: 'var(--orange)', name: 'in der Mizelle', at: 0, dx: 6, dy: -8},
+    {pts: T.map((t, i) => [t, S.proximal[i]]), c: 'var(--olive)', name: 'untere Schicht'},
+    {pts: T.map((t, i) => [t, S.distal[i]]), c: 'var(--blue)', name: 'obere Schicht'},
+  ];
+  if (F.seed2) {
+    const S2 = F.seed2;
+    loc.push({pts: S2.time_us.map((t, i) => [t, S2.proximal[i]]), c: 'var(--olive)', dash: true, w: 1.4});
+    loc.push({pts: S2.time_us.map((t, i) => [t, S2.in_micelle[i]]), c: 'var(--orange)', dash: true, w: 1.4});
+  }
+  chart($('c-loc'), {x: [0, tmax], xd: 1, y: [0, F.n_micelle], xl: 'Zeit (µs)', yl: 'Lipide', series: loc});
+  const com = [{pts: T.map((t, i) => [t, S.com_dz[i] * nm]), c: 'var(--orange)', name: '1. Lauf', dy: -8}];
+  if (F.seed2) com.push({pts: F.seed2.time_us.map((t, i) => [t, F.seed2.com_dz[i] * nm]), c: 'var(--orange)', dash: true, w: 1.4, name: '2. Lauf', dy: 18});
+  const lo = Math.floor(Math.min(...S.com_dz) * nm) - 1;
+  chart($('c-com'), {x: [0, tmax], xd: 1, y: [lo, 1], base: 0, baseLabel: 'Mittelfläche der Membran', xl: 'Zeit (µs)', yl: 'nm', series: com, rpad: 70});
+}
+
+/* ---------------- barostat / membrane tension ---------------- */
+function baro(B) {
+  const nC = 45000, nV = 4000, R = B.runs;
+  // [key, table label, tension, line style, label in the cargo chart, label in the box chart]
+  const RUNS = [
+    ['fest', 'Feste Box wie in der Arbeit', '≈ 24', {c: 'var(--ink)'}, {name: 'feste Box', dy: 10}, {name: 'feste Box', dy: -6}],
+    ['late', 'Barostat ab 1,0 µs, spannungsfrei', '24, dann 0', {c: 'var(--grey)', dash: true, w: 1.6}, null, {name: 'ab 1 µs ohne Spannung', dy: 12}],
+    ['g2', 'Vorgabe 15 mN/m', '15', {c: 'var(--red)'}, {name: '11 und 15 mN/m', dy: -8}, {name: '15 mN/m', dy: -4}],
+    ['g2s2', 'Vorgabe 15 mN/m, 2. Lauf', '15', {c: 'var(--red)', dash: true, w: 1.6}, null, null],
+    ['g15', 'Vorgabe 11 mN/m', '11', {c: 'var(--orange)'}, null, {name: '11 mN/m', dy: 10}],
+    ['g1', 'Vorgabe 7,5 mN/m', '7,5', {c: 'var(--olive)'}, {name: '7,5 mN/m', dy: -8}, {name: '7,5 mN/m', dy: 4}],
+    ['g0', 'Spannungsfrei', '0', {c: 'var(--blue)'}, {name: 'spannungsfrei', dy: 12}, {name: 'spannungsfrei', dy: 4}],
+    ['g0long', 'Spannungsfrei, 10 µs', '0', null, null, null],
+  ].filter(r => R[r[0]]);
+  const first = (S, f) => { for (let i = 0; i < S.time_us.length; i++) if (f(S, i)) return S.time_us[i]; return null; };
+  const last = a => a[a.length - 1];
+  const tb = $('b-table');
+  for (const [key, name, gam] of RUNS) {
+    const S = R[key].series, tr = document.createElement('tr');
+    const td = (t, num) => { const e = document.createElement('td'); e.textContent = t; if (num) e.className = 'num'; tr.appendChild(e); };
+    const tp = first(S, (s, i) => [0, 1, 2, 3].every(d => s.pore[i + d] > 20)), th = first(S, (s, i) => s.cargo_trans[i] > nC / 2);
+    td(name); td(gam, true);
+    td(tp == null ? 'nein' : fmt(tp, 2), true); td(th == null ? 'nein' : fmt(th, 2), true);
+    td(fmt(100 * last(S.cargo_trans) / nC, 0) + ' %', true);
+    td(fmt(100 * (last(S.out_mem) + last(S.in_mem)) / nV, 0) + ' %', true);
+    td(S.depth_nm ? fmt(last(S.depth_nm), 1) + ' nm' : '–', true);
+    tb.appendChild(tr);
+  }
+  const lines = RUNS.filter(r => r[3]), tmax = 3.42;
+  chart($('b-cargo'), {x: [0, tmax], xd: 1, y: [0, 100], xl: 'Zeit (µs)', yl: '%', rpad: 118,
+    series: lines.map(([k, , , o, lc]) => ({pts: R[k].series.time_us.map((t, i) => [t, 100 * R[k].series.cargo_trans[i] / nC]), ...o, ...(lc || {})}))});
+  chart($('b-box'), {x: [0, tmax], xd: 1, y: [35, 65], xl: 'Zeit (µs)', yl: 'nm', rpad: 150,
+    series: lines.map(([k, , , o, , lb]) => ({pts: R[k].series.time_us.map((t, i) => [t, R[k].series.lx_nm[i]]), ...o, ...(lb || {})}))});
+  // cross-sections
+  const host = $('b-plate'), win = B.win, cells = [];
+  const ROWS = [['fest', 'Feste Box wie in der Arbeit (≈ 24 mN/m)'], ['g2', 'Barostat, Vorgabe 15 mN/m'], ['g0', 'Barostat, spannungsfrei']];
+  for (const [key, title] of ROWS) {
+    const sn = B.snaps[key]; if (!sn) continue;
+    const h = document.createElement('h4'); h.className = 'brow'; h.textContent = title; host.appendChild(h);
+    const g = document.createElement('div'); g.className = 'bgrid'; host.appendChild(g);
+    for (const k of sn) {
+      const fig = document.createElement('figure'), c = document.createElement('canvas'), cap = document.createElement('figcaption');
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', title + ', Querschnitt bei ' + fmt(k.t_us, 1) + ' µs');
+      cap.textContent = fmt(k.t_us, 1) + ' µs · Box ' + fmt(k.box[0] * B.rc / 10, 0) + ' × ' + fmt(k.box[1] * B.rc / 10, 0) + ' nm';
+      fig.append(c, cap); g.appendChild(fig); cells.push([c, k]);
+    }
+  }
+  observe(cells, ([c, k]) => {
+    const x = prep(c); if (!x) return;
+    const u = ub(k.b64), n = k.n, W = c.width, H = c.height, sx = W / 256, sz = H / 256;
+    const r = Math.max(0.8, 0.42 / win[0] * W);
+    const order = Array.from({length: n}, (_, i) => i).sort((a, b) => ((u[2 * n + b] >> 3) === 3) - ((u[2 * n + a] >> 3) === 3));
+    for (const i of order) { x.fillStyle = COL_VES(u[2 * n + i]); disc(x, (u[2 * i] + 0.5) * sx, H - (u[2 * i + 1] + 0.5) * sz, r); }
+    // box outline (centred in the window)
+    const bw = k.box[0] / win[0] * W, bh = k.box[1] / win[1] * H;
+    x.strokeStyle = 'rgba(230,236,239,.55)'; x.lineWidth = Math.max(1, W / 300);
+    x.strokeRect((W - bw) / 2, (H - bh) / 2, bw, bh);
+  });
+}
+
+/* ---------------- main ---------------- */
+const status = (root, txt) => { const l = $(root).querySelector('[data-r=load]'); if (l) l.textContent = txt; };
+const mb = n => fmt(n / 1048576, 1) + ' MB';
+Promise.all([fetchBytes('data/vesicle.json', () => {}), fetchBytes('data/vesicle.b64.txt', n => status('vv', 'Lade Simulationsdaten … ' + mb(n)))])
+  .then(([j, b]) => { const J = asJSON(j); try { vesicle(J, unb64(b)); } catch (e) { status('vv', 'Fehler: ' + e); console.error(e); } window.__J = J; })
+  .catch(e => status('vv', 'Daten konnten nicht geladen werden: ' + e.message));
+fetchBytes('data/baro.json', () => {})
+  .then(u => { const B = asJSON(u); try { baro(B); } catch (e) { console.error(e); } window.__B = B; })
+  .catch(e => { $('b-table').innerHTML = '<tr><td colspan="7">Daten konnten nicht geladen werden: ' + e.message + '</td></tr>'; });
+fetchBytes('data/fusion.json', n => status('mv', 'Lade Simulationsdaten … ' + mb(n)))
+  .then(u => { const F = asJSON(u); try { micelle(F); } catch (e) { status('mv', 'Fehler: ' + e); console.error(e); } window.__F = F; })
+  .catch(e => status('mv', 'Daten konnten nicht geladen werden: ' + e.message));
+}
+</script>
+</body>
+</html>

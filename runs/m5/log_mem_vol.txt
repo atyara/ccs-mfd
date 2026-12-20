@@ -1,0 +1,56 @@
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, TriMeNH2P): 1.00 -> 18.25 (uncharged parents)
+  a(TriMeNH2P, TriMeNH2P): 50.00 -> 23.03 (uncharged parents)
+bead volumes per fragment (pressure of the water beads p = 24.06):
+  Et: 60.5 A^3, pure density 3.412, a_ii 23.03 -> 17.44, a(H2O) 38.11 -> 36.24
+  MeAc: 93.7 A^3, pure density 2.202, a_ii 23.03 -> 44.46, a(H2O) 28.58 -> 36.59
+  DMPN: 93.7 A^3, pure density 2.202, a_ii 23.03 -> 44.46, a(H2O) 10.38 -> 21.53
+  TriMeNH2P: 93.7 A^3, pure density 2.202, a_ii 23.03 -> 44.46, a(H2O) 22.41 -> 31.49
+== DMPC bilayer, 1600 lipids, 200000 water
+N = 225600 beads, box = 42.209^3 r_c (24.9 nm), 201600 molecules, 24000 bonds, 3200 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 67.3 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    1790/50000  356.7 steps/s  T = 1.0440  eta 135 s
+step    3010/50000  299.8 steps/s  T = 1.0423  eta 157 s
+step    4220/50000  280.3 steps/s  T = 1.0438  eta 163 s
+step    5440/50000  271.0 steps/s  T = 1.0430  eta 164 s
+step    6650/50000  264.9 steps/s  T = 1.0417  eta 164 s
+step    7910/50000  262.6 steps/s  T = 1.0416  eta 160 s
+step    9170/50000  260.9 steps/s  T = 1.0410  eta 156 s
+step   10410/50000  259.2 steps/s  T = 1.0435  eta 153 s
+step   11650/50000  257.9 steps/s  T = 1.0419  eta 149 s
+step   12910/50000  257.2 steps/s  T = 1.0398  eta 144 s
+step   14170/50000  256.6 steps/s  T = 1.0433  eta 140 s
+step   15430/50000  256.1 steps/s  T = 1.0422  eta 135 s
+step   16690/50000  255.6 steps/s  T = 1.0422  eta 130 s
+step   17950/50000  255.4 steps/s  T = 1.0448  eta 126 s
+step   19210/50000  255.1 steps/s  T = 1.0432  eta 121 s
+step   20480/50000  254.9 steps/s  T = 1.0422  eta 116 s
+step   21750/50000  254.8 steps/s  T = 1.0440  eta 111 s
+step   23016/50000  254.7 steps/s  T = 1.0401  eta 106 s
+step   24290/50000  254.5 steps/s  T = 1.0434  eta 101 s
+step   25550/50000  254.4 steps/s  T = 1.0439  eta 96 s
+step   26810/50000  254.3 steps/s  T = 1.0454  eta 91 s
+step   28050/50000  253.9 steps/s  T = 1.0446  eta 86 s
+step   29310/50000  253.8 steps/s  T = 1.0451  eta 82 s
+step   30580/50000  253.7 steps/s  T = 1.0427  eta 77 s
+step   31840/50000  253.6 steps/s  T = 1.0455  eta 72 s
+step   33100/50000  253.5 steps/s  T = 1.0418  eta 67 s
+step   34350/50000  253.4 steps/s  T = 1.0456  eta 62 s
+step   35600/50000  253.2 steps/s  T = 1.0422  eta 57 s
+step   37240/50000  255.7 steps/s  T = 1.0433  eta 50 s
+step   38930/50000  258.4 steps/s  T = 1.0430  eta 43 s
+step   40600/50000  260.8 steps/s  T = 1.0428  eta 36 s
+step   42280/50000  263.1 steps/s  T = 1.0428  eta 29 s
+step   43980/50000  265.4 steps/s  T = 1.0442  eta 23 s
+step   45670/50000  267.5 steps/s  T = 1.0424  eta 16 s
+step   47370/50000  269.5 steps/s  T = 1.0473  eta 10 s
+step   49070/50000  271.5 steps/s  T = 1.0448  eta 3 s
+step   50000/50000  272.5 steps/s  T = 1.0411  eta 0 s
+done: 50000 steps in 183.5 s (272.5 steps/s, 61.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 26.9, total (head flanks) 46.7, head-head 35.5, water 50% 33.3
+area per lipid: 1.707 r_c^2 per leaflet = 59.6 A^2  (thesis convention L^2/N: 29.8 A^2)
+transmembrane exchange: 51 lipids in the other leaflet, 53 transitions
+output written to runs/m5/mem_vol

@@ -1,0 +1,119 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Composition and the time to opening}\label{sec:composition}
+
+All runs of \cref{sec:oleate,sec:bridges} have four oleates per DMPC. This appendix varies the
+ratio to three, five and six at the observation time of the original experiment, to see whether
+the opening of the sheet has a threshold in composition.
+
+\paragraph{Matched observation windows.}
+We added 24 runs at three nominal oleate-to-DMPC ratios, interleaved by seed
+(4 to 11). For $\Rdet=4$ we used the first \num{150000} steps of the eight long
+runs in \cref{sec:oleate}. We excluded the original run, the early repeats
+and the fixed boxes. Each sheet contained 2666 amphiphiles with fully ionised
+oleate and \num{200000} solvent beads, one water bead replaced by a sodium ion
+for each oleate. The nominal oleate mole fractions were 75.0, 80.0, 83.3 and
+\qty{85.7}{\percent}. We used the same executable, particle set, temperature
+(\qty{310}{\kelvin}), zero target tension, sampling interval and opening criterion.
+The common step count corresponds to \qtyrange{9.94}{10.01}{\micro\second}
+on the thesis clock. The initial projected area varied from 46.51 to
+\qty{46.83}{\angstrom\squared} per molecule. Equal seed numbers do not give
+identical coordinates across compositions.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering\small
+  \captionof{table}{Composition and onset by seed in thousands of steps.
+    A dash means no confirmed opening within the window. The final columns count
+    runs out of eight with ten successive samples above the indicated threshold.}
+  \label{tab:composition}
+  \input{tables/composition}
+\end{minipage}\par
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.96\linewidth]{p_composition}
+  \captionof{figure}{\textbf{a}~Cumulative number of sheets meeting the opening
+    criterion, indexed by the first of the ten samples. The curves for
+    $\Rdet=3$ and 4 coincide through step \num{109000}.
+    \textbf{b}~Fractions with exact \qty{95}{\percent} binomial intervals,
+    treating the eight starts within each composition as independent.}
+  \label{fig:composition}
+\end{minipage}\par
+
+\paragraph{Opening within the common window.}
+Two of eight sheets opened at each of the two lower ratios. Four opened at
+$\Rdet=5$ and three at $\Rdet=6$ (\cref{tab:composition,fig:composition}).
+Shifting the grid by half a cell along both axes
+preserved all classifications and moved two onsets by one sample. Raising the
+threshold to either 5 or \qty{10}{\percent} removed only the late event at
+$\Rdet=4$, seed 10. All eleven opened sheets still formed one aggregate at
+step \num{150000}. The counts give no clear monotonic trend. For example, seed 8
+gave an onset at step 9000 for $\Rdet=3$ and at \num{410000} for $\Rdet=4$.
+
+\paragraph{Sensitivity to early relaxation.}
+All 32 sheets started without a water path or an empty cell. The projected
+area grew by \qtyrange{3.0}{3.3}{\percent} in the first 1000 steps.
+Two openings at $\Rdet=5$ and one at $\Rdet=6$ began by step 5000.
+Among sheets without an onset by then, the subsequent counts were
+2 of 8, 2 of 8, 2 of 6 and 2 of 7 in order of increasing $\Rdet$.
+We chose this cut after inspection. It illustrates how a few early events
+affect the comparison. It cannot distinguish an effect of preparation
+from a rapid response to composition.
+
+\clearpage
+\paragraph{Do the same local clues carry over?}
+For the 24 additional runs we searched for water paths before the first
+nonzero $H$. We took the first detection after a path-free sample, or the
+first saved sample at step 1000, and used the counting cylinders of
+\cref{fig:split}. We required \num{16000} steps of follow-up. We scored
+an opening if the first empty cell was within $6\rc$ of the site and the
+ten-sample criterion was met in that window. Here the spatial match uses
+the 1000-step interval of the parent runs, coarser than the 100-step
+localisation used in \cref{sec:bridges}.
+
+We found 17 episodes in 13 runs. Local openings followed one of seven
+episodes with fewer than nine polar heads and seven of ten with at least
+nine. Episodes within a run are correlated. When a path still lay within
+$2\rc$ one sample later, all seven sites opened, compared with one of ten
+otherwise. In five of those seven cases the next sample already contained
+an empty cell. This limits the use of persistence as an advance warning.
+In one further run the first path and empty cell appeared together at
+step 1000, leaving no earlier path to score.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.93\linewidth]{p_composition_paths}
+  \captionof{figure}{Two counterexamples to a fixed head-count threshold at
+    $\Rdet=5$. The first paths occurred at steps \num{72000} (seed 6) and
+    \num{75000} (seed 7). The offsets are in steps. Each section is
+    \qty{8}{\nano\metre} square and $2\rc$ deep, at the same fractional
+    coordinates within each row. The three-dimensional path can leave the
+    displayed slab. These examples were selected after the runs.}
+  \label{fig:composition-paths}
+\end{minipage}\par
+
+\paragraph{A reversal at fixed composition.}
+In seed 6 the first path had 13 polar heads in the core. One sample later
+only seven remained, the water count fell from 44 to 23 and the chain count
+rose from 56 to 92. No cell emptied in this run. Seed 7 started with only
+six heads. Their number rose to ten, water increased from 40 to 70 and
+the chain count fell from 80 to 15. The first empty cell appeared 3000 steps
+after detection and the opening met the duration criterion starting at
+step \num{79000} (\cref{fig:composition-paths}). The direction of change
+distinguishes these two paths better than either initial count.
+
+\paragraph{Comparison with vesicles.}
+Rogerson and colleagues added sodium oleate to preformed DMPC vesicles of
+mean diameter \qty{100}{\nano\metre} at a final pH of 8.5. Their kinetics were
+consistent with uptake, growth and division of mixed vesicles~\cite{rogerson2006}.
+For egg phosphatidylcholine at pH~10, cryo-electron microscopy showed growth
+above a fatty-acid-to-lipid ratio of about two, the largest vesicles near nine
+and mixed micelles at higher ratios~\cite{edwards1995}. These experiments
+differ in curvature, protonation and preparation. Neither measures the onset
+of a persistent hole in a premixed periodic sheet.
+
+\paragraph{Reproduction.}
+For a new series run \code{tools/run\_composition.py} after the eight long runs.
+For archived trajectories run \code{tools/composition\_analysis.py} and then
+\code{tools/paper\_composition.py}. The individual records and derived counts
+are in \code{thesis2/oleate\_composition.json}.

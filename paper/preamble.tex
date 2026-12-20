@@ -1,0 +1,144 @@
+% =====================================================================
+%  Packages, fonts, layout (pdfLaTeX + Biber)
+% =====================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[autostyle=true]{csquotes}
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\IfFileExists{newpxtext.sty}{%
+  \usepackage{newpxtext}
+  \usepackage{newpxmath}
+}{%
+  \usepackage{lmodern}
+  \usepackage{amssymb}
+}
+\usepackage[scaled=0.9]{helvet}
+\IfFileExists{zi4.sty}{\usepackage[noupquote,scaled=0.92]{zi4}}{}
+\usepackage{bm}
+\usepackage[babel=true]{microtype}
+\DisableLigatures[-]{encoding = T1, family = tt*}  % keep the double hyphen of command-line switches
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\usepackage[a4paper, left=24mm, right=24mm, top=26mm, bottom=28mm, headsep=6mm, footskip=11mm]{geometry}
+
+% No EPS figures are used: keep graphics from loading epstopdf-base (it needs grfext, which is not installed here).
+\makeatletter
+\@namedef{ver@epstopdf.sty}{9999/12/31}\@namedef{ver@epstopdf-base.sty}{9999/12/31}
+\makeatother
+\usepackage{graphicx}
+\graphicspath{{fig/}}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[inline]{enumitem}
+\usepackage{textcomp}
+\input{units}
+
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=none,
+  maxbibnames=6,
+  minbibnames=3,
+  giveninits=true,
+  doi=false, url=false, isbn=false, eprint=false
+]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\small}
+\AtEveryBibitem{\clearfield{month}\clearfield{issue}\clearlist{language}}
+
+\usepackage[
+  hidelinks,
+  bookmarksnumbered,
+  pdfauthor={\paperauthor},
+  pdftitle={Molecular Fragment Dynamics revisited},
+  pdflang={en-GB}
+]{hyperref}
+% A compact print bibliography, with direct links on the journal names.
+\DeclareFieldFormat[article]{journaltitle}{%
+  \iffieldundef{doi}{\mkbibemph{#1}}{\href{https://doi.org/\thefield{doi}}{\mkbibemph{#1}}}}
+\usepackage[capitalise, nameinlink, noabbrev]{cleveref}
+\crefname{section}{Section}{Sections}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{appendix}{Appendix}{Appendices}
+
+% --- KOMA fonts and captions -----------------------------------------
+\setkomafont{disposition}{\normalfont\sffamily\bfseries}
+\setkomafont{caption}{\small}
+\setkomafont{captionlabel}{\small\sffamily\bfseries}
+\setcapindent{0pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{5pt}
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\ohead{\pagemark}
+\ihead{\headmark}
+\setkomafont{pageheadfoot}{\normalfont\sffamily\footnotesize}
+\setkomafont{pagenumber}{\normalfont\sffamily\footnotesize}
+
+% --- floats: let large picture plates take a page ----------------------
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+% Figures and tables stay with their part of the text: \floatbarrier does the work of \FloatBarrier
+% of placeins (the package is not installed here). If floats are still waiting, the page ends and
+% they go to the top of the next one, in front of the heading that follows; floats that are left
+% then take the top of further pages, and the text goes on below the last of them. Without waiting
+% floats it does nothing. Floats are declared [!ht]: with p, LaTeX gives a waiting float with ! a
+% page of its own however small it is.
+\makeatletter
+\newcount\fb@n
+\newcommand{\floatbarrier}{\par\fb@n=0 \fb@flush\suppressfloats[t]}
+\def\fb@flush{\begingroup\let\@elt\relax
+  \edef\@tempa{\@botlist\@deferlist\@dbldeferlist}%
+  \ifx\@tempa\@empty
+    \endgroup\let\fb@next\relax
+  \else
+    \endgroup
+    \ifnum\fb@n>5
+      \clearpage\let\fb@next\relax
+    \else
+      \ifnum\fb@n>0 \null\fi
+      \newpage\advance\fb@n 1
+      \let\fb@next\fb@flush
+    \fi
+  \fi\fb@next}
+\makeatother
+
+% --- notation ---------------------------------------------------------
+\newcommand{\rc}{r_{\mathrm{c}}}
+\newcommand{\kT}{k_{\mathrm{B}}T}
+\newcommand{\aij}{a_{ij}}
+\newcommand{\lB}{\ell_{\mathrm{B}}}
+\newcommand{\ginf}{\gamma^{\infty}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vr}{\bm{r}}
+\providecommand{\vv}{}\renewcommand{\vv}{\bm{v}}
+\newcommand{\vF}{\bm{F}}
+\newcommand{\ve}{\hat{\bm{r}}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\AAsq}{\si{\angstrom\squared}}
+\newcommand{\us}{\si{\micro\second}}
+\newcommand{\set}[1]{\textsf{#1}}                 % particle sets: \set{AA\_V01}
+\newcommand{\frag}[1]{\textsf{#1}}                % fragment (bead) names
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\Rdet}{R}                             % detergent per lipid
+% verdict marks in the summary tables
+\newcommand{\vok}{\textcolor[HTML]{2E8B3D}{\textbf{yes}}}
+\newcommand{\vpart}{\textcolor[HTML]{B7791F}{\textbf{partly}}}
+\newcommand{\vdev}{\textcolor[HTML]{C0392B}{\textbf{no}}}

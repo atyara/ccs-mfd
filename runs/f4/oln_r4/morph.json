@@ -1,0 +1,23 @@
+{
+ "final": {
+  "step": 150000,
+  "time_us": 9.98047611104219,
+  "n_agg": 1,
+  "largest": 2666,
+  "largest_kind": "network",
+  "largest_rank": 2,
+  "hole": 0.4411111111111111,
+  "n_micelle": 0,
+  "n_liposome": 0,
+  "n_tube": 0,
+  "n_sheet": 1,
+  "cavity": 0,
+  "cav_total": 0,
+  "asph": NaN,
+  "rg_A": NaN,
+  "kinds": "network:2666:0"
+ },
+ "n_lipids": 2666,
+ "rc": 5.909760727369907,
+ "frames": 16
+}

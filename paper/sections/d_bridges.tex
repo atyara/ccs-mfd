@@ -1,0 +1,169 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Why some water bridges reseal}\label{sec:bridges}
+
+Before a sheet of \cref{sec:oleate} opens, a path of water through the chain layer appears, and
+most such paths disappear again within one stored frame. This appendix asks what distinguishes
+the paths that grow. It compares the first detections in the stored trajectories, restarts the
+same configurations with new velocities, and perturbs them by drawing oleate heads towards the
+path.
+
+\paragraph{First detections.}
+Across the 19 complete solvent trajectories of \cref{sec:oleate} we found 26 episodes.
+In fixed box 9 the path seen at step \num{25000} vanished. A second episode began
+at step \num{98000} with the first empty cell. Of the 25 episodes detected
+before any empty cell, eight led to a sustained opening and 17
+disappeared by the next frame. We counted oleate carboxylates and DMPC phosphates
+within $2\rc$ of the path axis and $1.9\rc$ above or below the local chain midplane.
+Growing defects had a median of 12 such heads (range 9--17), transient ones six (3--8).
+One frame earlier the ranges overlapped. Sodium contacts within $\rc$ per central
+head had similar medians (0.90 and 1.00).
+
+\paragraph{New trajectories from the same coordinates.}
+We restarted 21 episodes detected before an empty cell in 11 runs at zero target tension.
+For each configuration we drew velocities and pair noise anew four times, retaining
+the box, coordinates, topology and particle set. The files contain no velocities.
+We skipped minimisation and reset the barostat history. Each branch ran for
+\num{16000} steps. We sampled positions every 100 steps and applied the ten-sample
+criterion of \cref{sec:oleate} every 1000 steps. To count as local, the first empty
+cell had to appear within $6\rc$ of the initial water path.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.76\linewidth]{p_branches}
+  \captionof{figure}{A single water bridge takes two paths. The seed-1 repeat at step
+    3000 supplies both starting configurations. Sections are \qty{7}{\nano\metre} wide
+    and $2\rc$ deep, centred on the same fractional coordinates. Top and bottom use
+    different velocities and noise. Neither run has an external field.}
+  \label{fig:bridges}
+\end{minipage}\par
+
+\paragraph{The competition in the core.}
+Of 84 branches, 27 met the local opening criterion. All 27 had a nearby water path
+at step 1000, compared with none of the other 57. Four starts gave both outcomes.
+Within this subset, by step 200 the growing defects contained on average 11 polar
+heads and 60 chain beads, compared with six heads and 99 chain beads in those
+that resealed. Water and polar groups occupy the space vacated by chains.
+When chains refill the core the water path breaks (\cref{fig:bridges,fig:split}).
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.89\linewidth]{p_split}
+  \captionof{figure}{The four configurations with both outcomes. We averaged branches
+    within each outcome, then gave each configuration equal weight. Heads and chains
+    use the cylinder above. Water uses the same height and a narrower radius of $1.5\rc$.}
+  \label{fig:split}
+\end{minipage}\par
+
+\clearpage
+\paragraph{Can the initial head count predict the outcome?}
+The head counts in the original episodes suggest a dividing line at nine.
+Yet the six configurations that grew in their source runs opened in only 19 of
+24 unforced restarts. The other 15 opened in eight of 60. One site with six
+heads opened in all four trials, another with 12 in none (\cref{fig:bridge-energy}a).
+Repeating a configuration therefore tests how strongly the positions alone
+constrain the outcome. It does not continue the original velocity field.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.98\linewidth]{p_energy}
+  \captionof{figure}{\textbf{a}~Each number counts starting configurations at the
+    given head count and number of local openings in four unforced restarts.
+    \textbf{b, c}~Local contributions per particle for the four starts that gave
+    both outcomes, weighted as in \cref{fig:split}. At step 500 a counting cylinder
+    was empty in one branch, so the common series ends at step 400.}
+  \label{fig:bridge-energy}
+\end{minipage}\par
+
+\paragraph{The local cost of contact.}
+For the seven opening and nine resealing branches from these four starts we
+calculated two contributions in the cylinders of \cref{fig:split}. For each
+phosphate or carboxylate we evaluated the Born self energy relative to water
+(\cref{eq:born}) with both shells of neighbours. For each water bead we summed
+the repulsion from hydrophobic beads within $\rc$, including neighbours outside
+the cylinder. In units of $\kT$, the latter contribution per water bead $i$ is
+\[
+ u_i=\sum_{j\,\mathrm{in\,chains},\,r_{ij}<\rc}
+ \frac{a_{ij}}{2T^*}\left(1-\frac{r_{ij}}{\rc}\right)^2,\qquad
+ T^*=310/298,
+\]
+where $a_{ij}$ is the tabulated repulsion at \qty{310}{\kelvin} in reduced units.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering\small
+  \captionof{table}{Local counts and energy contributions in $\kT$ for the
+    four starts of \cref{fig:split}. The last two columns refer to step 200.
+    Ratios are calculated within a branch before averaging.}
+  \label{tab:bridge-energy}
+  \input{tables/bridge_energy}
+\end{minipage}\par
+
+\paragraph{Why the distinction matters.}
+At step 200 both contributions per particle were lower on the opening side
+at each of the four sites. A water bead surrounded by water and heads has
+fewer costly contacts with chains, and a hydrated charged group pays a smaller
+self-energy penalty. Yet more water and heads occupy the growing defect, so the
+mean sums of both terms are higher (\cref{tab:bridge-energy}).
+The cylinders exchange particles with their surroundings. These two contributions
+omit, among other terms, electrostatic pair interactions, the long-range sum and
+entropy. They describe the rearrangement conditional on its outcome. Neither
+the net driving force nor a free-energy barrier follows from them.
+
+\clearpage
+\paragraph{Displacing oleate heads.}
+We repeated each branch with two fields acting only on oleate
+carboxylates within $R_{\mathrm{p}}=3\rc$ of the initial bridge centre. The added potential was
+\[
+  U(r,s)= A\,\kT\,\sin^2(\pi s/500)\,[1-(r/R_{\mathrm{p}})^2]^2,
+  \qquad 0\leq s\leq 500.
+\]
+Here $r$ is distance from a fixed fractional position, $s$ the step after restart,
+$A=+6$ for repulsion and $-6$ for attraction. The field vanished outside the sphere
+and for the last \num{15500} steps. The barostat used internal forces only.
+Each triplet shared initial velocities and pair noise keys.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering\small
+  \captionof{table}{Water paths within $6\rc$ of the site at step 1000 and sustained
+    local openings by step \num{16000}. The last two rows give one pair per site.}
+  \label{tab:headpulse}
+  \input{tables/headpulse}
+\end{minipage}\par
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.93\linewidth]{p_headpulse}
+  \captionof{figure}{Site occupancy in the 84 branches per field condition, using
+    the cylinders of \cref{fig:split}. The shaded interval shows when the field acts.
+    As a pore widens, its rim can leave the counting cylinder.}
+  \label{fig:headpulse}
+\end{minipage}\par
+
+\paragraph{Paired outcomes.}
+Attraction retained all 27 local openings and added 18. Repulsion lost eight and
+gained one (\cref{tab:headpulse}). Exchanging each field with its control by source
+trajectory ($2^{11}$ sign choices) gave exploratory two-sided $p=0.016$ for attraction
+and $0.063$ for repulsion. In 12 of 45 openings with attraction the path disappeared
+from at least one sample before returning by step 1000.
+One further sustained opening with attraction lay outside the matching radius.
+Two unforced and one repelled branch ended above \qty{1}{\percent} without
+the required ten samples. Failure to qualify need not imply permanent closure.
+
+\paragraph{Before a path appeared.}
+Starting 1000 steps earlier at the same sites, with no detectable path,
+attraction gave one local opening in 21 trials. Its first empty cell was $3.58\rc$
+from the centre. Reducing the matching distance to $3\rc$ removes this case and
+one of the 45 openings at existing paths. Earlier frames also differ in chain packing.
+
+\paragraph{Interpretation.}
+Drawing charged heads into an existing defect favours growth. It also redistributes
+counter-ions, water and chains (\cref{fig:headpulse}). The initial fluctuation and
+any minimum head count remain uncertain. Individual hydrogen bonds are unresolved.
+
+\paragraph{Reproduction.}
+With the archived parent trajectories and branch files, run the Python scripts
+\code{bridge\_analysis.py}, \code{bridge\_energy.py} and \code{paper\_bridges.py}
+in \code{tools}. Individual outcomes are in \code{thesis2/bridge\_trials.csv}.
+For new branches, build as in \cref{sec:app-runs} with \code{--target-dir target/branch}
+and use \code{bridge\_sites.py} and \code{run\_bridges.py}, the latter first without
+options and then with \code{--before}. Newly simulated parents can yield other sites.

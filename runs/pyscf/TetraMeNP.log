@@ -1,0 +1,7 @@
+TetraMeNP: tetramethylammonium (the choline nitrogen has no N-H), 17 atoms, charge +1, radii cosmo
+  step   1  E = -214.31851738 Eh  |g|max = 0.00637
+  step   2  E = -214.31878071 Eh  |g|max = 0.00158
+  step   3  E = -214.31885987 Eh  |g|max = 0.00137
+  step   4  E = -214.31897995 Eh  |g|max = 0.00104
+  step   5  E = -214.31905217 Eh  |g|max = 0.00084
+TetraMeNP done: 5 steps, 224 s, area 135.13 A^2, sigma -0.0145 ... -0.0039, outlying charge +0.0210 e

@@ -1,0 +1,63 @@
+ions: net charge of the solutes +0, 1561 salt pairs (150 mM)
+Zn(Ri)2: 100 His10 (31 beads) as rods 8.9-21.3 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall; box 49.59 x 49.59 x 39.05 r_c = 28.0 x 28.0 x 22.0 nm, r_c = 5.646 A, walls in z: true
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+== Zn(Ri)2 (thesis 7.3): 100 His10 (31 beads) as rods 8.9-21.3 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall
+N = 288100 beads, box = 49.591^3 r_c (28.0 nm), 271100 molecules, 17000 bonds, 3322 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 62.5 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+anchored: the last bead of 1000 ZnRi2 molecules is fixed for the whole run
+step    1082/50000  215.8 steps/s  T = 1.0343  eta 227 s
+step    2154/50000  210.5 steps/s  T = 1.0356  eta 227 s
+step    3200/50000  205.9 steps/s  T = 1.0402  eta 227 s
+step    4267/50000  207.6 steps/s  T = 1.0357  eta 220 s
+step    5200/50000  200.4 steps/s  T = 1.0321  eta 224 s
+step    5989/50000  193.4 steps/s  T = 1.0337  eta 228 s
+step    6783/50000  187.1 steps/s  T = 1.0331  eta 231 s
+step    7567/50000  182.1 steps/s  T = 1.0355  eta 233 s
+step    8356/50000  178.4 steps/s  T = 1.0360  eta 233 s
+step    9100/50000  174.6 steps/s  T = 1.0343  eta 234 s
+step   10058/50000  176.1 steps/s  T = 1.0334  eta 227 s
+step   11100/50000  177.6 steps/s  T = 1.0367  eta 219 s
+step   12154/50000  180.0 steps/s  T = 1.0326  eta 210 s
+step   13200/50000  181.1 steps/s  T = 1.0344  eta 203 s
+step   14263/50000  183.1 steps/s  T = 1.0331  eta 195 s
+step   15600/50000  187.4 steps/s  T = 1.0354  eta 184 s
+step   16949/50000  192.1 steps/s  T = 1.0330  eta 172 s
+step   18296/50000  195.9 steps/s  T = 1.0337  eta 162 s
+step   19600/50000  198.8 steps/s  T = 1.0324  eta 153 s
+step   20948/50000  202.2 steps/s  T = 1.0350  eta 144 s
+step   22300/50000  204.8 steps/s  T = 1.0317  eta 135 s
+step   23652/50000  207.6 steps/s  T = 1.0345  eta 127 s
+step   25000/50000  209.7 steps/s  T = 1.0360  eta 119 s
+step   26356/50000  212.1 steps/s  T = 1.0329  eta 111 s
+step   27700/50000  213.8 steps/s  T = 1.0358  eta 104 s
+step   29054/50000  215.9 steps/s  T = 1.0337  eta 97 s
+step   30398/50000  217.6 steps/s  T = 1.0323  eta 90 s
+step   31424/50000  216.9 steps/s  T = 1.0368  eta 86 s
+step   32476/50000  216.5 steps/s  T = 1.0367  eta 81 s
+step   33500/50000  215.7 steps/s  T = 1.0361  eta 76 s
+step   34551/50000  215.5 steps/s  T = 1.0354  eta 72 s
+step   35600/50000  214.8 steps/s  T = 1.0314  eta 67 s
+step   36600/50000  214.4 steps/s  T = 1.0320  eta 63 s
+step   37651/50000  214.2 steps/s  T = 1.0325  eta 58 s
+step   38694/50000  213.8 steps/s  T = 1.0324  eta 53 s
+step   39674/50000  213.1 steps/s  T = 1.0328  eta 48 s
+step   40473/50000  211.4 steps/s  T = 1.0344  eta 45 s
+step   41268/50000  209.8 steps/s  T = 1.0354  eta 42 s
+step   42064/50000  208.2 steps/s  T = 1.0346  eta 38 s
+step   42859/50000  206.8 steps/s  T = 1.0342  eta 35 s
+step   43658/50000  205.4 steps/s  T = 1.0344  eta 31 s
+step   44455/50000  204.0 steps/s  T = 1.0340  eta 27 s
+step   45251/50000  202.8 steps/s  T = 1.0351  eta 23 s
+step   46050/50000  201.6 steps/s  T = 1.0354  eta 20 s
+step   46848/50000  200.4 steps/s  T = 1.0360  eta 16 s
+step   47623/50000  199.3 steps/s  T = 1.0355  eta 12 s
+step   48400/50000  198.1 steps/s  T = 1.0340  eta 8 s
+step   49200/50000  197.1 steps/s  T = 1.0338  eta 4 s
+step   49998/50000  196.4 steps/s  T = 1.0374  eta 0 s
+step   50000/50000  196.1 steps/s  T = 1.0358  eta 0 s
+done: 50000 steps in 254.9 s (196.1 steps/s, 56.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m4/zn_his10

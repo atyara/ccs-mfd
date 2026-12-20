@@ -1,0 +1,163 @@
+{
+ "title": "LMPC self-assembly (brick), 1200 lipids, 250000 water",
+ "rc_A": 5.909760727369907,
+ "n_molecules": 1200,
+ "n_lipid": 0,
+ "n_detergent": 1200,
+ "n_agg": 1,
+ "free": 0,
+ "aggregates": [
+  {
+   "n": 1200,
+   "lipid": 0,
+   "detergent": 1200,
+   "axes_nm": [
+    1.2546744635684248,
+    5.1019085727990845,
+    5.823685691003024
+   ],
+   "shape": "disc"
+  }
+ ],
+ "largest": 1200,
+ "largest_shape": "disc",
+ "largest_axes_nm": [
+  1.2546744635684248,
+  5.1019085727990845,
+  5.823685691003024
+ ],
+ "largest_lipid_fraction": 0.0,
+ "lipid_in_largest": 0.0,
+ "mean_size": 1200.0,
+ "flatness": 0.267958990463899,
+ "cavity": 0,
+ "largest_kind": "micelle",
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 0.6477834166566913,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.2955668333133825,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.9433502499700737,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 2.591133666626765,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.2389170832834564,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.8867004999401473,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 4.534483916596839,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.18226733325353,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.830050749910221,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 6.477834166566913,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.125617583223603,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.773400999880295,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 8.421184416536986,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 9.068967833193678,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 9.716751249850368,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 10.36453466650706,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 11.012318083163752,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 11.660101499820442,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 12.307884916477134,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 12.955668333133826,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  }
+ ]
+}

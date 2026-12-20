@@ -1,0 +1,54 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C07_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+ions: net charge of the solutes -2000, 0 salt units (0 mM), 2000 NaW and 0 ClW
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, MeNH2P): 1.00 -> 15.62 (uncharged parents)
+  a(HAcN, DMPN): 50.00 -> 22.82 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, DMPN): 1.00 -> 19.48 (uncharged parents)
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  HAcN: R = 2.70 A (cavity of the ion), Born energy in a vacuum 99.7 kT, shell 1 holds 54 % of it; neighbour permittivity 6.20 (HAc)
+  MeNH2P: R = 2.45 A (cavity of the ion), Born energy in a vacuum 109.9 kT, shell 1 holds 58 % of it; neighbour permittivity 9.40 (MeNH2)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  NaW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 106.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  ClW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 106.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  permittivities: H2O 74.20, HAcN 6.20, MeNH2P 9.40, DMPN 21.26, MeAc 7.07, Et 1.94, NaW 74.20, ClW 74.20
+== DMPS bilayer, 2000 lipids, 198000 water
+N = 234000 beads, box = 42.727 x 42.727 x 42.727 r_c (25.3 x 25.3 x 25.3 nm), 202000 molecules, 32000 bonds, 8000 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 68.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    4180/100000  834.5 steps/s  T = 1.0442  eta 115 s
+step    8360/100000  834.6 steps/s  T = 1.0434  eta 110 s
+step   12550/100000  835.6 steps/s  T = 1.0413  eta 105 s
+step   16740/100000  835.9 steps/s  T = 1.0413  eta 100 s
+step   20930/100000  836.0 steps/s  T = 1.0392  eta 95 s
+step   25060/100000  834.1 steps/s  T = 1.0434  eta 90 s
+step   29210/100000  833.4 steps/s  T = 1.0436  eta 85 s
+step   33370/100000  833.1 steps/s  T = 1.0410  eta 80 s
+step   37516/100000  832.6 steps/s  T = 1.0435  eta 75 s
+step   41660/100000  832.1 steps/s  T = 1.0446  eta 70 s
+step   45790/100000  831.4 steps/s  T = 1.0446  eta 65 s
+step   49930/100000  831.1 steps/s  T = 1.0444  eta 60 s
+step   54050/100000  830.5 steps/s  T = 1.0430  eta 55 s
+step   58190/100000  830.3 steps/s  T = 1.0440  eta 50 s
+step   62330/100000  830.1 steps/s  T = 1.0416  eta 45 s
+step   66470/100000  830.0 steps/s  T = 1.0419  eta 40 s
+step   70620/100000  829.9 steps/s  T = 1.0397  eta 35 s
+step   74790/100000  830.0 steps/s  T = 1.0419  eta 30 s
+step   78942/100000  830.1 steps/s  T = 1.0440  eta 25 s
+step   83080/100000  829.8 steps/s  T = 1.0420  eta 20 s
+step   87230/100000  829.9 steps/s  T = 1.0442  eta 15 s
+step   91385/100000  829.9 steps/s  T = 1.0425  eta 10 s
+step   95520/100000  829.7 steps/s  T = 1.0470  eta 5 s
+step   99660/100000  829.6 steps/s  T = 1.0422  eta 0 s
+step  100000/100000  829.5 steps/s  T = 1.0407  eta 0 s
+done: 100000 steps in 120.6 s (829.5 steps/s, 194.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 23.9, total (head flanks) 54.3, head-head NaN, water 50% 26.6
+area per lipid: 2.186 r_c^2 per leaflet = 76.3 A^2  (thesis convention L^2/N: 38.2 A^2)
+transmembrane exchange: 0 lipids in the other leaflet, 0 transitions
+output written to runs/recheck/x7/c07_dmps_NaW

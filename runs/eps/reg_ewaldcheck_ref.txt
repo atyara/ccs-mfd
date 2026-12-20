@@ -1,0 +1,9 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+1000 charges (net +0) in 19.13 x 19.13 x 19.13 r_c, Gamma = 1.28, sigma = 0.5, mesh spacing <= 0.5
+rms force (exact) 0.71788, rms error of the mesh 3.50e-4 (relative 4.87e-4), largest error 1.39e-3
+net mesh force -1.01e-5 -8.53e-6 -4.57e-6; largest |f| on an uncharged bead 0.00e0
+virial exact -50.4897 -91.5224 -22.7636
+virial mesh  -50.2402 -91.2824 -22.5259
+virial error 0.2495 0.2400 0.2377 -> pressure error 3.33e-5 kT/r_c^3, tension error -1.85e-5 kT/r_c^2
+time: exact sum 0.10 s, mesh (two force evaluations of the whole system) 0.0134 s

@@ -1,0 +1,35 @@
+{
+ "run": "runs/p/zn_film_mix_Phe",
+ "walls": true,
+ "species": [
+  "His",
+  "Phe"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Phe": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06461612659235211,
+ "t_end_us": 2.5846450636940843,
+ "end": {
+  "z_surf": 5.114856338500976,
+  "pulled": 25.3,
+  "zone_His": 0.031000000000000007,
+  "contact_His": 0.0455,
+  "tails_His": 0.054500000000000014,
+  "zoneall_His": 0.039500000000000014,
+  "contactall_His": 0.05650000000000001,
+  "deep_His": 0.001,
+  "zone_Phe": 0.17200000000000001,
+  "contact_Phe": 0.18500000000000003,
+  "tails_Phe": 0.196,
+  "zoneall_Phe": 0.17200000000000001,
+  "contactall_Phe": 0.18500000000000003,
+  "deep_Phe": 0.0225,
+  "cluster": 1.141,
+  "largest": 2.65
+ },
+ "frames": 201
+}

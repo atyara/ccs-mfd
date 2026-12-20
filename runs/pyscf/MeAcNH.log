@@ -1,0 +1,16 @@
+MeAcNH: N-methylacetamide, 12 atoms, charge +0, radii cosmo
+  step   1  E = -248.63936990 Eh  |g|max = 0.02870
+  step   2  E = -248.63873265 Eh  |g|max = 0.04423
+  step   3  E = -248.64039806 Eh  |g|max = 0.00692
+  step   4  E = -248.64072821 Eh  |g|max = 0.00533
+  step   5  E = -248.64109627 Eh  |g|max = 0.00292
+  step   6  E = -248.64125461 Eh  |g|max = 0.00348
+  step   7  E = -248.64142573 Eh  |g|max = 0.00294
+  step   8  E = -248.64154766 Eh  |g|max = 0.00330
+  step   9  E = -248.64164086 Eh  |g|max = 0.00174
+  step  10  E = -248.64171176 Eh  |g|max = 0.00169
+  step  11  E = -248.64176330 Eh  |g|max = 0.00158
+  step  12  E = -248.64180265 Eh  |g|max = 0.00122
+  step  13  E = -248.64182442 Eh  |g|max = 0.00113
+  step  14  E = -248.64183541 Eh  |g|max = 0.00082
+MeAcNH done: 14 steps, 325 s, area 120.21 A^2, sigma -0.0150 ... +0.0177, outlying charge +0.0250 e

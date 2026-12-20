@@ -1,0 +1,36 @@
+# NMeImidazole: N-methylimidazole (Cn1ccnc1), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 0 1
+C     -1.670702    -0.061174    -0.120486
+N     -0.238746     0.053710    -0.023464
+C      0.652614    -0.965869     0.146052
+C      1.884638    -0.354223     0.178242
+N      1.758283     1.003565     0.032873
+C      0.467585     1.219769    -0.086558
+H     -2.120181     0.513942     0.692997
+H     -1.960362    -1.111719    -0.037265
+H     -1.985114     0.335530    -1.089152
+H      0.356632    -2.002104     0.227258
+H      2.854866    -0.818498     0.298198
+H      0.000488     2.187071    -0.218695
+*

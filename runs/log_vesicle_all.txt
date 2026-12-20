@@ -1,0 +1,13 @@
+== vesicle (seed 1)
+step   40000/40000  297.9 steps/s  T = 1.0550  eta 0 s
+done: 40000 steps in 134.3 s (297.9 steps/s, 289.8 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/vesicle
+== vesicle_s2 (seed 2)
+step   40000/40000  298.5 steps/s  T = 1.0527  eta 0 s
+done: 40000 steps in 134.0 s (298.5 steps/s, 290.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/vesicle_s2
+== vesicle_r05 (bond r0 0.5)
+step   40000/40000  313.0 steps/s  T = 1.0529  eta 0 s
+done: 40000 steps in 127.8 s (313.0 steps/s, 304.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/vesicle_r05
+ALLDONE

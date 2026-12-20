@@ -1,0 +1,35 @@
+{
+ "run": "runs/m5/znw_mix_Leu",
+ "walls": true,
+ "species": [
+  "His",
+  "Leu"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Leu": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06262981779748729,
+ "t_end_us": 2.505192711899492,
+ "end": {
+  "z_surf": 3.7625974118709564,
+  "pulled": 0.0,
+  "zone_His": 0.0825,
+  "contact_His": 0.06300000000000001,
+  "tails_His": 0.08150000000000002,
+  "zoneall_His": 0.08700000000000001,
+  "contactall_His": 0.085,
+  "deep_His": 0.06,
+  "zone_Leu": 0.21200000000000005,
+  "contact_Leu": 0.20750000000000002,
+  "tails_Leu": 0.21000000000000002,
+  "zoneall_Leu": 0.21200000000000005,
+  "contactall_Leu": 0.20750000000000002,
+  "deep_Leu": 0.20050000000000004,
+  "cluster": 1.1269999999999998,
+  "largest": 2.55
+ },
+ "frames": 201
+}

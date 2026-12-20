@@ -1,0 +1,21 @@
+{
+  "title": "32 Pexiganan on a DMPC=0.75,DMPG=0.25 membrane (2010 lipids), 196904 water, k_BB = 2",
+  "n_beads": 234518,
+  "n_lipids": 2010,
+  "box_dpd": [42.75809097290039, 42.75809097290039, 42.75809097290039],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06867488372132961,
+  "steps": 300000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 2039.6608817,
+  "steps_per_second": 147.08327383812863,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "MeOH", "EtOH", "MeNH2PBB", "MeAcNHBB", "Pr", "MeNH2P", "Me", "Ph", "AcNH2", "NaW", "ClW"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 2010,
+  "box_final": [42.75809097290039, 42.75809097290039, 42.75809097290039],
+  "barostat": "off"
+}

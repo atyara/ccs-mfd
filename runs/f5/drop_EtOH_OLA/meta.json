@@ -1,0 +1,10 @@
+{
+  "title": "oil drop (1500 C12) on a solid surface, 600 amphiphiles (OLA), 200000 water",
+  "box": [37.2265510559082, 37.2265510559082, 52.82855987548828],
+  "types": ["H2O", "Et", "EtOH", "HAc", "Pr", "CisButene", "Me", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06661345666846737,
+  "frame_every": 1000,
+  "water_stride": 100,
+  "barostat": "off"
+}

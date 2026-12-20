@@ -1,0 +1,20 @@
+runs/r/t_k4: 4000 chains
+   r12  6.34 +- 2.13 A     real chain 2.43 +- 0.14 A
+   r13  8.98 +- 3.35 A     real chain 4.57 +- 0.35 A
+   r14  10.97 +- 4.20 A     real chain 6.53 +- 0.58 A
+   order S of the chain segments 0.006
+runs/r/t_k150: 4000 chains
+   r12  2.99 +- 0.46 A     real chain 2.43 +- 0.14 A
+   r13  4.79 +- 0.93 A     real chain 4.57 +- 0.35 A
+   r14  6.28 +- 1.30 A     real chain 6.53 +- 0.58 A
+   order S of the chain segments 0.043
+runs/r/c1: 4000 chains
+   r12  2.62 +- 0.41 A     real chain 2.43 +- 0.14 A
+   r13  4.49 +- 0.47 A     real chain 4.57 +- 0.35 A
+   r14  6.07 +- 0.80 A     real chain 6.53 +- 0.58 A
+   order S of the chain segments 0.004
+runs/r/c2: 4000 chains
+   r12  2.58 +- 0.41 A     real chain 2.43 +- 0.14 A
+   r13  4.41 +- 0.47 A     real chain 4.57 +- 0.35 A
+   r14  5.96 +- 0.81 A     real chain 6.53 +- 0.58 A
+   order S of the chain segments -0.004

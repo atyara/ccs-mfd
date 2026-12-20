@@ -1,0 +1,11 @@
+Hexene1: 1-hexene, 18 atoms, charge +0, radii cosmo
+  step   1  E = -235.92182670 Eh  |g|max = 0.01009
+  step   2  E = -235.92220006 Eh  |g|max = 0.01181
+  step   3  E = -235.92254193 Eh  |g|max = 0.00798
+  step   4  E = -235.92270924 Eh  |g|max = 0.00425
+  step   5  E = -235.92285635 Eh  |g|max = 0.00205
+  step   6  E = -235.92297604 Eh  |g|max = 0.00152
+  step   7  E = -235.92303236 Eh  |g|max = 0.00149
+  step   8  E = -235.92308887 Eh  |g|max = 0.00119
+  step   9  E = -235.92311034 Eh  |g|max = 0.00076
+Hexene1 done: 9 steps, 250 s, area 157.56 A^2, sigma -0.0057 ... +0.0086, outlying charge +0.0353 e

@@ -1,0 +1,12 @@
+step,time_us,n_agg,largest,largest_kind,largest_rank,hole,n_micelle,n_liposome,n_tube,n_sheet,cavity,cav_total,asph,rg_A,kinds
+0,0,1,3600,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:3600:0
+15000,1.0179,1,3600,holes,2,0.24,0,0,0,1,0,0,nan,nan,holes:3600:0
+30000,2.0358,5,1634,micelle,0,nan,5,0,0,0,0,0,0.171914,86.5159,micelle:1634:0;micelle:1053:0;micelle:496:0;micelle:247:0;micelle:170:0
+45000,3.0537,5,1634,micelle,0,nan,5,0,0,0,0,0,0.150947,85.2288,micelle:1634:0;micelle:1053:0;micelle:496:0;micelle:247:0;micelle:170:0
+60000,4.0716,5,1634,micelle,0,nan,5,0,0,0,0,0,0.169273,86.4712,micelle:1634:0;micelle:1053:0;micelle:496:0;micelle:247:0;micelle:170:0
+75000,5.0895,5,1634,micelle,0,nan,5,0,0,0,0,0,0.22145,88.6313,micelle:1634:0;micelle:1053:0;micelle:496:0;micelle:247:0;micelle:170:0
+90000,6.1074,5,1634,micelle,0,nan,5,0,0,0,0,0,0.267502,86.1334,micelle:1634:0;micelle:1053:0;micelle:496:0;micelle:247:0;micelle:170:0
+105000,7.1253,6,1634,micelle,0,nan,6,0,0,0,0,0,0.235625,87.0766,micelle:1634:0;micelle:1053:0;micelle:341:0;micelle:247:0;micelle:170:0;micelle:155:0
+120000,8.14319,8,1053,micelle,0,nan,8,0,0,0,0,0,0.620145,99.0167,micelle:1053:0;micelle:798:0;micelle:665:0;micelle:341:0;micelle:247:0;micelle:171:0;micelle:170:0;micelle:155:0
+135000,9.16109,8,1053,micelle,0,nan,8,0,0,0,0,0,0.662666,103.167,micelle:1053:0;micelle:798:0;micelle:665:0;micelle:341:0;micelle:247:0;micelle:171:0;micelle:170:0;micelle:155:0
+150000,10.179,9,1053,micelle,0,nan,9,0,0,0,0,0,0.649397,100.827,micelle:1053:0;micelle:798:0;micelle:665:0;micelle:247:0;micelle:184:0;micelle:171:0;micelle:170:0;micelle:157:0;micelle:155:0

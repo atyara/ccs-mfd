@@ -1,0 +1,10 @@
+{
+  "title": "Kalata B1 x 336 on a plasma membrane (1600 lipids), 200000 water, k_BB = 0.1",
+  "box": [43.5762825012207, 43.5762825012207, 43.5762825012207],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "MeAcNH", "MeAcNHBB", "MeSHSS", "MeAcNHPD2", "Me", "PrOH", "AcNH2", "AzolidBB", "MeAcNHPD1", "Pyrrole", "Ph", "AzolidPD1", "MeAcNHPD3", "GuanidineP"],
+  "rc_angstrom": 7.614386414319814,
+  "step_ns": 0.09345189845159227,
+  "frame_every": 1000,
+  "water_stride": 50,
+  "barostat": "off"
+}

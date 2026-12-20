@@ -1,0 +1,11 @@
+Hexane: n-hexane, 20 atoms, charge +0, radii cosmo
+  step   1  E = -237.15277269 Eh  |g|max = 0.01082
+  step   2  E = -237.15336453 Eh  |g|max = 0.00630
+  step   3  E = -237.15371247 Eh  |g|max = 0.00354
+  step   4  E = -237.15394767 Eh  |g|max = 0.00278
+  step   5  E = -237.15413696 Eh  |g|max = 0.00193
+  step   6  E = -237.15428311 Eh  |g|max = 0.00145
+  step   7  E = -237.15440413 Eh  |g|max = 0.00139
+  step   8  E = -237.15447296 Eh  |g|max = 0.00121
+  step   9  E = -237.15450802 Eh  |g|max = 0.00094
+Hexane done: 9 steps, 557 s, area 163.41 A^2, sigma -0.0036 ... +0.0031, outlying charge +0.0378 e

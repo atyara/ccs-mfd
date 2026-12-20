@@ -1,0 +1,7 @@
+Imidazole: imidazole, 9 atoms, charge +0, radii cosmo
+  step   1  E = -226.32467988 Eh  |g|max = 0.01356
+  step   2  E = -226.32497453 Eh  |g|max = 0.01446
+  step   3  E = -226.32530001 Eh  |g|max = 0.00351
+  step   4  E = -226.32533863 Eh  |g|max = 0.00293
+  step   5  E = -226.32536500 Eh  |g|max = 0.00086
+Imidazole done: 5 steps, 91 s, area 102.28 A^2, sigma -0.0172 ... +0.0196, outlying charge +0.0224 e

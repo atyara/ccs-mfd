@@ -1,0 +1,9 @@
+THF: tetrahydrofuran, 13 atoms, charge +0, radii cosmo
+  step   1  E = -232.53888095 Eh  |g|max = 0.01005
+  step   2  E = -232.53984116 Eh  |g|max = 0.00578
+  step   3  E = -232.54037249 Eh  |g|max = 0.00289
+  step   4  E = -232.54046965 Eh  |g|max = 0.00182
+  step   5  E = -232.54057648 Eh  |g|max = 0.00150
+  step   6  E = -232.54063803 Eh  |g|max = 0.00119
+  step   7  E = -232.54065852 Eh  |g|max = 0.00076
+THF done: 7 steps, 218 s, area 114.24 A^2, sigma -0.0050 ... +0.0156, outlying charge +0.0271 e

@@ -1,0 +1,6 @@
+N = 225600, L = 42.209, backend = CPU (32 threads, AVX2/FMA)
+<kT> = 1.0009   <p> = 23.652
+momentum = [0.00123611866729334, 0.007699794776272029, 0.0014925182331353426]
+validation run: 2000 steps + 100 observable evaluations in 6.41 s (0.33 s waiting in observables)
+timing run: 2000 steps in 6.144 s -> 325.5 steps/s, 73.4 M particle-steps/s
+per step [ms]: drift+bin 0.337  sort 0.354  gather 0.369  pair 1.962  elec 0.000  kick 0.003  total 3.025

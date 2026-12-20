@@ -1,0 +1,8 @@
+[19:38:01] UFFTYPER: Unrecognized charge state for atom: 1
+MeSHN: methanethiolate, 5 atoms, charge -1, radii cosmo
+  step   1  E = -438.29721688 Eh  |g|max = 0.00697
+  step   2  E = -438.29746744 Eh  |g|max = 0.00324
+  step   3  E = -438.29757627 Eh  |g|max = 0.00119
+  step   4  E = -438.29758301 Eh  |g|max = 0.00113
+  step   5  E = -438.29759011 Eh  |g|max = 0.00035
+MeSHN done: 5 steps, 19 s, area 83.35 A^2, sigma -0.0020 ... +0.0232, outlying charge +0.0379 e

@@ -1,0 +1,296 @@
+\floatbarrier
+% =====================================================================
+\section{Revision of the model}\label{sec:revision}
+% =====================================================================
+
+The revision keeps the repulsions of \set{AA\_V01} and changes what surrounds them. Four changes are
+adopted for all later runs (\cref{sec:rev-unit,sec:rev-bonds,sec:rev-ewald,sec:rev-ions}); five further
+options were built and tested and are used only where stated (\cref{sec:rev-options}). Each change
+replaces a convention by a quantity that can be looked up. None has a parameter that was adjusted to
+a simulation result.
+
+\floatbarrier
+\subsection{The length unit from the real volume of a bead}\label{sec:rev-unit}
+
+In the original model a bead of water has \qty{119.5}{\angstrom\cubed}; the molecule has 30. The
+solvent-accessible volumes of the set are about four times the volumes the fragments occupy in a
+liquid, and with \cref{eq:rc-old} every length of the model inherits the factor $4^{1/3}$. The revised
+unit starts from the density condition itself. If each bead represents the real volume $V_{\mathrm b}$
+and the bead density is $\rho = 3\,\rc^{-3}$, then
+\begin{equation}\label{eq:rc-new}
+  \rc = \bigl(3\, V_{\mathrm b}\bigr)^{1/3} .
+\end{equation}
+$V_{\mathrm b}$ is the measured molecular volume divided by the number of beads of the molecule. For
+DMPC, with a volume of \qty{1101}{\angstrom\cubed}~\cite{kucerka2005} and 16 beads,
+$V_{\mathrm b}=\qty{68.8}{\angstrom\cubed}$ and $\rc=\qty{5.91}{\angstrom}$. A water bead then stands for
+2.3 molecules. The time unit scales with $\rc$; one step of this system is \qty{67}{\pico\second} in the
+convention of the thesis. In the other systems of this paper it lies between 58 and
+\qty{84}{\pico\second}, depending on the bead volume and the composition of the box.
+
+One consequence has to be stated. The compressibility of the DPD fluid is fixed by $a_{ii}$ and $\rho$.
+With the smaller unit the bulk modulus of model water is \qty{0.9}{\giga\pascal} (\qty{0.5}{\giga\pascal}
+in the original unit, \qty{2.2}{\giga\pascal} for water). Raising all repulsions by the amount that
+would restore the measured modulus ($a_{ii}=60.6$) moves the area of a DMPC bilayer from 61.6 to
+\qty{62.0}{\angstrom\squared}. The membrane properties are insensitive to it, and $a_{ii}$ was left at
+23.03.
+
+\floatbarrier
+\subsection{Bond lengths from molecular geometry}\label{sec:rev-bonds}
+
+The volume-based rest lengths of the original model place two bonded ethane beads
+\qty{7.4}{\angstrom} apart; two C$_2$ units of an alkyl chain are \qty{2.5}{\angstrom} apart. The revised
+rule counts atoms:
+\begin{equation}\label{eq:bond}
+  r_0 = \qty{1.27}{\angstrom}\times\frac{n_i+n_j}{2},
+\end{equation}
+where $n$ is the number of heavy atoms of a fragment that lie on the path through the bond, and
+\qty{1.27}{\angstrom} is the projection of a C--C bond on the axis of an extended chain. The rule gives
+\qty{2.54}{\angstrom} between two C$_2$ beads, \qty{3.8}{\angstrom} between two $\alpha$-carbons of a
+protein backbone and about \qty{4.5}{\angstrom} between phosphorus and nitrogen of a choline head group.
+The force constant stays $k=4$. The rule fixes the rest length, not the distance: with this constant
+and the repulsion between the beads, two bonded chain beads of a bilayer are on average
+\qty{6.35}{\angstrom} apart in the \set{AA\_C08} run of \cref{sec:t-chain}.
+
+\floatbarrier
+\subsection{Electrostatics: charge clouds and an Ewald sum}\label{sec:rev-ewald}
+
+The force of \cref{eq:elec-old} has two defects. It has no scale: the strength of the interaction is
+set by $c$ and $c_{\mathrm{eff}}$, which the thesis calibrates on the ion-pair experiment of
+\cref{sec:old-ions}. And it acts between points, so that an anion and a cation, whose soft repulsion
+is weak, fall into a well \num{19}\,$\kT$ deep and $0.1\,\rc$ wide. A bead moves $0.04\,\rc$ per step.
+Whether a pair holds then depends on the time step: with $\Delta t=0.04$, \qty{29}{\percent} of the
+cations have an anion within $\rc$; with $\Delta t=0.01$, \qty{94}{\percent}
+(\cref{fig:rev}c).
+
+Both defects have a known remedy~\cite{groot2003,gonzalezmelchor2006}. Each charge is spread into a
+Gaussian cloud,
+\begin{equation}
+  \varrho_i(\vr) = \frac{q_i}{(2\pi\sigma_{\mathrm c}^2)^{3/2}}\,
+     \exp\!\Bigl(-\frac{\lvert\vr-\vr_i\rvert^2}{2\sigma_{\mathrm c}^2}\Bigr),
+  \qquad
+  U_{ij}(r) = \Gamma\, q_i q_j\, \frac{\erf\bigl(r/2\sigma_{\mathrm c}\bigr)}{r},
+  \qquad \Gamma = \frac{\lB\, kT^{*}}{\rc},
+\end{equation}
+and the strength follows from the Bjerrum length of water,
+$\lB = e^2/(4\pi\varepsilon_0\varepsilon_{\mathrm w}\kT)$, with the measured
+permittivity~\cite{malmberg1956}: $\varepsilon_{\mathrm w}=74.2$ and $\lB=\qty{7.27}{\angstrom}$ at
+\qty{310}{\kelvin}. The interaction of two clouds is exactly the long-range part of an Ewald sum with
+the splitting parameter $\alpha=1/(2\sigma_{\mathrm c})$. The sum over all periodic images therefore
+needs no real-space part at all:
+\begin{equation}\label{eq:ewald}
+  E = \frac{2\pi\,\Gamma}{V} \sum_{\bm k\neq 0} \frac{\exp(-k^2\sigma_{\mathrm c}^2)}{k^2}\,
+      \lvert S(\bm k)\rvert^2 , \qquad S(\bm k) = \sum_i q_i\, \mathrm{e}^{\mathrm{i}\bm k\cdot\vr_i}.
+\end{equation}
+The engine evaluates \cref{eq:ewald} on a mesh with sixth-order B-splines and fast Fourier
+transforms~\cite{essmann1995}, entirely on the graphics card. Slab systems with walls get an empty gap
+and the dipole correction of Yeh and Berkowitz~\cite{yeh1999}; a net charge is balanced by a uniform
+background. The width is $\sigma_{\mathrm c}=0.5\,\rc=\qty{2.95}{\angstrom}$, the mesh spacing at most
+$\sigma_{\mathrm c}$. With clouds the contact of an ion pair gains \num{1.4}\,$\kT$ instead of 19, and
+the pairing no longer depends on the time step (\qty{17}{\percent} at both values; random placement
+gives \qty{11.6}{\percent}).
+
+Because the electrostatic energy is now explicit, the rule \enquote{like charges 50, opposite
+charges 1} of the original set is redundant. Under the Ewald sum the repulsion between two charged
+beads is that of their uncharged parents.
+
+\paragraph{Validation.}
+The Madelung constant of rock salt is met to $10^{-6}$ (1.747565). For 1000 random charges the
+relative root-mean-square error of the mesh forces against the exact Ewald sum is \qty{0.05}{\percent}
+at the default spacing and \qty{0.001}{\percent} at half of it; the same holds with a net charge and
+in slab geometry. In a salt solution the screening length obtained from the charge correlation is
+\qty{6.1}{\angstrom}, against a Debye length of \qty{6.2}{\angstrom}; it stays within
+\qty{8}{\percent} of the Debye length for $\sigma_{\mathrm c}\le 0.5\,\rc$ and grows to
+\qty{20}{\angstrom} when the clouds are as wide as $\rc$. The mesh sum costs a tenth to a fifth of
+the speed (\cref{tab:speed}).
+
+\floatbarrier
+\subsection{Ions}\label{sec:rev-ions}
+
+The runs of \cref{sec:original} contain no salt and no counter-ions; calmodulin, with a charge of
+$-25$, is simulated in pure water. The revised model has three ion beads: \frag{NaW}, \frag{ClW} and \frag{CaW}. Each is a
+water bead that carries the charge of the ion, that is, an ion with its hydration
+shell~\cite{groot2003}; towards all other beads it has the repulsions of water. Every run is
+neutralised with counter-ions, and salt is added at a stated concentration.
+
+\floatbarrier
+\subsection{Effect on the DMPC bilayer}\label{sec:rev-dmpc}
+
+\Cref{fig:rev} shows what each step does to a tension-free DMPC bilayer of 1600 lipids
+(\num{100000} steps, \qty{310}{\kelvin}), and \cref{fig:rev-membrane} the sheets themselves. The original model gives \qty{77.4}{\angstrom\squared} per
+lipid (77.6 in the shorter run of \cref{sec:old-dmpc}) and a head-to-head distance of
+\qty{53.1}{\angstrom}. With the new unit and the new bonds the
+area is \qty{56.8}{\angstrom\squared}; with the Ewald sum, \qty{61.6}{\angstrom\squared} (two runs,
+\qty{0.3}{\angstrom\squared} apart) and $D_{\mathrm{HH}}=\qty{36.6}{\angstrom}$. Measured are
+$60.6\pm\qty{0.5}{\angstrom\squared}$ and \qty{35.3}{\angstrom} at
+\qty{30}{\celsius}~\cite{kucerka2005}. The repulsions are those of 2014; only the frame around them has
+changed. Variants of the cloud width, the time step and the like-bead repulsion stay between 61.3 and
+\qty{62.0}{\angstrom\squared}. The new unit alone, with the old bonds, gives
+\qty{45.7}{\angstrom\squared}: unit and bonds belong together.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{rev_steps}
+  \caption{The revision step by step, with the repulsions of the original particle set.
+    \textbf{a}~Area per lipid and \textbf{b}~head-to-head distance of a tension-free DMPC bilayer;
+    dashed: measured at \qty{30}{\celsius}~\cite{kucerka2005}. \textbf{c}~Share of the cations of 1000
+    dissolved ion pairs that have an anion within $\rc$, for two time steps; dashed: random placement.}
+  \label{fig:rev}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.6\textwidth]{bild_rev_membrane}
+  \caption{The bilayer of 1600 DMPC at the end of three of the runs of \cref{fig:rev}, drawn at one
+    scale: sections through the middle of the box, a sixth of the box deep. Water is not shown.
+    With the original conventions the sheet is both wider and thicker than measured.}
+  \label{fig:rev-membrane}
+\end{figure}
+
+Two mechanical properties do not come out right. The area compressibility modulus is
+\qty{94}{\milli\newton\per\metre}, measured are 243~\cite{rawicz2000}; the model membrane is too soft
+by a factor of 2.6. And it is too tough: it sustains a tension of \qty{31}{\milli\newton\per\metre} at
+an area strain of \qty{49}{\percent} and ruptures only at an imposed
+\qty{37}{\milli\newton\per\metre}; real membranes rupture between 1 and
+\qty{25}{\milli\newton\per\metre}, depending on the loading rate~\cite{evans2003}.
+
+\floatbarrier
+\subsection{Further options}\label{sec:rev-options}
+
+\paragraph{Fragment volumes.}\label{sec:rev-vol}
+In the model all beads have the same volume; in a lipid they do not. From the measured component
+volumes an ethane bead of a chain has \qty{59.6}{\angstrom\cubed}, a head-group bead
+\qty{96.6}{\angstrom\cubed}, so that twelve chain beads of equal size occupy \qty{14}{\percent} too
+much. The option gives each type its own number density $\rho_i = 3\,v_0/v_i$ at the common pressure
+$p$, by choosing the like-bead repulsion from the equation of state of the DPD
+fluid~\cite{groot1997},
+\begin{equation}
+  a_{ii} = \frac{p - \rho_i\, kT^{*}}{0.101\,\rho_i^{2}}, \qquad
+  \aij = \sqrt{a_{ii}a_{jj}} + \frac{p\,\chi_{ij}}{0.0454\,(a_{ii}\rho_i + a_{jj}\rho_j)},
+\end{equation}
+following the idea of~\cite{kacar2013}; the mixing rule for unlike pairs is our own derivation and
+has not been checked against that work. With it the DMPC bilayer has \qty{59.5}{\angstrom\squared}
+(three runs, 59.3 to 59.6) and $D_{\mathrm{HH}}=\qty{35.1}{\angstrom}$, both closer to the measurement
+than with uniform beads. But 107 to 129 of the 1600 lipids change the leaflet in \num{100000} steps
+(28 to 36 with uniform beads), because the chain beads have become softer. The option trades a better
+structure for a worse barrier and was not adopted.
+
+\paragraph{Pair friction.}\label{sec:friction}
+The time conversion of the thesis assigns \qty{67}{\pico\second} to a step. Measured on the
+self-diffusion of water, one step of the model is \qty{3.6}{\pico\second}. On that clock lipids
+diffuse laterally at 82 to \qty{90}{\micro\metre\squared\per\second}; measured are 6 to 9. A larger
+friction between solute beads slows them down: $\gamma_{\mathrm{ss}}=20$ gives
+\qty{62}{\micro\metre\squared\per\second}, and $\gamma_{\mathrm{ss}}=250$ gives 15, but only with a
+time step ten times smaller; at $\Delta t=0.04$ and $\gamma_{\mathrm{ss}}=60$ the system heats up and
+the membrane disintegrates. The dynamics of this model has no single clock. All times in this paper
+use the convention of the thesis and are orders of magnitude.
+
+\paragraph{Solid surfaces.}
+A wall can be built from two layers of frozen beads of any type, and single beads of a molecule can
+be frozen as anchors. Frozen beads are at rest for the thermostat. With this a layer of zinc
+ricinoleate can be held on a surface as in the laboratory, instead of between reflecting walls: the
+last chain bead of every molecule stays where it is after the minimisation, and the rest of the
+molecule hangs on it by its ordinary bond. We call this the anchored film; it has the 1000 molecules
+of the original runs. The free film is a layer without anchors of 2360 molecules, the number that
+gives the film on the same area the thickness it has in the thesis when a bead has its real volume.
+
+\paragraph{Contact springs.}
+The backbone springs of the thesis act within one chain. A complex of several chains, such as the
+haemoglobin tetramer, is then held together by the repulsions alone. The option adds springs between
+$\alpha$-carbon beads of different chains that are closer than \qty{8}{\angstrom} in the crystal
+structure, that is, across the interfaces between the subunits; they are springs of the same kind
+and, unless stated, of the same force constant as the backbone springs.
+
+\paragraph{A calibrated air phase.}
+The surface tension of a liquid against air beads is a monotonic function of the repulsion between
+them. The function was measured for a single-bead liquid (from \qty{9}{\milli\newton\per\metre} at
+$a=35$ to \qty{78}{\milli\newton\per\metre} at $a=170$), and each bead type receives the repulsion
+against air that gives the surface tension of its own liquid: 140.3 for water, 43.9 for alkane beads.
+The pure water surface then has \qty{72.2}{\milli\newton\per\metre}; with the settings of the original
+runs it has 32.6.
+
+\floatbarrier
+\subsection{The thirteen experiments with the revised model}\label{sec:rev-rerun}
+
+All experiments of \cref{sec:original} were repeated with the four adopted changes and the original
+repulsions. \Cref{tab:rev} lists the outcomes. The same experiments with the new particle set follow
+in \cref{sec:thesis-new}, where the pictures and curves of both sets stand side by side; this
+subsection gives the outcome in words.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{The experiments of the thesis with the original conventions and with the revised model.
+    The repulsions are those of the original set in both columns.}
+  \label{tab:rev}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l@{}}
+    \toprule
+    quantity & original conventions & revised model & reference \\
+    \midrule
+    DMPC, area per lipid & \qty{77.4}{\angstrom\squared} & \qty{61.6}{\angstrom\squared}
+      & 60.6~\cite{kucerka2005} \\
+    DMPC, $D_{\mathrm{HH}}$ & \qty{53.1}{\angstrom} & \qty{36.6}{\angstrom} & 35.3~\cite{kucerka2005} \\
+    DMPC, chain layer & \qty{44.9}{\angstrom} & \qty{29.0}{\angstrom} & 25.4~\cite{kucerka2005} \\
+    fusion in the box of the thesis & pore, \qty{92}{\percent} of the cargo & no pore, also not at
+      imposed 18 and \qty{25}{\milli\newton\per\metre} & \\
+    fusion, strain \qty{55}{\percent} & & pore, \qty{85}{\percent} of the cargo (two runs) & \\
+    vesicle from a bilayer patch & 4 of 4, lipid-free core of 250--\qty{410}{\nano\metre\cubed}
+      & 4 of 4, core of 360--\qty{440}{\nano\metre\cubed} & \\
+    vesicle from a dispersed start & none in \qty{16}{\micro\second} & DMPC: one vesicle of 782 lipids;
+      mixed membranes: micelles & thesis: vesicle \\
+    400 lipids in the periodic box & tubes & micelles in 3 of 4 membranes & \\
+    calmodulin, $R_{\mathrm g}$ at $k_{\mathrm{BB}}=2$ & \qty{22.3}{\angstrom}
+      & \qty{21.4}{\angstrom} & crystal backbone 21.4 \\
+    haemoglobin, backbone $R_{\mathrm g}$ & \qty{26.3}{\angstrom} & \qty{27.0}{\angstrom},
+      with contact springs \qty{22.4}{\angstrom} & crystal backbone 23.7 \\
+    His$_6$, His$_8$, His$_{10}$ bound & 51, 10, 44\,\% & free film 42, 40, 45\,\%;
+      anchored 35, 22, 12\,\% & thesis 58, 50, 55\,\% \\
+    kalata B1, up to 144 peptides & 70--\qty{76}{\angstrom} & 55--\qty{60}{\angstrom}
+      & thesis 66--\qty{72}{\angstrom} \\
+    C$_{12}$E$_6$, saturated surface & \qty{1.0}{\pernmsq} &
+      2.2--\qty{2.4}{\pernmsq} at 26--\qty{33}{\milli\newton\per\metre} (calibrated air)
+      & 1.8~\cite{lu1994} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Membranes and aggregates.}
+The bilayer now has the measured area and thickness (\cref{sec:rev-dmpc}), and with it the
+experiments that start from a bilayer change their starting point. A bilayer patch still closes into
+a vesicle in all four membranes. From a dispersed start DMPC now forms one vesicle of 782 lipids,
+which the original conventions did not give in \qty{16}{\micro\second}; the three mixed membranes
+end as 13 to 18 micelles. With 400 lipids in the periodic box the lipids form one
+aggregate, a micelle or a tube, in three of the four membranes and two aggregates in the fourth; the
+original conventions gave tubes.
+
+\paragraph{Fusion.}
+Fusion disappears. In the box of the thesis the revised membrane is strained by
+\qty{34}{\percent} instead of 66, and no pore opens in \num{120000} steps, with or without imposed
+tension. A pore opens when the box holds fewer lipids, at a strain of \qty{55}{\percent} and a tension
+near \qty{31}{\milli\newton\per\metre}. The revised membrane fuses, like the original one, only when
+it is stretched far beyond what a real membrane survives. Spontaneous fusion of relaxed membranes is
+not a property of either model.
+
+\paragraph{Proteins.}
+The radius of gyration of all calmodulin beads at
+$k_{\mathrm{BB}}=2$ falls from 22.3 to \qty{21.4}{\angstrom}. The backbone alone already
+gave \qty{21.4}{\angstrom} with the original conventions. For the crystal references we use
+the $\alpha$-carbon coordinates before minimisation. The haemoglobin backbone remains
+expanded (27.0 against \qty{23.7}{\angstrom}). With contact springs between subunits its
+radius falls to \qty{22.4}{\angstrom}.
+
+\paragraph{Zinc ricinoleate.}
+On the free film 42, 40 and \qty{45}{\percent} of the peptides His$_6$, His$_8$ and His$_{10}$ are
+bound, without the outlier of the original run; on the anchored film the share falls with the length
+of the peptide (35, 22, \qty{12}{\percent}). Tagged and untagged insulin both adsorb in the revised model. Over the second half
+of the runs the mean number of imidazole beads at zinc is 2.5 for His$_6$-tagged insulin,
+4.5 for His$_8$-tagged insulin and 0.6 for the wild type. In the amino-acid mixtures,
+5 to \qty{8}{\percent} of histidine molecules contact zinc through their imidazole bead
+on the anchored film, and 6 to \qty{11}{\percent} on the free film (averages over the
+last tenth of each run). The result depends on values read from a colour scale for zinc.
+
+\paragraph{Kalata B1 and surfactants.}
+Up to 144 peptides the deflection of the membrane under kalata~B1 is 55 to \qty{60}{\angstrom},
+somewhat below the thesis (66 to \qty{72}{\angstrom}) where the original conventions were somewhat
+above it. With the calibrated air phase C$_{12}$E$_6$ saturates the water surface at 2.2 to
+\qty{2.4}{\pernmsq} and a tension of 26 to \qty{33}{\milli\newton\per\metre}; measured is a
+saturated layer of \qty{1.8}{\pernmsq}~\cite{lu1994}. The layer of the original runs held
+\qty{1.0}{\pernmsq}.

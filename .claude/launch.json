@@ -1,0 +1,77 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "viz",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "viz"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "fusion",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--directory",
+        "viz_fusion"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "rest",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8767",
+        "--directory",
+        "viz_rest"
+      ],
+      "port": 8767
+    },
+    {
+      "name": "method",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8768",
+        "--directory",
+        "viz_method"
+      ],
+      "port": 8768
+    },
+    {
+      "name": "x",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8769",
+        "--directory",
+        "viz_x"
+      ],
+      "port": 8769
+    },
+    {
+      "name": "f",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8770",
+        "--directory",
+        "viz_f"
+      ],
+      "port": 8770
+    }
+  ]
+}

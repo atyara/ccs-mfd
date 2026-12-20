@@ -1,0 +1,11 @@
+pCresol: 4-methylphenol, 16 atoms, charge +0, radii cosmo
+  step   1  E = -346.92289397 Eh  |g|max = 0.01089
+  step   2  E = -346.92324226 Eh  |g|max = 0.01343
+  step   3  E = -346.92368525 Eh  |g|max = 0.00407
+  step   4  E = -346.92389833 Eh  |g|max = 0.00331
+  step   5  E = -346.92407186 Eh  |g|max = 0.00423
+  step   6  E = -346.92417989 Eh  |g|max = 0.00201
+  step   7  E = -346.92425638 Eh  |g|max = 0.00158
+  step   8  E = -346.92429189 Eh  |g|max = 0.00137
+  step   9  E = -346.92430917 Eh  |g|max = 0.00095
+pCresol done: 9 steps, 567 s, area 153.82 A^2, sigma -0.0179 ... +0.0123, outlying charge +0.0296 e

@@ -1,0 +1,24 @@
+C12E6: 900 per interface, box 43.474 x 43.474 x 139.752 r_c (30.0 x 96.4 nm), water slab z = 16.97-122.79, r_c = 6.901 A, DME proxy EtOH, air repulsion 50
+== C12E6 x 900 per interface at water-air (double slab), 600000 water, 160000 air
+N = 792400 beads, box = 43.474^3 r_c (30.0 nm), 761800 molecules, 30600 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 6.901 A, 1 step = 79.5 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    1490/20000  295.6 steps/s  T = 1.0046  eta 63 s
+step    2620/20000  260.3 steps/s  T = 1.0021  eta 67 s
+step    3750/20000  248.8 steps/s  T = 1.0032  eta 65 s
+step    4880/20000  242.9 steps/s  T = 1.0034  eta 62 s
+step    6010/20000  239.2 steps/s  T = 1.0018  eta 58 s
+step    7140/20000  236.7 steps/s  T = 1.0032  eta 54 s
+step    8270/20000  235.0 steps/s  T = 1.0014  eta 50 s
+step    9400/20000  233.8 steps/s  T = 1.0022  eta 45 s
+step   10530/20000  232.8 steps/s  T = 1.0029  eta 41 s
+step   11650/20000  231.8 steps/s  T = 1.0029  eta 36 s
+step   12780/20000  231.2 steps/s  T = 1.0024  eta 31 s
+step   13910/20000  230.6 steps/s  T = 1.0016  eta 26 s
+step   15020/20000  229.9 steps/s  T = 1.0021  eta 22 s
+step   16140/20000  229.4 steps/s  T = 1.0032  eta 17 s
+step   17250/20000  228.8 steps/s  T = 1.0024  eta 12 s
+step   20000/20000  249.3 steps/s  T = 1.0014  eta 0 s
+done: 20000 steps in 80.2 s (249.3 steps/s, 197.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/surf_c12_900
+runs/surf_c12_900: gamma -0.328 +- 0.018, coverage 0.881/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 3.30 nm

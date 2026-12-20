@@ -1,0 +1,12 @@
+Propionamide: propionamide, 12 atoms, charge +0, radii cosmo
+  step   1  E = -248.64755694 Eh  |g|max = 0.02503
+  step   2  E = -248.64702168 Eh  |g|max = 0.04315
+  step   3  E = -248.64831514 Eh  |g|max = 0.00627
+  step   4  E = -248.64856776 Eh  |g|max = 0.00464
+  step   5  E = -248.64875563 Eh  |g|max = 0.00445
+  step   6  E = -248.64884607 Eh  |g|max = 0.00271
+  step   7  E = -248.64891988 Eh  |g|max = 0.00183
+  step   8  E = -248.64897619 Eh  |g|max = 0.00213
+  step   9  E = -248.64899330 Eh  |g|max = 0.00230
+  step  10  E = -248.64900642 Eh  |g|max = 0.00093
+Propionamide done: 10 steps, 252 s, area 118.92 A^2, sigma -0.0150 ... +0.0168, outlying charge +0.0253 e

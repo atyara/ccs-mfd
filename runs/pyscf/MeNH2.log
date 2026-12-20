@@ -1,0 +1,10 @@
+MeNH2: methylamine, 7 atoms, charge +0, radii cosmo
+  step   1  E = -95.90187437 Eh  |g|max = 0.01200
+  step   2  E = -95.90256565 Eh  |g|max = 0.00650
+  step   3  E = -95.90279796 Eh  |g|max = 0.00308
+  step   4  E = -95.90286235 Eh  |g|max = 0.00222
+  step   5  E = -95.90294003 Eh  |g|max = 0.00193
+  step   6  E = -95.90297398 Eh  |g|max = 0.00136
+  step   7  E = -95.90299341 Eh  |g|max = 0.00104
+  step   8  E = -95.90300779 Eh  |g|max = 0.00072
+MeNH2 done: 8 steps, 34 s, area 72.99 A^2, sigma -0.0103 ... +0.0221, outlying charge +0.0218 e

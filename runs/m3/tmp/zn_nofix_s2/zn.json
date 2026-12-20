@@ -1,0 +1,34 @@
+{
+ "run": "runs/m3/tmp/zn_nofix_s2",
+ "walls": true,
+ "species": [
+  "His",
+  "Phe"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Phe": 100
+ },
+ "rc": 7.5246534719323455,
+ "step_ns": 0.08708396928215938,
+ "t_end_us": 3.483358771286375,
+ "end": {
+  "z_surf": 4.628912878036499,
+  "pulled": 0.5,
+  "zone_His": 0.13,
+  "contact_His": 0.06450000000000002,
+  "tails_His": 0.138,
+  "zoneall_His": 0.15450000000000003,
+  "contactall_His": 0.125,
+  "deep_His": 0.07600000000000001,
+  "zone_Phe": 0.378,
+  "contact_Phe": 0.3085,
+  "tails_Phe": 0.37249999999999994,
+  "zoneall_Phe": 0.378,
+  "contactall_Phe": 0.3085,
+  "deep_Phe": 0.34500000000000003,
+  "cluster": 1.291,
+  "largest": 3.45
+ },
+ "frames": 201
+}

@@ -1,0 +1,9 @@
+PrOH: 1-propanol, 12 atoms, charge +0, radii cosmo
+  step   1  E = -194.43410049 Eh  |g|max = 0.01135
+  step   2  E = -194.43481994 Eh  |g|max = 0.00524
+  step   3  E = -194.43507241 Eh  |g|max = 0.00290
+  step   4  E = -194.43516024 Eh  |g|max = 0.00388
+  step   5  E = -194.43524024 Eh  |g|max = 0.00216
+  step   6  E = -194.43528762 Eh  |g|max = 0.00105
+  step   7  E = -194.43529686 Eh  |g|max = 0.00061
+PrOH done: 7 steps, 135 s, area 110.92 A^2, sigma -0.0158 ... +0.0162, outlying charge +0.0271 e

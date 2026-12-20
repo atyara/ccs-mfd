@@ -1,0 +1,9 @@
+PhOHN: phenolate, 12 atoms, charge -1, radii cosmo
+  step   1  E = -307.11622528 Eh  |g|max = 0.02928
+  step   2  E = -307.11731689 Eh  |g|max = 0.02868
+  step   3  E = -307.11879558 Eh  |g|max = 0.00840
+  step   4  E = -307.11928509 Eh  |g|max = 0.00641
+  step   5  E = -307.11943589 Eh  |g|max = 0.00332
+  step   6  E = -307.11946863 Eh  |g|max = 0.00115
+  step   7  E = -307.11947571 Eh  |g|max = 0.00052
+PhOHN done: 7 steps, 285 s, area 131.08 A^2, sigma -0.0045 ... +0.0244, outlying charge +0.0365 e

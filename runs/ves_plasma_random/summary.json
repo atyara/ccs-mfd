@@ -1,0 +1,20 @@
+{
+  "title": "Plasma self-assembly (random), 1800 lipids, 300000 water",
+  "n_beads": 333480,
+  "n_lipids": 1800,
+  "box_dpd": [48.082035064697266, 48.082035064697266, 48.082035064697266],
+  "rc_angstrom": 7.3478910856246475,
+  "step_ns": 0.08296128640636838,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 699.5145478,
+  "steps_per_second": 285.9125669780674,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "MeAcNH"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 2,
+  "final_largest_aggregate": 1350,
+  "box_final": [48.082035064697266, 48.082035064697266, 48.082035064697266],
+  "barostat": "off"
+}

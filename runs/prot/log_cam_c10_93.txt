@@ -1,0 +1,8 @@
+protein: CaM (144 residues, 353 beads) in 50000 water; k_BB = 2, bb-range 1-10,93-143, potentials per molecule [2711]; box 25.60 x 25.60 x 25.60 r_c = 18.2 x 18.2 x 18.2 nm, r_c = 7.124 A
+== Protein (thesis 7): CaM (144 residues, 353 beads) in 50000 water, k_BB = 2, bb-range 1-10,93-143
+N = 50353 beads, box = 25.604^3 r_c (18.2 nm), 50001 molecules, 3063 bonds, 53 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.124 A, 1 step = 75.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step   20000/20000  4759.1 steps/s  T = 1.0411  eta 0 s
+done: 20000 steps in 4.2 s (4756.8 steps/s, 239.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/prot/cam_c10_93

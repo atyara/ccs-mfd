@@ -1,0 +1,10 @@
+{
+  "title": "Zn(Ri)2 (thesis 7.3): 100 His + 100 Pro above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 13.6 r_c",
+  "box": [37.2180290222168, 37.2180290222168, 27.818252563476563],
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "Me", "Imidazole", "HAcNBB", "AzolidPBB"],
+  "rc_angstrom": 7.523235896550327,
+  "step_ns": 0.08704847189090102,
+  "frame_every": 200,
+  "water_stride": 20,
+  "barostat": "off"
+}

@@ -1,0 +1,41 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v45.txt)
+C16E6: 1000 per interface, box 58.480 x 58.480 x 78.364 r_c (30.0 x 40.2 nm), water slab z = 9.94-68.42, r_c = 5.130 A, DME proxy EO, air repulsion 50, Me-air 43.9
+== C16E6 x 1000 per interface at water-air (double slab), 600000 water, 160000 air
+N = 804000 beads, box = 58.480^3 r_c (30.0 nm), 762000 molecules, 42000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.130 A, 1 step = 59.1 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    1000/20000  196.0 steps/s  T = 1.0031  eta 97 s
+step    1630/20000  160.6 steps/s  T = 1.0029  eta 114 s
+step    2260/20000  148.8 steps/s  T = 1.0014  eta 119 s
+step    2900/20000  143.4 steps/s  T = 1.0025  eta 119 s
+step    3540/20000  140.1 steps/s  T = 1.0030  eta 117 s
+step    4180/20000  138.0 steps/s  T = 1.0018  eta 115 s
+step    4820/20000  136.3 steps/s  T = 1.0031  eta 111 s
+step    5450/20000  134.7 steps/s  T = 1.0027  eta 108 s
+step    6080/20000  133.6 steps/s  T = 1.0014  eta 104 s
+step    6710/20000  132.7 steps/s  T = 1.0033  eta 100 s
+step    7340/20000  131.9 steps/s  T = 1.0015  eta 96 s
+step    7970/20000  131.3 steps/s  T = 1.0031  eta 92 s
+step    8600/20000  130.7 steps/s  T = 1.0022  eta 87 s
+step    9230/20000  130.3 steps/s  T = 1.0012  eta 83 s
+step    9860/20000  129.9 steps/s  T = 1.0028  eta 78 s
+step   10490/20000  129.5 steps/s  T = 1.0013  eta 73 s
+step   11110/20000  129.2 steps/s  T = 1.0027  eta 69 s
+step   11740/20000  129.0 steps/s  T = 1.0036  eta 64 s
+step   12370/20000  128.7 steps/s  T = 1.0031  eta 59 s
+step   13000/20000  128.5 steps/s  T = 1.0023  eta 54 s
+step   13630/20000  128.3 steps/s  T = 1.0026  eta 50 s
+step   14250/20000  128.1 steps/s  T = 1.0011  eta 45 s
+step   14880/20000  128.0 steps/s  T = 1.0011  eta 40 s
+step   15510/20000  127.8 steps/s  T = 1.0029  eta 35 s
+step   16140/20000  127.7 steps/s  T = 1.0025  eta 30 s
+step   16770/20000  127.6 steps/s  T = 1.0023  eta 25 s
+step   17390/20000  127.4 steps/s  T = 1.0022  eta 20 s
+step   18010/20000  127.3 steps/s  T = 1.0007  eta 16 s
+step   18640/20000  127.2 steps/s  T = 1.0027  eta 11 s
+step   19270/20000  127.1 steps/s  T = 1.0022  eta 6 s
+step   19900/20000  127.0 steps/s  T = 1.0022  eta 1 s
+step   20000/20000  127.0 steps/s  T = 1.0016  eta 0 s
+done: 20000 steps in 157.5 s (127.0 steps/s, 102.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/p/surf_c16_1000
+runs/p/surf_c16_1000: gamma 4.086 +- 0.008, coverage 1.110/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 0.87 nm, tails in water 0.00, reach into air 1.0 nm, detached 0.0

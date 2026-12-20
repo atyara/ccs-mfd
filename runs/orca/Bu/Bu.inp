@@ -1,0 +1,37 @@
+# Bu: n-butane (CCCC), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+end
+
+* xyz 0 1
+C      1.906301    -0.106791    -0.305284
+C      0.591242     0.424460     0.242291
+C     -0.591243    -0.424460    -0.220168
+C     -1.906301     0.106791     0.327409
+H      1.906487    -0.100781    -1.399958
+H      2.738774     0.515386     0.037943
+H      2.086512    -1.132174     0.033037
+H      0.636028     0.435743     1.337575
+H      0.457019     1.461333    -0.087347
+H     -0.636029    -0.435743    -1.315452
+H     -0.457019    -1.461332     0.109470
+H     -1.906487     0.100776     1.422083
+H     -2.738775    -0.515384    -0.015821
+H     -2.086510     1.132175    -0.010907
+*

@@ -1,0 +1,16 @@
+electrostatics: Gaussian charge clouds, sigma = 0.25 r_c = 1.48 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -2.77 kT
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, HAcN): 1.00 -> 12.87 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+== 1000 methylammonium acetate ion pairs in 100000 water, c_eff = 1
+N = 102000 beads, box = 32.396^3 r_c (19.1 nm), 101000 molecules, 0 bonds, 2000 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 63.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+step    5900/40000  1176.1 steps/s  T = 1.0407  eta 29 s
+step   11700/40000  1165.5 steps/s  T = 1.0427  eta 24 s
+step   17500/40000  1162.2 steps/s  T = 1.0410  eta 19 s
+step   23478/40000  1169.7 steps/s  T = 1.0452  eta 14 s
+step   29500/40000  1174.8 steps/s  T = 1.0458  eta 9 s
+step   35550/40000  1180.0 steps/s  T = 1.0423  eta 4 s
+step   40000/40000  1181.0 steps/s  T = 1.0421  eta 0 s
+done: 40000 steps in 33.9 s (1181.0 steps/s, 120.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m3/ions_s0.25

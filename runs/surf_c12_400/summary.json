@@ -1,0 +1,20 @@
+{
+  "title": "C12E6 x 400 per interface at water-air (double slab), 600000 water, 160000 air",
+  "n_beads": 774400,
+  "n_lipids": 800,
+  "box_dpd": [43.731781005859375, 43.731781005859375, 134.973876953125],
+  "rc_angstrom": 6.859999761395113,
+  "step_ns": 0.07876461343218726,
+  "steps": 20000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 130.8902508,
+  "steps_per_second": 152.79976833843764,
+  "threads": 32,
+  "types": ["H2O", "Me", "DME", "MeOH", "N2", "O2"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 3,
+  "final_largest_aggregate": 400,
+  "box_final": [43.731781005859375, 43.731781005859375, 134.973876953125],
+  "barostat": "off"
+}

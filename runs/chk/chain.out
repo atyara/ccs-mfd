@@ -1,0 +1,5 @@
+run                             r12   r13   r14 |   area  d_ch  d_HH  d_PP | S_bond   S_13   S_ee | tilt coll  psi6  glob |   D_lat   v_C  ex    kT |  und   A_f w_mid
+m2_PW_DMPC3_long           Pr  3.27  6.06  8.64 |   64.9  26.6  30.8  33.9 |  0.257  0.315  0.347 | 41.0  2.7 0.389 0.023 |    0.14  31.5   0 1.039 |  2.3 1.008  0.00
+m2_ref_DMPC                Et  6.36  8.94 10.94 |   60.9  29.4  37.9  38.6 | -0.007 -0.007  0.019 | 56.3  5.7 0.365 0.021 |    0.38  33.0   0 1.043 |  2.3 1.009  0.01
+area per lipid: 1.857 r_c^2 per leaflet = 64.9 A^2  (thesis convention L^2/N: 32.4 A^2)
+area per lipid: 1.745 r_c^2 per leaflet = 60.9 A^2  (thesis convention L^2/N: 30.5 A^2)

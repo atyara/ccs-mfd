@@ -1,0 +1,202 @@
+==== v01
+  DMPC 1600: area 77.8, hydrophobic 22.9, total 39.7, head-head 30.7, flips 4
+  DMPC 1800: area 69.8, hydrophobic 25.6, total 42.8, head-head 33.1, flips 4
+  DMPC 2000: area 63.4, hydrophobic 28.2, total 46.1, head-head 35.5, flips 11
+  DMPC 2200: area 58.2, hydrophobic 30.6, total 51.9, head-head 37.8, flips 11
+  DMPC 2400: area 53.8, hydrophobic 33.0, total 57.4, head-head 39.0, flips 13
+  mic dmpc_1200    1 aggregates, largest 1200 (network); network:1200:0
+  mic dmpc_1000    1 aggregates, largest 1000 (network); network:1000:0
+  mic dmpc_800     1 aggregates, largest 800 (network); network:800:0
+  mic dmpc_600     1 aggregates, largest 600 (tube); tube:600:0
+  mic dmpc_400     2 aggregates, largest 344 (micelle); micelle:344:0;micelle:56:0
+  mic er_1200      1 aggregates, largest 1200 (sheet); sheet:1200:0
+  mic er_1000      1 aggregates, largest 1000 (network); network:1000:0
+  mic er_800       1 aggregates, largest 800 (network); network:800:0
+  mic er_600       1 aggregates, largest 600 (tube); tube:600:0
+  mic er_400       1 aggregates, largest 400 (micelle); micelle:400:0
+  mic mito_1200    1 aggregates, largest 1200 (sheet); sheet:1200:0
+  mic mito_1000    1 aggregates, largest 1000 (network); network:1000:0
+  mic mito_800     1 aggregates, largest 800 (network); network:800:0
+  mic mito_600     1 aggregates, largest 600 (tube); tube:600:0
+  mic mito_400     1 aggregates, largest 400 (micelle); micelle:400:0
+  mic plasma_1200  1 aggregates, largest 1200 (sheet); sheet:1200:0
+  mic plasma_1000  1 aggregates, largest 1000 (network); network:1000:0
+  mic plasma_800   1 aggregates, largest 800 (network); network:800:0
+  mic plasma_600   1 aggregates, largest 600 (network); network:600:0
+  mic plasma_400   1 aggregates, largest 400 (tube); tube:400:0
+  ves dmpc_brick     1 aggregates, largest 1800 (liposome), water inside 2116; liposomes 1
+  ves dmpc_random    4 aggregates, largest 782 (liposome), water inside 98; liposomes 1
+  ves er_brick       1 aggregates, largest 1800 (liposome), water inside 1737; liposomes 1
+  ves er_random      18 aggregates, largest 224 (micelle), water inside 0; liposomes 0
+  ves mito_brick     1 aggregates, largest 1800 (liposome), water inside 2105; liposomes 1
+  ves mito_random    16 aggregates, largest 219 (micelle), water inside 0; liposomes 0
+  ves plasma_brick   1 aggregates, largest 1800 (liposome), water inside 1885; liposomes 1
+  ves plasma_random  13 aggregates, largest 240 (micelle), water inside 0; liposomes 0
+  fus fixed       area 82.4 A2 (strain 34 %), pore at None, half at None, across 1 %, in the vesicle 80 %, steps 40000, contact 10445 at 3800, tension - mN/m, box 40.60 -> 40.60 nm
+  fus fixed_s2    area 82.4 A2 (strain 34 %), pore at None, half at None, across 0 %, in the vesicle 93 %, steps 40000, contact 0 at None, tension - mN/m, box 40.60 -> 40.60 nm
+  fus long        area 82.4 A2 (strain 34 %), pore at None, half at None, across 0 %, in the vesicle 81 %, steps 120000, contact 0 at None, tension 23.8 mN/m, box 40.60 -> 40.60 nm
+  fus free        area 82.4 A2 (strain 34 %), pore at None, half at None, across 0 %, in the vesicle 87 %, steps 40000, contact 9001 at 2300, tension 6.1 mN/m, box 40.60 -> 35.30 nm
+  fus g15         area 82.4 A2 (strain 34 %), pore at None, half at None, across 0 %, in the vesicle 93 %, steps 40000, contact 0 at None, tension 20.1 mN/m, box 40.60 -> 39.00 nm
+  fus g2          area 82.4 A2 (strain 34 %), pore at None, half at None, across 0 %, in the vesicle 93 %, steps 40000, contact 0 at None, tension 24.4 mN/m, box 40.60 -> 40.84 nm
+  fus stretch_s1  area 95.5 A2 (strain 55 %), pore at 5100, half at 14400, across 85 %, in the vesicle 8 %, steps 40000, contact 18253 at 1100, tension 30.9 mN/m, box 40.34 -> 40.34 nm
+  fus stretch_s2  area 95.5 A2 (strain 55 %), pore at 7700, half at 17000, across 84 %, in the vesicle 8 %, steps 40000, contact 18032 at 1900, tension 31.1 mN/m, box 40.34 -> 40.34 nm
+  kb1 24    amp start 54.8 end 55.5 A, adsorbed 0.67, far 0.00, extracted 0.00, pore end 0.0 max 0.0 nm
+  kb1 144   amp start 54.5 end 57.4 A, adsorbed 0.38, far 0.00, extracted 0.00, pore end 0.0 max 0.7 nm
+  kb1 264   amp start 54.9 end 146.6 A, adsorbed 0.79, far 125.55, extracted 0.00, pore end 0.1 max 1.3 nm
+  kb1 350   amp start 53.7 end 56.7 A, adsorbed 0.17, far 0.00, extracted 0.00, pore end 0.0 max 0.7 nm
+  kb1 pore  amp start 51.9 end 54.4 A, adsorbed 0.30, far 0.00, extracted 0.00, pore end 0.0 max 0.9 nm
+  cam k=0     Rg 18.70 (15.54-23.40, 3 runs), backbone 18.27; crystal 22.17 / 20.33
+  cam k=0.01  Rg 21.58 (21.57-21.59, 3 runs), backbone 21.46; crystal 22.31 / 20.57
+  cam k=0.1   Rg 21.50 (21.47-21.55, 3 runs), backbone 21.41; crystal 22.73 / 21.19
+  cam k=1     Rg 21.43 (21.41-21.45, 3 runs), backbone 21.37; crystal 22.81 / 21.33
+  cam k=2     Rg 21.44 (21.42-21.44, 3 runs), backbone 21.37; crystal 22.79 / 21.27
+  cam k=3     Rg 21.42 (21.39-21.43, 3 runs), backbone 21.36; crystal 22.81 / 21.41
+  cam k=4     Rg 21.42 (21.40-21.46, 3 runs), backbone 21.36; crystal 22.80 / 21.45
+  cam k=5     Rg 21.43 (21.41-21.45, 3 runs), backbone 21.36; crystal 22.81 / 21.45
+  cam k=10    Rg 21.40 (21.39-21.41, 3 runs), backbone 21.36; crystal 22.81 / 21.45
+  hb free    Rg 27.08 +- 1.48, backbone 27.04 (crystal 24.36 / 22.66), subunit shift 12.92, worst 18.77
+  hb inter8  Rg 22.42 +- 0.35, backbone 22.36 (crystal 24.39 / 22.70), subunit shift 1.32, worst 4.62
+  zn_anch his6     zone 0.360 contact 0.355, cluster 1.6, largest 4.1, empty cells 0
+  zn_anch his8     zone 0.218 contact 0.217, cluster 2.3, largest 6.2, empty cells 0
+  zn_anch his10    zone 0.124 contact 0.124, cluster 4.7, largest 12.9, empty cells 0
+  zn_anch mix_Phe  His contact 0.051 zone 0.071, partner contact 0.133 zone 0.137
+  zn_anch mix_Ala  His contact 0.083 zone 0.105, partner contact 0.077 zone 0.086
+  zn_anch mix_Leu  His contact 0.053 zone 0.071, partner contact 0.185 zone 0.190
+  zn_anch mix_Ile  His contact 0.072 zone 0.101, partner contact 0.128 zone 0.133
+  zn_anch mix_Pro  His contact 0.063 zone 0.085, partner contact 0.041 zone 0.054
+  zn_anch mix_Trp  His contact 0.069 zone 0.091, partner contact 0.119 zone 0.120
+  zn_film his6     zone 0.398 contact 0.423, cluster 1.8, largest 5.3, empty cells 0
+  zn_film his8     zone 0.399 contact 0.403, cluster 2.4, largest 6.2, empty cells 0
+  zn_film his10    zone 0.407 contact 0.450, cluster 10.1, largest 22.9, empty cells 0
+  zn_film mix_Phe  His contact 0.073 zone 0.073, partner contact 0.177 zone 0.140
+  zn_film mix_Ala  His contact 0.063 zone 0.051, partner contact 0.177 zone 0.121
+  zn_film mix_Leu  His contact 0.071 zone 0.068, partner contact 0.145 zone 0.127
+  zn_film mix_Ile  His contact 0.101 zone 0.083, partner contact 0.115 zone 0.105
+  zn_film mix_Pro  His contact 0.099 zone 0.106, partner contact 0.027 zone 0.018
+  zn_film mix_Trp  His contact 0.109 zone 0.102, partner contact 0.191 zone 0.152
+  ins wt    stay 7 of 8, in contact 0.81, imidazole at ZnAc 0.6, empty cells [0, 0, 0, 0, 0, 0, 0, 0]
+  ins his6  stay 2 of 3, in contact 0.62, imidazole at ZnAc 2.5, empty cells [0, 0, 0]
+  ins his8  stay 7 of 8, in contact 0.88, imidazole at ZnAc 4.5, empty cells [0, 0, 0, 0, 0, 0, 0, 0]
+  ins mix: His8 stay [2, 5], wild type stay [2, 5]; imidazole 2.0 / 0.3
+  surf water 72.2 mN/m
+  surf C6E6 n=400: 68.8 +- 0.1 mN/m, coverage 0.44 /nm2, in micelles 0.00, detached 0.00, tail layer 0.59 nm
+  surf C6E6 n=1000: 59.4 +- 0.1 mN/m, coverage 1.11 /nm2, in micelles 0.00, detached 0.00, tail layer 0.60 nm
+  surf C6E6 n=1500: 47.7 +- 0.1 mN/m, coverage 1.66 /nm2, in micelles 0.00, detached 0.00, tail layer 0.65 nm
+  surf C12E6 n=400: 69.4 +- 0.1 mN/m, coverage 0.44 /nm2, in micelles 0.00, detached 0.00, tail layer 0.56 nm
+  surf C12E6 n=1000: 61.0 +- 0.1 mN/m, coverage 1.11 /nm2, in micelles 0.00, detached 0.00, tail layer 0.76 nm
+  surf C12E6 n=1500: 48.6 +- 0.1 mN/m, coverage 1.67 /nm2, in micelles 0.00, detached 0.00, tail layer 0.88 nm
+  surf C12E6 n=2000: 30.9 +- 0.1 mN/m, coverage 2.22 /nm2, in micelles 0.00, detached 0.00, tail layer 1.09 nm
+  surf C12E6 n=2500: 25.7 +- 0.1 mN/m, coverage 2.37 /nm2, in micelles 736.70, detached 6.00, tail layer 1.19 nm
+  surf C12E6 n=3000: 32.7 +- 0.1 mN/m, coverage 2.16 /nm2, in micelles 2115.00, detached 14.00, tail layer 1.08 nm
+  surf C16E6 n=400: 68.0 +- 0.1 mN/m, coverage 0.44 /nm2, in micelles 0.00, detached 0.00, tail layer 0.72 nm
+  surf C16E6 n=1000: 61.5 +- 0.2 mN/m, coverage 1.11 /nm2, in micelles 0.00, detached 0.00, tail layer 0.82 nm
+  surf C16E6 n=1500: 47.8 +- 0.1 mN/m, coverage 1.67 /nm2, in micelles 0.00, detached 0.00, tail layer 1.09 nm
+==== c08
+  DMPC 1600: area 77.8, hydrophobic 23.2, total 41.1, head-head 28.4, flips 0
+  DMPC 1800: area 69.8, hydrophobic 25.8, total 44.0, head-head 31.9, flips 0
+  DMPC 2000: area 63.4, hydrophobic 28.5, total 46.9, head-head 35.5, flips 0
+  DMPC 2200: area 58.2, hydrophobic 31.0, total 51.1, head-head 39.0, flips 0
+  DMPC 2400: area 53.8, hydrophobic 32.8, total 56.6, head-head 40.2, flips 0
+  mic dmpc_1200    1 aggregates, largest 1200 (network); network:1200:0
+  mic dmpc_1000    1 aggregates, largest 1000 (network); network:1000:0
+  mic dmpc_800     1 aggregates, largest 800 (network); network:800:0
+  mic dmpc_600     1 aggregates, largest 600 (network); network:600:0
+  mic dmpc_400     1 aggregates, largest 400 (network); network:400:0
+  mic er_1200      1 aggregates, largest 1200 (sheet); sheet:1200:0
+  mic er_1000      1 aggregates, largest 1000 (network); network:1000:0
+  mic er_800       1 aggregates, largest 800 (network); network:800:0
+  mic er_600       1 aggregates, largest 600 (tube); tube:600:0
+  mic er_400       1 aggregates, largest 400 (tube); tube:400:0
+  mic mito_1200    1 aggregates, largest 1200 (sheet); sheet:1200:0
+  mic mito_1000    1 aggregates, largest 1000 (network); network:1000:0
+  mic mito_800     1 aggregates, largest 800 (network); network:800:0
+  mic mito_600     1 aggregates, largest 600 (network); network:600:0
+  mic mito_400     1 aggregates, largest 400 (tube); tube:400:0
+  mic plasma_1200  1 aggregates, largest 1200 (sheet); sheet:1200:0
+  mic plasma_1000  1 aggregates, largest 1000 (network); network:1000:0
+  mic plasma_800   1 aggregates, largest 800 (network); network:800:0
+  mic plasma_600   1 aggregates, largest 600 (network); network:600:0
+  mic plasma_400   1 aggregates, largest 400 (network); network:400:0
+  ves dmpc_brick     1 aggregates, largest 1800 (liposome), water inside 1744; liposomes 1
+  ves dmpc_random    13 aggregates, largest 237 (micelle), water inside 0; liposomes 0
+  ves er_brick       1 aggregates, largest 1800 (liposome), water inside 1584; liposomes 1
+  ves er_random      24 aggregates, largest 215 (micelle), water inside 0; liposomes 0
+  ves mito_brick     1 aggregates, largest 1800 (liposome), water inside 2088; liposomes 1
+  ves mito_random    24 aggregates, largest 155 (micelle), water inside 0; liposomes 0
+  ves plasma_brick   1 aggregates, largest 1800 (liposome), water inside 1746; liposomes 1
+  ves plasma_random  21 aggregates, largest 144 (micelle), water inside 0; liposomes 0
+  fus fixed       area 82.4 A2 (strain 39 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension 35.5 mN/m, box 40.60 -> 40.60 nm
+  fus fixed_s2    area 82.4 A2 (strain 39 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension - mN/m, box 40.60 -> 40.60 nm
+  fus long        area 82.4 A2 (strain 39 %), pore at None, half at None, across 0 %, in the vesicle 95 %, steps 120000, contact 0 at None, tension 35.4 mN/m, box 40.60 -> 40.60 nm
+  fus free        area 82.4 A2 (strain 39 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension 7.3 mN/m, box 40.60 -> 34.45 nm
+  fus g15         area 82.4 A2 (strain 39 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 2194 at 1100, tension 22.3 mN/m, box 40.60 -> 36.95 nm
+  fus g2          area 82.4 A2 (strain 39 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension 27.1 mN/m, box 40.60 -> 38.13 nm
+  fus stretch_s1  area 92.3 A2 (strain 55 %), pore at 2900, half at None, across 1 %, in the vesicle 95 %, steps 40000, contact 17037 at 800, tension 41.8 mN/m, box 40.40 -> 40.40 nm
+  fus stretch_s2  area 92.3 A2 (strain 55 %), pore at 7300, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension 42.2 mN/m, box 40.40 -> 40.40 nm
+  fus mid3750_s1  area 87.2 A2 (strain 47 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension 39.3 mN/m, box 40.45 -> 40.45 nm
+  fus mid3750_s2  area 87.2 A2 (strain 47 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 52 at None, tension 39.3 mN/m, box 40.45 -> 40.45 nm
+  fus mid3650_s1  area 89.5 A2 (strain 51 %), pore at 22600, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension 40.7 mN/m, box 40.42 -> 40.42 nm
+  fus mid3650_s2  area 89.5 A2 (strain 51 %), pore at None, half at None, across 0 %, in the vesicle 98 %, steps 40000, contact 0 at None, tension 40.6 mN/m, box 40.42 -> 40.42 nm
+  fus noborn_s1   area 92.3 A2 (strain 55 %), pore at 3400, half at 9800, across 93 %, in the vesicle 4 %, steps 40000, contact 21380 at 600, tension 42.7 mN/m, box 40.40 -> 40.40 nm
+  fus noborn_s2   area 92.3 A2 (strain 55 %), pore at 3300, half at 10100, across 91 %, in the vesicle 5 %, steps 40000, contact 21804 at 800, tension 41.4 mN/m, box 40.40 -> 40.40 nm
+  kb1 24    amp start 58.0 end 58.8 A, adsorbed 0.38, far 0.00, extracted 0.00, pore end 0.0 max 0.0 nm
+  kb1 144   amp start 57.5 end 58.5 A, adsorbed 0.05, far 0.00, extracted 0.00, pore end 0.0 max 0.0 nm
+  kb1 264   amp start 57.6 end 57.9 A, adsorbed 0.05, far 0.00, extracted 0.00, pore end 0.0 max 0.0 nm
+  kb1 350   amp start 57.4 end 58.3 A, adsorbed 0.05, far 0.00, extracted 0.00, pore end 0.0 max 0.0 nm
+  kb1 pore  amp start 54.9 end 67.5 A, adsorbed 0.11, far 0.00, extracted 0.00, pore end 14.2 max 14.8 nm
+  cam k=0     Rg 31.09 (30.01-31.81, 3 runs), backbone 30.91; crystal 22.34 / 20.27
+  cam k=0.01  Rg 21.96 (21.94-21.99, 3 runs), backbone 21.73; crystal 22.48 / 20.46
+  cam k=0.1   Rg 21.70 (21.69-21.71, 3 runs), backbone 21.47; crystal 22.95 / 21.11
+  cam k=1     Rg 21.59 (21.56-21.62, 3 runs), backbone 21.38; crystal 23.03 / 21.32
+  cam k=2     Rg 21.55 (21.53-21.57, 3 runs), backbone 21.37; crystal 23.10 / 21.39
+  cam k=3     Rg 21.55 (21.54-21.57, 3 runs), backbone 21.36; crystal 23.10 / 21.37
+  cam k=4     Rg 21.58 (21.54-21.61, 3 runs), backbone 21.36; crystal 23.10 / 21.45
+  cam k=5     Rg 21.56 (21.53-21.59, 3 runs), backbone 21.36; crystal 23.11 / 21.45
+  cam k=10    Rg 21.57 (21.55-21.59, 3 runs), backbone 21.36; crystal 23.15 / 21.45
+  hb free    Rg 70.20 +- 16.07, backbone 70.11 (crystal 24.60 / 22.70), subunit shift 61.16, worst 97.05
+  hb inter8  Rg 23.92 +- 0.27, backbone 23.58 (crystal 24.63 / 22.75), subunit shift 1.85, worst 3.74
+  zn_anch his6     zone 0.210 contact 0.204, cluster 1.6, largest 4.5, empty cells 0
+  zn_anch his8     zone 0.211 contact 0.208, cluster 1.9, largest 5.1, empty cells 0
+  zn_anch his10    zone 0.141 contact 0.138, cluster 5.6, largest 17.5, empty cells 0
+  zn_anch mix_Phe  His contact 0.030 zone 0.039, partner contact 0.148 zone 0.153
+  zn_anch mix_Ala  His contact 0.054 zone 0.072, partner contact 0.097 zone 0.112
+  zn_anch mix_Leu  His contact 0.028 zone 0.039, partner contact 0.079 zone 0.083
+  zn_anch mix_Ile  His contact 0.037 zone 0.048, partner contact 0.145 zone 0.154
+  zn_anch mix_Pro  His contact 0.036 zone 0.054, partner contact 0.014 zone 0.019
+  zn_anch mix_Trp  His contact 0.026 zone 0.037, partner contact 0.126 zone 0.131
+  zn_film his6     zone 0.207 contact 0.238, cluster 1.7, largest 4.4, empty cells 0
+  zn_film his8     zone 0.212 contact 0.263, cluster 1.9, largest 4.5, empty cells 0
+  zn_film his10    zone 0.163 contact 0.221, cluster 3.9, largest 11.5, empty cells 0
+  zn_film mix_Phe  His contact 0.045 zone 0.031, partner contact 0.185 zone 0.172
+  zn_film mix_Ala  His contact 0.027 zone 0.031, partner contact 0.078 zone 0.063
+  zn_film mix_Leu  His contact 0.021 zone 0.011, partner contact 0.207 zone 0.179
+  zn_film mix_Ile  His contact 0.052 zone 0.036, partner contact 0.219 zone 0.193
+  zn_film mix_Pro  His contact 0.038 zone 0.049, partner contact 0.019 zone 0.017
+  zn_film mix_Trp  His contact 0.064 zone 0.058, partner contact 0.132 zone 0.119
+  ins wt    stay 2 of 5, in contact 0.40, imidazole at ZnAc 0.4, empty cells [0, 0, 0, 0, 0]
+  ins his6  stay 3 of 3, in contact 1.00, imidazole at ZnAc 4.4, empty cells [0, 0, 0]
+  ins his8  stay 4 of 5, in contact 0.80, imidazole at ZnAc 3.6, empty cells [0, 0, 0, 0, 0]
+  ins mix: His8 stay [1, 5], wild type stay [1, 5]; imidazole 1.0 / 0.2
+  surf water 72.2 mN/m
+  surf C6E6 n=400: 69.2 +- 0.1 mN/m, coverage 0.44 /nm2, in micelles 0.00, detached 0.00, tail layer 0.55 nm
+  surf C6E6 n=1000: 61.5 +- 0.1 mN/m, coverage 1.11 /nm2, in micelles 0.00, detached 0.00, tail layer 0.65 nm
+  surf C6E6 n=1500: 54.4 +- 0.1 mN/m, coverage 1.67 /nm2, in micelles 0.00, detached 0.00, tail layer 0.73 nm
+  surf C12E6 n=400: 69.7 +- 0.1 mN/m, coverage 0.44 /nm2, in micelles 0.00, detached 0.00, tail layer 0.63 nm
+  surf C12E6 n=1000: 63.5 +- 0.1 mN/m, coverage 1.11 /nm2, in micelles 0.00, detached 0.00, tail layer 0.80 nm
+  surf C12E6 n=1500: 56.1 +- 0.1 mN/m, coverage 1.67 /nm2, in micelles 0.00, detached 0.00, tail layer 0.90 nm
+  surf C12E6 n=2000: 44.9 +- 0.1 mN/m, coverage 2.22 /nm2, in micelles 0.00, detached 0.00, tail layer 1.12 nm
+  surf C12E6 n=2500: 30.8 +- 0.1 mN/m, coverage 2.71 /nm2, in micelles 0.00, detached 0.00, tail layer 1.33 nm
+  surf C12E6 n=3000: 37.0 +- 0.1 mN/m, coverage 2.54 /nm2, in micelles 1395.50, detached 6.40, tail layer 1.26 nm
+  surf C16E6 n=400: 68.9 +- 0.1 mN/m, coverage 0.44 /nm2, in micelles 0.00, detached 0.00, tail layer 0.68 nm
+  surf C16E6 n=1000: 63.9 +- 0.1 mN/m, coverage 1.11 /nm2, in micelles 0.00, detached 0.00, tail layer 0.87 nm
+  surf C16E6 n=1500: 55.8 +- 0.1 mN/m, coverage 1.67 /nm2, in micelles 0.00, detached 0.00, tail layer 1.10 nm
+  ions v01:dt 0.04: paired 0.166, Rg 60.3 A, cluster 1.26, step 63.4 ps
+  ions v01:no charge: paired 0.102, Rg 60.1 A, cluster 1.22, step 63.4 ps
+  ions c08:dt 0.04: paired 0.126, Rg 60.0 A, cluster 1.19, step 63.4 ps
+  ions c08:dt 0.01: paired 0.126, Rg 60.1 A, cluster 1.19, step 15.9 ps
+  ions c08:no charge: paired 0.079, Rg 60.1 A, cluster 1.17, step 63.4 ps
+  ctl cam_eps78: {'rg': 21.580917711376845, 'bb': 21.36408839813654, 'n': 3}
+  ctl cam_eps8: {'rg': 21.545316703249, 'bb': 21.36681535127074, 'n': 3}
+  ctl zn_his8_eps78: {'zone': 0.2016, 'contact': 0.19960000000000006}
+  ctl zn_his8_eps8: {'zone': 0.15, 'contact': 0.1476}
+  ctl zn_his8_znw: {'zone': 0.284, 'contact': 0.2772}

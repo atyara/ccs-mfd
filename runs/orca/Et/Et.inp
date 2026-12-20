@@ -1,0 +1,31 @@
+# Et: ethane (CC), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+end
+
+* xyz 0 1
+C     -0.752325     0.068638    -0.029605
+C      0.752325    -0.068638     0.029605
+H     -1.231851    -0.677085     0.611466
+H     -1.111408    -0.074882    -1.053070
+H     -1.061179     1.062568     0.307635
+H      1.061179    -1.062568    -0.307636
+H      1.231851     0.677085    -0.611466
+H      1.111408     0.074882     1.053070
+*

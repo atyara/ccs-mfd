@@ -1,0 +1,187 @@
+% =====================================================================
+\section{The original model and its implementation}\label{sec:method}
+% =====================================================================
+
+\subsection{Equations of motion}\label{sec:eom}
+
+All quantities are given in reduced units: lengths in the cut-off radius $\rc$, energies in $\kT$ at
+\qty{298}{\kelvin}, masses in bead masses. Every bead has the mass~1. Two beads $i$ and $j$ at the
+distance $r_{ij}<\rc$ exert on each other the force
+\begin{equation}\label{eq:dpd}
+  \vF_{ij} = \Bigl[\, \aij\, w(r_{ij})
+            \;-\; \gamma\, w(r_{ij})^2\, (\ve_{ij}\cdot\vv_{ij})
+            \;+\; \sigma\, w(r_{ij})\, \frac{\zeta_{ij}}{\sqrt{\Delta t}} \Bigr]\, \ve_{ij},
+  \qquad w(r) = 1 - r/\rc ,
+\end{equation}
+with $\ve_{ij}$ the unit vector from $j$ to $i$ and $\vv_{ij}=\vv_i-\vv_j$. The three terms are the
+conservative repulsion, the friction and the noise. Friction and noise form a thermostat that conserves
+momentum; the fluctuation--dissipation relation $\sigma^2 = 2\gamma kT^{*}$ fixes the
+temperature~\cite{espanol1995}. The reduced temperature is $kT^{*}=T/\qty{298}{\kelvin}$, the noise
+amplitude is $\sigma=3$, hence $\gamma=4.33$ at \qty{310}{\kelvin}. The bead density is $\rho=3\,\rc^{-3}$.
+
+The equations of motion are integrated with the modified velocity-Verlet scheme of Groot and
+Warren~\cite{groot1997},
+\begin{align}
+  \vr(t+\Delta t) &= \vr + \Delta t\,\vv + \tfrac12 \Delta t^2\, \vF, &
+  \tilde{\vv} &= \vv + \lambda\,\Delta t\, \vF, \nonumber\\
+  \vF(t+\Delta t) &= \vF\bigl(\vr(t+\Delta t), \tilde{\vv}\bigr), &
+  \vv(t+\Delta t) &= \vv + \tfrac12 \Delta t\,\bigl[\vF(t) + \vF(t+\Delta t)\bigr],
+\end{align}
+with $\Delta t = 0.04$ and $\lambda = 0.65$. The friction is evaluated with the predicted velocities
+$\tilde{\vv}$.
+
+\subsection{The original parametrisation}\label{sec:orig-param}
+
+\paragraph{Fragments.}
+A molecule is a set of beads joined by bonds, and each bead is a small molecule that stands for one
+part of the larger one (\cref{fig:fragments}). DMPC has 16 beads: one for the choline group, one for
+the phosphate, two methyl acetate beads for the ester groups together with the first two carbons of
+each chain, and six ethane beads for the remaining twelve carbons of each chain. A fatty acid, a
+detergent or an oil is a chain of such beads. A peptide has one backbone bead per residue,
+\emph{N}-methylacetamide, and none to three beads for the side chain: propane and methylammonium for
+lysine, methane and benzene for phenylalanine. Water is a single bead. A charged group is a fragment
+of its own, with its own repulsions, so that the acid and the soap of \cref{sec:soap} differ in one
+bead. This decomposition is that of the thesis and is kept in all three generations of the model; what
+changes from section to section is what a bead is taken to be (its volume, its bond lengths, its
+charge) and where the repulsions come from.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{fragments}
+  \caption{Molecules as bonded fragments. Each circle is one bead and carries the name of its fragment
+    in the particle set: \frag{Et}, \frag{Pr}, \frag{Me} and \frag{Ph} are ethane, propane, methane and
+    benzene, \frag{MeAc} methyl acetate, \frag{DMPN} the dimethyl phosphate anion, \frag{TriMeNP} the
+    cationic head of choline, \frag{HAcN} acetate, \frag{EO} an ethylene oxide unit, \frag{MeAcNH}
+    \emph{N}-methylacetamide and \frag{MeNH2P} methylammonium.}
+  \label{fig:fragments}
+\end{figure}
+
+\paragraph{Repulsions.}
+The thesis derives the repulsion from the Flory--Huggins parameter $\chi_{ij}$ of the two fragments
+(its Eq.~2.25, after Groot and Warren~\cite{groot1997}),
+\begin{equation}\label{eq:chi}
+  \aij(T) = a_{ii} + 3.497\, \chi_{ij}(T), \qquad
+  \chi_{ij} = \frac{Z_{ij}\, \Delta E_{ij}}{RT},
+\end{equation}
+where $\Delta E_{ij}$ is the differential pair energy of the two fragments from molecular mechanics with
+the COMPASS force field and $Z_{ij}$ a coordination number from Monte Carlo sampling. The resulting
+particle set \set{AA\_V01} contains 56 fragment types, 41 uncharged and 15 charged, and \num{1596} pair
+values at 293, 298 and \qty{310}{\kelvin}. Uncharged pairs lie between 10.6 and 40.4; like beads repel
+with $a_{ii}=23.03$. Three rules of the set are not the result of an energy calculation:
+\begin{itemize}[nosep]
+  \item Two beads with charges of the same sign repel with $a=50$, two with opposite charges with $a=1$.
+  \item A charged fragment against an uncharged one takes the value of its uncharged parent, shifted by
+        the parent's affinity to water and clamped to the interval $[4.67,\,46.33]$.
+  \item Fragments of the protein backbone carry their parent's values.
+\end{itemize}
+
+\paragraph{Length and time.}
+The cut-off radius follows from the mean volume of the beads in the box,
+\begin{equation}\label{eq:rc-old}
+  \rc = \bigl(\rho\,\langle V\rangle\bigr)^{1/3},
+\end{equation}
+where $V$ is the solvent-accessible volume of a fragment; water has \qty{119.5}{\angstrom\cubed}. For
+1600 DMPC in \num{200000} water beads this gives $\rc=\qty{7.376}{\angstrom}$. The time unit is
+$\tau = \rc\sqrt{\langle M\rangle/RT}$ with the mean molar mass of the beads; one step is then
+\qty{84}{\pico\second}. This conversion assumes that a bead moves with its thermal velocity. It is a
+convention, and times quoted with it are orders of magnitude (\cref{sec:friction}).
+
+\paragraph{Bonds.}
+Bonded beads are held by a harmonic force $\vF=-k\,(r-r_0)\,\ve$ with $k=4$. The rest length is the sum of
+the radii of the two spheres that have the fragment volumes, $r_0=(R_i+R_j)/\rc$ with
+$R=(3V/4\pi)^{1/3}$. Two ethane beads are then $1.01\,\rc=\qty{7.4}{\angstrom}$ apart. There are no angle
+terms.
+
+\paragraph{Electrostatics.}
+Charged beads interact through the force of thesis Eq.~3.9,
+\begin{equation}\label{eq:elec-old}
+  F^{\mathrm{E}}_{ij} = c\,\frac{q_i q_j}{r_{ij}^{2}} \quad (r_{ij} < r_{\mathrm{cut}}), \qquad
+  \lvert F^{\mathrm{E}}_{ij}\rvert \le F_{\max},
+\end{equation}
+between point charges $q = c_{\mathrm{eff}}\,q_{\mathrm{formal}}$, with $c=1$, $c_{\mathrm{eff}}=1$,
+$r_{\mathrm{cut}}=5\,\rc$ and $F_{\max}=100$. There is no permittivity in the expression and no sum over
+periodic images.
+
+\paragraph{Proteins.}
+A protein is built from its crystal structure: one backbone bead per residue at the position of the
+$\alpha$-carbon, side-chain beads attached to it. Additional harmonic springs with the force constant
+$k_{\mathrm{BB}}$ connect pairs of backbone beads at their distance in the structure, either all pairs or
+those within a window of sequence distances.
+
+\subsection{The engine}\label{sec:engine}
+
+The engine \code{mfd} is written in Rust; all force kernels exist twice, for the processor (threads and
+AVX2) and as CUDA kernels compiled at run time. The whole time step runs on the graphics card, and only
+snapshots and reductions return to the host. Every experiment of this paper is a subcommand of
+the one program, which builds the system, runs it and writes the trajectory together with the
+quantities evaluated during the run; \cref{sec:app-runs} lists the switches and scripts.
+
+\paragraph{Neighbour search.}
+Beads are sorted into cells of edge $\ge\rc$ by a counting sort in every step. Each bead then sums over
+the 27 cells around it. Every pair is thus evaluated twice, once from each side; in exchange a thread
+writes only the force of its own bead, there are no write conflicts and no neighbour lists to maintain.
+
+\paragraph{Noise.}
+A force that is evaluated twice must give the same random number both times. The number $\zeta_{ij}$ is
+therefore not drawn from a stream but computed: a 32-bit hash of the step counter and of the two bead
+indices in ascending order. It is uniform with zero mean and unit variance, which is sufficient for
+DPD~\cite{groot1997}. The pair noise is independent of thread order. On the GPU, atomic additions
+to the charge mesh and the Born forces can accumulate floating-point terms in different orders.
+The same seed therefore need not reproduce a trajectory bit for bit (\cref{sec:repeats,sec:oleate}).
+
+\paragraph{Further parts.}
+Bonds are found through a map from bead index to sorted position. Positions, velocities and forces are
+single-precision; sums over the box are accumulated in double precision. Two extensions of the original
+method were needed for the control runs of \cref{sec:original}: reflecting or frozen walls, and a
+weak-coupling barostat~\cite{berendsen1984} that scales the box from the pressure tensor
+$P_{\alpha\alpha} = (N kT + W_{\alpha\alpha})/V$. In its tension mode the box keeps its volume and
+adjusts the area until $L_z\,(P_{zz} - P_{\parallel})$ equals a prescribed tension $\gamma_0$. A run
+with $\gamma_0=0$ gives the area the membrane takes by itself.
+
+\paragraph{Verification and speed.}
+A fluid of identical beads with $\rho=3$ and $a=25$ has the temperature $\langle kT\rangle=1.0012$ and the
+pressure $\langle p\rangle = 23.654$; the literature value is 23.65~\cite{groot1997}. \Cref{tab:speed}
+lists the throughput. The DMPC system of the thesis, with its \num{20000} steps, takes ten seconds.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Throughput of the engine on one RTX A4000 graphics card and, for comparison, on the 32 threads
+    of an i9-13900K. The Ewald sum and the Born term belong to the revised model
+    (\cref{sec:revision,sec:set}).}
+  \label{tab:speed}
+  \begin{tabular}{lrr}
+    \toprule
+    system & beads & steps per second \\
+    \midrule
+    DMPC bilayer, thesis electrostatics, graphics card & \num{225600} & \num{2017} \\
+    the same, processor only & \num{225600} & \num{270} \\
+    vesicle fusion & \num{973000} & \num{298} \\
+    DMPC bilayer with barostat & \num{225600} & \numrange{1750}{1940} \\
+    DMPC bilayer with mesh Ewald sum & \num{225600} & \num{1566} \\
+    the same with Born term (local permittivity) & \num{225600} & 17--21\,\% less \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{What had to be reconstructed}\label{sec:reconstructed}
+
+The following inputs are not in the text of the thesis and were taken from elsewhere. They are named
+here because each of them is a possible cause of a deviation in \cref{sec:original}.
+\begin{description}[nosep, leftmargin=1.5em]
+  \item[Particle set.] The pair values come from the particle set file \enquote{Amino Acids /
+    Biomembrane}, version 1.0.0.0, distributed with the open simulation environment
+    MFsim~\cite{vandenbroek2020}. Its fragment volumes reproduce every box size of thesis Table~6.4.
+    Whether the thesis used exactly this version cannot be decided from the text.
+  \item[Constants of the integration.] $\Delta t$, $\sigma$, $\rho$, $\lambda$ and the rule for bond
+    lengths follow the conventions of MFsim and of its kernel Jdpd~\cite{vandenbroek2018}.
+  \item[Like-bead repulsion.] The file has $a_{ii}=23.03$; thesis Eq.~2.25 has 25.
+  \item[Charged pairs.] The file has 50 and 1. The thesis equations (3.5, 3.6) describe a correction
+    proportional to the product of the charges, which gives other numbers.
+  \item[Zinc.] The zinc acetate bead of the zinc ricinoleate experiments is not in the file. Its row was
+    read from the colours of thesis Fig.~3.14, with a colour scale calibrated on 487 known cells; the
+    values are uncertain by a few units.
+  \item[Air.] The thesis does not give the repulsion between a methyl bead and the bead that represents
+    air.
+  \item[Masses.] All beads have the mass 1. Whether the original runs used molar masses is open; a
+    control with molar masses is part of two experiments below.
+\end{description}

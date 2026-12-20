@@ -1,0 +1,9 @@
+== 1000 methylammonium acetate ion pairs in 100000 water, c_eff = 5
+N = 102000 beads, box = 32.396^3 r_c (23.1 nm), 101000 molecules, 0 bonds, 2000 charged, backend = CPU (16 threads, AVX2/FMA)
+units: r_c = 7.146 A, 1 step = 76.7 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+step    1678/5000  335.4 steps/s  T = 1.0806  eta 10 s
+step    3249/5000  324.7 steps/s  T = 1.0806  eta 5 s
+step    4908/5000  327.1 steps/s  T = 1.0830  eta 0 s
+step    5000/5000  327.1 steps/s  T = 1.0773  eta 0 s
+done: 5000 steps in 15.3 s (327.1 steps/s, 33.4 M bead-steps/s); per step [ms]: bin 0.263 sort 0.238 gather 0.217 pair+bond 1.601 elec 0.672
+output written to runs/ions_c5.0

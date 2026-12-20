@@ -1,0 +1,60 @@
+Kalata B1: 240 x 55 beads, alpha-C radius 1.39 r_c, 406 backbone potentials each (k_BB = 0.1); layer z = 19.5-32.4 r_c, membrane centre z = 11.7 r_c (half slab 6.25), box 43.27 r_c = 32.7 nm, r_c = 7.562 A
+== Kalata B1 x 240 on a plasma membrane (1600 lipids), 200000 water, k_BB = 0.1
+N = 242960 beads, box = 43.265^3 r_c (32.7 nm), 201840 molecules, 139600 bonds, 3920 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.562 A, 1 step = 91.2 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+step    8200/400000  1632.4 steps/s  T = 1.0524  eta 240 s
+step   16200/400000  1611.7 steps/s  T = 1.0486  eta 238 s
+step   24200/400000  1607.4 steps/s  T = 1.0500  eta 234 s
+step   32087/400000  1599.3 steps/s  T = 1.0493  eta 230 s
+step   40000/400000  1592.0 steps/s  T = 1.0509  eta 226 s
+step   47919/400000  1590.6 steps/s  T = 1.0510  eta 221 s
+step   55800/400000  1588.3 steps/s  T = 1.0493  eta 217 s
+step   63693/400000  1586.5 steps/s  T = 1.0545  eta 212 s
+step   71500/400000  1582.7 steps/s  T = 1.0519  eta 208 s
+step   79300/400000  1579.3 steps/s  T = 1.0512  eta 203 s
+step   87200/400000  1578.4 steps/s  T = 1.0484  eta 198 s
+step   95100/400000  1577.9 steps/s  T = 1.0524  eta 193 s
+step  102990/400000  1577.8 steps/s  T = 1.0517  eta 188 s
+step  110800/400000  1575.9 steps/s  T = 1.0518  eta 184 s
+step  118600/400000  1574.5 steps/s  T = 1.0536  eta 179 s
+step  126400/400000  1573.3 steps/s  T = 1.0502  eta 174 s
+step  134262/400000  1573.2 steps/s  T = 1.0495  eta 169 s
+step  142089/400000  1572.2 steps/s  T = 1.0485  eta 164 s
+step  149900/400000  1571.2 steps/s  T = 1.0510  eta 159 s
+step  157700/400000  1570.4 steps/s  T = 1.0506  eta 154 s
+step  165388/400000  1568.7 steps/s  T = 1.0479  eta 150 s
+step  173100/400000  1567.0 steps/s  T = 1.0523  eta 145 s
+step  180876/400000  1566.4 steps/s  T = 1.0535  eta 140 s
+step  188662/400000  1565.8 steps/s  T = 1.0485  eta 135 s
+step  196356/400000  1564.3 steps/s  T = 1.0510  eta 130 s
+step  204090/400000  1563.3 steps/s  T = 1.0494  eta 125 s
+step  211800/400000  1562.2 steps/s  T = 1.0528  eta 120 s
+step  219492/400000  1561.4 steps/s  T = 1.0523  eta 116 s
+step  227172/400000  1560.1 steps/s  T = 1.0512  eta 111 s
+step  234972/400000  1559.8 steps/s  T = 1.0502  eta 106 s
+step  242592/400000  1558.4 steps/s  T = 1.0507  eta 101 s
+step  250273/400000  1557.4 steps/s  T = 1.0546  eta 96 s
+step  257900/400000  1556.1 steps/s  T = 1.0490  eta 91 s
+step  265480/400000  1554.9 steps/s  T = 1.0488  eta 87 s
+step  273100/400000  1553.6 steps/s  T = 1.0512  eta 82 s
+step  280875/400000  1553.7 steps/s  T = 1.0501  eta 77 s
+step  288500/400000  1552.5 steps/s  T = 1.0486  eta 72 s
+step  296000/400000  1550.7 steps/s  T = 1.0512  eta 67 s
+step  303683/400000  1550.3 steps/s  T = 1.0549  eta 62 s
+step  311300/400000  1549.4 steps/s  T = 1.0514  eta 57 s
+step  319000/400000  1548.7 steps/s  T = 1.0511  eta 52 s
+step  326600/400000  1547.9 steps/s  T = 1.0525  eta 47 s
+step  334300/400000  1547.5 steps/s  T = 1.0494  eta 42 s
+step  341900/400000  1546.8 steps/s  T = 1.0524  eta 38 s
+step  349572/400000  1546.4 steps/s  T = 1.0504  eta 33 s
+step  357200/400000  1545.8 steps/s  T = 1.0507  eta 28 s
+step  364889/400000  1545.6 steps/s  T = 1.0524  eta 23 s
+step  372494/400000  1544.9 steps/s  T = 1.0537  eta 18 s
+step  380173/400000  1544.5 steps/s  T = 1.0494  eta 13 s
+step  387900/400000  1544.3 steps/s  T = 1.0471  eta 8 s
+step  395600/400000  1544.0 steps/s  T = 1.0536  eta 3 s
+step  400000/400000  1543.5 steps/s  T = 1.0526  eta 0 s
+done: 400000 steps in 259.1 s (1543.5 steps/s, 375.0 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/kalata_240
+runs/kalata_240 amp_A=96.6 max_A=56.1 min_A=-40.5 extracted=0 far=21.7 pore_nm=0.0342 adsorbed=0.961 depth_A=-9.51 hp_A=-5.24 loop_A=2.7 chg_A=7.53 chg_head_A=-1.98 amp_A_sd=7.28 max_A_sd=7.54 min_A_sd=1.19 n_kb1=240 n_lipids=1.6e+03 frames=401 t_end_us=36.5 rc=7.56

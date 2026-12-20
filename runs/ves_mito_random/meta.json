@@ -1,0 +1,10 @@
+{
+  "title": "Mito self-assembly (random), 1800 lipids, 300000 water",
+  "box": [48.159767150878906, 48.159767150878906, 48.159767150878906],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH"],
+  "rc_angstrom": 7.373706614717505,
+  "step_ns": 0.0840426042765727,
+  "frame_every": 1000,
+  "water_stride": 50,
+  "barostat": "off"
+}

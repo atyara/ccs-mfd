@@ -1,0 +1,20 @@
+{
+  "title": "Zn(Ri)2 (thesis 7.3): 100 His + 100 Phe above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 13.6 r_c",
+  "n_beads": 115800,
+  "n_lipids": 1000,
+  "box_dpd": [37.21101760864258, 37.21101760864258, 27.876882553100586],
+  "rc_angstrom": 7.5246534719323455,
+  "step_ns": 0.08708396928215938,
+  "steps": 40000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 69.5787801,
+  "steps_per_second": 574.8879175879658,
+  "threads": 32,
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "Me", "Imidazole", "HAcNBB", "Ph"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1000,
+  "box_final": [37.21101760864258, 37.21101760864258, 27.876882553100586],
+  "barostat": "off"
+}

@@ -1,0 +1,38 @@
+{
+  "original": {
+    "seed": 1,
+    "run": "runs/f4/oln_r4",
+    "kind": "network",
+    "first_over_one_percent": 61000,
+    "final": 0.407025,
+    "maximum": 0.411157,
+    "steps": 150000
+  },
+  "repeat": {
+    "seed": 1,
+    "run": "runs/recheck/oln_r4",
+    "kind": "sheet",
+    "first_over_one_percent": null,
+    "final": 0.0,
+    "maximum": 0.0,
+    "steps": 150000
+  },
+  "seed_2": {
+    "seed": 2,
+    "run": "runs/recheck/oln_r4_s2",
+    "kind": "sheet",
+    "first_over_one_percent": null,
+    "final": 0.0,
+    "maximum": 0.0,
+    "steps": 150000
+  },
+  "seed_3": {
+    "seed": 3,
+    "run": "runs/recheck/oln_r4_s3",
+    "kind": "sheet",
+    "first_over_one_percent": null,
+    "final": 0.0,
+    "maximum": 0.0,
+    "steps": 150000
+  }
+}

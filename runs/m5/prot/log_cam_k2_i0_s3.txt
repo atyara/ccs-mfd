@@ -1,0 +1,39 @@
+ions: net charge of the solutes -25, 0 salt pairs (0 mM)
+protein: CaM (144 residues, 353 beads) in 49975 water; k_BB = 2, bb-range all, potentials per molecule [10296]; box 25.60 x 25.60 x 25.60 r_c = 14.0 x 14.0 x 14.0 nm, r_c = 5.465 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.73 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3828; contact energy of an opposite pair -1.50 kT
+  a(MeNH2PPD1, MeNH2PPD1): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PPD1, HAcN): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PPD1, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PPD1, GuanidineP): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2PPD1, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(HAcN, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcN, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, GuanidineP): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2P, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(GuanidineP, GuanidineP): 50.00 -> 23.03 (uncharged parents)
+  a(GuanidineP, HAcNBB): 1.00 -> 17.36 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+== Protein (thesis 7): CaM (144 residues, 353 beads) in 49975 water, k_BB = 2, bb-range all
+N = 50353 beads, box = 25.604^3 r_c (14.0 nm), 50001 molecules, 10648 bonds, 78 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.465 A, 1 step = 58.2 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    1400/20000  277.3 steps/s  T = 1.0431  eta 67 s
+step    2799/20000  278.4 steps/s  T = 1.0380  eta 62 s
+step    4200/20000  273.5 steps/s  T = 1.0379  eta 58 s
+step    5600/20000  273.1 steps/s  T = 1.0437  eta 53 s
+step    7000/20000  273.2 steps/s  T = 1.0372  eta 48 s
+step    8396/20000  274.1 steps/s  T = 1.0426  eta 42 s
+step    9798/20000  273.8 steps/s  T = 1.0454  eta 37 s
+step   11200/20000  272.7 steps/s  T = 1.0444  eta 32 s
+step   12599/20000  273.4 steps/s  T = 1.0368  eta 27 s
+step   14000/20000  272.5 steps/s  T = 1.0409  eta 22 s
+step   15399/20000  273.1 steps/s  T = 1.0456  eta 17 s
+step   16750/20000  272.1 steps/s  T = 1.0401  eta 12 s
+step   18100/20000  271.9 steps/s  T = 1.0468  eta 7 s
+step   19496/20000  272.4 steps/s  T = 1.0449  eta 2 s
+step   20000/20000  271.8 steps/s  T = 1.0451  eta 0 s
+done: 20000 steps in 73.6 s (271.8 steps/s, 13.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m5/prot/cam_k2_i0_s3

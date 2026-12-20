@@ -1,0 +1,10 @@
+{
+  "title": "Protein (thesis 7): Hb (574 residues, 1342 beads) in 100000 water, k_BB = 2, bb-range all",
+  "box": [32.3263053894043, 32.3263053894043, 32.3263053894043],
+  "types": ["H2O", "MeNH2PBB", "Pr", "MeAcNHBB", "Me", "MeOH", "AzolidBB", "HAcN", "MeNH2P", "PrOH", "AcNH2", "Pyrrole", "Ph", "Imidazole", "PhOH", "GuanidineP", "Et", "MeSH", "MeAcNHPD1", "HAcNBB", "MeAcNHPD2", "MeAcNHPD3", "MeAcNHPD4"],
+  "rc_angstrom": 7.142619212348013,
+  "step_ns": 0.07652939824137431,
+  "frame_every": 500,
+  "water_stride": 1000,
+  "barostat": "off"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "DMPC=1,C12EO6=0.5 self-assembly (random), 1200 lipids, 250000 water",
+  "box": [44.703121185302734, 44.703121185302734, 44.703121185302734],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "MeOH", "EO", "Me"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06514104034484205,
+  "frame_every": 2000,
+  "water_stride": 200,
+  "barostat": "off"
+}

@@ -1,0 +1,20 @@
+{
+  "title": "C16E6 x 600 per interface at water-air (double slab), 600000 water, 160000 air",
+  "n_beads": 786400,
+  "n_lipids": 1200,
+  "box_dpd": [43.58338165283203, 43.58338165283203, 138.0004119873047],
+  "rc_angstrom": 6.883357572392869,
+  "step_ns": 0.0790967107389998,
+  "steps": 20000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 268.039804,
+  "steps_per_second": 74.61578355728092,
+  "threads": 32,
+  "types": ["H2O", "Me", "DME", "MeOH", "N2", "O2"],
+  "backend": "CPU (32 threads, AVX2/FMA)",
+  "final_aggregates": 2,
+  "final_largest_aggregate": 600,
+  "box_final": [43.58338165283203, 43.58338165283203, 138.0004119873047],
+  "barostat": "off"
+}

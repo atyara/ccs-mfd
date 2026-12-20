@@ -1,0 +1,507 @@
+\floatbarrier
+% =====================================================================
+\section{The experiments of the thesis with the new particle set}\label{sec:thesis-new}
+% =====================================================================
+
+The thirteen experiments of the thesis have so far been computed twice: with the original conventions
+(\cref{sec:original}) and with the revised model and the original repulsions (\cref{sec:rev-rerun}).
+This section adds the third combination, the revised model with \set{AA\_C08}. For the direct
+comparisons we kept the systems, step counts and evaluation of \cref{sec:rev-rerun} and changed
+the particle set together with the Born term. The bead volume is the one the earlier runs used for each system
+(\qty{68.8}{\angstrom\cubed} for lipids, 54.4 for calmodulin, 55 for haemoglobin, 60 for the zinc
+systems, 45 for the surfactants), and the set was written for each of them. Both columns of
+\cref{tab:p-compare} were read from the trajectories by one script with one set of rules.
+
+\floatbarrier
+\subsection{Three inputs the set does not supply}\label{sec:p-inputs}
+
+The old experiments contain beads for which the new set has no value of its own. They enter as
+assumptions, and control runs show how much depends on them.
+
+\paragraph{The zinc bead.}
+Zinc acetate has no sigma profile in our library, and a salt of a transition metal is outside what
+COSMO-SAC was parametrised for. The zinc row therefore stays what it was in \cref{sec:old-zn}: the
+reading of a colour scale in the thesis, on the scale of the original set. All other pairs of the
+zinc systems come from \set{AA\_C08}. The row is not consistent with the rest of the set, and the zinc
+experiments test this mixture.
+
+\paragraph{The permittivity of zinc acetate.}
+The Born term needs the permittivity of the liquid of every fragment
+(\cref{eq:born}). For the zinc acetate bead the value of acetic acid, 6.2, was taken as a stand-in.
+
+\paragraph{The permittivities of imidazole and guanidine.}
+For the side-chain fragments of histidine and arginine we found no measured permittivity of the
+liquid. The runs use 39.8 for imidazole (the value listed for 1-methylimidazole) and 11.5 for
+guanidine (a value given for 1,1,3,3-tetramethylguanidine). Both were taken from secondary sources
+and are unconfirmed.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Control runs for the stand-in permittivities: calmodulin at $k_{\mathrm{BB}}=2$ (mean of
+    three runs, all fragments) and the octahistidine peptide on the anchored zinc ricinoleate film
+    (one run each).}
+  \label{tab:p-controls}
+  \input{tables/p_controls}
+\end{table}
+
+\Cref{tab:p-controls} repeats two experiments with other values. The mean calmodulin radius
+changes by only \qty{0.03}{\angstrom}. The share of octahistidine at the film falls from 21 to
+\qty{15}{\percent} with the low imidazole and guanidine permittivities and rises to
+\qty{28}{\percent} with the zinc bead assigned the permittivity of water. With one run
+per choice we cannot separate this sensitivity from variation between runs.
+
+\paragraph{Surfactants.}
+The ether beads of C$_x$E$_6$ are the ethylene oxide fragment of \set{AA\_C08}; the repulsions
+against air are those calibrated on the surface tensions of the pure liquids (\cref{sec:rev-options}).
+
+\floatbarrier
+\subsection{Overview}\label{sec:p-overview}
+
+\Cref{tab:p-compare} sets the two particle sets side by side for every experiment, in the order of
+\cref{sec:original}. The subsections that follow take the groups of experiments one by one, each with
+its curves and with pictures of the end states of both sets.
+
+\begin{table}[!ht]
+  \centering\footnotesize
+  \caption{The experiments of the thesis with the revised model: original repulsions
+    (\set{AA\_V01}) and new particle set (\set{AA\_C08}). Strain: nominal area per lipid of the flat membrane against that of the
+    tension-free bilayer of the same set. Histidine contacts require an imidazole bead within
+    \qty{7.5}{\angstrom} of zinc. For the other amino acids any bead counts. Fractions are
+    averaged over the last tenth of the run.}
+  \label{tab:p-compare}
+  \input{tables/p_compare}
+\end{table}
+
+% no barrier here: the overview table may stand at the top of the next page
+\subsection{Bilayers, aggregates and vesicles}\label{sec:p-membranes}
+
+\paragraph{Bilayers.}
+In the fixed box of the thesis the area per lipid is set by the number of lipids. The largest
+difference in chain-core thickness is \qty{0.42}{\angstrom}, at 2200 lipids
+(\cref{fig:p-membrane}a). The head-to-head
+distance responds more steeply to the area with the new set, 40.2 to \qty{28.4}{\angstrom} against
+39.0 to \qty{30.7}{\angstrom}; at \qty{63.4}{\angstrom\squared} both give \qty{35.5}{\angstrom}. The
+difference between the sets is in the leaflets. With the original repulsions 4 to 13 lipids are found
+in the other leaflet after \num{20000} steps, with the new set none in any of the five runs. This is
+the result of \cref{sec:new-base} again, now in the systems of the thesis.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{p_membrane}
+  \caption{Membranes with the revised model, original repulsions and new set.
+    \textbf{a}~Head-to-head distance and thickness of the chain core of DMPC against the area per
+    lipid that the fixed box imposes (1600 to 2400 lipids); squares: measured values of the
+    tension-free bilayer~\cite{kucerka2005}. \textbf{b}~Fusion (\cref{sec:p-fusion}): cargo of the
+    vesicle found beyond the flat membrane; in the two runs without the Born term the new set fuses.
+    \textbf{c}~Area of the hole in the flat membrane. Solid and dashed lines are the two runs of each
+    condition.}
+  \label{fig:p-membrane}
+\end{figure}
+
+\paragraph{Aggregates and vesicles.}
+The three experiments of the thesis on aggregates were repeated for DMPC and for its three biological
+mixtures (\cref{fig:p-vesicles,fig:p-vesicles-mixed}). With 400 lipids in the periodic box, too few
+for a bilayer, the new set gives a tube or a network that spans the box in all four membranes; the
+original repulsions gave closed micelles in three of them and a tube in the fourth. A bilayer patch
+of 1800 lipids closes to a vesicle in all eight runs, with a lipid-free core of 360 to
+\qty{440}{\nano\metre\cubed} with the original repulsions and 330 to \qty{430}{\nano\metre\cubed}
+with the new set. From a dispersed start no vesicle forms with the new set in \num{200000} steps:
+the lipids are found in 13 to 24 micelles of at most 237 lipids at the end. With the original
+repulsions one of the four membranes, DMPC, had reached a vesicle of 782 lipids. One vesicle in four
+runs against none in four gives little information about the effect of the particle set; micelles
+of a few hundred lipids persist in both, and their merging is the slow step in either.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.68\textwidth]{bild_p_vesicles}
+  \caption{DMPC at the end of the runs with the original repulsions (top) and with the new set
+    (bottom). Left: section through the vesicle that forms from a bilayer patch of 1800 lipids.
+    Middle: 1800 lipids from a dispersed start after \num{200000} steps; the box is periodic.
+    Right: 400 lipids in the periodic box after \num{20000} steps. Water is not shown.}
+  \label{fig:p-vesicles}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.74\textwidth]{bild_p_vesicles_mixed}
+  \caption{The vesicles that form from a bilayer patch of 1800 lipids in the three biological
+    mixtures, with the original repulsions (top) and with the new set (bottom): sections of
+    $10\rc$ through the largest aggregate at the end of the runs. Water and ions are not shown.}
+  \label{fig:p-vesicles-mixed}
+\end{figure}
+
+\floatbarrier
+\subsection{Fusion}\label{sec:p-fusion}
+
+\paragraph{In the box of the thesis.}
+In the box of the thesis the flat membrane of the new set is strained by \qty{39}{\percent} and
+carries \qty{35}{\milli\newton\per\metre}; with the original repulsions it was
+\qty{24}{\milli\newton\per\metre}. No pore opens in three runs, one of them \num{120000} steps
+long, nor with the tension imposed at 22 and \qty{27}{\milli\newton\per\metre}. The vesicle is
+tighter than before: \qty{95}{\percent} of its cargo is still inside after \num{120000} steps,
+against \qty{81}{\percent}.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{bild_p_fusion}
+  \caption{A vesicle under a flat membrane strained by \qty{55}{\percent}, run~1 of each set. Top:
+    original repulsions; the vesicle opens into the membrane and releases its cargo to the far side.
+    Middle: new set; the membrane tears at the contact, its rim joins the outer leaflet of the
+    vesicle, and the vesicle stays closed. Bottom: the same run seen from above, chain beads only;
+    white is the hole in the flat membrane. The sections are \qty{9.5}{\nano\metre} thick.}
+  \label{fig:p-fusion}
+\end{figure}
+
+\paragraph{At larger strain.}
+At the strain at which the original repulsions fuse, \qty{55}{\percent}, the new membrane carries
+\qty{42}{\milli\newton\per\metre} and tears in both runs (\cref{fig:p-membrane}c). In run~2 it
+tears without any contact to the vesicle: the membrane fails by itself. In run~1 the vesicle touches
+the membrane after 800 steps and the membrane tears at the contact after \num{2900}. The rim of the
+tear then joins the outer leaflet of the vesicle, and the vesicle sits in the membrane like a plug
+(\cref{fig:p-fusion}). Its own bilayer does not open. At the end \qty{95}{\percent} of the cargo is
+inside and \qty{1}{\percent} beyond the membrane, where the original repulsions had delivered
+\qty{85}{\percent} (\cref{fig:p-membrane}b). This is hemifusion beside a ruptured membrane, not
+fusion.
+
+Two smaller strains were added to look for a window between the two outcomes. At
+\qty{47}{\percent} and \qty{39}{\milli\newton\per\metre} no hole opens in two runs of
+\num{40000} steps. At \qty{51}{\percent} and \qty{41}{\milli\newton\per\metre} the membrane
+tears in one of two runs, after \num{22600} steps, again away from the vesicle.
+None of the twelve runs with the complete new set shows cargo release through a fusion pore.
+
+\paragraph{The part of the Born term.}
+The two runs at \qty{55}{\percent} strain were repeated with the same
+set and the Born term switched off. Both fuse: the outer leaflet of the vesicle merges with the
+membrane after \num{2200} and \num{2800} steps, a pore opens after \num{3400} and \num{3300}, and
+93 and \qty{91}{\percent} of the cargo reach the far side (\cref{fig:p-membrane}b), at the same
+mean tension of \qty{42}{\milli\newton\per\metre}. At this strain the change in outcome
+therefore tracks the Born term.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Fusion at \qty{55}{\percent} strain with the new set and parts of the Born term, two
+    runs of \num{40000} steps each. Leaflets merge: first step with more than 20 lipids of the outer
+    vesicle leaflet in the flat membrane. Membrane opens: first of four consecutive samples with
+    a hole of area at least $5\rc^2$, including both fusion pores and tears.
+    The single-shell variants are diagnostic controls.}
+  \label{tab:p-born}
+  \input{tables/p_born}
+\end{table}
+
+\Cref{tab:p-born} asks which part of the term does it and which step it stops. Without the term
+fusion takes two steps in both sets: the leaflets that face each other merge, and 500 to \num{1900}
+steps later the pore opens. In the eight runs with the
+complete term, with the Born energy without the pair term, or with either of its two shells alone,
+the leaflets never merge on the intact membrane. We observe either a tear or an intact sheet.
+(In run~1 of the complete term the vesicle attaches to the rim of the tear \num{600} steps after it
+has opened.) Suppression of merger on the intact membrane persists when the pair term is
+removed and even when only one shell of the Born energy is retained.
+With one shell and the pair term the attraction of the ion pairs is no
+longer balanced: the head groups cluster, the vesicle breaks up and spills its cargo on the near
+side. These four runs say nothing about fusion.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Edge tension of a DMPC bilayer from the lateral tension $\gamma$ of a box of edge $L$
+    with too few lipids, two runs of \num{100000} steps each. The bilayer keeps a hole of radius
+    $r$ (edge tension $\gamma r$) or, marked r, becomes a ribbon ($\gamma L$). Measured values at
+    room temperature.}
+  \label{tab:p-edge}
+  \input{tables/p_edge}
+\end{table}
+
+\paragraph{Edge tension.}
+\Cref{tab:p-edge} gives the edge tension of a torn
+DMPC bilayer: with 1000 lipids in the box of the thesis the bilayer keeps a round hole, and the
+tension that remains in the box is the pull of its edge. The edge costs \qty{28}{\pico\newton} with
+the Born term, 36 without it and 25 with the original repulsions. With 800 lipids the holes are less
+round and all values are a sixth to a third higher, in the same order; the one bilayer that ended as a
+ribbon, for which the relation is exact, agrees with the hole of the same model (42 and
+\qty{44}{\pico\newton}). The Born term lowers the edge tension by a fifth. Measured are
+\qty{14}{\pico\newton} for egg phosphatidylcholine and \qty{28}{\pico\newton} for
+DOPC~\cite{portet2010}; we know of no measurement on DMPC. All three models are at the upper end of
+this range or somewhat above it.
+
+The lower edge tension concerns an existing hole. It does not measure the barrier to opening
+a pore. The sequence in \cref{tab:p-born} suggests that the Born energy impedes the initial
+merging of the two leaflets. To form a first bridge between the membranes the head groups of
+both must give way, and charged beads may briefly have chains around them where there was water.
+A barrier at this step is no artefact in
+itself. Phosphatidylcholine bilayers repel each other at short range~\cite{rand1989}, and their
+vesicles do not fuse when dehydration presses them together~\cite{burgess1992}. Whether the barrier
+of the model has the right height these runs cannot tell. Fusion without the term occurs under
+extreme strain. The pressure between two bilayers is a measured
+quantity to test it on.
+
+\floatbarrier
+\subsection{Two bilayers under osmotic stress}\label{sec:p-osmotic}
+
+A stack of bilayers in contact with a solution of known osmotic pressure $\Pi$ takes up
+water until the pressure $P$ between the bilayers balances $\Pi$. For DMPC at
+\qty{30}{\celsius} the fully hydrated stack holds 25.7 water molecules per lipid, and 13.0
+under \qty{27}{\atm}~\cite{petrache1998}. We placed two bilayers of 500 lipids each in a
+periodic box at zero target tension, with a water layer between them and \num{10000} water
+beads outside. We marked a fraction of the outer beads by raising their repulsion against
+the chain beads to $a=100$, so that intact bilayers largely exclude them. Assuming ideal
+mixing, the change in chemical potential per water bead is $kT\ln(1-x)$, giving
+$\Pi=-\rho kT\ln(1-x)$. We measure the marked fraction $x$ and total solvent bead density
+$\rho$ in the middle \qty{40}{\percent} of the outer compartment. At $x=0.043$ the nominal
+pressure is \qty{27}{\atm}.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{p_osmotic}\\[1ex]
+  \includegraphics[width=0.85\textwidth]{bild_p_osmotic}
+  \caption{Two DMPC bilayers under osmotic stress. \textbf{a}~Water between the bilayers in the
+    runs started at 13 molecules per lipid and an outer solute fraction of 0.043.
+    The dotted line marks the measurement at \qty{27}{\atm}~\cite{petrache1998}.
+    \textbf{b}~Lipids assigned to the other bilayer. Random mixing of the two facing leaflets
+    gives an expected \qty{25}{\percent} of all lipids, mixing of all four gives
+    \qty{50}{\percent}. \textbf{c}~Pressure between the bilayers with the complete new set, from the water flux
+    of individual runs and the five short runs at 13 molecules per lipid pooled, and the two
+    measured points (\cref{sec:t-range} adds the reconstructed curve).
+    Below: section through the box after \num{500000} steps, run~1 of each model; the outer water
+    is not shown except for its marked beads.}
+  \label{fig:p-osmotic}
+\end{figure}
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Two DMPC bilayers of 500 lipids each. Water counts unmarked water molecules per
+    lipid between the midplanes. Final water is the mean over the last third of the run.
+    The crossing columns give the first sample with more than \qty{2}{\percent} of the lipids
+    assigned to the other bilayer and the fraction in the last sample. Both the outer osmotic
+    pressure $\Pi$ and the gap pressure $P$ exclude the first tenth of the run. We give counting
+    errors for $P$ and omit it for extensive mixing or sustained chain occupancy of the gap.
+    After merger the two midplanes no longer define a physical water layer.}
+  \label{tab:p-osmotic}
+  \input{tables/p_osmotic}
+\end{table}
+
+\paragraph{Evaluation.}
+We count an unmarked bead as having entered the gap once it lies between the facing phosphate
+planes and as having left once it is beyond the outer phosphate planes. Within a bilayer it
+retains its previous assignment. In the complete model at 13 waters per lipid about four beads
+cross per 1000 steps in each direction. Assuming that the ratio of these counts estimates the
+ratio of water activities gives $P=\Pi+\rho kT\ln(n_\text{in}/n_\text{out})$.
+We omit $P$ if the middle fifth of the gap between the chain midplanes contains more than
+100 chain beads on average over the last third of the run, or if more than \qty{26}{\percent}
+of the lipids end nearer the other bilayer.
+
+We assign each lipid to the nearer midplane by the mean height of its chain beads. The
+midplanes are the periodic mean heights of the chains grouped by their original bilayer.
+The mixing threshold in \cref{tab:p-osmotic} is the first sample in which more than
+\qty{2}{\percent} of all lipids have changed assignment. This criterion does not date the
+first molecular transfer, formation of a bridge or completion of a merger.
+
+\paragraph{Water content and pressure.}
+With the complete set at nominal \qty{27}{\atm}, the four-million-step run held
+$14.4\pm0.3$ water molecules per lipid over its last \num{2250000} steps (mean and standard
+deviation), against 13.0 in the measured stack. The fluxes were consistent with balance
+over that interval ($P=26\pm8$~atm). Pooling the counts of the five shorter runs gives
+$53\pm9$~atm at 13.3 molecules per lipid, about twice the measured pressure
+(\cref{tab:p-osmotic,fig:p-osmotic}). Substituting a repeat for the first of these runs
+gives $60\pm9$~atm (\cref{sec:repeats}). The run started at 18 gives $17\pm8$~atm at a
+mean of 19.2 molecules per lipid. At full hydration the estimate is $-20\pm18$~atm.
+
+\paragraph{Mixing of the two bilayers.}
+Without the Born term the bilayers stayed separate at full hydration for \num{500000} steps.
+Started at 13 waters per lipid with the same marked fraction as above, they crossed the
+mixing threshold after \num{7500} and \num{12500} steps and merged into one slab.
+In both runs \qty{47}{\percent} of lipids ended nearer the other midplane. At 16 waters
+per lipid without imposed stress the threshold was reached at step \num{35000} and the
+bilayers also merged. With the original repulsions the threshold was reached at step
+\num{127500} even at full hydration and at \num{5000} and \num{7500} under stress.
+
+Even with the complete set, five of the six runs started at 13 waters per lipid crossed
+the mixing threshold, after \num{35000} to \num{332500} steps. The water layer remained
+and at most one marked bead was detected in the gap at any sample. In the long run the
+fraction assigned to the other bilayer fluctuated between \qty{18.5}{\percent} and
+\qty{21.6}{\percent} from step \num{1250000} to \num{4000000}. Individual assignments
+continued to change. In this interval ten lipids were assigned to each of the two bilayers
+for at least 100 consecutive samples apiece, with \num{2500} steps between samples.
+This count describes sustained changes of position and gives no lifetime for a chain bridge.
+
+At 11.5 waters per lipid under \qty{58}{\atm} the mixing threshold was reached after
+\num{42500} steps, with \qty{23}{\percent} assigned to the other bilayer at the end.
+No run of the complete set started at 16 waters per lipid or above reached the threshold.
+At 9 waters per lipid under \qty{211}{\atm} the threshold was reached after \num{7500} steps.
+Chain beads continued to occupy the gap, the final mixed fraction was \qty{24}{\percent}
+and the water content was still falling at 7.7 molecules per lipid.
+
+The exchange between facing leaflets is consistent with the formation of chain bridges
+or stalks. In stacks of unsaturated phosphatidylcholines an ordered stalk phase appears
+when the water layer between the head groups falls to $9.0\pm0.5$~\AA~\cite{aeffner2012}.
+For pure DOPC the transition occurs at 41 to \qty{43}{\percent} relative
+humidity~\cite{aeffner2012,scheu2021}, with short-lived stalks reported between 40 and
+\qty{48}{\percent}~\cite{scheu2021}. The DMPC measurement at \qty{27}{\atm} corresponds
+to \qty{98}{\percent} humidity, whereas \qty{42}{\percent} corresponds to more than
+\qty{1000}{\atm}. The onset of an ordered phase in other lipids cannot establish how
+often isolated stalks should form in a lamellar DMPC stack.
+
+The Born term thus delays extensive mixing even though lipid exchange continues. In the
+separate test of vesicle fusion at \qty{55}{\percent} strain, removing the term allowed
+the facing leaflets to merge after \num{2200} and \num{2800} steps, followed by pore
+opening after \num{3400} and \num{3300} steps (\cref{tab:p-born}). With the complete term
+the membrane tore after \num{2900} and \num{7300} steps. Pressure alone cannot establish
+the height of the barrier to fusion.
+
+\paragraph{Limits.}
+This comparison uses one measured point at nonzero pressure. The simulations are at
+\qty{310}{\kelvin}, the measurement at \qty{303}{\kelvin}. A bilayer of 500 lipids in
+a box of \qty{12}{\nano\metre} cannot support the long-wavelength undulations of a real
+stack. The model also lacks long-range dispersion between bilayers. Its equilibrium water
+content remains uncertain. \Cref{sec:t-range} examines the pressure over a wider range
+of water contents.
+
+\floatbarrier
+\subsection{Proteins and kalata B1}\label{sec:p-proteins}
+
+\paragraph{Proteins.}
+We use the median radius of gyration from step 5000 onwards in each run, and the
+$\alpha$-carbon coordinates before minimisation for the crystal reference.
+With backbone springs the two sets give a calmodulin backbone radius of 21.4 to
+\qty{21.5}{\angstrom} for every $k_{\mathrm{BB}}\ge 0.1$ (crystal 21.4)
+(\cref{fig:p-proteins}a). Without springs the sets disagree about the sign. The chain collapses to
+\qty{18.3}{\angstrom} with the original repulsions and swells to \qty{30.9}{\angstrom} with the new
+set. Neither retains the native size without springs.
+Without interchain contact springs the haemoglobin tetramer expands with the original repulsions
+(backbone \qty{27.0}{\angstrom}, crystal 23.7). With the new set the subunits separate
+(\cref{fig:p-proteins}b). Once separated, their combined radius depends on the choice of
+periodic images. We used successive minimum-image displacements in template order.
+With contact springs the tetramer holds in both sets, at \qty{22.4}{\angstrom} and
+\qty{23.6}{\angstrom}.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{p_proteins}\\[1ex]
+  \includegraphics[width=0.8\textwidth]{bild_p_kalata}
+  \caption{Proteins and peptides with the revised model, original repulsions and new set.
+    \textbf{a}~Radius of gyration of the calmodulin backbone against the strength of the backbone
+    springs (mean of three run medians). \textbf{b}~Median radius of gyration of the haemoglobin
+    backbone without and with contact springs between the chains. The truncated bar reaches
+    \qty{70}{\angstrom} after subunit separation. \textbf{c}~Share of the kalata~B1 peptides at the
+    membrane over the last 20 samples. Bottom: slabs through the plasma-membrane model with 144, 264
+    and 350 peptides at the end; water and salt are not shown.}
+  \label{fig:p-proteins}
+\end{figure}
+
+\Cref{fig:p-proteins-pic} shows the end states behind these numbers. Calmodulin without springs is
+one globule with the original repulsions and a loose chain with the new set, in which the two lobes
+can still be made out; with springs the dumbbell is the same in both. Haemoglobin without contact
+springs has opened into a row of four subunits that still touch with the original repulsions, and
+into four separate globules with the new set. In both cases each subunit keeps its own fold, which
+its backbone springs hold. The two sets thus deviate in opposite directions: without springs the chain is more
+compact than the crystal structure with the force-field set and more open with the new one.
+\Cref{sec:t-partition} examines the side-chain fragments of the new set against measured
+distribution coefficients.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.76\textwidth]{bild_p_proteins}
+  \caption{Calmodulin and haemoglobin at the end of the runs with the revised model; upper row
+    original repulsions, lower row new set. From the left: calmodulin without backbone springs and
+    with $k_{\mathrm{BB}}=2$; haemoglobin without and with contact springs between the chains. Water
+    and ions are not shown; side-chain beads are drawn small. In the lower row without contact
+    springs the four subunits have separated; the box is periodic.}
+  \label{fig:p-proteins-pic}
+\end{figure}
+
+\paragraph{Kalata B1.}
+We count a peptide as adsorbed when its centroid is less than \qty{18.75}{\angstrom}
+above the local head-group plane. We average adsorption and amplitude over the last
+20 samples. With the original repulsions 17 to
+\qty{79}{\percent} of the peptides lie on the membrane at the end. With the new set
+\qty{38}{\percent} of 24 peptides and \qty{5}{\percent} of 144, 264 and 350 are still there
+(\cref{fig:p-proteins}c). The exceptional amplitude of \qty{147}{\angstrom} for 264 peptides
+with the original repulsions includes distant lipids. On average 126 lipid centres are more
+than \qty{37.5}{\angstrom} from the local membrane midplane. With the new set, peptides
+collect in clusters in the water. The amplitude stays between 58 and \qty{59}{\angstrom}
+and no pore opens. The thesis reports adsorption, deflection and, with
+fewer lipids, a pore; the measured peptide binds to membranes and forms pores~\cite{huang2009}.
+The new set does not show this; \cref{sec:t-partition} looks for the cause.
+
+With 1450 lipids in the same box (\qty{86}{\angstrom\squared} per lipid) and 216 peptides
+the equivalent diameter of the largest hole grows from \qty{2.6}{\nano\metre} at step
+\num{17000} to about \qty{14}{\nano\metre} at step \num{26000}. It averages
+\qty{14.2}{\nano\metre} over the last ten samples. The same membrane without
+peptides stays closed for \num{100000} steps in two runs, consistent with a role for peptides
+in triggering the opening. Only \qty{11}{\percent} of the peptides are at the membrane at the
+end and lipid head groups line the rim. We interpret the large hole as a tear in the
+stretched membrane. This run gives no evidence for a peptide-lined pore of defined size.
+
+\floatbarrier
+\subsection{The zinc ricinoleate film}\label{sec:p-zinc}
+
+\paragraph{Histidine on zinc ricinoleate.}
+With the new set we find 20, 21 and \qty{14}{\percent} of His$_6$,
+His$_8$ and His$_{10}$ on the anchored film (original repulsions 35, 22, 12) and 22 to
+\qty{26}{\percent} on the free film (40 to 45), against 50 to \qty{58}{\percent} in the thesis
+(\cref{fig:p-zinc}a). In the amino-acid mixtures on the anchored film, 3 to
+\qty{5}{\percent} of histidine molecules make imidazole contacts with zinc.
+Counting contacts through any histidine bead raises the range to 4 to \qty{7}{\percent}.
+With either criterion five of the six partners contact zinc more frequently than histidine.
+The exception is proline. The controls of \cref{tab:p-controls}
+show how sensitive the His$_8$ result is to the assumed permittivities.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{p_zinc}\\[1ex]
+  \includegraphics[width=0.9\textwidth]{bild_p_zinc}
+  \caption{The zinc ricinoleate film with the revised model, original repulsions and new set.
+    \textbf{a}~Share of the histidine peptides at the film; thesis values from its Fig.~7.26; the
+    bars on His$_8$ mark the control runs of \cref{tab:p-controls}. \textbf{b}~Amino acids at the
+    anchored film in mixtures of histidine with one partner. \textbf{c}~Share of second-half
+    frames in which an insulin molecule touches the anchored film. The numbers give the mean
+    count of imidazole beads at zinc beads. Bottom: slabs at the end of the runs with
+    octahistidine, tagged insulin and wild-type
+    insulin; water and salt are not shown.}
+  \label{fig:p-zinc}
+\end{figure}
+
+\paragraph{Insulin.}
+For insulin any bead within \qty{7.5}{\angstrom} of zinc counts as a contact.
+We count insulin as staying at the film if, from a contact within the first
+\qty{80}{\percent} of the recorded frames, it remains in contact in at least
+\qty{90}{\percent} of the frames through the end.
+Wild-type insulin stays at the film in 2 of 5 runs, insulin with a His$_8$ tag in 4 of 5 and with a
+His$_6$ tag in 3 of 3 (\cref{fig:p-zinc}c); with the original repulsions the wild type stayed as
+often as His$_8$-tagged insulin, 7 of 8. With the new set the tagged molecules have on average
+3.6 to 4.4 imidazole beads at zinc beads over the second half of the runs, the wild type 0.4.
+Pooling the two tags gives seven of eight against two of five for the wild type
+(one-sided Fisher's exact test, $p=0.12$). In the single mixed run with five molecules of
+each kind, one of each stays. These counts suggest a tag effect but leave its magnitude
+uncertain, particularly given the assumptions about the zinc row.
+
+\floatbarrier
+\subsection{Surfactants and ion pairs}\label{sec:p-surf}
+
+\paragraph{Surfactants.}
+With the ethylene oxide bead of the new set the surface takes up more surfactant before micelles
+form. C$_{12}$E$_6$ reaches \qty{2.7}{\pernmsq} at \qty{31}{\milli\newton\per\metre} without a
+micelle in the water; with the original repulsions micelles appeared from \qty{2.2}{\pernmsq} on
+(\cref{fig:p-surf}a). At equal coverage the tension is higher with the new set, 44.9 against
+\qty{30.9}{\milli\newton\per\metre} at \qty{2.2}{\pernmsq}. The measured saturated layer has
+\qty{1.8}{\pernmsq}~\cite{lu1994}. Both sets overfill the surface, the new one more, and the three
+chain lengths still differ by less than \qty{3}{\milli\newton\per\metre} at equal coverage.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{p_surf}\\[1ex]
+  \includegraphics[width=0.8\textwidth]{bild_p_surfactants}
+  \caption{\textbf{a}~Surface tension of water against the coverage with C$_x$E$_6$, calibrated air,
+    original repulsions and new set; stars: runs in which micelles have formed in the water.
+    \textbf{b}~Share of the cations with an anion within $r_{\mathrm c}$, mean over the second half
+    of the run, for \num{1000} pairs of methylammonium and acetate. Bottom: slabs through the water
+    layer with \num{1000}, \num{2000} and \num{3000} C$_{12}$E$_6$ placed on each surface; water and
+    air are not shown.}
+  \label{fig:p-surf}
+\end{figure}
+
+\paragraph{Ion pairs.}
+Of \num{1000} pairs that start in contact, \qty{12.6}{\percent} of the cations have an anion within
+$r_{\mathrm c}$ in the second half of the run, with a time step of 0.04 and of 0.01 alike
+(\cref{fig:p-surf}b). Without charges the value is \qty{7.9}{\percent}. With the original repulsions
+the two numbers were 16.6 and \qty{10.2}{\percent}. The charge raises the pairing by a factor of 1.6
+in both sets. The lower level of the new set is there without charges as well, so it comes from
+the repulsions and not from the electrostatics.

@@ -1,0 +1,38 @@
+# TriMeNP: trimethylammonium (C[NH+](C)C), charge 1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 1 1
+C     -1.307607    -0.458823     0.390416
+N     -0.040368    -0.113221    -0.338252
+C      0.185589     1.370495    -0.400102
+C      1.147698    -0.839646     0.224864
+H     -1.444809    -1.542025     0.336931
+H     -2.136365     0.046605    -0.112290
+H     -1.216471    -0.125811     1.427783
+H     -0.156079    -0.437758    -1.307819
+H      0.312744     1.747633     0.618196
+H     -0.683860     1.826073    -0.881266
+H      1.080994     1.552341    -1.000264
+H      0.943587    -1.912470     0.175891
+H      1.298061    -0.515820     1.258238
+H      2.016884    -0.597572    -0.392328
+*

@@ -1,0 +1,11 @@
+{
+  "title": "60 CaW and 120 HAcN in 81000 water",
+  "box": [30.022205352783203, 30.022205352783203, 30.022205352783203],
+  "types": ["H2O", "CaW", "HAcN"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 298,
+  "step_ns": 0.06386007806201255,
+  "frame_every": 120,
+  "water_stride": 1000,
+  "barostat": "off"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "DMPS vesicle fusion: membrane 5000, vesicle 3300/1536, cargo 45000, water 795850",
+  "box": [69.61723327636719, 69.61723327636719, 69.61723327636719],
+  "types": ["H2O", "HAcN", "MeNH2P", "DMPN", "MeAc", "Et", "CaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06921870581223369,
+  "frame_every": 1000,
+  "water_stride": 400,
+  "barostat": "off"
+}

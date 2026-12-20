@@ -1,0 +1,388 @@
+{
+ "title": "DMPC=1,LMPC=0.5 self-assembly (random), 1200 lipids, 250000 water",
+ "rc_A": 5.909760727369907,
+ "n_molecules": 1200,
+ "n_lipid": 800,
+ "n_detergent": 400,
+ "n_agg": 16,
+ "free": 0,
+ "aggregates": [
+  {
+   "n": 131,
+   "lipid": 94,
+   "detergent": 37,
+   "axes_nm": [
+    1.2160587076186313,
+    1.3038066956120304,
+    1.465676436870659
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 106,
+   "lipid": 76,
+   "detergent": 30,
+   "axes_nm": [
+    1.097356391042225,
+    1.2471460817016755,
+    1.3614223339154468
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 103,
+   "lipid": 72,
+   "detergent": 31,
+   "axes_nm": [
+    1.1359454303446115,
+    1.1988889123787314,
+    1.2981667430424542
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 101,
+   "lipid": 65,
+   "detergent": 36,
+   "axes_nm": [
+    1.0679099656668778,
+    1.1884234841198016,
+    1.3142489103341188
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 91,
+   "lipid": 58,
+   "detergent": 33,
+   "axes_nm": [
+    1.0436179626569073,
+    1.1373717353213306,
+    1.3053748178560252
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 83,
+   "lipid": 58,
+   "detergent": 25,
+   "axes_nm": [
+    0.9685407769151643,
+    1.1593798147459684,
+    1.2893532176963198
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 75,
+   "lipid": 47,
+   "detergent": 28,
+   "axes_nm": [
+    0.8923511689691525,
+    1.0690699648433966,
+    1.303726965763867
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 69,
+   "lipid": 47,
+   "detergent": 22,
+   "axes_nm": [
+    0.9587908505026063,
+    1.0231472418841592,
+    1.228207980836444
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 67,
+   "lipid": 45,
+   "detergent": 22,
+   "axes_nm": [
+    0.9788644607593286,
+    1.0403885588168325,
+    1.1042274698797832
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 66,
+   "lipid": 52,
+   "detergent": 14,
+   "axes_nm": [
+    0.9011559529008133,
+    1.0787447362103264,
+    1.2232034226351893
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 65,
+   "lipid": 39,
+   "detergent": 26,
+   "axes_nm": [
+    0.9861688082687871,
+    1.0156875456848,
+    1.0835714808138917
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 64,
+   "lipid": 34,
+   "detergent": 30,
+   "axes_nm": [
+    0.9048170160900746,
+    0.9422411973573743,
+    1.116019350429834
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 52,
+   "lipid": 32,
+   "detergent": 20,
+   "axes_nm": [
+    0.8404878859971147,
+    0.9790460101523754,
+    1.054752022335608
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 47,
+   "lipid": 30,
+   "detergent": 17,
+   "axes_nm": [
+    0.8246257214496039,
+    0.8982976354304772,
+    1.0545133772891915
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 43,
+   "lipid": 28,
+   "detergent": 15,
+   "axes_nm": [
+    0.8071734724842737,
+    0.9147160373526148,
+    1.0050434154591719
+   ],
+   "shape": "globule"
+  },
+  {
+   "n": 37,
+   "lipid": 23,
+   "detergent": 14,
+   "axes_nm": [
+    0.7869303147563338,
+    0.8610112548432223,
+    0.901300709217084
+   ],
+   "shape": "globule"
+  }
+ ],
+ "largest": 131,
+ "largest_shape": "globule",
+ "largest_axes_nm": [
+  1.2160587076186313,
+  1.3038066956120304,
+  1.465676436870659
+ ],
+ "largest_lipid_fraction": 0.7175572519083969,
+ "lipid_in_largest": 0.1175,
+ "mean_size": 75.0,
+ "flatness": 0.7463475895791871,
+ "cavity": 0,
+ "largest_kind": "micelle",
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 3,
+   "largest": 12,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 0.6530969537389067,
+   "n_agg": 52,
+   "largest": 47,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.3061939074778135,
+   "n_agg": 41,
+   "largest": 64,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.9592908612167206,
+   "n_agg": 32,
+   "largest": 75,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 2.612387814955627,
+   "n_agg": 29,
+   "largest": 91,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.265484768694534,
+   "n_agg": 28,
+   "largest": 91,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.918581722433441,
+   "n_agg": 25,
+   "largest": 111,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 4.571678676172348,
+   "n_agg": 21,
+   "largest": 111,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.224775629911254,
+   "n_agg": 21,
+   "largest": 111,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.877872583650162,
+   "n_agg": 20,
+   "largest": 111,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 6.530969537389068,
+   "n_agg": 20,
+   "largest": 111,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.184066491127975,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.837163444866882,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 8.49026039860579,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 9.143357352344696,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 9.796454306083602,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 10.449551259822508,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 11.102648213561418,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 11.755745167300324,
+   "n_agg": 19,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 12.40884212103923,
+   "n_agg": 18,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 13.061939074778136,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 13.715036028517043,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 14.36813298225595,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 15.021229935994858,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 15.674326889733765,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 16.32742384347267,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 16.98052079721158,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 17.633617750950485,
+   "n_agg": 17,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 18.28671470468939,
+   "n_agg": 16,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 18.939811658428297,
+   "n_agg": 16,
+   "largest": 131,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 19.592908612167204,
+   "n_agg": 16,
+   "largest": 131,
+   "kind": "micelle"
+  }
+ ]
+}

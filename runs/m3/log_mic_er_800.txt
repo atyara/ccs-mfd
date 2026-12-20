@@ -1,0 +1,30 @@
+ions: net charge of the solutes -400, 1335 salt pairs (150 mM)
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+  a(TriMeNP, TriMeNP): 50.00 -> 23.03 (uncharged parents)
+  a(TriMeNP, DMPN): 1.00 -> 18.25 (uncharged parents)
+  a(TriMeNP, MeNH2P): 50.00 -> 20.08 (uncharged parents)
+  a(TriMeNP, HAcN): 1.00 -> 15.12 (uncharged parents)
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, MeNH2P): 1.00 -> 10.62 (uncharged parents)
+  a(DMPN, HAcN): 50.00 -> 12.19 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, HAcN): 1.00 -> 12.87 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+== ER bilayer, 800 lipids, 196930 water
+N = 214840 beads, box = 41.527^3 r_c (24.5 nm), 200800 molecules, 14160 bonds, 4830 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 65.6 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    2800/20000  552.0 steps/s  T = 1.0420  eta 31 s
+step    5648/20000  560.4 steps/s  T = 1.0430  eta 26 s
+step    8447/20000  557.5 steps/s  T = 1.0468  eta 21 s
+step   11271/20000  557.3 steps/s  T = 1.0425  eta 16 s
+step   14000/20000  552.4 steps/s  T = 1.0420  eta 11 s
+step   16700/20000  550.3 steps/s  T = 1.0423  eta 6 s
+step   18800/20000  531.8 steps/s  T = 1.0405  eta 2 s
+step   20000/20000  520.9 steps/s  T = 1.0435  eta 0 s
+done: 20000 steps in 38.4 s (520.8 steps/s, 111.9 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 33.2, total (head flanks) 55.3, head-head 42.5, water 50% 244.2
+area per lipid: 4.311 r_c^2 per leaflet = 150.6 A^2  (thesis convention L^2/N: 75.3 A^2)
+transmembrane exchange: 349 lipids in the other leaflet, 2811 transitions
+output written to runs/m3/mic_er_800
+runs/m3/mic_er_800: t = 1.31 us, 1 aggregates, largest 800 (network, rank 2, hole 0.534, cavity 0), micelles 0, liposomes 0, tubes 0 | network:800:0

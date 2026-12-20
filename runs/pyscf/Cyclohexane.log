@@ -1,0 +1,8 @@
+Cyclohexane: cyclohexane, 18 atoms, charge +0, radii cosmo
+  step   1  E = -235.94936376 Eh  |g|max = 0.00503
+  step   2  E = -235.94979005 Eh  |g|max = 0.00373
+  step   3  E = -235.95011885 Eh  |g|max = 0.00194
+  step   4  E = -235.95023233 Eh  |g|max = 0.00130
+  step   5  E = -235.95027293 Eh  |g|max = 0.00122
+  step   6  E = -235.95032375 Eh  |g|max = 0.00076
+Cyclohexane done: 6 steps, 356 s, area 138.85 A^2, sigma -0.0030 ... +0.0027, outlying charge +0.0346 e

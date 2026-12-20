@@ -1,0 +1,511 @@
+\floatbarrier
+% =====================================================================
+\section{Results with the new particle set}\label{sec:new}
+% =====================================================================
+
+Unless stated otherwise, the runs use \set{AA\_C08} with a bead volume of
+\qty{68.8}{\angstrom\cubed}, geometric bonds, Ewald sum, explicit ions and the Born term with the local
+permittivity. The temperature is \qty{310}{\kelvin}, for the fatty acid and the oil drop
+\qty{298}{\kelvin}. We report one run per condition and two per membrane for the peptide.
+Further runs on selected systems are reported in \cref{sec:repeats,sec:oleate,sec:bridges,sec:composition}.
+
+The six experiments were chosen as laboratory findings that a membrane model with charges ought to
+show and that the thesis did not treat. They were fixed before the final set was computed; what an
+earlier version of the set had shown on them is stated in \cref{sec:set-history}.
+\Cref{tab:verdict-new} gives the result in advance.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Six laboratory findings and what the model with \set{AA\_C08} shows.}
+  \label{tab:verdict-new}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l@{}}
+    \toprule
+    experiment & laboratory & model & \\
+    \midrule
+    pH switch of a fatty acid & oil when acidic, bilayers of acid and soap at pH 7--9, micelles when
+      basic~\cite{cistola1988} & a sheet becomes oil without charge, stays continuous at 25--75\,\% charge,
+      breaks into micelles at 100\,\%; from a dispersed start no bilayer forms & \vpart \\
+    electroporation & above a critical voltage a pore opens, ions flow, the pore
+      closes~\cite{troiano1998} & tight up to \qty{0.33}{\volt}; pore, discharge and closure at 0.72 and
+      \qty{1.06}{\volt} & \vok \\
+    antimicrobial peptide & pexiganan binds to anionic membranes and forms
+      pores~\cite{gottler2009,hallock2003} & 28 and 32 of 32 bound on DMPC/DMPG, 9 and 10 on DMPC; no pore
+      in \qty{20}{\micro\second} & \vpart \\
+    detergent & saturation, then break-up into mixed micelles~\cite{lichtenberg2013} & periodic sheets
+      can tear with oleate. With a free edge we find vesicles, discs, ribbons and strands.
+      Separate micelles form only from a dispersed start & \vpart \\
+    soap & charged soap lifts oil off a surface, the uncharged acid does not & oleate in the oil lifts
+      the drop in \qty{0.13}{\micro\second}, oleic acid does not & \vok \\
+    calcium & calcium makes phosphatidylserine vesicles adhere and
+      fuse~\cite{wilschut1980} & no adhesion; the gap widens from 0.8 to \qty{2.6}{\nano\metre} with
+      calcium and to \qty{6.5}{\nano\metre} with sodium & \vdev \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\floatbarrier
+\subsection{Reference membranes}\label{sec:new-base}
+
+DMPC has \qty{59.4}{\angstrom\squared} per lipid (\cref{tab:base,fig:new-dmpc}). With the predecessor
+set without anchoring it had \qty{60.5}{\angstrom\squared}; the anchoring has moved the area
+\qty{2}{\percent} below the measured $60.6\pm\qty{0.5}{\angstrom\squared}$~\cite{kucerka2005}, and
+nothing was readjusted. The runs are at \qty{37}{\celsius}, where the measured series of
+\cite{kucerka2011} suggests about \qty{61}{\angstrom\squared}; the deviation is then
+\qty{3}{\percent}. The head-to-head distance of \qty{37.8}{\angstrom} is \qty{7}{\percent} above the
+measured \qty{35.3}{\angstrom}. A repeat with every water bead saved gives the same area
+and head separation to one decimal place. For each of the five reference membranes
+the area differs from the original by at most \qty{0.16}{\angstrom\squared}
+(\cref{tab:repeats}). No lipid changes the
+leaflet in \qty{7}{\micro\second}, in line with
+measured half-times of hours~\cite{marquardt2017}. With the original repulsions and the same revised
+model, 28 to 36 lipids changed sides (\cref{sec:rev-vol}); the barrier is the work of the Born term,
+which keeps the charged head groups out of the chain region.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Tension-free bilayers with \set{AA\_C08} at \qty{310}{\kelvin} (\num{100000} steps,
+    \qty{7}{\micro\second}). Chain layer: full width at half maximum of the density of the chain
+    beads. The area and density profiles use the second half of each run. $D_{\mathrm{HH}}$
+    is the distance between maxima in the choline density, defined only for the PC-containing
+    membranes. Flips: lipids in the other leaflet at the end.}
+  \label{tab:base}
+  \resizebox{\textwidth}{!}{\input{tables/base}}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{minipage}[c]{0.5\textwidth}
+    \includegraphics[width=\textwidth]{dmpc_profil}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.46\textwidth}
+    \includegraphics[width=\textwidth]{bild_membranen}
+  \end{minipage}
+  \caption{Left: density profile of the tension-free DMPC bilayer with \set{AA\_C08}. Right: slabs
+    through the bilayers of DMPC, DMPC/DMPG 3:1 and DMPE; water and salt are not shown.}
+  \label{fig:new-dmpc}
+\end{figure}
+
+For the other membranes there is no direct comparison. DMPE is in the gel state at
+\qty{37}{\celsius}~\cite{silvius1982}; the model shows a fluid bilayer with
+\qty{62.6}{\angstrom\squared}. For fluid DMPS no measured area was found; the values for DOPS and POPS
+(65.3 and \qty{62.7}{\angstrom\squared}~\cite{petrache2004,pan2014}) lie below the
+\qty{67.7}{\angstrom\squared} of the model. With calcium as the counter-ion the area falls to
+\qty{63.2}{\angstrom\squared}.
+
+\floatbarrier
+\subsection{The pH switch of a fatty acid}\label{sec:soap}
+
+Oleic acid in water separates as an oil below pH~7, forms bilayers of acid and soap in a ratio between
+1:1 and 1:3 between pH~7 and 9, bilayers next to micelles around pH~9, and only micelles
+above~\cite{cistola1988}. The model has no pH; the share of molecules that are charged (oleate with
+sodium as counter-ion) stands for it: 0, 25, 50, 75 and \qty{100}{\percent}. Two starting points were
+used: a periodic bilayer of 3600 molecules, held tension-free for \qty{10}{\micro\second}, and 1500
+molecules dispersed at random in a box of \qty{26}{\nano\metre} for \qty{26}{\micro\second}.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Oleic acid and oleate. Left part: end state of the sheet start. Area per molecule and
+    leaflet and chain width refer to intact sheets only. The buried fraction counts acid
+    head groups that have lost their water.
+    Right part: aggregates at the end of the dispersed start.}
+  \label{tab:soap}
+  \resizebox{\textwidth}{!}{\input{tables/soap}}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{fettsaeure}\\[1ex]
+  \includegraphics[width=\textwidth]{bild_fettsaeure_schicht}\\[1ex]
+  \includegraphics[width=\textwidth]{bild_fettsaeure_verteilt}
+  \caption{Oleic acid with 0 to \qty{100}{\percent} charged molecules. \textbf{a}~Edge length of the
+    tension-free sheet against time. \textbf{b}~Mean and largest aggregate at the end of the dispersed
+    start. Middle row: the sheets after \qty{10}{\micro\second}, seen from the side (0, 25, 50, 75,
+    \qty{100}{\percent}). Bottom row: the dispersed starts after \qty{26}{\micro\second}.}
+  \label{fig:soap}
+\end{figure}
+
+\paragraph{From the sheet.}
+Without charge the sheet contracts within \qty{10}{\micro\second} from 25 to \qty{8}{\nano\metre} edge
+length into a thick slab of oil; \qty{90}{\percent} of the acid head groups lie inside without water
+(\cref{tab:soap,fig:soap}). At 25, 50 and \qty{75}{\percent} charge a continuous sheet
+remains, with 18, 32 and \qty{39}{\angstrom\squared} per molecule. At \qty{100}{\percent} the
+sheet breaks up in both runs. Ten aggregates remain in the original run and four in the repeat
+(\cref{sec:repeats}). The sequence of states follows the measurement, and 50 to
+\qty{75}{\percent} charge corresponds to the measured composition of the lamellar phase.
+
+\paragraph{From the dispersed start.}
+Without charge two oil drops form. With charge micelles form, which become smaller as the charge
+grows (88, 50, 34 and 25 molecules on average). No bilayer and no vesicle forms within
+\qty{26}{\micro\second}; the largest aggregate at \qty{25}{\percent} has 204 molecules.
+
+\paragraph{Assessment.}
+Between 25 and \qty{75}{\percent} the two starting points end in different states, and these runs do
+not decide which one is stable in the model. At \qty{25}{\percent} the sheet, with
+\qty{18}{\angstrom\squared} per molecule and \qty{5.6}{\nano\metre} thickness, is an oil film with
+charged faces more than a bilayer: \qty{69}{\percent} of the acid groups are inside. The two ends
+of the scale are unambiguous: the uncharged acid is an oil, and the soap forms micelles.
+
+\floatbarrier
+\subsection{Electroporation}\label{sec:pore}
+
+A membrane of 2128 DMPC (\qty{638}{\nano\metre\squared}, tension-free at this number) separates two
+water compartments between two walls, with \qty{150}{\milli\molar} NaCl. $N$ additional sodium ions
+are placed in the upper and $N$ chloride ions in the lower compartment. Ions can pass from one side
+to the other only through the membrane. Each run has \num{150000} steps (\qty{10}{\micro\second}).
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Electroporation. $Q$: excess charge of the upper compartment at the first stored frame and
+    at the end (not zero at $N=0$, because the salt is distributed at random). Crossings: ions that
+    pass the membrane. $\Delta V_{\mathrm{end}}$: voltage from the charge profile of the last third,
+    computed with the permittivity of water everywhere, as the Ewald sum assumes it.}
+  \label{tab:pores}
+  \input{tables/pores}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{elektroporation}\\[1ex]
+  \includegraphics[width=\textwidth]{bild_pore_imb_400_nah}
+  \caption{Top: excess charge of the upper compartment against time. Bottom: the run with $N=400$
+    during the first \qty{0.4}{\micro\second}; upper row a slab through the place of the largest
+    burst of ions, lower row the chain beads seen from above. The pore opens at
+    \qty{0.14}{\micro\second} and has closed again at \qty{0.3}{\micro\second}.}
+  \label{fig:pore}
+\end{figure}
+
+With 25, 75 and 200 additional ion pairs (0.05, 0.14 and \qty{0.33}{\volt}) not a single ion crosses
+the membrane in \qty{10}{\micro\second} (\cref{tab:pores}). With 400 pairs, extrapolated to
+\qty{0.72}{\volt} at the start, a pore opens after \qty{0.14}{\micro\second}; 290 ions flow through it
+within \qty{0.3}{\micro\second}, then it closes at a remaining charge of 139 (\qty{0.23}{\volt}). With
+600 pairs (\qty{1.06}{\volt}) 535 ions flow and 96 charges remain. The membrane is tight again
+afterwards (\cref{fig:pore}). Threshold, pore, discharge and closure are what the laboratory shows.
+Planar POPC membranes break down between about 0.1 and \qty{0.45}{\volt} under rectangular pulses of
+\qty{10}{\micro\second} to \qty{10}{\second}~\cite{troiano1998} and at 0.54 to \qty{0.76}{\volt} under
+voltage ramps~\cite{maceklebar2021}; the threshold of the model, between 0.33 and \qty{0.72}{\volt},
+lies in this range.
+
+\paragraph{The Born term makes the insulator.}
+Without the Born term the membrane is not tight. Even without an imbalance 38 ions cross it, and an
+excess of 218 charges leaks away steadily to 37 within \qty{10}{\micro\second}, with no pore and no
+jump. The energy an ion needs to enter the chain region is what turns the bilayer into an insulator;
+the contact repulsions alone do not.
+
+\paragraph{Reservation.}
+The agreement in volts is not evidence. The voltages are computed with the permittivity of water in
+the whole box. This gives the model membrane a capacitance of about
+\qty{15}{\micro\farad\per\centi\metre\squared} (1.67~\si{\milli\volt} per elementary charge on
+\qty{638}{\nano\metre\squared}). For planar POPC membranes the discharge measurement gave
+$0.51\pm\qty{0.17}{\micro\farad\per\centi\metre\squared}$~\cite{maceklebar2021}. At a given voltage
+the DMPC model therefore requires about thirty times the charge per area of this POPC reference.
+The Ewald sum assigns the chain region the permittivity of water even though that of the chains
+is close to 2. In an atomistic simulation of a POPC bilayer one elementary
+charge of imbalance produces about \qty{350}{\milli\volt}~\cite{kandasamy2006}. What the experiment
+establishes is the sequence of events, not the number. \Cref{sec:t-eps} estimates the capacitance
+from the local permittivity of tension-free DMPC bilayers, and \cref{sec:b-eps} repeats the
+experiment with the local permittivity in the long-range sum.
+
+\floatbarrier
+\subsection{An antimicrobial peptide}\label{sec:pep}
+
+Pexiganan (GIGKFLKKAKKFGKAFVKILKK-NH$_2$, charge $+10$) is built as an $\alpha$-helix with springs
+between the backbone beads. 32 peptides start in the water above a membrane of 2128 lipids, once
+DMPC/DMPG 3:1 as a model of a bacterial membrane and once pure DMPC, with \qty{150}{\milli\molar}
+NaCl, for \num{300000} steps (\qty{20}{\micro\second}), two runs each. The peptide-to-lipid ratio is
+\qty{1.5}{\mole\percent}.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Pexiganan on two membranes, means over the second half of each run. Bound: centre of mass
+    at most $2\,\rc$ above the phosphate plane. Reaching the mid-plane: at least one bead of the
+    peptide within $\rc$ of the middle of the membrane. $t_{1/2}$: time at which half of the peptides
+    are bound.}
+  \label{tab:peptide}
+  \input{tables/peptide}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{peptid}\\[1ex]
+  \includegraphics[width=0.75\textwidth]{bild_peptid_pcpg_s1}\\[0.5ex]
+  \includegraphics[width=0.75\textwidth]{bild_peptid_pc_s1}
+  \caption{Top: number of bound peptides against time (solid and dashed: the two runs). Below: end
+    states on DMPC/DMPG (middle) and on DMPC (bottom), as a side section and from above. On the neutral
+    membrane most peptides stay in the water and form bundles.}
+  \label{fig:pep}
+\end{figure}
+
+On the membrane with a quarter of DMPG 27.9 and 31.8 of the 32 peptides are bound, half of them
+after 0.4 to \qty{0.6}{\micro\second}. On pure DMPC 8.8 and 9.9 are bound; the others assemble into
+bundles in the water (\cref{tab:peptide,fig:pep}). The ratio is about three to one in both pairs of
+runs. That anionic lipids drive the binding is the measured finding~\cite{gottler2009}.
+
+The second finding is missing: at 1 to \qty{5}{\mole\percent} in POPC the NMR data fit a toroidal
+pore~\cite{hallock2003}, and the model shows no hole in \qty{20}{\micro\second}. Whether this is due
+to the time, to the chain built as a rigid helix, or to the repulsions, these runs do not separate.
+Of the bound peptides on DMPC/DMPG, 19 and 22 reach the middle of the membrane with at least one
+bead; the peptides sit deeper in the model than the measurement indicates for the surface-bound
+state.
+
+\floatbarrier
+\subsection{Detergent}\label{sec:det}
+
+According to the three-stage model~\cite{lichtenberg2013} a membrane takes up detergent until it is
+saturated at a ratio $\Rdet_{\mathrm{sat}}$ of detergent to lipid, and is completely dissolved into
+mixed micelles at $\Rdet_{\mathrm{sol}}$. For C$_{12}$E$_8$ with large unilamellar
+phospholipid vesicles, the effective ratios were 0.66 and
+\qty{2.2}{\mole\per\mole}~\cite{levy1990}. We simulated lyso-PC
+(DMPC without its second chain), oleate, and C$_{12}$E$_6$ with a head of six ethylene oxide beads.
+
+\paragraph{A periodic sheet.}
+We prepared periodic bilayers of DMPC and detergent mixed at the nominal ratio $\Rdet$ and ran them at
+zero target tension in \num{200000} solvent beads including counter-ions
+(\qty{10}{\micro\second}). With lyso-PC the sheet stays closed from
+$\Rdet=0.5$ to 4, and the area per molecule falls from 52 to \qty{45}{\angstrom\squared}
+(\cref{tab:det,fig:det}). With C$_{12}$E$_6$ the sheet ends closed at all three ratios
+tested (1, 2 and 4). With oleate the sheet stays closed at $\Rdet=1$ and 2; at $\Rdet=4$ the
+original run ends in a network of strands with \qty{41}{\percent} empty grid cells.
+
+The appendices show that this one torn sheet is not a property of the composition alone. Three
+repeats of the same run with other seeds stay closed (\cref{sec:repeats}). In a series of eight
+further seeds the sheet opens in two runs by \qty{10}{\micro\second} and in six by
+\qty{33.3}{\micro\second}; once a sheet has opened it stays open to the last frame, with all 2666
+molecules still in one aggregate (\cref{sec:oleate}). Restarts from configurations with a water
+bridge through the membrane show that drawing oleate heads into the bridge favours the opening
+(\cref{sec:bridges}). The neighbouring compositions behave alike: by step \num{150000}, two of eight
+sheets have opened at three oleates per DMPC, four at five and three at six
+(\cref{sec:composition}). Within this range, whether a sheet has opened by a given time differs from
+start to start, and a torn sheet that remains one aggregate does not give the concentration for
+solubilisation into separate micelles.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Original runs of periodic bilayers of DMPC and detergent at the ratio $\Rdet$ after \qty{10}{\micro\second}.
+    Pure DMPC has \qty{59.4}{\angstrom\squared} per lipid and a chain layer of \qty{3.0}{\nano\metre}
+    in this set. Holes count empty cells in projection (\cref{sec:oleate}).
+    For the oleate network the area is the projected box area divided by half
+    the number of molecules. The chain profile spans the whole network.}
+  \label{tab:det}
+  \input{tables/detergent}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.85\textwidth]{detergens}\\[1ex]
+  \includegraphics[width=0.55\textwidth]{bild_detergens_oben}
+  \caption{Top: \textbf{a}~share of holes and \textbf{b}~area per molecule of the periodic sheet
+    against the detergent-to-lipid ratio. Bottom: the sheets from above after \qty{10}{\micro\second}
+    (rows: lyso-PC, oleate, C$_{12}$E$_6$; columns: $\Rdet=1$, 2, 4); lipid chains green, detergent
+    chains yellow.}
+  \label{fig:det}
+\end{figure}
+
+\paragraph{Counter-test with a free edge.}
+In a periodic sheet a free rim must first form. We supplied one in 13 runs by preparing
+1200 molecules as a square patch in \num{250000} water beads (\qty{13}{\micro\second}).
+For mixtures we used the area per molecule of the corresponding periodic sheet.
+Controls included a patch of DMPC and patches of pure detergent.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Patches of 1200 molecules with a free edge after \qty{13}{\micro\second}. Gyration axes:
+    square roots of the eigenvalues of the gyration tensor. Flatness: 0.93 for a closed shell, 0.4
+    for a ribbon \qty{5}{\nano\metre} wide, 0.2 for a cylinder. $\Rdet=\infty$: detergent alone.}
+  \label{tab:edge}
+  \input{tables/edge}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{detergens_rand}\\[1ex]
+  \includegraphics[width=0.7\textwidth]{bild_rand_ende}\\[0.5ex]
+  \includegraphics[width=\textwidth]{bild_rand_zeit_oln_r4}
+  \caption{The counter-test with a free edge. Top: flatness of the aggregate after
+    \qty{13}{\micro\second} against the detergent-to-lipid ratio. Middle: end states, seen along the
+    thinnest direction (first row: DMPC alone, then lyso-PC at $\Rdet=0.5$, 1, 2, 4; second row:
+    lyso-PC alone, C$_{12}$E$_6$ at 1, 2, 4 and alone; third row: oleate at 1, 2, 4). Bottom: the
+    patch with oleate at $\Rdet=4$ over time.}
+  \label{fig:edge}
+\end{figure}
+
+No patch breaks into several aggregates within \qty{13}{\micro\second}, not even the ones of
+detergent alone. But the shape changes with the share of detergent in a fixed order
+(\cref{tab:edge,fig:edge}). The patch closes into a vesicle (DMPC alone, lyso-PC at
+$\Rdet=0.5$, C$_{12}$E$_6$ at 1). With more detergent it remains an open disc: the detergent covers the
+edge. At $\Rdet=4$ the sheet tears into
+three joined ribbons with lyso-PC, a ring with C$_{12}$E$_6$, and four joined strands with oleate,
+which forms a branched strand already at $\Rdet=2$. The flatness falls from 0.93 through 0.65 to about
+0.4, and to 0.3 for detergent alone. Cryo-electron micrographs of C$_{12}$E$_8$ with lecithin show
+cylindrical micelles next to bilayers at intermediate detergent content and only micelles above
+about \qty{70}{\mole\percent}~\cite{edwards1991}; elongated aggregates between sheet and small micelle
+are thus known from the laboratory.
+
+\paragraph{From a dispersed start.}
+In four further runs we dispersed 1200 molecules at random (\cref{tab:edgerand}).
+C$_{12}$E$_6$ with DMPC formed five separate discs at $\Rdet=0.5$ and eight micelles
+at $\Rdet=4$. With lyso-PC there are 16 aggregates at $\Rdet=0.5$ and 20
+at $\Rdet=4$, and the number at $\Rdet=4$ no longer changes in the last \qty{8}{\micro\second}.
+C$_{12}$E$_6$ alone in water forms micelles of 48 to 180 molecules.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{1200 molecules of DMPC and detergent from a dispersed start after \qty{20}{\micro\second}.}
+  \label{tab:edgerand}
+  \input{tables/edge_random}
+\end{table}
+
+\paragraph{Assessment.}
+Part of the deviation of the periodic sheet was a matter of the set-up: with an edge, the sequence
+from vesicle to disc to ribbons and strands appears between $\Rdet=2$ and 4, for oleate between 1 and
+2. The last step is missing. The strands do not separate into single micelles in
+\qty{13}{\micro\second}, whereas dispersed lyso-PC or C$_{12}$E$_6$ with DMPC can
+form separate mixed micelles. These preparations do not determine the equilibrium state.
+Titrating C$_{12}$E$_6$ into POPC vesicles at \qty{25}{\celsius} gave saturation at
+$1.45\pm0.07$ and complete solubilisation at $5.0\pm0.4$ molecules per
+lipid~\cite{heerklotz1995}. Thus $\Rdet=4$ lies between the two transitions in that
+experiment. The lipid, temperature and preparation differ from our premixed DMPC
+sheets. A connected aggregate at this ratio alone cannot establish that the model
+overestimates the concentration needed for dissolution.
+
+\floatbarrier
+\subsection{Soap and an oil drop}\label{sec:drop}
+
+A hemisphere of 1500 dodecane molecules sits on a solid surface of frozen beads under \num{200000}
+water beads at \qty{298}{\kelvin}. Three surfaces were built, from ethanol beads (polar), methyl
+acetate beads (intermediate) and ethane beads (non-polar), and the liquid contains nothing, 600
+oleate with sodium, or 600 oleic acid (\qty{10}{\micro\second}). In a second series the 600 molecules
+are dissolved in the oil at the start, as a fatty acid is in greasy dirt (\qty{13}{\micro\second}).
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Contact angle of the dodecane drop in degrees, measured through the oil (spherical cap
+    through the contour of half the oil density, mean over the second half of the run), and share of
+    the fatty-acid molecules that sit at the drop on the polar surface.}
+  \label{tab:drop}
+  \input{tables/drop}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{tropfen}\\[1ex]
+  \includegraphics[width=\textwidth]{bild_tropfen_EtOH}\\[1ex]
+  \includegraphics[width=\textwidth]{bild_tropfen_EtOH_OLNin}
+  \caption{\textbf{a}~Contact angle on the polar surface against time; after lift-off \qty{180}{\degree}
+    is plotted. \textbf{b}~Contact angles on the three surfaces. Middle row: the drop on the polar
+    surface at the end of the five runs. Bottom row: oleate dissolved in the oil; the drop has left
+    the surface after \qty{0.13}{\micro\second} and reappears at the top of the periodic box.}
+  \label{fig:drop}
+\end{figure}
+
+Without additive the drop makes an angle of \qty{138}{\degree} on the polar, \qty{94}{\degree} on the
+ester and \qty{56}{\degree} on the non-polar surface (\cref{tab:drop,fig:drop}): the less polar the
+surface, the wider the oil spreads. Oleate or oleic acid in the water change the angles by less than
+\qty{8}{\degree} in \qty{10}{\micro\second}. At the polar wall, \qty{12}{\percent} of
+the oleate is at the drop and \qty{2}{\percent} at the wall. No drop detaches.
+If the oleate starts inside the drop, the drop lifts off the
+polar surface after \qty{0.13}{\micro\second} and does not return. On the ester surface the angle
+rises from 94 to \qty{109}{\degree} and the drop stays. Oleic acid in the drop does not lift it
+(\qty{148}{\degree}).
+
+The difference between the charged soap and the uncharged acid is clear in the model, and so is the
+order of the surfaces. For the detachment of oil from glass three stages have been described: the
+interfacial tension falls, water penetrates at the contact line, the drop necks off~\cite{kolev2003}.
+That soap from the water does not act within \qty{10}{\micro\second} may be a matter of time: only an
+eighth of it has reached the drop. Measured contact angles for comparison were not found; the finding is
+qualitative.
+
+\floatbarrier
+\subsection{Calcium and anionic membranes}\label{sec:ca}
+
+Vesicles of phosphatidylserine fuse above 1.2 to \qty{2.4}{\milli\molar}
+calcium~\cite{wilschut1980}; between two membranes an anhydrous complex of one calcium with two
+lipids forms~\cite{portis1979}. In the model a DMPS vesicle of \qty{26}{\nano\metre} diameter is
+placed \qty{0.8}{\nano\metre} below a planar DMPS membrane (one million beads). Three cases: calcium
+as the only counter-ion, sodium as the only counter-ion, and calcium with additional
+\qty{50}{\milli\molar} CaCl$_2$. During the first 4000 steps the lipids are held, so that the ions can
+settle on the surfaces. The lipids move freely for the remaining \num{96000} of
+\num{100000} steps (about \qty{7}{\micro\second} in total).
+
+\begin{table}[!ht]
+  \centering\small\setlength{\tabcolsep}{3.5pt}
+  \caption{A DMPS vesicle under a DMPS membrane. Gap: mean of the twenty shortest distances between
+    head groups of the vesicle and of the membrane, at the start and over the second half of the run.
+    Cations at a head: within $\rc$ of a phosphate or carboxylate. Chain contacts between vesicle and
+    membrane would indicate a stalk. Aspect ratio: shortest over longest principal axis of the
+    vesicle. Cargo out: share of the enclosed water found outside the vesicle at the end.}
+  \label{tab:ca}
+  \input{tables/calcium}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.65\textwidth]{calcium}\\[1ex]
+  \includegraphics[width=\textwidth]{bild_calcium}
+  \caption{Top: gap between vesicle and membrane against time. Bottom: slabs through the centre of
+    the vesicle at the end (calcium, sodium, calcium with \qty{50}{\milli\molar} CaCl$_2$). The box is
+    periodic; the membrane appears at the top and at the bottom.}
+  \label{fig:ca}
+\end{figure}
+
+With calcium the gap is \qty{2.6}{\nano\metre} over the second half of the run, with additional
+CaCl$_2$ \qty{3.0}{\nano\metre}, with sodium \qty{6.5}{\nano\metre} (\cref{tab:ca,fig:ca}). While the
+lipids are held, up to 43 calcium ions sit between the two surfaces; a thousand steps after the
+release there are fewer than ten, at the end none. In no run do chains touch; no stalk forms. The
+model shows the direction, since the divalent ion screens the repulsion of two negative surfaces more
+strongly. It does not show adhesion.
+
+\paragraph{Why: the binding analysis.}
+The binding of calcium to phosphatidylserine has been measured through the charge that the water
+sees at the surface (zeta potential, evaluated with the Gouy--Chapman--Stern theory): the constants
+are \qty{12}{\litre\per\mole} for calcium~\cite{mclaughlin1981} and \qty{0.6}{\litre\per\mole} for
+sodium~\cite{eisenberg1979}. The same reading was applied to the planar, tension-free DMPS membranes
+of \cref{tab:base}. \Cref{fig:bind} shows the charge per lipid that is not yet compensated by ions at
+the distance $d$ in front of the phosphate plane.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{calcium_bindung}
+  \caption{Uncompensated charge per lipid in front of a DMPS membrane with sodium (left) and calcium
+    (right) as counter-ions: model, diffuse layer without binding, and diffuse layer with the measured
+    binding constant.}
+  \label{fig:bind}
+\end{figure}
+
+\begin{table}[!ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Counter-ions at a DMPS membrane. $A$: area per lipid in \si{\angstrom\squared}; contact:
+    share of the ions within $\rc$ of a phosphate in per cent, and number $n_{\mathrm P}$ of phosphates
+    such an ion touches; $c_{\mathrm{mid}}$: concentration in the middle of the water layer in
+    \si{\milli\molar}; $b$: Gouy--Chapman length in \si{\nano\metre}; $\sigma(d)$: uncompensated charge
+    per lipid at the distance $d$ in \si{\nano\metre}; $\sigma_{\mathrm{Stern}}$: the same at the
+    surface with the measured binding constant; $d^{*}$: distance at which the model reaches
+    $\sigma_{\mathrm{Stern}}$; $K_{\mathrm{app}}$: apparent binding constant of the model for a
+    reference plane between 0.3 and \qty{0.8}{\nano\metre}, and the measured constant, in
+    \si{\litre\per\mole}.}
+  \label{tab:bind}
+  \input{tables/binding}
+\end{table}
+
+Both ions follow the diffuse layer without binding (\cref{tab:bind}). With the measured constant,
+\qty{94}{\percent} of the lipid charge would be compensated by bound calcium at the surface itself;
+the model reaches this value only \qty{1.05}{\nano\metre} in front of it. Read like the measurement,
+the curves give an apparent constant of 0.3 to \qty{5}{\litre\per\mole} for calcium and 0.8 to
+\qty{9}{\litre\per\mole} for sodium, depending on where the reference plane is put; the absolute
+value is not robust. The ratio is: in the model calcium does not bind more strongly than sodium, in
+the measurement twenty times more strongly.
+
+The ions are at the head groups all the same. \qty{76}{\percent} of the calcium ions lie within $\rc$
+of a phosphate and touch 1.7 phosphates on average (sodium: \qty{63}{\percent}, 1.5). Calcium already
+bridges lipids of the same leaflet; a bridge to the opposite membrane offers it nothing it does not
+have. The calcium of the model is a water bead with two charges. It screens as the theory of the
+diffuse layer demands, but beyond its charge it has no preference for the phosphate, and the
+measured binding is exactly this preference.
+
+The pair calcium--phosphate could be anchored on the measured constant by a fixed rule, as the water
+pairs were anchored on activity coefficients. We have not done so. The constant would be the only
+anchor of the set that is not a property of two liquids, and it is doubtful that adhesion would
+follow: in the laboratory, adhesion goes along with a crystalline, anhydrous complex that melts only
+at about \qty{155}{\celsius}~\cite{hauser1984}, and the model shows no ordered state of lipids even
+where one is measured (DMPE at \qty{37}{\celsius}). \Cref{sec:b-ca} anchors the pair on the
+association of calcium with the fragments themselves instead and tests this expectation.

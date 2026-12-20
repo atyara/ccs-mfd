@@ -1,0 +1,10 @@
+{
+  "title": "C12EO6 self-assembly (brick), 1200 lipids, 250000 water",
+  "box": [44.569278717041016, 44.569278717041016, 44.569278717041016],
+  "types": ["H2O", "MeOH", "EO", "Et", "Me"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06426951469125368,
+  "frame_every": 2000,
+  "water_stride": 200,
+  "barostat": "off"
+}

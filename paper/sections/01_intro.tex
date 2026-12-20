@@ -1,0 +1,69 @@
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+Dissipative particle dynamics (DPD) describes a liquid as soft beads that repel each other, rub against
+each other and receive random kicks~\cite{hoogerbrugge1992,espanol1995,groot1997}. Because the beads are
+soft, the time step is three orders of magnitude longer than in atomistic molecular dynamics, and a
+graphics card reaches the microseconds and tens of nanometres on which membranes close, fuse and tear.
+The price is that the chemistry of a system enters through one number per pair of bead types: the
+repulsion $\aij$.
+
+Molecular Fragment Dynamics (MFD) is a DPD variant that takes this number seriously. Each bead stands for
+a small molecule or a fragment of a larger one (ethane for two CH$_2$ groups of a chain, methyl acetate
+for an ester, dimethyl phosphate for the phosphate of a lipid), and each repulsion is derived from an
+interaction energy that is calculated, not fitted~\cite{truszkowski2014roadmap,truszkowski2015}. The
+doctoral thesis this paper continues~\cite{truszkowski2014} built a particle set of 56 fragments for
+peptides, proteins and phospholipids from force-field calculations and used it for thirteen simulation
+experiments: bilayers of dimyristoyl phosphatidylcholine (DMPC), their break-up into tubes and
+micelles, spontaneous vesicle formation, the fusion of a vesicle with a membrane, the proteins
+calmodulin and haemoglobin, the adsorption of histidine-tagged insulin on zinc ricinoleate, the
+membrane activity of the cyclotide kalata~B1 and, as calibrations of single interactions, non-ionic
+surfactants at the water surface and ion pairs in water.
+
+Twelve years later three questions are open. The first is whether the results can be reproduced at all
+from what the thesis states. It was computed with the application MFD-FormulaOne; the text gives the
+equations but not the numerical constants of the integration (time step, noise amplitude, bead density),
+and it shows the particle set as a coloured matrix, not as numbers. The second is how much of what the model shows is physics and how much is
+convention. A DPD bead has no natural size; the thesis sets the length unit from solvent-accessible
+fragment volumes, which makes a bead of water \qty{120}{\angstrom\cubed} large. Its electrostatic force
+acts between point charges without a permittivity. Such choices move every number that is later compared
+with a measurement. The third question is whether a particle set can be obtained without a force-field
+campaign for every new fragment, and whether such a set predicts anything it was not built for.
+
+This paper answers the three questions in order.
+\begin{enumerate}[nosep]
+  \item \Cref{sec:method} describes a new implementation of the method, the engine \code{mfd}, and
+        \cref{sec:original} repeats all thirteen experiments with the original particle set and the
+        original conventions. Three come out as in the thesis, nine agree in trend but not in number,
+        one does not agree. In several cases the comparison uncovers a condition on which the original
+        result depends and which the thesis does not name.
+  \item \Cref{sec:revision} replaces four model assumptions by physical ones (length unit, bond lengths,
+        electrostatics, ions) and lists further options that were built and tested (fragment volumes,
+        pair friction, surfaces, contact springs, a calibrated air phase). The thirteen experiments are
+        repeated with the revised model and the original repulsions.
+  \item \Cref{sec:set} derives a new particle set from COSMO-SAC~\cite{lin2002,hsieh2010,hsieh2014}, adds
+        the Born energy of an ion in a medium of low permittivity as a many-body term, and anchors the
+        water pairs on measured activity coefficients at infinite dilution. \Cref{sec:new} tests the set
+        on six laboratory findings that are not part of the thesis, and \cref{sec:thesis-new} repeats
+        the thirteen experiments of the thesis with it.
+\end{enumerate}
+Two further sections go beyond these questions. \Cref{sec:tests} puts four steps towards a more
+realistic model to a measurement each, and \cref{sec:built} builds three of the open points into
+the engine as options: calcium anchored on measured association constants, the local permittivity
+in the long-range electrostatic sum, and alkyl chains with their real geometry.
+
+Deriving DPD repulsions from activity coefficients or from COSMO-type models is not new. Repulsions have
+been matched to infinite-dilution activity coefficients~\cite{vishnyakov2013}, to partition coefficients
+and densities~\cite{anderson2017}, and to COSMO-SAC directly~\cite{saathoff2018}. What this paper adds
+is the combination with the fragment scheme of MFD, a treatment of charged fragments that separates
+contact statistics from the Born energy, and a test against experiments chosen before the outcome was
+known.
+
+The parameter derivation uses measured molecular properties. We did not tune the
+particle set to the simulated outcomes. Unless stated otherwise, results come
+from single runs and the scatter across starts is unknown. The time conversion
+is approximate (\cref{sec:discussion}). The appendices examine corrections to
+the analysis and replication across starts. For DMPC with oleate we also follow
+water paths through the membrane, perturb individual defects and vary the mixture
+at a common observation time (\cref{sec:repeats,sec:oleate,sec:bridges,sec:composition}).

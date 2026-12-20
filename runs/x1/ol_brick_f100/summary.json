@@ -1,0 +1,21 @@
+{
+  "title": "OLA=0.0,OLN=1.0 self-assembly (brick), 1500 lipids, 248500 water",
+  "n_beads": 262000,
+  "n_lipids": 1500,
+  "box_dpd": [44.36699295043945, 44.36699295043945, 44.36699295043945],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06527560701172763,
+  "steps": 400000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 2403.5585554,
+  "steps_per_second": 166.4199106368066,
+  "threads": 32,
+  "types": ["H2O", "HAcN", "Et", "Pr", "CisButene", "Me", "NaW", "ClW"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 14,
+  "final_largest_aggregate": 167,
+  "box_final": [44.36699295043945, 44.36699295043945, 44.36699295043945],
+  "barostat": "off"
+}

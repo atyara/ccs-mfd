@@ -1,0 +1,3109 @@
+{
+ "v01": {
+  "series": {
+   "1600": {
+    "area": 77.77888844679062,
+    "hyd": 22.938600470315983,
+    "tot": 39.72378398143609,
+    "hh": 30.737373241260244,
+    "flips": 4,
+    "steps": 20000
+   },
+   "1800": {
+    "area": 69.78901899288653,
+    "hyd": 25.602862340337104,
+    "tot": 42.792409400965916,
+    "hh": 33.10068437979908,
+    "flips": 4,
+    "steps": 20000
+   },
+   "2000": {
+    "area": 63.394411946255005,
+    "hyd": 28.18815999490913,
+    "tot": 46.127866380434874,
+    "hh": 35.462318988323524,
+    "flips": 11,
+    "steps": 20000
+   },
+   "2200": {
+    "area": 58.16001124432661,
+    "hyd": 30.594452695712228,
+    "tot": 51.9162083679228,
+    "hh": 37.82202679378489,
+    "flips": 11,
+    "steps": 20000
+   },
+   "2400": {
+    "area": 53.79582569822595,
+    "hyd": 32.97565353148285,
+    "tot": 57.355374279643655,
+    "hh": 38.99782463516813,
+    "flips": 13,
+    "steps": 20000
+   }
+  },
+  "mic": {
+   "dmpc_1200": {
+    "step": 20000,
+    "time_us": 1.3249088374571854,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.3347050754458162,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1200:0"
+   },
+   "dmpc_1000": {
+    "step": 20000,
+    "time_us": 1.313639995151778,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.43895747599451307,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "dmpc_800": {
+    "step": 20000,
+    "time_us": 1.301930262663095,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.5377229080932784,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "dmpc_600": {
+    "step": 20000,
+    "time_us": 1.2897517536583514,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "tube",
+    "largest_rank": 1,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 1,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "tube:600:0"
+   },
+   "dmpc_400": {
+    "step": 20000,
+    "time_us": 1.2770740272641112,
+    "n_agg": 2,
+    "largest": 344,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 2,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.28365845197379846,
+    "rg_A": 38.6593668829459,
+    "kinds": "micelle:344:0;micelle:56:0"
+   },
+   "er_1200": {
+    "step": 20000,
+    "time_us": 1.3402994747639811,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "sheet",
+    "largest_rank": 2,
+    "hole": 0.0,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "sheet:1200:0"
+   },
+   "er_1000": {
+    "step": 20000,
+    "time_us": 1.326936299084631,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.4403292181069959,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "er_800": {
+    "step": 20000,
+    "time_us": 1.3129684674504651,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.53360768175583,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "er_600": {
+    "step": 20000,
+    "time_us": 1.2983514747738585,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "tube",
+    "largest_rank": 1,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 1,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "tube:600:0"
+   },
+   "er_400": {
+    "step": 20000,
+    "time_us": 1.2830360366903906,
+    "n_agg": 1,
+    "largest": 400,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 1,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.42295982114657643,
+    "rg_A": 43.52955270146778,
+    "kinds": "micelle:400:0"
+   },
+   "mito_1200": {
+    "step": 20000,
+    "time_us": 1.347142510900151,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "sheet",
+    "largest_rank": 2,
+    "hole": 0.0,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "sheet:1200:0"
+   },
+   "mito_1000": {
+    "step": 20000,
+    "time_us": 1.3328584757172937,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.42661179698216734,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "mito_800": {
+    "step": 20000,
+    "time_us": 1.3178943605269495,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.5061728395061729,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "mito_600": {
+    "step": 20000,
+    "time_us": 1.302197331770819,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "tube",
+    "largest_rank": 1,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 1,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "tube:600:0"
+   },
+   "mito_400": {
+    "step": 20000,
+    "time_us": 1.2857085458177566,
+    "n_agg": 1,
+    "largest": 400,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 1,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.6185709955579508,
+    "rg_A": 48.26892659701988,
+    "kinds": "micelle:400:0"
+   },
+   "plasma_1200": {
+    "step": 20000,
+    "time_us": 1.3344818168457206,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "sheet",
+    "largest_rank": 2,
+    "hole": 0.0,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "sheet:1200:0"
+   },
+   "plasma_1000": {
+    "step": 20000,
+    "time_us": 1.3219606473501744,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.4430727023319616,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "plasma_800": {
+    "step": 20000,
+    "time_us": 1.3088798769129217,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.5445816186556927,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "plasma_600": {
+    "step": 20000,
+    "time_us": 1.2951990544403456,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.6268861454046639,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:600:0"
+   },
+   "plasma_400": {
+    "step": 20000,
+    "time_us": 1.280873489627421,
+    "n_agg": 1,
+    "largest": 400,
+    "largest_kind": "tube",
+    "largest_rank": 1,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 1,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "tube:400:0"
+   }
+  },
+  "ves": {
+   "dmpc_brick": {
+    "step": 200000,
+    "time_us": 13.249088374571855,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 2116,
+    "cav_total": 2116,
+    "asph": 0.06142595774030764,
+    "rg_A": 71.33081488289827,
+    "kinds": "liposome:1800:2116"
+   },
+   "dmpc_random": {
+    "step": 200000,
+    "time_us": 13.249088374571855,
+    "n_agg": 4,
+    "largest": 782,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 3,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 98,
+    "cav_total": 98,
+    "asph": 0.2034852381120753,
+    "rg_A": 47.91469426744557,
+    "kinds": "liposome:782:98;micelle:725:0;micelle:147:0;micelle:146:0"
+   },
+   "er_brick": {
+    "step": 200000,
+    "time_us": 13.402994747639816,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 1737,
+    "cav_total": 1737,
+    "asph": 0.0884238271763013,
+    "rg_A": 71.40471674292583,
+    "kinds": "liposome:1800:1737"
+   },
+   "er_random": {
+    "step": 200000,
+    "time_us": 13.402994747639816,
+    "n_agg": 18,
+    "largest": 224,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 18,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.39210099424871914,
+    "rg_A": 32.14399471719443,
+    "kinds": "micelle:224:0;micelle:174:0;micelle:172:0;micelle:125:0;micelle:105:0;micelle:104:0;micelle:103:0;micelle:93:0;micelle:89:0;micelle:87:0;micelle:86:0;micelle:77:0;micelle:70:0;micelle:69:0;micelle:63:0;micelle:56:0;micelle:52:0;micelle:51:0"
+   },
+   "mito_brick": {
+    "step": 200000,
+    "time_us": 13.471425109001508,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 2105,
+    "cav_total": 2105,
+    "asph": 0.034054886979644934,
+    "rg_A": 72.96580358883163,
+    "kinds": "liposome:1800:2105"
+   },
+   "mito_random": {
+    "step": 200000,
+    "time_us": 13.471425109001508,
+    "n_agg": 16,
+    "largest": 219,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 16,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.22187566642221052,
+    "rg_A": 31.596597791063555,
+    "kinds": "micelle:219:0;micelle:199:0;micelle:154:0;micelle:127:0;micelle:124:0;micelle:122:0;micelle:120:0;micelle:117:0;micelle:102:0;micelle:93:0;micelle:83:0;micelle:77:0;micelle:74:0;micelle:67:0;micelle:62:0;micelle:60:0"
+   },
+   "plasma_brick": {
+    "step": 200000,
+    "time_us": 13.344818168457211,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 1885,
+    "cav_total": 1885,
+    "asph": 0.04349269595803285,
+    "rg_A": 72.00570595256012,
+    "kinds": "liposome:1800:1885"
+   },
+   "plasma_random": {
+    "step": 200000,
+    "time_us": 13.344818168457211,
+    "n_agg": 13,
+    "largest": 240,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 13,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.2715741556570103,
+    "rg_A": 32.540774443702276,
+    "kinds": "micelle:240:0;micelle:218:0;micelle:210:0;micelle:195:0;micelle:166:0;micelle:146:0;micelle:134:0;micelle:117:0;micelle:87:0;micelle:80:0;micelle:79:0;micelle:79:0;micelle:49:0"
+   }
+  },
+  "fus": {
+   "fixed": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.009333333333333334,
+    "out": 0.1791111111111111,
+    "steps": 40000,
+    "contact": 10445,
+    "t_contact": 3800,
+    "gamma": null,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 40.603837261944626,
+    "area_A2": 82.43358001972415,
+    "strain": 33.82074678526648,
+    "lumen": 0.8043777777777777
+   },
+   "fixed_s2": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.0004,
+    "out": 0.06748888888888889,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": null,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 40.603837261944626,
+    "area_A2": 82.43358001972415,
+    "strain": 33.82074678526648,
+    "lumen": 0.9312888888888889
+   },
+   "long": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.0026444444444444445,
+    "out": 0.18606666666666666,
+    "steps": 120000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 23.835268556436706,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 40.603837261944626,
+    "area_A2": 82.43358001972415,
+    "strain": 33.82074678526648,
+    "lumen": 0.8091333333333334
+   },
+   "free": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.003022222222222222,
+    "out": 0.12284444444444445,
+    "steps": 40000,
+    "contact": 9001,
+    "t_contact": 2300,
+    "gamma": 6.108171327456143,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 35.30131154102486,
+    "area_A2": 82.43358001972415,
+    "strain": 33.82074678526648,
+    "lumen": 0.8716
+   },
+   "g15": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.00037777777777777777,
+    "out": 0.06433333333333334,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 20.077521289307082,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 39.003275489012424,
+    "area_A2": 82.43358001972415,
+    "strain": 33.82074678526648,
+    "lumen": 0.9346444444444445
+   },
+   "g2": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.0003333333333333333,
+    "out": 0.06657777777777778,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 24.423775519027796,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 40.83703169243806,
+    "area_A2": 82.43358001972415,
+    "strain": 33.82074678526648,
+    "lumen": 0.9319555555555555
+   },
+   "stretch_s1": {
+    "t_pore": 5100,
+    "t_half": 14400,
+    "trans": 0.8450666666666666,
+    "out": 0.0446,
+    "steps": 40000,
+    "contact": 18253,
+    "t_contact": 1100,
+    "gamma": 30.928795867631848,
+    "area_rc": 2.7335929421051484,
+    "rc": 5.909760727369907,
+    "lx0": 40.33994694325717,
+    "lx1": 40.33994694325717,
+    "area_A2": 95.47147664328561,
+    "strain": 54.98616338195716,
+    "lumen": 0.0822
+   },
+   "stretch_s2": {
+    "t_pore": 7700,
+    "t_half": 17000,
+    "trans": 0.8443777777777778,
+    "out": 0.04686666666666667,
+    "steps": 40000,
+    "contact": 18032,
+    "t_contact": 1900,
+    "gamma": 31.137946317473133,
+    "area_rc": 2.7335929421051484,
+    "rc": 5.909760727369907,
+    "lx0": 40.33994694325717,
+    "lx1": 40.33994694325717,
+    "area_A2": 95.47147664328561,
+    "strain": 54.98616338195716,
+    "lumen": 0.08131111111111111
+   }
+  },
+  "kb1": {
+   "24": {
+    "n": 24,
+    "lipids": 1600,
+    "amp_end": 55.46717500000001,
+    "amp_start": 54.8033,
+    "far_end": 0.0,
+    "ads_end": 0.6708336000000001,
+    "pore_end": 0.0,
+    "pore_max": 0.0,
+    "extracted": 0.0
+   },
+   "144": {
+    "n": 144,
+    "lipids": 1600,
+    "amp_end": 57.35465999999999,
+    "amp_start": 54.52246,
+    "far_end": 0.0,
+    "ads_end": 0.38229124999999997,
+    "pore_end": 0.0,
+    "pore_max": 0.681919,
+    "extracted": 0.0
+   },
+   "264": {
+    "n": 264,
+    "lipids": 1600,
+    "amp_end": 146.6102,
+    "amp_start": 54.87136,
+    "far_end": 125.55,
+    "ads_end": 0.79109855,
+    "pore_end": 0.0672169,
+    "pore_max": 1.34434,
+    "extracted": 0.0
+   },
+   "350": {
+    "n": 350,
+    "lipids": 1600,
+    "amp_end": 56.694925,
+    "amp_start": 53.7231,
+    "far_end": 0.0,
+    "ads_end": 0.17157184999999997,
+    "pore_end": 0.0,
+    "pore_max": 0.67648,
+    "extracted": 0.0
+   },
+   "pore": {
+    "n": 216,
+    "lipids": 1450,
+    "amp_end": 54.37974999999999,
+    "amp_start": 51.893820000000005,
+    "far_end": 0.0,
+    "ads_end": 0.29884270000000007,
+    "pore_end": 0.0,
+    "pore_max": 0.943496,
+    "extracted": 0.0
+   }
+  },
+  "cam": [
+   {
+    "k": 0,
+    "n": 3,
+    "rg": 18.700295242685527,
+    "rg_min": 15.541094605081078,
+    "rg_max": 23.404496716063928,
+    "bb": 18.268280032922913,
+    "rg0": 22.168280522935596,
+    "bb0": 20.328709416624676
+   },
+   {
+    "k": 0.01,
+    "n": 3,
+    "rg": 21.57805647254898,
+    "rg_min": 21.56934997937676,
+    "rg_max": 21.585634770599675,
+    "bb": 21.455792197109073,
+    "rg0": 22.309229164252283,
+    "bb0": 20.570923627254327
+   },
+   {
+    "k": 0.1,
+    "n": 3,
+    "rg": 21.500140005878063,
+    "rg_min": 21.472793832178095,
+    "rg_max": 21.546373377477636,
+    "bb": 21.414570293028476,
+    "rg0": 22.72531712436037,
+    "bb0": 21.191854655724057
+   },
+   {
+    "k": 1,
+    "n": 3,
+    "rg": 21.428610014215547,
+    "rg_min": 21.414135561765825,
+    "rg_max": 21.452259110874557,
+    "bb": 21.371288080477512,
+    "rg0": 22.807283159305587,
+    "bb0": 21.33356253192286
+   },
+   {
+    "k": 2,
+    "n": 3,
+    "rg": 21.435712892172386,
+    "rg_min": 21.419438756928674,
+    "rg_max": 21.444997322560237,
+    "bb": 21.366143224393152,
+    "rg0": 22.786638049468692,
+    "bb0": 21.2742782920542
+   },
+   {
+    "k": 3,
+    "n": 3,
+    "rg": 21.41582961424317,
+    "rg_min": 21.394935662519394,
+    "rg_max": 21.431480962153756,
+    "bb": 21.361229442168582,
+    "rg0": 22.808952318981547,
+    "bb0": 21.41026288552617
+   },
+   {
+    "k": 4,
+    "n": 3,
+    "rg": 21.419177617372863,
+    "rg_min": 21.398350958822537,
+    "rg_max": 21.455551664424714,
+    "bb": 21.359707010083355,
+    "rg0": 22.79860347209826,
+    "bb0": 21.454213504353504
+   },
+   {
+    "k": 5,
+    "n": 3,
+    "rg": 21.426955299332377,
+    "rg_min": 21.409121581324513,
+    "rg_max": 21.44726741145736,
+    "bb": 21.360036232615613,
+    "rg0": 22.805854868292165,
+    "bb0": 21.452188813815788
+   },
+   {
+    "k": 10,
+    "n": 3,
+    "rg": 21.397079258499627,
+    "rg_min": 21.389315747760435,
+    "rg_max": 21.4099087526897,
+    "bb": 21.36064112952688,
+    "rg0": 22.81105679058823,
+    "bb0": 21.449341674852697
+   }
+  ],
+  "hb": {
+   "free": {
+    "rg": 27.079884548346055,
+    "sd": 1.4783757636835217,
+    "bb": 27.038294115308542,
+    "rg0": 24.361603744697316,
+    "bb0": 22.664994714052654,
+    "shift": 12.922274039372809,
+    "worst": 18.772995629762896
+   },
+   "inter8": {
+    "rg": 22.421255444557875,
+    "sd": 0.35138074048304074,
+    "bb": 22.364089663818206,
+    "rg0": 24.390253280327006,
+    "bb0": 22.704201712456634,
+    "shift": 1.3235215751511678,
+    "worst": 4.61867903655758
+   }
+  },
+  "zn_anch": {
+   "his6": {
+    "zone": 0.36,
+    "contact": 0.35479999999999995,
+    "cluster": 1.6352000000000002,
+    "largest": 4.12,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.16637125820151616,
+     "head_pct": [
+      0.33108768469123523,
+      0.9123416369072674,
+      1.15959301429009,
+      1.4084223300967664,
+      1.7579884504672814
+     ],
+     "top": 1.3214708926070295,
+     "even": 1.1479592139546513
+    }
+   },
+   "his8": {
+    "zone": 0.21760000000000002,
+    "contact": 0.2168,
+    "cluster": 2.2888,
+    "largest": 6.2,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.14754584974772345,
+     "head_pct": [
+      0.4392580324142061,
+      0.9427583713142452,
+      1.1873961903754173,
+      1.391347297781369,
+      1.710341218764229
+     ],
+     "top": 1.292098595464434,
+     "even": 1.1479592139546513
+    }
+   },
+   "his10": {
+    "zone": 0.124,
+    "contact": 0.12359999999999999,
+    "cluster": 4.6744,
+    "largest": 12.88,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.1380980649956963,
+     "head_pct": [
+      0.4797692801570977,
+      0.9212578959792503,
+      1.170472635033291,
+      1.4222817159344796,
+      1.7447675496633155
+     ],
+     "top": 1.2694338440838706,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Phe": {
+    "his": 0.05100000000000001,
+    "partner": 0.1325,
+    "his_zone": 0.07050000000000002,
+    "partner_zone": 0.13699999999999998,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 2,
+     "cv": 0.16208540958395978,
+     "head_pct": [
+      0.4678416884720669,
+      0.927255253344004,
+      1.15053354031925,
+      1.389599944764437,
+      1.6846279470222365
+     ],
+     "top": 1.2446195668079068,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Ala": {
+    "his": 0.0825,
+    "partner": 0.07700000000000001,
+    "his_zone": 0.10450000000000001,
+    "partner_zone": 0.08600000000000002,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.15188639029075504,
+     "head_pct": [
+      0.4915681753094721,
+      0.9473008800195843,
+      1.154137487467364,
+      1.3451499507622686,
+      1.690897666783054
+     ],
+     "top": 1.234741477754055,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Leu": {
+    "his": 0.05250000000000001,
+    "partner": 0.1855,
+    "his_zone": 0.07050000000000002,
+    "partner_zone": 0.19000000000000003,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 1,
+     "cv": 0.15766101469784966,
+     "head_pct": [
+      0.45748852677399465,
+      0.9108690188984,
+      1.1415569899791902,
+      1.384844388963054,
+      1.716528822591969
+     ],
+     "top": 1.2615441183105327,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Ile": {
+    "his": 0.07200000000000002,
+    "partner": 0.128,
+    "his_zone": 0.101,
+    "partner_zone": 0.13299999999999998,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.1593591610865915,
+     "head_pct": [
+      0.3954824306567682,
+      0.9244061838339614,
+      1.1542128052781129,
+      1.3929737990295792,
+      1.6718452693375234
+     ],
+     "top": 1.2651866868704496,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Pro": {
+    "his": 0.06250000000000001,
+    "partner": 0.04050000000000001,
+    "his_zone": 0.08450000000000002,
+    "partner_zone": 0.053500000000000006,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.14241460599250344,
+     "head_pct": [
+      0.5203213654323634,
+      0.9335699181165531,
+      1.140787725225795,
+      1.3422671093920446,
+      1.645956377191772
+     ],
+     "top": 1.227129182679864,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Trp": {
+    "his": 0.06850000000000002,
+    "partner": 0.11850000000000001,
+    "his_zone": 0.09100000000000001,
+    "partner_zone": 0.12000000000000002,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.17065156183157412,
+     "head_pct": [
+      0.5027824454032203,
+      0.9339279301231423,
+      1.1598142561524063,
+      1.3792173273407804,
+      1.663550314896077
+     ],
+     "top": 1.2541848614648756,
+     "even": 1.1479592139546513
+    }
+   }
+  },
+  "zn_film": {
+   "his6": {
+    "zone": 0.39759999999999995,
+    "contact": 0.4228,
+    "cluster": 1.8288,
+    "largest": 5.28,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.29756215267179337,
+     "head_pct": [
+      0.1298258093094834,
+      0.4886991607142909,
+      2.2934914146551133,
+      3.100849009015351,
+      4.963897008303208
+     ],
+     "top": 4.391210314030059,
+     "even": 2.709183744932977
+    }
+   },
+   "his8": {
+    "zone": 0.39880000000000004,
+    "contact": 0.40279999999999994,
+    "cluster": 2.4384,
+    "largest": 6.16,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.2943883532641619,
+     "head_pct": [
+      0.14449040749645917,
+      0.515663147300341,
+      2.360670055656919,
+      3.150784717541873,
+      4.941127094681789
+     ],
+     "top": 4.38432256417981,
+     "even": 2.709183744932977
+    }
+   },
+   "his10": {
+    "zone": 0.4068,
+    "contact": 0.4496,
+    "cluster": 10.1008,
+    "largest": 22.92,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.3277919263819367,
+     "head_pct": [
+      0.1545087869104039,
+      0.5265896397508343,
+      2.370405505296527,
+      3.138946696166631,
+      5.234861091181387
+     ],
+     "top": 4.68359147072465,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Phe": {
+    "his": 0.07300000000000001,
+    "partner": 0.177,
+    "his_zone": 0.07250000000000002,
+    "partner_zone": 0.1395,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.31440915019842275,
+     "head_pct": [
+      0.1104952782153997,
+      0.46165821568153387,
+      2.2865215219485266,
+      3.0328470548222306,
+      4.808107871615234
+     ],
+     "top": 4.321976997766374,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Ala": {
+    "his": 0.06250000000000001,
+    "partner": 0.1775,
+    "his_zone": 0.05050000000000001,
+    "partner_zone": 0.12100000000000002,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.3254618523651458,
+     "head_pct": [
+      0.09790166657713496,
+      0.43261095796953025,
+      2.2762640303606005,
+      3.0288701532600335,
+      4.982017598563547
+     ],
+     "top": 4.4055169422780365,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Leu": {
+    "his": 0.07100000000000002,
+    "partner": 0.14500000000000002,
+    "his_zone": 0.06800000000000002,
+    "partner_zone": 0.1265,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.27951263540642757,
+     "head_pct": [
+      0.09610573348813478,
+      0.4438259415295822,
+      2.217295838428127,
+      2.9540615959124956,
+      4.651816293109852
+     ],
+     "top": 4.118484777079227,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Ile": {
+    "his": 0.1005,
+    "partner": 0.11499999999999999,
+    "his_zone": 0.083,
+    "partner_zone": 0.10500000000000002,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.2925758677440089,
+     "head_pct": [
+      0.15831237000729437,
+      0.5421956298024011,
+      2.36382680751047,
+      3.109655471680914,
+      4.954539049646444
+     ],
+     "top": 4.4064618678200755,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Pro": {
+    "his": 0.09900000000000002,
+    "partner": 0.026999999999999996,
+    "his_zone": 0.10600000000000001,
+    "partner_zone": 0.018000000000000006,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.289069407379731,
+     "head_pct": [
+      0.09116451827363366,
+      0.45815871394256197,
+      2.2697591022980292,
+      3.0272031325104196,
+      4.763489331295014
+     ],
+     "top": 4.221642500697287,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Trp": {
+    "his": 0.10900000000000001,
+    "partner": 0.19149999999999998,
+    "his_zone": 0.1015,
+    "partner_zone": 0.15150000000000002,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.2905346783269476,
+     "head_pct": [
+      0.09179052395720373,
+      0.4348120519978215,
+      2.2186426070387393,
+      2.9990963967052733,
+      4.789001351692828
+     ],
+     "top": 4.192651968604537,
+     "even": 2.709183744932977
+    }
+   }
+  },
+  "ins": {
+   "wt": {
+    "n": 8,
+    "stay": 7,
+    "frac": 0.8056930693069306,
+    "im": 0.5754950495049505,
+    "im_bound": [
+     0.41333333333333333,
+     0.0,
+     0.45263157894736844,
+     0.7563451776649747,
+     0.7582417582417582,
+     0.7382198952879581,
+     0.7228260869565217,
+     0.7669172932330827
+    ],
+    "empty": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "his6": {
+    "n": 3,
+    "stay": 2,
+    "frac": 0.6204620462046204,
+    "im": 2.471947194719472,
+    "im_bound": [
+     3.7083333333333335,
+     3.6818181818181817,
+     1.0
+    ],
+    "empty": [
+     0,
+     0,
+     0
+    ]
+   },
+   "his8": {
+    "n": 8,
+    "stay": 7,
+    "frac": 0.8762376237623762,
+    "im": 4.4504950495049505,
+    "im_bound": [
+     5.26530612244898,
+     4.457746478873239,
+     5.026041666666667,
+     4.589473684210526,
+     4.617647058823529,
+     4.851063829787234,
+     5.101522842639594,
+     0.0
+    ],
+    "empty": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "mix": {
+    "his": [
+     2,
+     5
+    ],
+    "wt": [
+     2,
+     5
+    ],
+    "im_his": 2.005940594059406,
+    "im_wt": 0.26930693069306927
+   }
+  },
+  "surf": {
+   "rows": [
+    {
+     "x": 6,
+     "n": 400,
+     "gamma": 68.77455677325104,
+     "sem": 0.1289053917550112,
+     "coverage": 0.44427778469375057,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.5899417016034605
+    },
+    {
+     "x": 6,
+     "n": 1000,
+     "gamma": 59.39800042851391,
+     "sem": 0.13807895484012098,
+     "coverage": 1.1085000172557713,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.6027665212035357
+    },
+    {
+     "x": 6,
+     "n": 1500,
+     "gamma": 47.67262891461309,
+     "sem": 0.13534876555773384,
+     "coverage": 1.6618889147591411,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.6540657996038366
+    },
+    {
+     "x": 12,
+     "n": 400,
+     "gamma": 69.37146015649093,
+     "sem": 0.12492233164402845,
+     "coverage": 0.4444444513630116,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.5642920624033099
+    },
+    {
+     "x": 12,
+     "n": 1000,
+     "gamma": 61.04778030423025,
+     "sem": 0.11271533319737037,
+     "coverage": 1.111111128407529,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.7566643564044384
+    },
+    {
+     "x": 12,
+     "n": 1500,
+     "gamma": 48.555371228450916,
+     "sem": 0.1334777447037967,
+     "coverage": 1.6666666926112934,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.8849125524051906
+    },
+    {
+     "x": 12,
+     "n": 2000,
+     "gamma": 30.85877983237526,
+     "sem": 0.09732252320994156,
+     "coverage": 2.2221111457022173,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 1.0901096660063945
+    },
+    {
+     "x": 12,
+     "n": 2500,
+     "gamma": 25.664596172801364,
+     "sem": 0.10266398799071573,
+     "coverage": 2.3670000368465596,
+     "in_micelles": 736.7,
+     "detached": 6.0,
+     "micelles": 6.2,
+     "tail_fwhm_nm": 1.192708222806996
+    },
+    {
+     "x": 12,
+     "n": 3000,
+     "gamma": 32.679964828896324,
+     "sem": 0.11839964016428269,
+     "coverage": 2.1582222558187842,
+     "in_micelles": 2115.0,
+     "detached": 14.0,
+     "micelles": 14.0,
+     "tail_fwhm_nm": 1.0772848464063192
+    },
+    {
+     "x": 16,
+     "n": 400,
+     "gamma": 68.00918661178872,
+     "sem": 0.12345553356944232,
+     "coverage": 0.43933334017233694,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.7181898976042127
+    },
+    {
+     "x": 16,
+     "n": 1000,
+     "gamma": 61.497792644426106,
+     "sem": 0.15702923902137433,
+     "coverage": 1.1110555728511087,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.8207884544048145
+    },
+    {
+     "x": 16,
+     "n": 1500,
+     "gamma": 47.76714662469774,
+     "sem": 0.13658180545822626,
+     "coverage": 1.6666666926112934,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 1.0901096660063945
+    }
+   ],
+   "water": 72.19319927306537
+  }
+ },
+ "c08": {
+  "series": {
+   "1600": {
+    "area": 77.77888844679062,
+    "hyd": 23.160602008228885,
+    "tot": 41.12633568945969,
+    "hh": 28.372959915009453,
+    "flips": 0,
+    "steps": 20000
+   },
+   "1800": {
+    "area": 69.78901899288653,
+    "hyd": 25.81108945175752,
+    "tot": 43.95733296672398,
+    "hh": 31.91851708052054,
+    "flips": 0,
+    "steps": 20000
+   },
+   "2000": {
+    "area": 63.394411946255005,
+    "hyd": 28.46307126395158,
+    "tot": 46.890129527747455,
+    "hh": 35.462318988323524,
+    "flips": 0,
+    "steps": 20000
+   },
+   "2200": {
+    "area": 58.16001124432661,
+    "hyd": 31.018438827900805,
+    "tot": 51.1423537044296,
+    "hh": 39.00396513109067,
+    "flips": 0,
+    "steps": 20000
+   },
+   "2400": {
+    "area": 53.79582569822595,
+    "hyd": 32.83126194614576,
+    "tot": 56.596764926343866,
+    "hh": 40.17957689683989,
+    "flips": 0,
+    "steps": 20000
+   }
+  },
+  "mic": {
+   "dmpc_1200": {
+    "step": 20000,
+    "time_us": 1.3249088374571854,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.3388203017832647,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1200:0"
+   },
+   "dmpc_1000": {
+    "step": 20000,
+    "time_us": 1.313639995151778,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.46776406035665297,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "dmpc_800": {
+    "step": 20000,
+    "time_us": 1.301930262663095,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.5500685871056241,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "dmpc_600": {
+    "step": 20000,
+    "time_us": 1.2897517536583514,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.617283950617284,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:600:0"
+   },
+   "dmpc_400": {
+    "step": 20000,
+    "time_us": 1.2770740272641112,
+    "n_agg": 1,
+    "largest": 400,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.7050754458161865,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:400:0"
+   },
+   "er_1200": {
+    "step": 20000,
+    "time_us": 1.3402994747639811,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "sheet",
+    "largest_rank": 2,
+    "hole": 0.0,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "sheet:1200:0"
+   },
+   "er_1000": {
+    "step": 20000,
+    "time_us": 1.326936299084631,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.45541838134430723,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "er_800": {
+    "step": 20000,
+    "time_us": 1.3129684674504651,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.541838134430727,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "er_600": {
+    "step": 20000,
+    "time_us": 1.2983514747738585,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "tube",
+    "largest_rank": 1,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 1,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "tube:600:0"
+   },
+   "er_400": {
+    "step": 20000,
+    "time_us": 1.2830360366903906,
+    "n_agg": 1,
+    "largest": 400,
+    "largest_kind": "tube",
+    "largest_rank": 1,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 1,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "tube:400:0"
+   },
+   "mito_1200": {
+    "step": 20000,
+    "time_us": 1.347142510900151,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "sheet",
+    "largest_rank": 2,
+    "hole": 0.0,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "sheet:1200:0"
+   },
+   "mito_1000": {
+    "step": 20000,
+    "time_us": 1.3328584757172937,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.39917695473251025,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "mito_800": {
+    "step": 20000,
+    "time_us": 1.3178943605269495,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.5075445816186557,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "mito_600": {
+    "step": 20000,
+    "time_us": 1.302197331770819,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.5898491083676269,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:600:0"
+   },
+   "mito_400": {
+    "step": 20000,
+    "time_us": 1.2857085458177566,
+    "n_agg": 1,
+    "largest": 400,
+    "largest_kind": "tube",
+    "largest_rank": 1,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 1,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "tube:400:0"
+   },
+   "plasma_1200": {
+    "step": 20000,
+    "time_us": 1.3344818168457206,
+    "n_agg": 1,
+    "largest": 1200,
+    "largest_kind": "sheet",
+    "largest_rank": 2,
+    "hole": 0.0,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "sheet:1200:0"
+   },
+   "plasma_1000": {
+    "step": 20000,
+    "time_us": 1.3219606473501744,
+    "n_agg": 1,
+    "largest": 1000,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.4430727023319616,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:1000:0"
+   },
+   "plasma_800": {
+    "step": 20000,
+    "time_us": 1.3088798769129217,
+    "n_agg": 1,
+    "largest": 800,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.5445816186556927,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:800:0"
+   },
+   "plasma_600": {
+    "step": 20000,
+    "time_us": 1.2951990544403456,
+    "n_agg": 1,
+    "largest": 600,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.6049382716049383,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:600:0"
+   },
+   "plasma_400": {
+    "step": 20000,
+    "time_us": 1.280873489627421,
+    "n_agg": 1,
+    "largest": 400,
+    "largest_kind": "network",
+    "largest_rank": 2,
+    "hole": 0.7064471879286693,
+    "n_micelle": 0,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 1,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": null,
+    "rg_A": null,
+    "kinds": "network:400:0"
+   }
+  },
+  "ves": {
+   "dmpc_brick": {
+    "step": 200000,
+    "time_us": 13.249088374571855,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 1744,
+    "cav_total": 1744,
+    "asph": 0.039020240158458105,
+    "rg_A": 69.78767303855349,
+    "kinds": "liposome:1800:1744"
+   },
+   "dmpc_random": {
+    "step": 200000,
+    "time_us": 13.249088374571855,
+    "n_agg": 13,
+    "largest": 237,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 13,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.32075202687317067,
+    "rg_A": 32.02398167629806,
+    "kinds": "micelle:237:0;micelle:206:0;micelle:172:0;micelle:161:0;micelle:160:0;micelle:153:0;micelle:137:0;micelle:135:0;micelle:126:0;micelle:91:0;micelle:78:0;micelle:77:0;micelle:67:0"
+   },
+   "er_brick": {
+    "step": 200000,
+    "time_us": 13.402994747639816,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 1584,
+    "cav_total": 1584,
+    "asph": 0.05657195621138866,
+    "rg_A": 71.25130170478641,
+    "kinds": "liposome:1800:1584"
+   },
+   "er_random": {
+    "step": 200000,
+    "time_us": 13.402994747639816,
+    "n_agg": 24,
+    "largest": 215,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 24,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.16386532576093565,
+    "rg_A": 29.862442026003617,
+    "kinds": "micelle:215:0;micelle:133:0;micelle:120:0;micelle:117:0;micelle:105:0;micelle:99:0;micelle:80:0;micelle:78:0;micelle:76:0;micelle:73:0;micelle:72:0;micelle:65:0;micelle:65:0;micelle:63:0;micelle:60:0;micelle:59:0;micelle:51:0;micelle:50:0;micelle:50:0;micelle:47:0;micelle:42:0;micelle:42:0;micelle:27:0;micelle:11:0"
+   },
+   "mito_brick": {
+    "step": 200000,
+    "time_us": 13.471425109001508,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 2088,
+    "cav_total": 2088,
+    "asph": 0.025802751058018852,
+    "rg_A": 73.76953919826191,
+    "kinds": "liposome:1800:2088"
+   },
+   "mito_random": {
+    "step": 200000,
+    "time_us": 13.471425109001508,
+    "n_agg": 24,
+    "largest": 155,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 24,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.08374101582166113,
+    "rg_A": 27.033003886567837,
+    "kinds": "micelle:155:0;micelle:154:0;micelle:141:0;micelle:105:0;micelle:95:0;micelle:94:0;micelle:93:0;micelle:84:0;micelle:80:0;micelle:79:0;micelle:68:0;micelle:62:0;micelle:61:0;micelle:58:0;micelle:56:0;micelle:55:0;micelle:53:0;micelle:52:0;micelle:50:0;micelle:50:0;micelle:44:0;micelle:40:0;micelle:38:0;micelle:33:0"
+   },
+   "plasma_brick": {
+    "step": 200000,
+    "time_us": 13.344818168457211,
+    "n_agg": 1,
+    "largest": 1800,
+    "largest_kind": "liposome",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 0,
+    "n_liposome": 1,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 1746,
+    "cav_total": 1746,
+    "asph": 0.0468892263084285,
+    "rg_A": 71.82282551017691,
+    "kinds": "liposome:1800:1746"
+   },
+   "plasma_random": {
+    "step": 200000,
+    "time_us": 13.344818168457211,
+    "n_agg": 21,
+    "largest": 144,
+    "largest_kind": "micelle",
+    "largest_rank": 0,
+    "hole": null,
+    "n_micelle": 21,
+    "n_liposome": 0,
+    "n_tube": 0,
+    "n_sheet": 0,
+    "cavity": 0,
+    "cav_total": 0,
+    "asph": 0.09040646778802928,
+    "rg_A": 26.108336774764258,
+    "kinds": "micelle:144:0;micelle:142:0;micelle:141:0;micelle:116:0;micelle:114:0;micelle:113:0;micelle:113:0;micelle:97:0;micelle:96:0;micelle:89:0;micelle:85:0;micelle:80:0;micelle:75:0;micelle:66:0;micelle:63:0;micelle:61:0;micelle:58:0;micelle:46:0;micelle:36:0;micelle:33:0;micelle:32:0"
+   }
+  },
+  "fus": {
+   "fixed": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 2.2222222222222223e-05,
+    "out": 0.017,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 35.497683145877474,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 40.603837261944626,
+    "area_A2": 82.43358001972415,
+    "strain": 38.77707074027634,
+    "lumen": 0.9827555555555556
+   },
+   "fixed_s2": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 4.4444444444444447e-05,
+    "out": 0.017333333333333333,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": null,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 40.603837261944626,
+    "area_A2": 82.43358001972415,
+    "strain": 38.77707074027634,
+    "lumen": 0.9824666666666667
+   },
+   "long": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.00011111111111111112,
+    "out": 0.049155555555555557,
+    "steps": 120000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 35.39165158509268,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 40.603837261944626,
+    "area_A2": 82.43358001972415,
+    "strain": 38.77707074027634,
+    "lumen": 0.9502888888888888
+   },
+   "free": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.0,
+    "out": 0.017777777777777778,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 7.316714660076558,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 34.45133665855444,
+    "area_A2": 82.43358001972415,
+    "strain": 38.77707074027634,
+    "lumen": 0.9821333333333333
+   },
+   "g15": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.0,
+    "out": 0.017844444444444444,
+    "steps": 40000,
+    "contact": 2194,
+    "t_contact": 1100,
+    "gamma": 22.328552504897345,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 36.95138824421134,
+    "area_A2": 82.43358001972415,
+    "strain": 38.77707074027634,
+    "lumen": 0.9820888888888889
+   },
+   "g2": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 0.0,
+    "out": 0.016666666666666666,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 27.10820637712319,
+    "area_rc": 2.3602845630672014,
+    "rc": 5.909760727369907,
+    "lx0": 40.603837261944626,
+    "lx1": 38.132786054129085,
+    "area_A2": 82.43358001972415,
+    "strain": 38.77707074027634,
+    "lumen": 0.9832666666666666
+   },
+   "stretch_s1": {
+    "t_pore": 2900,
+    "t_half": null,
+    "trans": 0.006555555555555556,
+    "out": 0.013333333333333334,
+    "steps": 40000,
+    "contact": 17037,
+    "t_contact": 800,
+    "gamma": 41.7517361577617,
+    "area_rc": 2.6436088003466165,
+    "rc": 5.909760727369907,
+    "lx0": 40.396915263740794,
+    "lx1": 40.396915263740794,
+    "area_A2": 92.32875602975129,
+    "strain": 55.43561621170252,
+    "lumen": 0.9477777777777778
+   },
+   "stretch_s2": {
+    "t_pore": 7300,
+    "t_half": null,
+    "trans": 0.0017555555555555556,
+    "out": 0.017511111111111113,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 42.236370215373704,
+    "area_rc": 2.6436088003466165,
+    "rc": 5.909760727369907,
+    "lx0": 40.396915263740794,
+    "lx1": 40.396915263740794,
+    "area_A2": 92.32875602975129,
+    "strain": 55.43561621170252,
+    "lumen": 0.9801777777777778
+   },
+   "mid3750_s1": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 6.666666666666667e-05,
+    "out": 0.022,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 39.25235750913638,
+    "area_rc": 2.4980026951153205,
+    "rc": 5.909760727369907,
+    "lx0": 40.445199781811624,
+    "lx1": 40.445199781811624,
+    "area_A2": 87.24342322083496,
+    "strain": 46.87444986672551,
+    "lumen": 0.9776222222222222
+   },
+   "mid3750_s2": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 4.4444444444444447e-05,
+    "out": 0.018644444444444446,
+    "steps": 40000,
+    "contact": 52,
+    "t_contact": null,
+    "gamma": 39.27781012937919,
+    "area_rc": 2.4980026951153205,
+    "rc": 5.909760727369907,
+    "lx0": 40.445199781811624,
+    "lx1": 40.445199781811624,
+    "area_A2": 87.24342322083496,
+    "strain": 46.87444986672551,
+    "lumen": 0.9809111111111111
+   },
+   "mid3650_s1": {
+    "t_pore": 22600,
+    "t_half": null,
+    "trans": 0.0011777777777777778,
+    "out": 0.01862222222222222,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 40.731823932338855,
+    "area_rc": 2.563593471123395,
+    "rc": 5.909760727369907,
+    "lx0": 40.42275510154514,
+    "lx1": 40.42275510154514,
+    "area_A2": 89.53419890408186,
+    "strain": 50.7309745859964,
+    "lumen": 0.9798444444444444
+   },
+   "mid3650_s2": {
+    "t_pore": null,
+    "t_half": null,
+    "trans": 8.888888888888889e-05,
+    "out": 0.019422222222222223,
+    "steps": 40000,
+    "contact": 0,
+    "t_contact": null,
+    "gamma": 40.56587646744001,
+    "area_rc": 2.563593471123395,
+    "rc": 5.909760727369907,
+    "lx0": 40.42275510154514,
+    "lx1": 40.42275510154514,
+    "area_A2": 89.53419890408186,
+    "strain": 50.7309745859964,
+    "lumen": 0.9802666666666666
+   },
+   "noborn_s1": {
+    "t_pore": 3400,
+    "t_half": 9800,
+    "trans": 0.9310444444444445,
+    "out": 0.008888888888888889,
+    "steps": 40000,
+    "contact": 21380,
+    "t_contact": 600,
+    "gamma": 42.73325748715168,
+    "area_rc": 2.6436088003466165,
+    "rc": 5.909760727369907,
+    "lx0": 40.396915263740794,
+    "lx1": 40.396915263740794,
+    "area_A2": 92.32875602975129,
+    "strain": 55.43561621170252,
+    "lumen": 0.041022222222222224
+   },
+   "noborn_s2": {
+    "t_pore": 3300,
+    "t_half": 10100,
+    "trans": 0.9108444444444445,
+    "out": 0.018355555555555556,
+    "steps": 40000,
+    "contact": 21804,
+    "t_contact": 800,
+    "gamma": 41.367638621520975,
+    "area_rc": 2.6436088003466165,
+    "rc": 5.909760727369907,
+    "lx0": 40.396915263740794,
+    "lx1": 40.396915263740794,
+    "area_A2": 92.32875602975129,
+    "strain": 55.43561621170252,
+    "lumen": 0.04788888888888889
+   }
+  },
+  "kb1": {
+   "24": {
+    "n": 24,
+    "lipids": 1600,
+    "amp_end": 58.79292999999999,
+    "amp_start": 58.01688,
+    "far_end": 0.0,
+    "ads_end": 0.3833334,
+    "pore_end": 0.0,
+    "pore_max": 0.0,
+    "extracted": 0.0
+   },
+   "144": {
+    "n": 144,
+    "lipids": 1600,
+    "amp_end": 58.536015,
+    "amp_start": 57.48166000000001,
+    "far_end": 0.0,
+    "ads_end": 0.048611100000000004,
+    "pore_end": 0.0,
+    "pore_max": 0.0,
+    "extracted": 0.0
+   },
+   "264": {
+    "n": 264,
+    "lipids": 1600,
+    "amp_end": 57.92904500000001,
+    "amp_start": 57.610760000000006,
+    "far_end": 0.0,
+    "ads_end": 0.05303030000000001,
+    "pore_end": 0.0,
+    "pore_max": 0.0,
+    "extracted": 0.0
+   },
+   "350": {
+    "n": 350,
+    "lipids": 1600,
+    "amp_end": 58.285610000000005,
+    "amp_start": 57.39334,
+    "far_end": 0.0,
+    "ads_end": 0.051428600000000005,
+    "pore_end": 0.0,
+    "pore_max": 0.0,
+    "extracted": 0.0
+   },
+   "pore": {
+    "n": 216,
+    "lipids": 1450,
+    "amp_end": 67.51438499999999,
+    "amp_start": 54.885299999999994,
+    "far_end": 0.0,
+    "ads_end": 0.111111,
+    "pore_end": 14.19275,
+    "pore_max": 14.7831,
+    "extracted": 0.0
+   }
+  },
+  "cam": [
+   {
+    "k": 0,
+    "n": 3,
+    "rg": 31.08700016269526,
+    "rg_min": 30.0134017840899,
+    "rg_max": 31.807733176242348,
+    "bb": 30.907774638280852,
+    "rg0": 22.3443529924792,
+    "bb0": 20.27126257387677
+   },
+   {
+    "k": 0.01,
+    "n": 3,
+    "rg": 21.959836804218515,
+    "rg_min": 21.939189904855265,
+    "rg_max": 21.98772952447557,
+    "bb": 21.73275497727219,
+    "rg0": 22.47556227025692,
+    "bb0": 20.459653213021085
+   },
+   {
+    "k": 0.1,
+    "n": 3,
+    "rg": 21.70066403690198,
+    "rg_min": 21.687270803785598,
+    "rg_max": 21.714178873774095,
+    "bb": 21.47180379019757,
+    "rg0": 22.95116826913054,
+    "bb0": 21.109376452863188
+   },
+   {
+    "k": 1,
+    "n": 3,
+    "rg": 21.58942659528957,
+    "rg_min": 21.564019368581317,
+    "rg_max": 21.6186070811676,
+    "bb": 21.377171242977454,
+    "rg0": 23.031573868839214,
+    "bb0": 21.315603528984003
+   },
+   {
+    "k": 2,
+    "n": 3,
+    "rg": 21.55192057374468,
+    "rg_min": 21.530446631414883,
+    "rg_max": 21.565352460320383,
+    "bb": 21.366769072370904,
+    "rg0": 23.100753894397513,
+    "bb0": 21.38778947669547
+   },
+   {
+    "k": 3,
+    "n": 3,
+    "rg": 21.550989777716662,
+    "rg_min": 21.542114512268874,
+    "rg_max": 21.56639225898257,
+    "bb": 21.362294975566215,
+    "rg0": 23.099785270006613,
+    "bb0": 21.373917914256737
+   },
+   {
+    "k": 4,
+    "n": 3,
+    "rg": 21.57736181436485,
+    "rg_min": 21.540526169945284,
+    "rg_max": 21.6134449301966,
+    "bb": 21.360679299775114,
+    "rg0": 23.101661093159244,
+    "bb0": 21.450933135004483
+   },
+   {
+    "k": 5,
+    "n": 3,
+    "rg": 21.562581357206323,
+    "rg_min": 21.529211427855124,
+    "rg_max": 21.586058889332598,
+    "bb": 21.360692574211466,
+    "rg0": 23.105889129358065,
+    "bb0": 21.454252227781982
+   },
+   {
+    "k": 10,
+    "n": 3,
+    "rg": 21.568307113482444,
+    "rg_min": 21.548823936850674,
+    "rg_max": 21.592414108019117,
+    "bb": 21.35841792691978,
+    "rg0": 23.145617518741634,
+    "bb0": 21.445794746292698
+   }
+  ],
+  "hb": {
+   "free": {
+    "rg": 70.1982434884856,
+    "sd": 16.066780558946643,
+    "bb": 70.10584436376855,
+    "rg0": 24.601173794880886,
+    "bb0": 22.69606496291064,
+    "shift": 61.16062723996058,
+    "worst": 97.05399960055009
+   },
+   "inter8": {
+    "rg": 23.915225746414013,
+    "sd": 0.2720534874807329,
+    "bb": 23.57729537100348,
+    "rg0": 24.632846644628657,
+    "bb0": 22.750170184648464,
+    "shift": 1.8485787734318617,
+    "worst": 3.7384881966403682
+   }
+  },
+  "zn_anch": {
+   "his6": {
+    "zone": 0.2104,
+    "contact": 0.2036,
+    "cluster": 1.6472,
+    "largest": 4.48,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.12311093461680091,
+     "head_pct": [
+      0.5331865494373769,
+      0.9216417206582456,
+      1.1166198282286204,
+      1.3360720007064864,
+      1.6438614314686115
+     ],
+     "top": 1.2079973818193728,
+     "even": 1.1479592139546513
+    }
+   },
+   "his8": {
+    "zone": 0.21080000000000002,
+    "contact": 0.2076,
+    "cluster": 1.8871999999999998,
+    "largest": 5.12,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.12425894110463216,
+     "head_pct": [
+      0.5171882101306474,
+      0.9264055217070072,
+      1.1197440365955789,
+      1.3195609433117905,
+      1.6238747902831563
+     ],
+     "top": 1.2091069565380463,
+     "even": 1.1479592139546513
+    }
+   },
+   "his10": {
+    "zone": 0.1408,
+    "contact": 0.13760000000000003,
+    "cluster": 5.581600000000001,
+    "largest": 17.52,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.12807025849552703,
+     "head_pct": [
+      0.5645183700044007,
+      0.9427210321225447,
+      1.1316392698914073,
+      1.3352130141999827,
+      1.6380352050545541
+     ],
+     "top": 1.1817083764242946,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Phe": {
+    "his": 0.029500000000000005,
+    "partner": 0.14750000000000002,
+    "his_zone": 0.03900000000000001,
+    "partner_zone": 0.15300000000000002,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.12735406462998258,
+     "head_pct": [
+      0.592408992827641,
+      0.9348404434294655,
+      1.1521776763006297,
+      1.3556299967212775,
+      1.6571211152239202
+     ],
+     "top": 1.203579935007029,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Ala": {
+    "his": 0.05350000000000001,
+    "partner": 0.097,
+    "his_zone": 0.07200000000000001,
+    "partner_zone": 0.11249999999999998,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.1210487505098669,
+     "head_pct": [
+      0.5931004493690383,
+      0.9376935682550555,
+      1.1335368883350565,
+      1.324041444391435,
+      1.623677059154794
+     ],
+     "top": 1.201237174167144,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Leu": {
+    "his": 0.028000000000000008,
+    "partner": 0.07900000000000001,
+    "his_zone": 0.03850000000000001,
+    "partner_zone": 0.08250000000000002,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.11815725867579097,
+     "head_pct": [
+      0.5744188390154231,
+      0.9406164243156194,
+      1.1213969899435428,
+      1.32058708958862,
+      1.5935674215104902
+     ],
+     "top": 1.1785993931590264,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Ile": {
+    "his": 0.03700000000000001,
+    "partner": 0.14450000000000002,
+    "his_zone": 0.04800000000000001,
+    "partner_zone": 0.154,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.12685375656856032,
+     "head_pct": [
+      0.5808420583591749,
+      0.9317442857306301,
+      1.123020933482362,
+      1.344938098385743,
+      1.6561247729923092
+     ],
+     "top": 1.2094604723607592,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Pro": {
+    "his": 0.03550000000000001,
+    "partner": 0.013500000000000002,
+    "his_zone": 0.05350000000000001,
+    "partner_zone": 0.019,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.14751632678000992,
+     "head_pct": [
+      0.5210259386479069,
+      0.9240924942387915,
+      1.1367011787004966,
+      1.330492694210867,
+      1.5883273749731364
+     ],
+     "top": 1.2019809493272142,
+     "even": 1.1479592139546513
+    }
+   },
+   "mix_Trp": {
+    "his": 0.026000000000000002,
+    "partner": 0.1255,
+    "his_zone": 0.03700000000000001,
+    "partner_zone": 0.131,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.1274156104163763,
+     "head_pct": [
+      0.5443125600473987,
+      0.9413809943261193,
+      1.1276452047530339,
+      1.3287375334494784,
+      1.6069069731069383
+     ],
+     "top": 1.1854773294821943,
+     "even": 1.1479592139546513
+    }
+   }
+  },
+  "zn_film": {
+   "his6": {
+    "zone": 0.20679999999999996,
+    "contact": 0.23759999999999998,
+    "cluster": 1.6503999999999999,
+    "largest": 4.4,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.21219662089166194,
+     "head_pct": [
+      0.045644131515214015,
+      0.312510289216376,
+      1.9493941548502285,
+      2.9305748236569418,
+      4.031159355360837
+     ],
+     "top": 3.493578003252744,
+     "even": 2.709183744932977
+    }
+   },
+   "his8": {
+    "zone": 0.21239999999999998,
+    "contact": 0.26280000000000003,
+    "cluster": 1.9080000000000001,
+    "largest": 4.52,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.2391097552486322,
+     "head_pct": [
+      0.04037567063543296,
+      0.31925003014536685,
+      1.9517839977353495,
+      2.865594533876646,
+      4.2204381964997495
+     ],
+     "top": 3.6250517640738966,
+     "even": 2.709183744932977
+    }
+   },
+   "his10": {
+    "zone": 0.1628,
+    "contact": 0.22080000000000002,
+    "cluster": 3.9352,
+    "largest": 11.52,
+    "layer": {
+     "frame": 250,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.2587639330003331,
+     "head_pct": [
+      0.03129594311886043,
+      0.3097075277079378,
+      1.9906090839757837,
+      2.8653805612936516,
+      4.300767811876935
+     ],
+     "top": 3.734814381806829,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Phe": {
+    "his": 0.0455,
+    "partner": 0.18500000000000003,
+    "his_zone": 0.031000000000000007,
+    "partner_zone": 0.17200000000000001,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.20889164106215488,
+     "head_pct": [
+      0.0314893350806204,
+      0.303955617896019,
+      1.9482091277045224,
+      2.8663399715478204,
+      3.9716277808193095
+     ],
+     "top": 3.4145833371764587,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Ala": {
+    "his": 0.027000000000000003,
+    "partner": 0.07750000000000001,
+    "his_zone": 0.031000000000000007,
+    "partner_zone": 0.06300000000000001,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.25959248848632255,
+     "head_pct": [
+      0.03418079942141275,
+      0.29502748735051426,
+      2.010069685109294,
+      2.8285029015218486,
+      4.254169658334647
+     ],
+     "top": 3.6683122414772984,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Leu": {
+    "his": 0.0205,
+    "partner": 0.20650000000000004,
+    "his_zone": 0.0115,
+    "partner_zone": 0.1795,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.24104139558861853,
+     "head_pct": [
+      0.036983686080927225,
+      0.30575520203103956,
+      2.0378754189040116,
+      2.811181622369431,
+      4.187977000841419
+     ],
+     "top": 3.5736801036487886,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Ile": {
+    "his": 0.05200000000000001,
+    "partner": 0.21900000000000003,
+    "his_zone": 0.03600000000000001,
+    "partner_zone": 0.193,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.2504181698504478,
+     "head_pct": [
+      0.031617619981921634,
+      0.30674979761636917,
+      1.9352668489538147,
+      2.8072842790309203,
+      4.170503914905836
+     ],
+     "top": 3.5949173570333883,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Pro": {
+    "his": 0.0385,
+    "partner": 0.019,
+    "his_zone": 0.04850000000000001,
+    "partner_zone": 0.017000000000000005,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.22109096654374694,
+     "head_pct": [
+      0.037228462655722855,
+      0.3178071118540982,
+      1.9440539941826618,
+      2.8944903230288963,
+      4.0591153074665725
+     ],
+     "top": 3.4750976375124956,
+     "even": 2.709183744932977
+    }
+   },
+   "mix_Trp": {
+    "his": 0.06350000000000001,
+    "partner": 0.1315,
+    "his_zone": 0.057500000000000016,
+    "partner_zone": 0.11850000000000001,
+    "layer": {
+     "frame": 200,
+     "cells": 196,
+     "empty": 0,
+     "thin": 0,
+     "cv": 0.22392372950846837,
+     "head_pct": [
+      0.03518641240304521,
+      0.3160572600223995,
+      1.9494017606702594,
+      2.865559264410308,
+      4.063916733766638
+     ],
+     "top": 3.484555333373877,
+     "even": 2.709183744932977
+    }
+   }
+  },
+  "ins": {
+   "wt": {
+    "n": 5,
+    "stay": 2,
+    "frac": 0.4,
+    "im": 0.3722772277227723,
+    "im_bound": [
+     null,
+     0.0,
+     0.8604651162790697,
+     0.0,
+     0.9949748743718593
+    ],
+    "empty": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "his6": {
+    "n": 3,
+    "stay": 3,
+    "frac": 1.0,
+    "im": 4.419141914191419,
+    "im_bound": [
+     3.9183673469387754,
+     3.994818652849741,
+     3.655
+    ],
+    "empty": [
+     0,
+     0,
+     0
+    ]
+   },
+   "his8": {
+    "n": 5,
+    "stay": 4,
+    "frac": 0.8,
+    "im": 3.6,
+    "im_bound": [
+     4.044444444444444,
+     0.0,
+     2.3893129770992365,
+     4.633165829145729,
+     5.034682080924855
+    ],
+    "empty": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "mix": {
+    "his": [
+     1,
+     5
+    ],
+    "wt": [
+     1,
+     5
+    ],
+    "im_his": 1.0495049504950495,
+    "im_wt": 0.201980198019802
+   }
+  },
+  "surf": {
+   "rows": [
+    {
+     "x": 6,
+     "n": 400,
+     "gamma": 69.22983105760315,
+     "sem": 0.1167610553233465,
+     "coverage": 0.4443888958065913,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.5514672428032348
+    },
+    {
+     "x": 6,
+     "n": 1000,
+     "gamma": 61.45780295059799,
+     "sem": 0.11044354869385367,
+     "coverage": 1.1101666839483826,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.6540657996038366
+    },
+    {
+     "x": 6,
+     "n": 1500,
+     "gamma": 54.38762371768251,
+     "sem": 0.1349680762644636,
+     "coverage": 1.6650000259186826,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.7310147172042879
+    },
+    {
+     "x": 12,
+     "n": 400,
+     "gamma": 69.6676295692123,
+     "sem": 0.11363022075428532,
+     "coverage": 0.4444444513630116,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.6284161604036862
+    },
+    {
+     "x": 12,
+     "n": 1000,
+     "gamma": 63.52567683684181,
+     "sem": 0.12957598211632013,
+     "coverage": 1.111111128407529,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.795138815204664
+    },
+    {
+     "x": 12,
+     "n": 1500,
+     "gamma": 56.137381182110616,
+     "sem": 0.12334804655098086,
+     "coverage": 1.6666666926112934,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.8977373720052662
+    },
+    {
+     "x": 12,
+     "n": 2000,
+     "gamma": 44.912545528522195,
+     "sem": 0.11558296708614083,
+     "coverage": 2.219833367888982,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 1.1157593052065449
+    },
+    {
+     "x": 12,
+     "n": 2500,
+     "gamma": 30.799708270958273,
+     "sem": 0.10867017990477769,
+     "coverage": 2.7050000421081295,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 1.3337812384078238
+    },
+    {
+     "x": 12,
+     "n": 3000,
+     "gamma": 36.99451396748411,
+     "sem": 0.11558920461514897,
+     "coverage": 2.536166706146605,
+     "in_micelles": 1395.5,
+     "detached": 6.4,
+     "micelles": 9.0,
+     "tail_fwhm_nm": 1.2568323208073724
+    },
+    {
+     "x": 16,
+     "n": 400,
+     "gamma": 68.92915888193419,
+     "sem": 0.13500025412595848,
+     "coverage": 0.4416111179855724,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.6797154388039871
+    },
+    {
+     "x": 16,
+     "n": 1000,
+     "gamma": 63.88210774302974,
+     "sem": 0.12334331450893284,
+     "coverage": 1.1100000172791216,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 0.8720877328051155
+    },
+    {
+     "x": 16,
+     "n": 1500,
+     "gamma": 55.821807407019456,
+     "sem": 0.137621287503386,
+     "coverage": 1.666444470385612,
+     "in_micelles": 0.0,
+     "detached": 0.0,
+     "micelles": 0.0,
+     "tail_fwhm_nm": 1.1029344856064696
+    }
+   ],
+   "water": 72.19319927306537
+  }
+ },
+ "ions": {
+  "v01:dt 0.04": {
+   "c_eff": 1.0,
+   "paired": 0.16585148514851486,
+   "rg_A": 60.258417821782174,
+   "cluster": 1.258683168316832,
+   "step_ps": 63.43366324042648
+  },
+  "v01:no charge": {
+   "c_eff": 0.0,
+   "paired": 0.10188118811881187,
+   "rg_A": 60.09137821782178,
+   "cluster": 1.2169603960396043,
+   "step_ps": 63.43366324042648
+  },
+  "c08:dt 0.04": {
+   "c_eff": 1.0,
+   "paired": 0.12600000000000003,
+   "rg_A": 59.973137623762376,
+   "cluster": 1.1924554455445548,
+   "step_ps": 63.43366324042648
+  },
+  "c08:dt 0.01": {
+   "c_eff": 1.0,
+   "paired": 0.12616831683168317,
+   "rg_A": 60.05628118811881,
+   "cluster": 1.1934455445544552,
+   "step_ps": 15.85841581010662
+  },
+  "c08:no charge": {
+   "c_eff": 0.0,
+   "paired": 0.07936633663366337,
+   "rg_A": 60.126889108910895,
+   "cluster": 1.1723267326732674,
+   "step_ps": 63.43366324042648
+  }
+ },
+ "ctl": {
+  "cam_eps78": {
+   "rg": 21.580917711376845,
+   "bb": 21.36408839813654,
+   "n": 3
+  },
+  "cam_eps8": {
+   "rg": 21.545316703249,
+   "bb": 21.36681535127074,
+   "n": 3
+  },
+  "zn_his8_eps78": {
+   "zone": 0.2016,
+   "contact": 0.19960000000000006
+  },
+  "zn_his8_eps8": {
+   "zone": 0.15,
+   "contact": 0.1476
+  },
+  "zn_his8_znw": {
+   "zone": 0.284,
+   "contact": 0.2772
+  }
+ }
+}

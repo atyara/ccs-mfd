@@ -1,0 +1,10 @@
+{
+  "title": "DMPC bilayer, 2010 lipids, 197114 water",
+  "box": [42.61430358886719, 42.61430358886719, 42.61430358886719],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06832681663638783,
+  "frame_every": 1000,
+  "water_stride": 100,
+  "barostat": "off"
+}

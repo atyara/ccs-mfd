@@ -1,0 +1,31 @@
+C12E6: 0 per interface, box 29.240 x 29.240 x 74.075 r_c (15.0 x 38.0 nm), water slab z = 7.80-66.28, r_c = 5.130 A, DME proxy EtOH, air repulsion 50, Me-air 23.03
+== C12E6 x 0 per interface at water-air (double slab), 150000 water, 40000 air
+N = 190000 beads, box = 29.240^3 r_c (15.0 nm), 190000 molecules, 0 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.130 A, 1 step = 58.7 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    1870/30000  371.5 steps/s  T = 1.0030  eta 76 s
+step    3140/30000  312.6 steps/s  T = 1.0003  eta 86 s
+step    4410/30000  292.8 steps/s  T = 1.0023  eta 87 s
+step    5690/30000  283.1 steps/s  T = 1.0000  eta 86 s
+step    6960/30000  277.2 steps/s  T = 0.9998  eta 83 s
+step    8230/30000  273.3 steps/s  T = 1.0009  eta 80 s
+step    9500/30000  270.4 steps/s  T = 1.0032  eta 76 s
+step   10780/30000  268.4 steps/s  T = 0.9998  eta 72 s
+step   12050/30000  266.6 steps/s  T = 1.0018  eta 67 s
+step   13320/30000  265.2 steps/s  T = 1.0010  eta 63 s
+step   14590/30000  264.0 steps/s  T = 1.0018  eta 58 s
+step   15860/30000  263.1 steps/s  T = 1.0017  eta 54 s
+step   17130/30000  262.3 steps/s  T = 1.0029  eta 49 s
+step   18400/30000  261.7 steps/s  T = 1.0051  eta 44 s
+step   19670/30000  261.2 steps/s  T = 1.0021  eta 40 s
+step   20940/30000  260.6 steps/s  T = 1.0000  eta 35 s
+step   22210/30000  260.2 steps/s  T = 1.0064  eta 30 s
+step   23480/30000  259.8 steps/s  T = 1.0012  eta 25 s
+step   24750/30000  259.4 steps/s  T = 1.0034  eta 20 s
+step   26020/30000  259.1 steps/s  T = 1.0057  eta 15 s
+step   27300/30000  258.8 steps/s  T = 1.0042  eta 10 s
+step   28570/30000  258.6 steps/s  T = 1.0027  eta 6 s
+step   29840/30000  258.3 steps/s  T = 1.0027  eta 1 s
+step   30000/30000  258.3 steps/s  T = 0.9991  eta 0 s
+done: 30000 steps in 116.1 s (258.3 steps/s, 49.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m5/air_a40

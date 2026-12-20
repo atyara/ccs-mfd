@@ -1,0 +1,10 @@
+{
+  "title": "DMPC self-assembly (brick), 1800 lipids, 300000 water",
+  "box": [47.856048583984375, 47.856048583984375, 47.856048583984375],
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "rc_angstrom": 7.315546178794234,
+  "step_ns": 0.08200358889508007,
+  "frame_every": 1000,
+  "water_stride": 50,
+  "barostat": "off"
+}

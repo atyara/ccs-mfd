@@ -1,0 +1,34 @@
+# AcNH2: acetamide (CC(N)=O), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C      1.033772    -0.354957     0.177619
+C     -0.088492     0.504246    -0.330689
+N     -1.335628     0.144402     0.080982
+O      0.084412     1.469508    -1.064922
+H      0.672189    -1.121180     0.869027
+H      1.519397    -0.847002    -0.669166
+H      1.755721     0.274744     0.704466
+H     -2.113059     0.668157    -0.300343
+H     -1.528312    -0.737918     0.533025
+*

@@ -1,0 +1,9 @@
+AzolidP: pyrrolidinium, 15 atoms, charge +1, radii cosmo
+  step   1  E = -213.13195888 Eh  |g|max = 0.01624
+  step   2  E = -213.13263367 Eh  |g|max = 0.00841
+  step   3  E = -213.13305326 Eh  |g|max = 0.00380
+  step   4  E = -213.13327177 Eh  |g|max = 0.00174
+  step   5  E = -213.13334322 Eh  |g|max = 0.00170
+  step   6  E = -213.13340946 Eh  |g|max = 0.00102
+  step   7  E = -213.13343097 Eh  |g|max = 0.00073
+AzolidP done: 7 steps, 245 s, area 120.59 A^2, sigma -0.0196 ... -0.0008, outlying charge +0.0197 e

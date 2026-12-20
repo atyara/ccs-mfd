@@ -1,0 +1,6 @@
+Dioxane: 1,4-dioxane, 14 atoms, charge +0, radii cosmo
+  step   1  E = -307.78720520 Eh  |g|max = 0.00725
+  step   2  E = -307.78773659 Eh  |g|max = 0.00454
+  step   3  E = -307.78792821 Eh  |g|max = 0.00174
+  step   4  E = -307.78801196 Eh  |g|max = 0.00100
+Dioxane done: 4 steps, 175 s, area 122.85 A^2, sigma -0.0065 ... +0.0142, outlying charge +0.0271 e

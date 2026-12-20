@@ -1,0 +1,20 @@
+{
+  "title": "Mito self-assembly (brick), 1800 lipids, 294934 water",
+  "n_beads": 335100,
+  "n_lipids": 1800,
+  "box_dpd": [48.159767150878906, 48.159767150878906, 48.159767150878906],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06735712554500754,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1151.2695128,
+  "steps_per_second": 173.72126837058374,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "NaW", "ClW"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1800,
+  "box_final": [48.159767150878906, 48.159767150878906, 48.159767150878906],
+  "barostat": "off"
+}

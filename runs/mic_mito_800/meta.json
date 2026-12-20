@@ -1,0 +1,10 @@
+{
+  "title": "Mito bilayer, 800 lipids, 200000 water",
+  "box": [41.57598114013672, 41.57598114013672, 41.57598114013672],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH"],
+  "rc_angstrom": 7.292398510299584,
+  "step_ns": 0.0813113365734866,
+  "frame_every": 200,
+  "water_stride": 25,
+  "barostat": "off"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "DMPC vesicle fusion: membrane 3650, vesicle 1947/1593, cargo 45000, water 800000",
+  "box": [68.39998626708984, 68.39998626708984, 68.39998626708984],
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06757023401214475,
+  "frame_every": 100,
+  "water_stride": 200,
+  "barostat": "off"
+}

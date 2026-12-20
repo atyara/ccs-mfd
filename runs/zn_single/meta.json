@@ -1,0 +1,10 @@
+{
+  "title": "Zn(Ri)2 (thesis 7.3): 1 His above a Zn(Ri)2 double layer (1600 molecules, half slab 3.75 r_c)",
+  "box": [42.10931396484375, 42.10931396484375, 42.10931396484375],
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "Me", "Imidazole", "HAcNBB"],
+  "rc_angstrom": 7.444016131651233,
+  "step_ns": 0.0846018523576526,
+  "frame_every": 100,
+  "water_stride": 20,
+  "barostat": "off"
+}

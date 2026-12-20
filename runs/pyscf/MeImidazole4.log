@@ -1,0 +1,11 @@
+MeImidazole4: 4-methylimidazole, 12 atoms, charge +0, radii cosmo
+  step   1  E = -265.65532988 Eh  |g|max = 0.01557
+  step   2  E = -265.65576426 Eh  |g|max = 0.01210
+  step   3  E = -265.65615314 Eh  |g|max = 0.00386
+  step   4  E = -265.65631080 Eh  |g|max = 0.00492
+  step   5  E = -265.65640463 Eh  |g|max = 0.00407
+  step   6  E = -265.65648193 Eh  |g|max = 0.00157
+  step   7  E = -265.65654163 Eh  |g|max = 0.00241
+  step   8  E = -265.65655944 Eh  |g|max = 0.00238
+  step   9  E = -265.65657054 Eh  |g|max = 0.00074
+MeImidazole4 done: 9 steps, 169 s, area 123.69 A^2, sigma -0.0169 ... +0.0203, outlying charge +0.0260 e

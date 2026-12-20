@@ -1,0 +1,11 @@
+{
+  "title": "DMPS bilayer, 2000 lipids, 198000 water",
+  "box": [42.726585388183594, 42.726585388183594, 42.726585388183594],
+  "types": ["H2O", "HAcN", "MeNH2P", "DMPN", "MeAc", "Et", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.06844493262919694,
+  "frame_every": 1000,
+  "water_stride": 1,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

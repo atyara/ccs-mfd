@@ -1,0 +1,20 @@
+{
+  "title": "1000 methylammonium acetate ion pairs in 100000 water, c_eff = 1",
+  "n_beads": 102000,
+  "n_lipids": 0,
+  "box_dpd": [32.3961181640625, 32.3961181640625, 32.3961181640625],
+  "rc_angstrom": 7.1456671856838625,
+  "step_ns": 0.07669952588529978,
+  "steps": 20000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 6.6430821,
+  "steps_per_second": 3010.6507339417044,
+  "threads": 32,
+  "types": ["H2O", "MeNH2P", "HAcN"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 0,
+  "final_largest_aggregate": 0,
+  "box_final": [32.3961181640625, 32.3961181640625, 32.3961181640625],
+  "barostat": "off"
+}

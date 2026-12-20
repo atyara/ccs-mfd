@@ -1,0 +1,38 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+ions: net charge of the solutes +0, 179 salt units (150 mM), 179 NaW and 179 ClW
+charge imbalance: 20 extra cations above and 20 extra anions below the membrane (0.0442 e per r_c^2)
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(TriMeNP, TriMeNP): 50.00 -> 23.03 (uncharged parents)
+  a(TriMeNP, DMPN): 1.00 -> 24.13 (uncharged parents)
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  TriMeNP: R = 3.28 A (cavity of the ion), Born energy in a vacuum 82.2 kT, shell 1 holds 45 % of it; neighbour permittivity 2.44 (TriMeN)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  NaW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 106.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  ClW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 106.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  permittivities: H2O 74.20, TriMeNP 2.44, DMPN 21.26, MeAc 7.07, Et 1.94, NaW 74.20, ClW 74.20
+long-range sum by the solver of the local permittivity with eps = 74.20 for every bead (--eps uniform): the Ewald sum of the mesh, conjugate gradients to the residual 1e-4
+== DMPC bilayer, 532 lipids, 19952 water
+N = 28862 beads, box = 21.268 x 21.268 x 21.268 r_c (12.6 x 12.6 x 12.6 nm), 20882 molecules, 7980 bonds, 1462 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 74.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    1744/12000  348.7 steps/s  T = 1.0167  eta 29 s
+step    3355/12000  335.3 steps/s  T = 1.0300  eta 26 s
+step    4958/12000  330.4 steps/s  T = 1.0282  eta 21 s
+step    6569/12000  328.3 steps/s  T = 1.0177  eta 17 s
+step    8185/12000  327.2 steps/s  T = 1.0261  eta 12 s
+step    9799/12000  326.5 steps/s  T = 1.0225  eta 7 s
+step   11408/12000  325.8 steps/s  T = 1.0261  eta 2 s
+step   12000/12000  325.4 steps/s  T = 1.0225  eta 0 s
+done: 12000 steps in 36.9 s (325.4 steps/s, 9.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+local permittivity: 1.96 iterations per step, mean residual 3.58e-5, 0 of 12102 solutions stopped at the largest number of iterations
+  sum of the forces of the mesh before it is taken from the 1462 charged beads: rms 0.009 0.009 0.020 (6.44e-6 6.43e-6 1.36e-5 per charged bead; 600 samples)
+thickness [A]: hydrophobic (FWHM tails) 31.7, total (head flanks) 52.4, head-head 40.3, water 50% 36.9
+area per lipid: 1.701 r_c^2 per leaflet = 59.4 A^2  (thesis convention L^2/N: 29.7 A^2)
+transmembrane exchange: 0 lipids in the other leaflet, 0 transitions
+output written to runs/eps/m2_uni_20
+   0 crossings (net charge carried 0); events: none
+runs/eps/m2_uni_20: net charge above the membrane +14 -> +14, largest hole fraction 0.000 (end 0.000), ions in the core 0.00 per frame, potential step 3.82 kT/e = 0.102 V (uniform permittivity of water)

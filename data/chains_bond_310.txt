@@ -1,0 +1,41 @@
+# Bonded terms of alkyl chains from the real chain at 310 K (tools/ris_chain.py: rotational isomeric
+# states, E_gauche 500 cal/mol, pentane effect 2000 cal/mol, thermal motion inside a state),
+# for mfd --chains FILE --exclude 13. Units: A, kT of the run. MeAc counts as 4 chain atoms.
+# bond A B r0 k: k capped at 150 engine units (r_c = 5.9098 A); real chain in the comment
+# Trial of 2026-12-18, not part of the model.
+bond Et Et 2.2323 4.1286   # real chain 2.432 +- 0.146 A, k 46.7 kT/A^2 = 1695 engine units
+bond Et Pr 2.7790 4.1286   # real chain 2.944 +- 0.209 A, k 22.8 kT/A^2 = 830 engine units
+bond Et Bu 3.3004 4.1286   # real chain 3.441 +- 0.263 A, k 14.4 kT/A^2 = 524 engine units
+bond Et MeAc 3.3005 4.1286   # real chain 3.441 +- 0.263 A, k 14.4 kT/A^2 = 524 engine units
+bond Pr Pr 3.3051 4.1286   # real chain 3.446 +- 0.259 A, k 14.9 kT/A^2 = 540 engine units
+bond Pr Bu 3.8078 4.1286   # real chain 3.931 +- 0.312 A, k 10.3 kT/A^2 = 373 engine units
+bond Pr MeAc 3.8081 4.1286   # real chain 3.931 +- 0.312 A, k 10.3 kT/A^2 = 374 engine units
+bond Bu Bu 4.2942 4.1286   # real chain 4.404 +- 0.368 A, k 7.4 kT/A^2 = 268 engine units
+bond Bu MeAc 4.2945 4.1286   # real chain 4.404 +- 0.368 A, k 7.4 kT/A^2 = 269 engine units
+# Et-Et-Et: outer beads 4.552 +- 0.373 A apart, <cos theta> -0.763, 28 % within 18 degrees of straight
+# Et-Et-Pr: outer beads 5.018 +- 0.426 A apart, <cos theta> -0.750, 25 % within 18 degrees of straight
+# Et-Et-Bu: outer beads 5.468 +- 0.488 A apart, <cos theta> -0.734, 21 % within 18 degrees of straight
+# Et-Et-MeAc: outer beads 5.468 +- 0.489 A apart, <cos theta> -0.734, 21 % within 18 degrees of straight
+# Pr-Et-Pr: outer beads 5.474 +- 0.483 A apart, <cos theta> -0.738, 22 % within 18 degrees of straight
+# Pr-Et-Bu: outer beads 5.913 +- 0.550 A apart, <cos theta> -0.723, 19 % within 18 degrees of straight
+# Pr-Et-MeAc: outer beads 5.914 +- 0.550 A apart, <cos theta> -0.723, 19 % within 18 degrees of straight
+# Bu-Et-Bu: outer beads 6.342 +- 0.623 A apart, <cos theta> -0.707, 16 % within 18 degrees of straight
+# Bu-Et-MeAc: outer beads 6.343 +- 0.623 A apart, <cos theta> -0.707, 16 % within 18 degrees of straight
+# Et-Pr-Et: outer beads 5.539 +- 0.488 A apart, <cos theta> -0.772, 16 % within 18 degrees of straight
+# Et-Pr-Pr: outer beads 5.983 +- 0.549 A apart, <cos theta> -0.755, 16 % within 18 degrees of straight
+# Et-Pr-Bu: outer beads 6.412 +- 0.624 A apart, <cos theta> -0.737, 16 % within 18 degrees of straight
+# Et-Pr-MeAc: outer beads 6.411 +- 0.624 A apart, <cos theta> -0.736, 16 % within 18 degrees of straight
+# Pr-Pr-Pr: outer beads 6.418 +- 0.616 A apart, <cos theta> -0.738, 15 % within 18 degrees of straight
+# Pr-Pr-Bu: outer beads 6.837 +- 0.695 A apart, <cos theta> -0.720, 15 % within 18 degrees of straight
+# Pr-Pr-MeAc: outer beads 6.837 +- 0.695 A apart, <cos theta> -0.720, 15 % within 18 degrees of straight
+# Bu-Pr-Bu: outer beads 7.244 +- 0.777 A apart, <cos theta> -0.702, 14 % within 18 degrees of straight
+# Bu-Pr-MeAc: outer beads 7.246 +- 0.775 A apart, <cos theta> -0.703, 14 % within 18 degrees of straight
+# Et-Bu-Et: outer beads 6.481 +- 0.629 A apart, <cos theta> -0.773, 21 % within 18 degrees of straight
+# Et-Bu-Pr: outer beads 6.904 +- 0.700 A apart, <cos theta> -0.753, 19 % within 18 degrees of straight
+# Et-Bu-Bu: outer beads 7.312 +- 0.782 A apart, <cos theta> -0.734, 17 % within 18 degrees of straight
+# Et-Bu-MeAc: outer beads 7.311 +- 0.784 A apart, <cos theta> -0.733, 17 % within 18 degrees of straight
+# Pr-Bu-Pr: outer beads 7.316 +- 0.777 A apart, <cos theta> -0.733, 17 % within 18 degrees of straight
+# Pr-Bu-Bu: outer beads 7.717 +- 0.861 A apart, <cos theta> -0.715, 15 % within 18 degrees of straight
+# Pr-Bu-MeAc: outer beads 7.716 +- 0.863 A apart, <cos theta> -0.715, 15 % within 18 degrees of straight
+# Bu-Bu-Bu: outer beads 8.108 +- 0.948 A apart, <cos theta> -0.697, 14 % within 18 degrees of straight
+# Bu-Bu-MeAc: outer beads 8.105 +- 0.951 A apart, <cos theta> -0.696, 14 % within 18 degrees of straight

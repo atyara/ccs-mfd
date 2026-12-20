@@ -1,0 +1,23 @@
+Zn(Ri)2: 100 His + 100 Leu above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 13.6 r_c; box 37.21 x 37.21 x 27.87 r_c = 28.0 x 28.0 x 21.0 nm, r_c = 7.524 A, walls in z: true
+== Zn(Ri)2 (thesis 7.3): 100 His + 100 Leu above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 13.6 r_c
+N = 115800 beads, box = 37.215^3 r_c (28.0 nm), 101200 molecules, 14600 bonds, 400 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.524 A, 1 step = 87.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+fixed phase: 800 beads (tag 8) frozen for 5000 steps
+step    3772/40000  754.3 steps/s  T = 1.0301  eta 48 s
+fixed phase ended at step 5000
+step    6563/40000  650.2 steps/s  T = 1.0358  eta 51 s
+step    9366/40000  616.5 steps/s  T = 1.0268  eta 50 s
+step   12167/40000  599.7 steps/s  T = 1.0306  eta 46 s
+step   14972/40000  589.6 steps/s  T = 1.0255  eta 42 s
+step   17784/40000  583.1 steps/s  T = 1.0336  eta 38 s
+step   20578/40000  578.0 steps/s  T = 1.0295  eta 34 s
+step   23400/40000  573.4 steps/s  T = 1.0321  eta 29 s
+step   26200/40000  571.8 steps/s  T = 1.0237  eta 24 s
+step   29000/40000  570.4 steps/s  T = 1.0342  eta 19 s
+step   31862/40000  570.5 steps/s  T = 1.0280  eta 14 s
+step   34675/40000  569.0 steps/s  T = 1.0280  eta 9 s
+step   37700/40000  570.4 steps/s  T = 1.0308  eta 4 s
+step   40000/40000  566.2 steps/s  T = 1.0289  eta 0 s
+done: 40000 steps in 70.6 s (566.2 steps/s, 65.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/zn_mix_Leu

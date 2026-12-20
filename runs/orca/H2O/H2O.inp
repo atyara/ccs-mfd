@@ -1,0 +1,26 @@
+# H2O: water (O), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[8] 1.72
+end
+
+* xyz 0 1
+O      0.009799     0.397694     0.000000
+H      0.758337    -0.217652     0.000000
+H     -0.768136    -0.180042     0.000000
+*

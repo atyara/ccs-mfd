@@ -1,0 +1,9 @@
+ImidazoleP: imidazolium, 10 atoms, charge +1, radii cosmo
+  step   1  E = -226.78249697 Eh  |g|max = 0.00561
+  step   2  E = -226.78275723 Eh  |g|max = 0.00450
+  step   3  E = -226.78291759 Eh  |g|max = 0.00338
+  step   4  E = -226.78305544 Eh  |g|max = 0.00297
+  step   5  E = -226.78318643 Eh  |g|max = 0.00287
+  step   6  E = -226.78322943 Eh  |g|max = 0.00382
+  step   7  E = -226.78326750 Eh  |g|max = 0.00084
+ImidazoleP done: 7 steps, 128 s, area 104.43 A^2, sigma -0.0204 ... +0.0005, outlying charge +0.0129 e

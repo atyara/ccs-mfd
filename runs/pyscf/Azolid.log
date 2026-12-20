@@ -1,0 +1,12 @@
+Azolid: pyrrolidine, 14 atoms, charge +0, radii cosmo
+  step   1  E = -212.65999449 Eh  |g|max = 0.01538
+  step   2  E = -212.66127628 Eh  |g|max = 0.00632
+  step   3  E = -212.66189437 Eh  |g|max = 0.00287
+  step   4  E = -212.66201998 Eh  |g|max = 0.00269
+  step   5  E = -212.66220609 Eh  |g|max = 0.00194
+  step   6  E = -212.66231985 Eh  |g|max = 0.00178
+  step   7  E = -212.66234834 Eh  |g|max = 0.00116
+  step   8  E = -212.66236910 Eh  |g|max = 0.00100
+  step   9  E = -212.66238241 Eh  |g|max = 0.00101
+  step  10  E = -212.66239765 Eh  |g|max = 0.00089
+Azolid done: 10 steps, 279 s, area 117.96 A^2, sigma -0.0104 ... +0.0208, outlying charge +0.0298 e

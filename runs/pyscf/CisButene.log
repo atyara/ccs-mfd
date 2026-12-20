@@ -1,0 +1,9 @@
+CisButene: cis-2-butene, 12 atoms, charge +0, radii cosmo
+  step   1  E = -157.27603216 Eh  |g|max = 0.00540
+  step   2  E = -157.27630501 Eh  |g|max = 0.00640
+  step   3  E = -157.27644781 Eh  |g|max = 0.00421
+  step   4  E = -157.27655493 Eh  |g|max = 0.00175
+  step   5  E = -157.27660784 Eh  |g|max = 0.00121
+  step   6  E = -157.27665746 Eh  |g|max = 0.00120
+  step   7  E = -157.27667503 Eh  |g|max = 0.00046
+CisButene done: 7 steps, 140 s, area 114.05 A^2, sigma -0.0059 ... +0.0090, outlying charge +0.0285 e

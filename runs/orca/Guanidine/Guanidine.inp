@@ -1,0 +1,33 @@
+# Guanidine: guanidine (NC(N)=N), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 0 1
+N      1.146493    -0.633929     0.094303
+C      0.110035     0.200457    -0.077639
+N     -1.069847    -0.377591     0.193843
+N      0.279230     1.408769    -0.456468
+H      1.106461    -1.125690     0.978433
+H      2.015374    -0.111912     0.021968
+H     -1.089178    -1.356015    -0.072275
+H     -1.875082     0.112200    -0.174790
+H     -0.623487     1.883709    -0.507376
+*

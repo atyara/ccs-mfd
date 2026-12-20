@@ -1,0 +1,42 @@
+% Numbers and units without siunitx (needs amsmath for \text, so that units are upright in formulas too).
+% The siunitx of the package repository needs a newer LaTeX3 kernel than this MiKTeX installation has.
+% These macros cover what the paper uses, with the same names: \num, \numrange, \qty, \qtyrange, \si, \unit.
+%   \num{200000}  -> 200 000 (thin spaces from five digits on), a leading minus becomes a math minus
+%   \qty{1.7}{\micro\second} -> 1.7 µs      \qty{138}{\degree} -> 138°      \qty{50}{\percent} -> 50 %
+%   \milli\newton\per\metre -> mN/m
+\makeatletter
+\newcount\u@n \newcount\u@m \newcount\u@st \newif\ifu@lead
+\DeclareRobustCommand{\num}[1]{\begingroup\u@num#1..\@nil\endgroup}
+\def\u@num#1.#2.#3\@nil{\u@sign#1\@nil\if\relax\detokenize{#2}\relax\else.#2\fi}
+\def\u@sign#1#2\@nil{\ifx-#1\ensuremath{-}\u@grp{#2}\else\u@grp{#1#2}\fi}
+\def\u@grp#1{\u@n=0 \u@cnt#1\@nil\ifnum\u@n<5 #1\else\u@out#1\@nil\fi}
+\def\u@cnt#1{\ifx#1\@nil\else\advance\u@n\@ne\expandafter\u@cnt\fi}
+\def\u@out#1{\ifx#1\@nil\else#1\advance\u@n\m@ne\ifnum\u@n>0 \u@three\fi\expandafter\u@out\fi}
+\def\u@three{\u@m=\u@n \divide\u@m 3 \multiply\u@m 3 \ifnum\u@m=\u@n\,\fi}
+\DeclareRobustCommand{\numrange}[2]{\num{#1}\text{--}\num{#2}}
+\DeclareRobustCommand{\qty}[2]{\num{#1}\text{\u@leadtrue\u@st=0 #2}}
+\DeclareRobustCommand{\qtyrange}[3]{\num{#1}\text{--}\num{#2}\text{\u@leadtrue\u@st=0 #3}}
+\DeclareRobustCommand{\si}[1]{\text{\u@leadfalse\u@st=0 #1}}
+\DeclareRobustCommand{\unit}[1]{\si{#1}}
+% micro and degree from the math font: the text companion font of newpx is not set up in this LaTeX version
+\def\u@mu{\ensuremath{\@ifundefined{upmu}{\mu}{\upmu}}}
+\def\u@deg{\ensuremath{^{\circ}}}
+\def\u@ld{\ifu@lead\,\u@leadfalse\fi}
+\def\u@b#1{\u@ld\ifnum\u@st=2 \,\fi#1\u@st=2 }      % a unit
+\def\u@p#1{\u@ld\ifnum\u@st=2 \,\fi#1\u@st=1 }      % a prefix
+% \protected: a unit must survive unexpanded when a caption is written to the .aux file
+\protected\def\per{\u@ld/\u@st=1 }
+\protected\def\squared{\textsuperscript{2}}
+\protected\def\cubed{\textsuperscript{3}}
+\protected\def\giga{\u@p{G}} \protected\def\centi{\u@p{c}} \protected\def\milli{\u@p{m}} \protected\def\micro{\u@p{\u@mu}}
+\protected\def\nano{\u@p{n}} \protected\def\pico{\u@p{p}}
+\protected\def\metre{\u@b{m}} \protected\def\second{\u@b{s}} \protected\def\angstrom{\u@b{\AA}} \protected\def\kelvin{\u@b{K}}
+\protected\def\celsius{\u@b{\u@deg C}} \protected\def\volt{\u@b{V}} \protected\def\newton{\u@b{N}} \protected\def\pascal{\u@b{Pa}}
+\protected\def\farad{\u@b{F}} \protected\def\litre{\u@b{L}} \protected\def\mole{\u@b{mol}}
+\protected\def\molar{\u@b{M}} \protected\def\atm{\u@b{atm}}
+\protected\def\kilo{\u@p{k}} \protected\def\cal{\u@b{cal}} \protected\def\joule{\u@b{J}}
+\protected\def\percent{\u@b{\%}}
+\protected\def\degree{\u@leadfalse\u@deg\u@st=2 }
+\protected\def\pernmsq{\u@b{nm\textsuperscript{$-$2}}}
+\protected\def\perangstrom{\u@b{\AA\textsuperscript{$-$1}}}
+\makeatother

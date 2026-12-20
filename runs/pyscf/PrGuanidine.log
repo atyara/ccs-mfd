@@ -1,0 +1,27 @@
+PrGuanidine: n-propylguanidine, 18 atoms, charge +0, radii cosmo
+  step   1  E = -323.44384587 Eh  |g|max = 0.04039
+  step   2  E = -323.44724330 Eh  |g|max = 0.02495
+  step   3  E = -323.44915010 Eh  |g|max = 0.00862
+  step   4  E = -323.44991252 Eh  |g|max = 0.00694
+  step   5  E = -323.45063573 Eh  |g|max = 0.00493
+  step   6  E = -323.45128987 Eh  |g|max = 0.00404
+  step   7  E = -323.45161936 Eh  |g|max = 0.00363
+  step   8  E = -323.45186324 Eh  |g|max = 0.00337
+  step   9  E = -323.45199983 Eh  |g|max = 0.00337
+  step  10  E = -323.45212782 Eh  |g|max = 0.00311
+  step  11  E = -323.45228699 Eh  |g|max = 0.00328
+  step  12  E = -323.45242023 Eh  |g|max = 0.00287
+  step  13  E = -323.45253274 Eh  |g|max = 0.00248
+  step  14  E = -323.45263626 Eh  |g|max = 0.00210
+  step  15  E = -323.45275745 Eh  |g|max = 0.00218
+  step  16  E = -323.45291149 Eh  |g|max = 0.00213
+  step  17  E = -323.45304119 Eh  |g|max = 0.00216
+  step  18  E = -323.45311716 Eh  |g|max = 0.00170
+  step  19  E = -323.45316816 Eh  |g|max = 0.00148
+  step  20  E = -323.45320902 Eh  |g|max = 0.00108
+  step  21  E = -323.45324586 Eh  |g|max = 0.00111
+  step  22  E = -323.45328187 Eh  |g|max = 0.00136
+  step  23  E = -323.45331874 Eh  |g|max = 0.00119
+  step  24  E = -323.45335148 Eh  |g|max = 0.00152
+  step  25  E = -323.45337437 Eh  |g|max = 0.00086
+PrGuanidine done: 25 steps, 1176 s, area 159.65 A^2, sigma -0.0141 ... +0.0204, outlying charge +0.0330 e

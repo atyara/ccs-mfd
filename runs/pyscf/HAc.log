@@ -1,0 +1,10 @@
+HAc: acetic acid, 8 atoms, charge +0, radii cosmo
+  step   1  E = -229.20014600 Eh  |g|max = 0.01036
+  step   2  E = -229.20044057 Eh  |g|max = 0.01119
+  step   3  E = -229.20071275 Eh  |g|max = 0.00558
+  step   4  E = -229.20093135 Eh  |g|max = 0.00364
+  step   5  E = -229.20105193 Eh  |g|max = 0.00250
+  step   6  E = -229.20110036 Eh  |g|max = 0.00181
+  step   7  E = -229.20112285 Eh  |g|max = 0.00116
+  step   8  E = -229.20113577 Eh  |g|max = 0.00073
+HAc done: 8 steps, 90 s, area 94.03 A^2, sigma -0.0185 ... +0.0141, outlying charge +0.0193 e

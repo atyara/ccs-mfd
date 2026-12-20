@@ -1,0 +1,23 @@
+{
+ "final": {
+  "step": 1000000,
+  "time_us": 66.72409084228606,
+  "n_agg": 5,
+  "largest": 679,
+  "largest_kind": "liposome",
+  "largest_rank": 0,
+  "hole": NaN,
+  "n_micelle": 4,
+  "n_liposome": 1,
+  "n_tube": 0,
+  "n_sheet": 0,
+  "cavity": 70,
+  "cav_total": 70,
+  "asph": 0.040912322671640605,
+  "rg_A": 45.48034396247392,
+  "kinds": "liposome:679:70;micelle:404:0;micelle:304:0;micelle:245:0;micelle:168:0"
+ },
+ "n_lipids": 1800,
+ "rc": 5.909760727369907,
+ "frames": 251
+}

@@ -1,0 +1,10 @@
+EtNH2: ethylamine, 10 atoms, charge +0, radii cosmo
+  step   1  E = -135.23015345 Eh  |g|max = 0.01235
+  step   2  E = -135.23081543 Eh  |g|max = 0.00594
+  step   3  E = -135.23105432 Eh  |g|max = 0.00367
+  step   4  E = -135.23111430 Eh  |g|max = 0.00172
+  step   5  E = -135.23116506 Eh  |g|max = 0.00174
+  step   6  E = -135.23120312 Eh  |g|max = 0.00119
+  step   7  E = -135.23121699 Eh  |g|max = 0.00105
+  step   8  E = -135.23122824 Eh  |g|max = 0.00075
+EtNH2 done: 8 steps, 90 s, area 94.38 A^2, sigma -0.0102 ... +0.0220, outlying charge +0.0263 e

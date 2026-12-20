@@ -1,0 +1,95 @@
+{
+ "title": "OLN bilayer, 3600 lipids, 196400 water",
+ "rc_A": 5.909760727369907,
+ "n_agg": 9,
+ "largest": 1053,
+ "largest_kind": "micelle",
+ "hole": NaN,
+ "kinds": "micelle:1053:0;micelle:798:0;micelle:665:0;micelle:247:0;micelle:184:0;micelle:171:0;micelle:170:0;micelle:157:0;micelle:155:0",
+ "hole_max": 0.323251,
+ "hole_end": 0.243856,
+ "lx_start": 42.407719,
+ "lx_end": 47.589115,
+ "lz_end": 33.675919,
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 1.0178993394285891,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "holes",
+   "hole": 0.24
+  },
+  {
+   "t_us": 2.0357986788571782,
+   "n_agg": 5,
+   "largest": 1634,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 3.0536980182857674,
+   "n_agg": 5,
+   "largest": 1634,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 4.0715973577143565,
+   "n_agg": 5,
+   "largest": 1634,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 5.089496697142946,
+   "n_agg": 5,
+   "largest": 1634,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 6.107396036571535,
+   "n_agg": 5,
+   "largest": 1634,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 7.125295376000124,
+   "n_agg": 6,
+   "largest": 1634,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 8.143194715428713,
+   "n_agg": 8,
+   "largest": 1053,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 9.161094054857301,
+   "n_agg": 8,
+   "largest": 1053,
+   "kind": "micelle",
+   "hole": NaN
+  },
+  {
+   "t_us": 10.178993394285891,
+   "n_agg": 9,
+   "largest": 1053,
+   "kind": "micelle",
+   "hole": NaN
+  }
+ ],
+ "n_molecules": 3600,
+ "area_per_molecule_A2": 43.94227595161011
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Zn(Ri)2 (thesis 7.3): 1 His above a Zn(Ri)2 double layer (1600 molecules, half slab 3.75 r_c)",
+  "n_beads": 224004,
+  "n_lipids": 1600,
+  "box_dpd": [42.10931396484375, 42.10931396484375, 42.10931396484375],
+  "rc_angstrom": 5.646216173286171,
+  "step_ns": 0.06416970874642472,
+  "steps": 60000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 38.8229599,
+  "steps_per_second": 1545.4772164344945,
+  "threads": 32,
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "Me", "Imidazole", "HAcNBB", "NaW", "ClW"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1600,
+  "box_final": [34.281131744384766, 34.281131744384766, 63.53679275512695],
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

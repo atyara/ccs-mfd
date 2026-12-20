@@ -1,0 +1,40 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+box by volume: the lipid beads count as 6237.2 beads of 68.8 A^3 (7200 beads)
+cross terms: Flory-Huggins parameter of the set per bead volume (--volume-rule site)
+bead volumes per fragment (pressure of the water beads p = 24.06):
+  Et: 59.6 A^3, pure density 3.463, a_ii 23.03 -> 28.00, a(H2O) 43.82 -> 43.41
+  a(Et, H2O): 43.41 -> 100.00 (--pair-aij)
+chains (data/chains_bend_k_310.txt): 6000 bonds and 0 springs across a bonded triple with the parameters of the real chain
+  4800 bending terms from 1 tables
+  bend Et-Et-Et: U / kT at 180, 150, 120, 90 degrees 0.00 1.58 2.34 6.42
+  bead repulsion taken out of 6000 bonded pairs and 4800 pairs across a triple (--exclude 13)
+  bond Et-Et: r0 = 0.4085 r_c, k = 1695.0
+== C12 bilayer, 1200 lipids, 12000 water
+N = 19200 beads, box = 18.251 x 18.251 x 18.251 r_c (10.8 x 10.8 x 10.8 nm), 13200 molecules, 10800 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 17.5 ps (MFsim/thesis convention), dt = 0.01, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Iso, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps, p0 = 24.0500
+minimised 100 steps
+step    4490/80000  897.7 steps/s  T = 1.0350  eta 84 s
+step    8910/80000  889.7 steps/s  T = 1.0403  eta 80 s
+step   13400/80000  891.8 steps/s  T = 1.0315  eta 75 s
+step   17820/80000  889.1 steps/s  T = 1.0379  eta 70 s
+step   22350/80000  892.3 steps/s  T = 1.0317  eta 65 s
+step   27000/80000  898.0 steps/s  T = 1.0340  eta 59 s
+step   31590/80000  900.6 steps/s  T = 1.0294  eta 54 s
+step   36100/80000  900.2 steps/s  T = 1.0245  eta 49 s
+step   40670/80000  901.6 steps/s  T = 1.0292  eta 44 s
+step   45300/80000  903.8 steps/s  T = 1.0465  eta 38 s
+step   49860/80000  904.4 steps/s  T = 1.0376  eta 33 s
+step   54450/80000  905.3 steps/s  T = 1.0416  eta 28 s
+step   59000/80000  905.5 steps/s  T = 1.0360  eta 23 s
+step   63560/80000  905.8 steps/s  T = 1.0343  eta 18 s
+step   68320/80000  908.8 steps/s  T = 1.0413  eta 13 s
+step   73020/80000  910.7 steps/s  T = 1.0388  eta 8 s
+step   77710/80000  912.2 steps/s  T = 1.0456  eta 3 s
+step   80000/80000  912.7 steps/s  T = 1.0395  eta 0 s
+done: 80000 steps in 87.7 s (912.6 steps/s, 17.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 36.8, total (head flanks) NaN, head-head NaN, water 50% 39.5
+area per lipid: 0.552 r_c^2 per leaflet = 19.3 A^2  (thesis convention L^2/N: 9.6 A^2)
+transmembrane exchange: 620 lipids in the other leaflet, 2198 transitions
+output written to runs/chain/k_et_28_w100

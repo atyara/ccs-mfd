@@ -1,0 +1,34 @@
+# EtNH2: ethylamine (CCN), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 0 1
+C     -1.091232     0.152134     0.323509
+C      0.150836    -0.421396    -0.335640
+N      1.352007     0.146683     0.261832
+H     -1.107365    -0.066829     1.396555
+H     -1.990695    -0.283850    -0.122953
+H     -1.143804     1.238519     0.194519
+H      0.135646    -0.205170    -1.408963
+H      0.165120    -1.509113    -0.213062
+H      2.173060    -0.208405    -0.226431
+H      1.356428     1.157427     0.130634
+*

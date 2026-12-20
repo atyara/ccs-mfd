@@ -1,0 +1,38 @@
+ions: net charge of the proteins -25, 247 salt pairs (150 mM)
+protein: CaM (144 residues, 353 beads) in 49481 water; k_BB = 0, bb-range all, potentials per molecule [0]; box 25.60 x 25.60 x 25.60 r_c = 14.0 x 14.0 x 14.0 nm, r_c = 5.465 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.73 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3828; contact energy of an opposite pair -1.50 kT
+  a(MeNH2PPD1, MeNH2PPD1): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PPD1, HAcN): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PPD1, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PPD1, GuanidineP): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2PPD1, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PPD1, NaW): 16.42 -> 19.42 (uncharged parents)
+  a(MeNH2PPD1, ClW): 16.42 -> 19.42 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(HAcN, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcN, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, NaW): 12.41 -> 17.41 (uncharged parents)
+  a(HAcN, ClW): 12.41 -> 17.41 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, GuanidineP): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2P, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2P, NaW): 16.42 -> 19.42 (uncharged parents)
+  a(MeNH2P, ClW): 16.42 -> 19.42 (uncharged parents)
+  a(GuanidineP, GuanidineP): 50.00 -> 23.03 (uncharged parents)
+  a(GuanidineP, HAcNBB): 1.00 -> 17.36 (uncharged parents)
+  a(GuanidineP, NaW): 22.41 -> 24.59 (uncharged parents)
+  a(GuanidineP, ClW): 22.41 -> 24.59 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcNBB, NaW): 12.41 -> 17.41 (uncharged parents)
+  a(HAcNBB, ClW): 12.41 -> 17.41 (uncharged parents)
+  a(NaW, NaW): 23.03 -> 23.03 (uncharged parents)
+  a(NaW, ClW): 23.03 -> 23.03 (uncharged parents)
+  a(ClW, ClW): 23.03 -> 23.03 (uncharged parents)
+== Protein (thesis 7): CaM (144 residues, 353 beads) in 49481 water, k_BB = 0, bb-range all
+N = 50353 beads, box = 25.604^3 r_c (14.0 nm), 50001 molecules, 352 bonds, 572 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.465 A, 1 step = 58.2 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step   20000/20000  4632.3 steps/s  T = 1.0400  eta 0 s
+done: 20000 steps in 4.3 s (4632.2 steps/s, 233.2 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m2/prot/cam_salt_k0_s3

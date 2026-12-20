@@ -1,0 +1,122 @@
+{
+ "title": "OLA=0.25,OLN=0.75 bilayer, 3600 lipids, 197300 water",
+ "rc_A": 5.909760727369907,
+ "n_agg": 1,
+ "largest": 3600,
+ "largest_kind": "sheet",
+ "cavity": 0,
+ "n_micelle": 0,
+ "n_liposome": 0,
+ "asph": null,
+ "rg_A": null,
+ "kinds": "sheet:3600:0",
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 0.6785995596190594,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 1.3571991192381188,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 2.0357986788571782,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 2.7143982384762375,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 3.3929977980952972,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 4.0715973577143565,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 4.750196917333416,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 5.428796476952475,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 6.107396036571535,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 6.7859955961905944,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 7.464595155809654,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 8.143194715428713,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 8.821794275047772,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 9.500393834666832,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 10.178993394285891,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  }
+ ],
+ "n_molecules": 3600,
+ "sizes": [
+  3600
+ ],
+ "free_fraction": 0.0,
+ "mean_size": 3600.0,
+ "HAc_water": 0.3253834392100971,
+ "HAc_buried": 0.2388888888888889,
+ "HAcN_water": 0.7603185309151156,
+ "HAcN_buried": 0.0,
+ "na_bound": 0.8811111111111111
+}

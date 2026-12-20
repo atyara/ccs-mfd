@@ -1,0 +1,9 @@
+{
+  "title": "DMPC bilayer, 1800 lipids, 200000 water",
+  "box": [42.407718658447266, 42.407718658447266, 42.407718658447266],
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "rc_angstrom": 7.40431992049211,
+  "step_ns": 0.08496620106842917,
+  "frame_every": 2000,
+  "water_stride": 25
+}

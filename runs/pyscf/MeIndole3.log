@@ -1,0 +1,11 @@
+MeIndole3: 3-methylindole, 19 atoms, charge +0, radii cosmo
+  step   1  E = -403.28640048 Eh  |g|max = 0.02177
+  step   2  E = -403.28698845 Eh  |g|max = 0.02236
+  step   3  E = -403.28792082 Eh  |g|max = 0.01297
+  step   4  E = -403.28868552 Eh  |g|max = 0.00780
+  step   5  E = -403.28885871 Eh  |g|max = 0.00824
+  step   6  E = -403.28897512 Eh  |g|max = 0.00363
+  step   7  E = -403.28904031 Eh  |g|max = 0.00163
+  step   8  E = -403.28906966 Eh  |g|max = 0.00176
+  step   9  E = -403.28910587 Eh  |g|max = 0.00095
+MeIndole3 done: 9 steps, 495 s, area 176.60 A^2, sigma -0.0161 ... +0.0082, outlying charge +0.0326 e

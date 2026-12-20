@@ -1,0 +1,232 @@
+\floatbarrier
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+% =====================================================================
+
+\subsection{Three generations of one model}
+
+\Cref{tab:gen} places the three parameter generations side by side on the one system that all of them
+share and for which good measurements exist.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{A tension-free DMPC bilayer in the three generations of the model, at \qty{310}{\kelvin}.
+    Measured values at \qty{30}{\celsius}~\cite{kucerka2005}; flip-flop: half-time of hours in fluid
+    DPPC~\cite{marquardt2017}.}
+  \label{tab:gen}
+  \begin{tabularx}{\textwidth}{@{}X r r r r@{}}
+    \toprule
+    & original & revised model, & revised model, & measured \\
+    & (\set{AA\_V01}) & \set{AA\_V01} & \set{AA\_C08} & \\
+    \midrule
+    area per lipid / \si{\angstrom\squared} & 77.4 & 61.6 & 59.4 & $60.6\pm 0.5$ \\
+    head-to-head distance / \si{\angstrom} & 53.1 & 36.6 & 37.8 & 35.3 \\
+    lipids changing the leaflet in \num{100000} steps (of 1600) & -- & 28--36 & 0 & 0 \\
+    ions crossing in \qty{10}{\micro\second} without a voltage & -- & -- & 0 (38 without Born term) & \\
+    particle set computed in & force-field campaign & as original & \qty{0.3}{\second} & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The largest single improvement comes from the length unit and the bond lengths, which cost nothing
+and leave the repulsions of 2014 untouched: the area falls from 77 to \qty{57}{\angstrom\squared}, and
+the Ewald sum then brings it to \qty{62}{\angstrom\squared}. That
+the original repulsions give the measured area once the geometry is right speaks for the
+force-field calculations behind them. The new set does not improve the structure of DMPC; its area
+is as close as that of the old one and its thickness slightly worse. What it adds is a membrane that
+is tight for lipids and for ions, a new fragment at the price of one quantum-chemical calculation,
+and a documented origin for every number.
+
+\subsection{What the new set changes for the experiments of the thesis}
+
+\Cref{sec:thesis-new} allows a statement that the six new experiments do not: what happens to
+results one already had when the repulsions are replaced. Three groups can be told apart:
+results that do not change, results that improve, and results that are lost. The last group is the
+largest and is taken in four parts.
+
+\paragraph{Unchanged.}
+Everything that geometry or springs decide comes out the same: the thickness of DMPC at a given
+area, the vesicle from a bilayer patch, the micelles of the mixed membranes from a dispersed start,
+calmodulin with backbone springs. These results never tested the repulsions.
+
+\paragraph{Improved.}
+No lipid changes the leaflet, and the vesicle keeps its cargo better. Tagged insulin stays at the
+zinc film more often than the wild type, the direction the thesis reports, though the count (seven
+of eight against two of five runs) does not carry a conclusion.
+
+\paragraph{Lost: peptides and proteins.}
+Fewer kalata~B1 peptides remain at the membrane, histidine peptides generally bind less to the zinc film than
+before, calmodulin without springs swells to \qty{31}{\angstrom} where it had collapsed to 18
+(crystal 21.4), and haemoglobin without contact springs falls apart
+(\cref{fig:p-proteins-pic}). The four have one pattern: the beads of peptides and proteins hold less
+to membranes, to the film and to each other than with the original set, and a chain without springs
+swells in water where it had collapsed. The anchors of the new set
+(\cref{tab:anchors}) include one amide, \emph{N}-methylacetamide, and alcohols, but no charged
+side-chain fragments. The distribution coefficients between water and cyclohexane
+(\cref{sec:t-partition}) reveal systematic deviations for several neutral analogs. Correcting
+the alcohol--alkyl pairs raises the fraction of kalata~B1 at the membrane from 5 to
+\qty{10}{\percent} for 144 peptides and leaves it unchanged for 24. The cause of the loss
+remains open.
+
+\paragraph{Lost: fusion under strain.}
+A stretched membrane tears where the original one fused. This loss has a cause that control runs
+isolate (\cref{tab:p-born}). Without the Born term the new
+set fuses under strain as the original one does. With the full Born term or either
+component, the leaflets of vesicle and membrane do not merge before the tear.
+The estimated line tension of an existing edge is lower with the term than without it,
+28 against \qty{36}{\pico\newton}. Both values are near measurements on fluid
+phosphatidylcholine bilayers (\cref{tab:p-edge}). This comparison does not measure
+the cost of nucleating a pore.
+
+\paragraph{The repulsion between two bilayers.}
+Whether a barrier to the merging of two leaflets is a loss depends on its height. Real
+phosphatidylcholine bilayers repel each
+other at short range and do not fuse by themselves~\cite{rand1989,burgess1992}, and a stack of
+DMPC bilayers under \qty{27}{\atm} of osmotic pressure keeps 13.0 water molecules per lipid
+between them~\cite{petrache1998}. Two bilayers of the new set keep 14.4 under this pressure.
+At the same imposed solute fraction without the Born term, more than \qty{2}{\percent}
+of the lipids change bilayer assignment by step \num{12500}. With the original repulsions they merge
+even at full hydration (\cref{tab:p-osmotic}). Near 13 molecules of water per lipid the model
+gives about twice the measured pressure, yet short-lived bridges still form. Pressure alone
+therefore cannot establish the height of the fusion barrier. At 12 molecules per lipid the
+pressure agrees with the extrapolated curve. Between 16 and 21 molecules the pooled pressures
+are 16 to \qty{30}{\atm}, compared with 1 to \qty{4}{\atm} on the reconstructed curve.
+The excess persists without the pair term and with the full Born energy in the inner shell
+(\cref{sec:t-range}). The long choline bond may contribute at the higher water contents.
+
+\paragraph{Surfactants.}
+The surfactant layer, too dense with the original repulsions, is denser still: C$_{12}$E$_6$ fills
+the water surface to \qty{2.7}{\pernmsq} before micelles form, against 2.2 with the original
+repulsions and a measured saturated layer of \qty{1.8}{\pernmsq}.
+
+The comparison also corrects a tempting reading of \cref{sec:new}. A set that is derived without
+any simulation and passes several tests it was not built for is not thereby better on the tests
+of the thesis. On its thirteen experiments neither set is better throughout: the new one is where
+the membrane must be tight, the original one where peptides must stick.
+
+\subsection{The deviations of the recomputation and their causes}
+
+The deviations of \cref{sec:original} fall into four classes.
+
+\paragraph{Missing inputs.}
+The air repulsion of the surfactant experiment, the zinc bead and the bead masses are not given in
+the thesis. For the surfactants the scan over the missing parameter shows that no value reproduces
+the reported trend; some other difference must exist, and we cannot name it. For zinc the
+experiment rests on a reading of colours.
+
+\paragraph{Unresolved dynamics.}
+The ion-pair experiment and the flip-flop count measure rates of rare crossings. The first depends on
+how often the integrator steps over a contact well of point charges that is about three steps wide.
+We suspect that small differences between two integrators suffice to change it by the observed factor,
+but have not shown it. For the flip-flop count we found one quantity, the bond length, that moves it
+from 7 to 456, but no value that agrees with the other results of the thesis.
+We consider this deviation unexplained.
+
+\paragraph{Single realisations.}
+Micelle shapes after a fixed number of steps, vesicles from a dispersed start, the opening of a
+kalata pore: each is one draw from a distribution. The thesis and this work each drew once.
+Longer runs here (the tube that breaks, the aggregate that rounds off) show that some of the
+reported end states are stations on the same path.
+
+\paragraph{Hidden conditions.}
+This class is the most instructive. The agreement of the fusion times within a tenth of a microsecond
+proves that the method was reproduced, and the barostat scan proves that the result is a property of
+a membrane under \qty{24}{\milli\newton\per\metre}. The same holds for the bilayer thicknesses, which
+agree with the thesis because the box is the same and not because the membrane has that thickness by
+itself. A fixed box with a prescribed number of lipids is a hidden parameter in every membrane
+simulation of this kind; a barostat that removes the tension should be the default.
+
+\subsection{What the revised model and the new set get right, and what they do not}
+
+\paragraph{Right for a reason.}
+The bilayer area follows from fragment volumes, bond rule and activity coefficients, none of
+them membrane data; but it also rests on the soft bond spring, and with the chain geometry of the
+real lipid the same model gives \qty{69.6}{\angstrom\squared} (\cref{sec:t-chain}). The agreement
+of the area is therefore not a prediction of how lipid chains pack. Chains with the real geometry
+and with the volume and the tension of the liquid alkane give \qty{65}{\angstrom\squared} and the
+measured area modulus, but two of their repulsions are then no longer those of the set
+(\cref{sec:b-chain}). The membrane is an insulator because of the Born energy; switching the term off
+makes it leak, which identifies the cause. The peptide prefers the anionic membrane three to one
+through the Ewald sum and explicit counter-ions. Charged soap detaches oil and the neutral acid does
+not; here the two molecules differ in a single bead.
+
+\paragraph{Right in sequence, wrong in number.}
+Electroporation shows threshold, pore, discharge and closure. With one permittivity for the whole
+box, the DMPC model gives about thirty times the specific capacitance measured for POPC. A
+local-permittivity estimate for tension-free DMPC with all water beads saved gives
+1.39 to \qty{1.52}{\micro\farad\per\centi\metre\squared}, 2.7 to 3.0 times the POPC value.
+With the local permittivity in the long-range sum itself, the Born term divided anew and its
+tests repeated, the capacitance is \qty{0.94}{\micro\farad\per\centi\metre\squared}, 1.8 times
+the POPC value, and ions cross the membrane above a potential step of about
+\qty{0.5}{\volt} (\cref{sec:b-eps}). The experiments of \cref{sec:new} were not repeated with
+this option. With the original repulsions the revised membrane is
+also too soft (area modulus 94 against \qty{243}{\milli\newton\per\metre}) and far too tough against
+rupture; for the new set these two quantities have not been determined.
+
+\paragraph{Dependent on the starting point.}
+At intermediate charge the fatty acid can retain the sheet or the micelles it starts with.
+The same dependence on preparation occurs in detergent--lipid mixtures. Even for a given
+preparation the outcome varies. At four oleates per DMPC a periodic sheet can either
+retain its continuity on the grid or open into a network over the original
+\qty{10}{\micro\second} window (\cref{sec:oleate}). Even from identical coordinates
+a water path can widen or disappear. Briefly drawing charged oleate heads into the
+core favours opening (\cref{sec:bridges}). The finite-time response to composition
+(\cref{sec:composition}) leaves the equilibrium ranking of sheets, networks and mixed
+micelles open. A reversible work calculation would have to sample the transition
+between dry and connected water configurations and check for hysteresis, as in
+calculations of pore nucleation in lipid bilayers~\cite{hub2017}.
+
+\paragraph{Wrong.}
+Calcium does not make anionic membranes adhere. The ion bead of the set has the surface of water,
+and the specific affinity of calcium for phosphate and carboxylate is absent from the set by
+construction. That was a deficit, but not the cause: with the two pairs anchored on the measured
+association constants of the fragments, calcium binds to a single membrane as the binding
+measurement says, and two membranes still do not adhere: the gap between them takes up water, or
+chains connect them, which happens with sodium as well (\cref{sec:b-ca}). The reference model
+also has no ordered lipid phase: DMPE is fluid where it should be a gel. Soft chains do not order,
+and giving them the stiffness of the real chain alone does not change that (\cref{sec:t-chain}).
+Chains with the real geometry and the volume and tension of the liquid alkane do order and freeze,
+but 45 to \qty{75}{\kelvin} too low and into a phase that is not the gel (\cref{sec:b-chain}).
+What depends on the dense packing of chains (the gel phase, the crystalline calcium complex)
+remains outside the model.
+
+\subsection{Limits of this study}
+
+\begin{itemize}[nosep]
+  \item \emph{Replication.} Many conditions outside the repeat series of
+        \cref{sec:repeats,sec:oleate,sec:bridges,sec:composition} were simulated only
+        once. Fluctuations within a run cannot establish reproducibility across starts.
+  \item \emph{Time.} All times use the conversion of the thesis. Measured on the diffusion of
+        water a step is \qty{3.6}{\pico\second} instead of 67, and on that clock lipids still diffuse
+        ten times too fast (\cref{sec:friction}). Times are orders of magnitude.
+  \item \emph{Anchors.} Nine fragment classes are anchored on measurement; amines, the carboxylic
+        acid, phenol, thiol, imidazole and all charged groups are not. The three check molecules
+        suggest an error of up to 0.05 per surface segment for them, which is 0.4 in $\chi$ and
+        about 1.4 in the repulsion. For the 13 neutral molecules common to the two series of
+        \cref{tab:partition}, the model deviations are 0.59 and
+        \qty{0.91}{\kilo\cal\per\mole} against a difference between series of
+        \qty{0.70}{\kilo\cal\per\mole}. The charged groups and the peptide backbone against
+        alkyl beads have no such check. The two calcium pairs of \cref{sec:b-ca} are anchored on
+        association constants, but as an option outside the set.
+  \item \emph{Bonds.} Bonded chain beads are 2.6 times further apart than in the real lipid, and
+        the area of the bilayer depends on that (\cref{sec:t-chain}); the choline bead is 1.6
+        times further from the phosphate, and the range of the repulsion between two bilayers
+        depends on that in part (\cref{sec:t-range}).
+  \item \emph{Options.} The three options of \cref{sec:built} were run at one system size each,
+        with one or two runs per condition. None of the experiments of
+        \cref{sec:new,sec:thesis-new} was repeated with the local permittivity or with the chain
+        variants, and only the calcium experiment with the anchored pairs. The chain variants
+        change two repulsions of the set; their effect on partition and aggregation is untested.
+  \item \emph{Stand-ins.} In the runs of \cref{sec:thesis-new} the zinc bead is a reading of a
+        figure, and the permittivities of zinc acetate, imidazole and guanidine are those of other
+        compounds (\cref{sec:p-inputs}). The histidine and insulin results depend on them.
+  \item \emph{Literature values.} The measured values were read in the cited sources or their
+        abstracts in December 2026; a few were taken from secondary tables. For \cref{sec:b-chain} the
+        tension between dodecane and water, the structure of the gel phase and the enthalpy of
+        the main transition of DPPC, and the widths of the thermal motion of the real chain were
+        quoted from memory and not read in the sources. They should be checked
+        against the originals before they are relied on.
+  \item \emph{Reconstruction.} The original particle set was taken from a public file of a later
+        software generation. If the thesis used other values, the classification of
+        \cref{tab:verdict-old} would shift.
+\end{itemize}

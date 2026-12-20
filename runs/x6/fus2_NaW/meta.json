@@ -1,0 +1,10 @@
+{
+  "title": "DMPS vesicle fusion: membrane 4214, vesicle 2584/1203, cargo 45000, water 793202",
+  "box": [68.89458465576172, 68.89458465576172, 68.89458465576172],
+  "types": ["H2O", "HAcN", "MeNH2P", "DMPN", "MeAc", "Et", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.0681843369381403,
+  "frame_every": 1000,
+  "water_stride": 400,
+  "barostat": "off"
+}

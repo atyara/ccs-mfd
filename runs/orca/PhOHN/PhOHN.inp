@@ -1,0 +1,36 @@
+# PhOHN: phenolate ([O-]c1ccccc1), charge -1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz -1 1
+O      2.624392    -0.620531     0.280339
+C      1.390222    -0.328715     0.148504
+C      0.900695     0.985129     0.272157
+C     -0.454492     1.318360     0.129275
+C     -1.387045     0.327963    -0.148165
+C     -0.955407    -0.984993    -0.279881
+C      0.405075    -1.293875    -0.132674
+H      1.614308     1.778849     0.489725
+H     -0.762062     2.352146     0.237555
+H     -2.435689     0.575913    -0.260182
+H     -1.660544    -1.779326    -0.496339
+H      0.720547    -2.330919    -0.240314
+*

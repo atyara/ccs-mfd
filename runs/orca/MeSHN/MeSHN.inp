@@ -1,0 +1,29 @@
+# MeSHN: methanethiolate (C[S-]), charge -1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[16] 2.16
+end
+
+* xyz -1 1
+C     -0.110471     0.007629    -0.000844
+S      1.711593    -0.118202     0.013077
+H     -0.575886    -0.655252    -0.739412
+H     -0.561059    -0.252095     0.964049
+H     -0.464177     1.017921    -0.236870
+*

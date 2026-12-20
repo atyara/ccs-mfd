@@ -1,0 +1,31 @@
+# MeNH2: methylamine (CN), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 0 1
+C     -0.571830     0.038332    -0.041351
+N      0.854612    -0.031794    -0.303171
+H     -0.979186     0.980438    -0.418552
+H     -0.769482    -0.024427     1.032505
+H     -1.088623    -0.785184    -0.541881
+H      1.226975    -0.899877     0.079562
+H      1.327534     0.722512     0.192887
+*

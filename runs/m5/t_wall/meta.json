@@ -1,0 +1,10 @@
+{
+  "title": "Zn(Ri)2 (thesis 7.3): 100 His4 (13 beads) as rods 8.9-21.3 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall",
+  "box": [49.59073257446289, 49.59073257446289, 40.21132278442383],
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "Me", "Imidazole", "MeAcNHBB", "HAcNBB", "NaW", "ClW"],
+  "rc_angstrom": 5.646216173286171,
+  "step_ns": 0.06274754659013695,
+  "frame_every": 500,
+  "water_stride": 20,
+  "barostat": "off"
+}

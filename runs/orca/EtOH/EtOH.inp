@@ -1,0 +1,33 @@
+# EtOH: ethanol (CCO), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C     -1.013255     0.000275    -0.153955
+C      0.439323    -0.243164     0.195516
+O      1.216010     0.851735    -0.266661
+H     -1.370034     0.928603     0.304318
+H     -1.641286    -0.826725     0.188855
+H     -1.136177     0.112398    -1.236275
+H      0.801029    -1.158474    -0.282435
+H      0.564021    -0.331276     1.278912
+H      2.140369     0.666628    -0.028275
+*

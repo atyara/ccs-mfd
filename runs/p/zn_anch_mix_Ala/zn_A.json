@@ -1,0 +1,35 @@
+{
+ "run": "runs/p/zn_anch_mix_Ala",
+ "walls": true,
+ "species": [
+  "His",
+  "Ala"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Ala": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.062025856535658654,
+ "t_end_us": 2.4810342614263465,
+ "end": {
+  "z_surf": 2.374809217453003,
+  "pulled": 0.0,
+  "zone_His": 0.07200000000000001,
+  "contact_His": 0.05350000000000001,
+  "tails_His": 0.06950000000000002,
+  "zoneall_His": 0.08650000000000001,
+  "contactall_His": 0.07300000000000002,
+  "deep_His": 0.044000000000000004,
+  "zone_Ala": 0.11249999999999998,
+  "contact_Ala": 0.097,
+  "tails_Ala": 0.09250000000000001,
+  "zoneall_Ala": 0.11249999999999998,
+  "contactall_Ala": 0.097,
+  "deep_Ala": 0.067,
+  "cluster": 1.0965,
+  "largest": 2.35
+ },
+ "frames": 201
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Plasma self-assembly (random), 1800 lipids, 295406 water",
+  "box": [48.082035064697266, 48.082035064697266, 48.082035064697266],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "MeAcNH", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06672409084228605,
+  "frame_every": 1000,
+  "water_stride": 50,
+  "barostat": "off"
+}

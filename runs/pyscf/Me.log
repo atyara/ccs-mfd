@@ -1,0 +1,5 @@
+Me: methane, 5 atoms, charge +0, radii cosmo
+  step   1  E = -40.53091062 Eh  |g|max = 0.00350
+  step   2  E = -40.53097630 Eh  |g|max = 0.00111
+  step   3  E = -40.53098409 Eh  |g|max = 0.00002
+Me done: 3 steps, 9 s, area 56.23 A^2, sigma -0.0043 ... +0.0031, outlying charge +0.0198 e

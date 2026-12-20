@@ -1,0 +1,19 @@
+Zn(Ri)2: 1 His above a Zn(Ri)2 double layer (1600 molecules, half slab 3.75 r_c); box 42.11 x 42.11 x 42.11 r_c = 31.3 x 31.3 x 31.3 nm, r_c = 7.444 A, walls in z: false
+== Zn(Ri)2 (thesis 7.3): 1 His above a Zn(Ri)2 double layer (1600 molecules, half slab 3.75 r_c)
+N = 224004 beads, box = 42.109^3 r_c (31.3 nm), 201601 molecules, 22403 bonds, 2 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.444 A, 1 step = 84.6 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+step    2400/20000  466.5 steps/s  T = 1.0448  eta 38 s
+step    4100/20000  400.3 steps/s  T = 1.0420  eta 40 s
+step    5800/20000  378.5 steps/s  T = 1.0449  eta 38 s
+step    7500/20000  367.2 steps/s  T = 1.0427  eta 34 s
+step    9200/20000  360.4 steps/s  T = 1.0434  eta 30 s
+step   10900/20000  355.9 steps/s  T = 1.0432  eta 26 s
+step   12600/20000  352.9 steps/s  T = 1.0419  eta 21 s
+step   14300/20000  350.5 steps/s  T = 1.0385  eta 16 s
+step   16000/20000  348.5 steps/s  T = 1.0423  eta 11 s
+step   17700/20000  347.2 steps/s  T = 1.0408  eta 7 s
+step   19400/20000  346.0 steps/s  T = 1.0403  eta 2 s
+step   20000/20000  345.6 steps/s  T = 1.0417  eta 0 s
+done: 20000 steps in 57.9 s (345.6 steps/s, 77.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/zn_single

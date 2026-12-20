@@ -1,0 +1,21 @@
+{
+  "title": "oil drop (1500 C12) on a solid surface, 600 amphiphiles (OLN, in the oil), 199400 water",
+  "n_beads": 219632,
+  "n_lipids": 2100,
+  "box_dpd": [37.2265510559082, 37.2265510559082, 52.82855987548828],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06661345666846737,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 2162.3715075,
+  "steps_per_second": 92.49104481182681,
+  "threads": 32,
+  "types": ["H2O", "Et", "EtOH", "HAcN", "Pr", "CisButene", "Me", "NaW", "ClW"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 2100,
+  "box_final": [37.2265510559082, 37.2265510559082, 52.82855987548828],
+  "barostat": "off"
+}

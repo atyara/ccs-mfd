@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMPC-Membran neu gerechnet</title>
+<meta name="claude:search" content="Interaktive Auswertung einer Molekularen-Fragmentdynamik-Simulation (MFD/DPD) einer DMPC-Lipiddoppelschicht mit 1600 Lipiden in Wasser, gerechnet mit einer neuen Rust/CUDA-Engine. Ein 3D-Viewer zeigt die Membran im Querschnitt mit Zeitregler; Diagramme vergleichen Membrandicke, Dichteprofil und Flip-Flop mit den Werten einer Dissertation. Dazu Performance-Messungen und die verwendeten Kraftfeldparameter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a lab report that re-runs a thesis chapter, precise and calm
+   IDEA   the figure plate of the thesis: cross-section image, thickness plots, tables
+   PICTURE the membrane itself, a live 3D bead view in the thesis colours (Tabelle 6.2)
+   COLOUR white ground (night: deep slate), ink, molecular red/blue/green/cyan as the only hues
+   TYPE   Source Serif 4 for titles (thesis feel) + Inter for text and figures
+   LAYOUT title and key figures across the top, viewer full width beneath; charts in pairs; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1417);--ink:light-dark(#14181b,#e6ecef);--mute:light-dark(#56626b,#9aa8b1);--rule:light-dark(#dfe5e8,#25313a);--panel:light-dark(#f2f5f6,#151e23);--stage:#0b1114;--red:#d7263d;--blue:#3563d6;--green:#3aa548;--cyan:#2fb9dc;--orange:#ef8a1f;--yellow:#f0c419;--olive:#8b912d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:22ch}
+h2{font-size:clamp(23px,2.6vw,30px);margin-bottom:10px}
+p{margin:0 0 12px;max-width:72ch}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);margin-top:14px;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 16px 4px 0}
+.kpi b{display:block;font:600 clamp(24px,2.7vw,32px)/1.1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;font-size:14px;color:var(--mute)}
+.kpi em{font-style:normal;color:var(--ink)}
+.stageband{background:var(--stage);color:#e8eef0;padding:0}
+.stage{position:relative;height:min(68vh,640px);min-height:380px;max-width:1400px;margin:0 auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.hud{position:absolute;left:16px;top:14px;font-size:14px;line-height:1.4;pointer-events:none;text-shadow:0 1px 2px #000}
+.hud b{font-size:20px;font-variant-numeric:tabular-nums}
+.scale{position:absolute;right:18px;bottom:16px;font-size:13px;text-align:center;pointer-events:none}
+.scale i{display:block;height:3px;background:#e8eef0;margin-bottom:4px}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#b9c6cc}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;max-width:1240px;margin:0 auto;padding:14px max(5vw,16px) 18px}
+.ctl button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #3a4850;background:#121b20;color:#e8eef0;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#e8eef0;color:#0b1114;border-color:#e8eef0}
+.ctl button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.ctl input[type=range]{flex:1 1 220px;accent-color:#e8eef0;height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#b9c6cc;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 20px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:600}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:26px}
+.thumbs figure{margin:0}
+.thumbs canvas{width:100%;aspect-ratio:1;display:block;background:var(--stage);border-radius:4px}
+.thumbs figcaption{font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
+.thumbs figcaption b{color:var(--ink);font-weight:600}
+.rule{border-top:1px solid var(--rule)}
+.bars{display:grid;gap:10px;margin:8px 0 18px}
+.bar{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) max-content;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:18px;background:var(--panel);border-radius:3px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar .t i.g{background:var(--green)}
+.bar b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table.wide{width:100%;min-width:600px}
+ul.cols{columns:2 26em;column-gap:28px;max-width:none;margin-top:18px}
+ul.cols li{break-inside:avoid}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+table.kv{width:100%}table.kv th,table.kv td{text-align:left;white-space:normal;vertical-align:top}table.kv td:first-child{white-space:nowrap;padding-right:16px}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+ul{margin:0 0 12px;padding-left:20px;max-width:72ch}
+li{margin-bottom:6px}
+a{color:inherit}
+code{font-size:14px;overflow-wrap:anywhere}
+.note{background:var(--panel);padding:14px 16px;border-radius:6px;font-size:15px}
+@media(max-width:900px){.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) max-content}.bar .t{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}.stage{height:62vh}}
+@media(prefers-reduced-motion:reduce){.stage canvas{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Die DMPC-Membran aus Kapitel 6.1.1, neu gerechnet: stabil nach 1,68 µs, in 12 Sekunden</h1>
+<p class="lede">Rust-Nachbau der MFD-Engine aus der Dissertation mit CPU- und CUDA-Backend. Setup wie beschrieben: kubische Box (31,1 nm), 2·10⁵ Wasserfragmente, 1600 DMPC (<code>TriMeNH2P[START]-DMPN(MeAc-6Et)(MeAc-6Et[END])</code>), 310 K, 20 000 Schritte, periodisch in allen Richtungen, Elektrostatik nach Gl. 3.9 mit Tabelle 6.3.</p>
+<div class="kpis">
+<div class="kpi"><b>49 Å</b><span>Gesamtdicke · <em>Arbeit 46 Å</em></span></div>
+<div class="kpi"><b>21 Å</b><span>Kern ohne Kopfgruppen · <em>Arbeit 20 Å</em> (Halbwertsbreite 29 Å)</span></div>
+<div class="kpi"><b>0 Löcher</b><span>ein Aggregat aus allen 1600 Lipiden</span></div>
+<div class="kpi"><b>11,7 s</b><span>20 000 Schritte inkl. Analyse und Trajektorie</span></div>
+<div class="kpi"><b>2 017/s</b><span>Schritte/s auf der GPU · <em>CPU 270/s</em></span></div>
+</div>
+<p class="lede" style="margin-top:18px">Mit derselben Engine weitergerechnet: <a href="https://claude.ai/artifact/P9SexH4yZXbiq6dumhfrSn">Vesikel und Mizelle verschmelzen mit der Membran</a> (Kap. 6.1.5). Darunter auf dieser Seite: <a href="#abweichungen">woher die Abweichungen zur Arbeit kommen</a>.</p>
+</div></header>
+
+<section class="stageband" aria-label="3D-Ansicht der Membran">
+<div class="stage">
+<canvas id="gl" aria-label="Membran im Querschnitt; ziehen zum Drehen, Strg + Mausrad zum Zoomen"></canvas>
+<div class="hud"><b id="h-t">t = 1,68 µs</b><br><span id="h-s">Endzustand, alle 225 600 Beads</span></div>
+<div class="scale" id="scale"><i id="scale-bar" style="width:80px"></i><span>10 nm</span></div>
+<div class="load" id="load">Lade Simulationsdaten …</div>
+</div>
+<div class="ctl">
+<button id="b-play" aria-pressed="false">▶ Verlauf abspielen</button>
+<input id="slider" type="range" min="0" max="10" value="10" step="1" aria-label="Zeitpunkt">
+<button id="b-slab" aria-pressed="true">Querschnitt</button>
+<button id="b-water" aria-pressed="true">Wasser</button>
+<button id="b-leaf" aria-pressed="false">Schichten färben</button>
+<button id="b-reset">Ansicht zurücksetzen</button>
+</div>
+<div class="legend" id="legend">
+<span style="--c:var(--red)">TriMeNH2P (Cholin, +1)</span><span style="--c:var(--blue)">DMPN (Phosphat, −1)</span><span style="--c:var(--green)">MeAc, Et (Ester, Fettsäuren)</span><span style="--c:var(--cyan)">H2O</span>
+<span>Ziehen dreht, Strg + Mausrad zoomt. Im Verlauf ist jedes 25. Wasserbead gezeigt.</span>
+</div>
+</section>
+
+<section class="band"><div class="wrap">
+<h2>Mehr Lipide, dickere Membran: gleicher Trend wie in Abb. 6.4 und 6.5; die hydrophobe Dicke der Arbeit ist der Kern ohne Kopfgruppen</h2>
+<p>Lipidserie aus Tabelle 6.4 (1400 bis 2400 Lipide, je 20&#8239;000 Schritte). Die Fläche pro Lipid ist wie in der Arbeit als Kantenlänge²/Lipidanzahl angegeben. Punkte der Arbeit aus Abb. 6.4/6.5; die Arbeit hat am Querschnitt an fünf Stellen gemessen, hier kommen die Werte aus gemittelten Dichteprofilen. Die Halbwertsbreite der Fettsäuredichte liegt 5 bis 10 Å über den Werten der Arbeit. Der Kern ohne Kopfgruppen trifft sie dagegen: Das ist der Bereich, in dem deren Dichte unter 10 bzw. 20 % ihres Maximums bleibt. Er liegt im Mittel 1,3 Å darunter bzw. 1,7 Å darüber.</p>
+<div class="two">
+<div><div class="fig" id="c-hyd"></div><p class="cap">Hydrophobe Dicke. Grün: Halbwertsbreite der Dichte von MeAc + Et. Oliv: Kern ohne Kopfgruppen, Linie bei 10 %, Band bis 20 % der Spitzendichte von TriMeNH2P + DMPN.</p></div>
+<div><div class="fig" id="c-tot"></div><p class="cap">Gesamtdicke: Abstand der äußeren Halbwertspunkte der Kopfgruppendichte (TriMeNH2P + DMPN). Gestrichelt: dieselbe Serie mit r<sub>0</sub> = 0,5 r<sub>c</sub> für alle Bindungen.</p></div>
+</div>
+<div class="thumbs" id="thumbs"></div>
+<p class="cap">Querschnitte nach 1,68 µs (Scheibe von 3,2 r<sub>c</sub> ≈ 2,4 nm Dicke), gleicher Maßstab. Keine Löcher, in jedem Lauf ein einziges Aggregat.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap two">
+<div>
+<h2>Dichteprofil quer zur Membran</h2>
+<div class="fig" id="c-prof"></div>
+<p class="cap">1600 Lipide, Mittel über 1,0 bis 1,68 µs, relativ zur lokalen Mittelfläche. Beads pro r<sub>c</sub>³.</p>
+</div>
+<div>
+<h2>Flip-Flop hängt an der Bindungslänge: 7 Lipide mit den MFsim-Längen, 158 mit r₀ = 0,4, die Arbeit zählt 156</h2>
+<div class="fig" id="c-ff"></div>
+<p class="cap" id="ff-cap">Setup aus Kap. 6.1.2: 300 Minimierungsschritte, 50&#8239;000 Schritte. Gezählt wird, wie viele Lipide mit ihrer Kopfgruppe in der jeweils anderen Schicht sitzen (Mittelfläche mit 0,75 r<sub>c</sub> Hysterese). Die Läufe unterscheiden sich nur in der Ruhelänge r<sub>0</sub> aller Bindungen (in r<sub>c</sub>). Blau: die volumenbasierten MFsim-Längen von 1,01 bis 1,19 r<sub>c</sub>.</p>
+</div>
+</div></section>
+
+<section class="band rule" id="abweichungen"><div class="wrap">
+<h2>Woher die Abweichungen kommen: Parameterstudie an 1600 Lipiden</h2>
+<p>Jede Zeile ist ein eigener Lauf mit dem Flip-Flop-Protokoll aus Kap. 6.1.2 (50&#8239;000 Schritte, 4,2 µs). Gegenüber der Referenz ist jeweils nur eine Größe geändert.</p>
+<div class="scroll">
+<table id="sens" class="wide" aria-label="Parameterstudie: Dicke und Flip-Flop je Variante">
+<thead><tr><th>Variante</th><th>Kern ohne Köpfe (Å)</th><th>Gesamt (Å)</th><th>andere Schicht</th><th>Übergänge</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="cap">Kern ohne Köpfe: Kopfgruppendichte unter 10 % ihres Maximums. Andere Schicht: Lipide, deren Kopfgruppe am Ende in der anderen Schicht sitzt. Übergänge: alle Wechsel über die Mittelfläche (mit 0,75 r<sub>c</sub> Hysterese), auch Rückwechsel.</p>
+<ul class="cols">
+<li>Die Halbwertsbreite der Fettsäuren bleibt in allen Varianten bei 28,6 bis 28,9 Å. Sie folgt aus der Zahl der Fettsäurebeads pro Fläche und lässt sich mit Parametern kaum verschieben. Der Wert der Arbeit passt zum Kern ohne Kopfgruppen, also zu dem, was man im Querschnittsbild als Kern sieht.</li>
+<li>Seeds, Elektrostatik, Temperatur, λ und Massen ändern den Flip-Flop nur im Rahmen des Rauschens (5 bis 14 Lipide). Erst eine deutlich höhere Temperatur (k<sub>B</sub>T* = 1,2) bringt 41.</li>
+<li>Entscheidend ist die Bindungslänge. Mit r<sub>0</sub> = 0,4 r<sub>c</sub> für alle Bindungen sitzen 158 Lipide in der anderen Schicht (Arbeit: 156), und die Gesamtdicke sinkt auf 46,0 Å (Arbeit: 46 Å). Der Kern wird dann allerdings dünner als in der Arbeit.</li>
+<li>Die Vesikelfusion aus Kap. 6.1.5 spricht gegen kurze Bindungen. Mit den MFsim-Längen öffnet sich die Pore nach 0,58 und 0,56 µs, die Arbeit nennt 0,60 µs. Mit r<sub>0</sub> = 0,5 öffnet sie sich in zwei Läufen gar nicht, mit 0,4 erst nach 0,97 µs (<a href="https://claude.ai/artifact/P9SexH4yZXbiq6dumhfrSn">Seite zur Fusion</a>). Eine einheitliche Bindungslänge erklärt also nicht alle Werte der Arbeit. Was MFD-FormulaOne 2014 genau anders gemacht hat, lässt sich aus den öffentlichen Quellen nicht klären.</li>
+<li>An der Zählweise liegt es nicht. Mit DMPN statt TriMeNH2P als Kopf oder ohne Hysterese kommt die Referenz ebenfalls nur auf wenige Wechsel: 7 Lipide in der anderen Schicht, 12, die irgendwann gewechselt haben, 17 Übergänge.</li>
+</ul>
+</div></section>
+
+<section class="band rule" id="barostat"><div class="wrap">
+<h2>Mit Barostat: Die Box der Arbeit dehnt die Membran auf das Doppelte</h2>
+<div style="max-width:940px">
+<p>Die Arbeit gibt die Fläche pro Lipid als Kantenlänge² geteilt durch die Zahl aller Lipide an. Für 1600 Lipide sind das 60,6 Å², der Wert von realem DMPC. Ein Lipid einer Schicht hat damit aber 121 Å² zur Verfügung. Die Engine hat jetzt einen Barostat (Berendsen, Volumen und Dichte fest), der die Box seitlich so anpasst, dass die Membran spannungsfrei wird. Dann braucht ein Lipid in diesem Modell 77,6 Å² pro Schicht, und die Membran wird entsprechend dicker. In der Box der Arbeit steht sie unter einer Spannung von 3,2 k<sub>B</sub>T/r<sub>c</sub>² ≈ 24 mN/m, gemessen aus dem Drucktensor. Reale Lipidmembranen reißen schon bei etwa 5–10 mN/m. Für die Vesikelfusion ist das entscheidend (<a href="https://claude.ai/artifact/P9SexH4yZXbiq6dumhfrSn#barostat">Seite zur Fusion</a>).</p>
+</div>
+<div class="scroll">
+<table class="wide" aria-label="DMPC-Membran in der Box der Arbeit und spannungsfrei">
+<thead><tr><th></th><th>Box der Arbeit</th><th>Spannungsfrei (Barostat)</th></tr></thead>
+<tbody>
+<tr><td>Box (r<sub>c</sub>)</td><td class="num">42,2 × 42,2 × 42,2</td><td class="num">33,6 × 33,6 × 66,4</td></tr>
+<tr><td>Fläche pro Lipid und Schicht</td><td class="num">121,2 Å²</td><td class="num">77,6 Å²</td></tr>
+<tr><td>dieselbe nach der Zählweise der Arbeit (L²/N)</td><td class="num">60,6 Å²</td><td class="num">38,8 Å²</td></tr>
+<tr><td>Membranspannung L<sub>z</sub>(P<sub>zz</sub> − P<sub>lat</sub>)</td><td class="num">3,19 ± 0,03 k<sub>B</sub>T/r<sub>c</sub>² ≈ 24 mN/m</td><td class="num">0,08 ± 0,07 k<sub>B</sub>T/r<sub>c</sub>²</td></tr>
+<tr><td>Hydrophobe Dicke (Halbwertsbreite der Fettsäuren)</td><td class="num">28,7 Å</td><td class="num">44,8 Å</td></tr>
+<tr><td>Gesamtdicke (äußere Flanken der Kopfgruppen)</td><td class="num">49,2 Å</td><td class="num">67,1 Å</td></tr>
+<tr><td>Abstand der Kopfgruppenmaxima</td><td class="num">38,4 Å</td><td class="num">53,1 Å</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cap">1600 Lipide, 200&#8239;000 Wasser. Box der Arbeit: 20&#8239;000 Schritte, Spannung gemittelt ab Schritt 4000. Spannungsfrei: 40&#8239;000 Schritte, Spannung ab Schritt 20&#8239;000. Kopplungszeit 0,5, Kompressibilität 0,02 r<sub>c</sub>³/k<sub>B</sub>T, Virial alle 10 Schritte, Box alle 100 Schritte. Die Einheit k<sub>B</sub>T/r<sub>c</sub>² entspricht bei 298 K und r<sub>c</sub> = 7,38 Å 7,6 mN/m.</p>
+<ul class="cols">
+<li>Spannungsfrei ist die Membran in diesem Modell 45 Å dick (Fettsäuren) statt der etwa 25 Å von realem DMPC. Das liegt an den Beads: Jeder nimmt bei der Dichte 3 dasselbe Volumen von r<sub>c</sub>³/3 ≈ 134 Å³ ein, auch ein Et-Fragment, das in einer Fettsäurekette nur etwa 54 Å³ füllt. Die 14 Beads der beiden Ketten brauchen so mehr als doppelt so viel Platz wie die echten Ketten.</li>
+<li>Die Box der Arbeit gleicht das aus: Gedehnt auf 121 Å² pro Lipid wird die Membran so dünn, wie es die Arbeit in Abb. 6.4 zeigt. Der Preis ist eine hohe Spannung.</li>
+<li>Das Virial für den Barostat entsteht auf der GPU im selben Kernel wie die Kräfte, alle 10 Schritte, und kostet praktisch nichts. Läuft die Membran spannungsfrei, rechnet die GPU trotzdem 10 % langsamer (1750 statt 1940 Schritte/s). Der Grund ist die Membran selbst: Die geladenen Kopfgruppen stehen dichter (2,8 statt 1,8 pro r<sub>c</sub>²), und die Elektrostatik hat mehr Paare.</li>
+</ul>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Engine und Performance</h2>
+<div class="two">
+<div>
+<div class="bars" id="bars"></div>
+<p class="cap">Reine Integrationsschritte pro Sekunde bei 225 600 Beads (ohne Trajektorie und Analyse). CPU: i9-13900K, 32 Threads. GPU: RTX A4000.</p>
+<p>Validierung am reinen DPD-Fluid (ρ = 3, a = 25, Δt = 0,04, λ = 0,65): <b id="v-gpu">⟨k<sub>B</sub>T⟩ = 1,0012, ⟨p⟩ = 23,654</b> auf der GPU; Groot und Warren geben p = 23,65 an. CPU und GPU liefern bei der Membran dieselben Mittelwerte für Temperatur, Druck und Energien.</p>
+</div>
+<div>
+<ul>
+<li>Velocity-Verlet nach Groot und Warren (λ = 0,65); der letzte Halbschritt jeder Iteration ist mit dem Drift der nächsten verschmolzen.</li>
+<li>Zellliste, jeden Schritt per Counting-Sort neu sortiert: Nachbarn liegen zusammenhängend im Speicher, der 27-Zellen-Stencil zerfällt in 9 lückenlose Läufe.</li>
+<li>Jedes Teilchen summiert seine Nachbarn selbst (Full Shell): keine Schreibkonflikte, keine Atomics. Die Zufallskräfte kommen aus einem symmetrischen, zählerbasierten Hash (Paar-IDs + Schritt), deshalb sind beide Seiten eines Paars konsistent und CPU und GPU ziehen dieselben Zahlen.</li>
+<li>CPU: AVX2/FMA-Kernel, 8 Nachbarn pro Instruktion, a<sub>ij</sub> per Register-Permute. GPU: alle Phasen als CUDA-Kernel (NVRTC), der Host lädt nur Analyse-Frames.</li>
+<li>Elektrostatik nach Gl. 3.9 nur zwischen den 3200 geladenen Fragmenten, auf einem eigenen Gitter mit r<sub>cut</sub> = 5. Auf der GPU rechnet ein Warp (32 Threads) pro geladenem Fragment; mit einem Thread pro Fragment war die GPU kaum ausgelastet, und die Elektrostatik kostete 0,26 statt jetzt 0,11 ms pro Schritt.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Parameter: rekonstruiert aus den öffentlichen MFsim/Jdpd-Quellen</h2>
+<p>Die Arbeit zeigt die Repulsionsparameter nur als Heatmap. Verwendet ist der älteste öffentliche Partikelsatz der MFD-FormulaOne/MFsim-Linie (<code>ParticleSet_AA_V01</code>, „Amino Acids / Biomembrane“, Spalte 310 K). Seine Werte stimmen exakt mit dem DMPC-Testinput von Jdpd (2017) überein, der auch genau die Elektrostatik aus Tabelle 6.3 nutzt. Geladene Paare folgen Gl. 3.4–3.6 (gleich geladen 50, entgegengesetzt 1). Mit den Fragmentvolumina dieses Satzes reproduziert die MFsim-Längeneinheit r<sub>c</sub> = (ρ⟨V⟩)<sup>1/3</sup> alle Boxgrößen und Flächen aus Tabelle 6.4 sowie 1,7 µs für 20 000 Schritte.</p>
+<div class="two">
+<div class="scroll">
+<table>
+<thead><tr><th>a<sub>ij</sub> (310 K)</th><th>H2O</th><th>Et</th><th>MeAc</th><th>DMPN</th><th>TriMeNH2P</th></tr></thead>
+<tbody>
+<tr><td>H2O</td><td>23,03</td><td>38,11</td><td>28,58</td><td>10,38</td><td>22,41</td></tr>
+<tr><td>Et</td><td>38,11</td><td>23,03</td><td>17,57</td><td>42,07</td><td>34,88</td></tr>
+<tr><td>MeAc</td><td>28,58</td><td>17,57</td><td>23,03</td><td>25,04</td><td>23,96</td></tr>
+<tr><td>DMPN (−1)</td><td>10,38</td><td>42,07</td><td>25,04</td><td>50,00</td><td>1,00</td></tr>
+<tr><td>TriMeNH2P (+1)</td><td>22,41</td><td>34,88</td><td>23,96</td><td>1,00</td><td>50,00</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<table class="kv">
+<thead><tr><th>Größe</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>Thermostat</td><td>σ = 3, k<sub>B</sub>T* = 310/298 = 1,040, γ = 4,33</td></tr>
+<tr><td>Integrator</td><td>GW-MVV, λ = 0,65, Δt = 0,04, Masse 1</td></tr>
+<tr><td>Bindungen</td><td>k = 4, r<sub>0</sub> aus Volumina: Et–Et 1,010, MeAc–Et 1,074, DMPN–MeAc 1,186</td></tr>
+<tr><td>Elektrostatik</td><td>F<sub>max</sub> 100, r<sub>damp</sub> 5, c<sub>damp</sub> 1, r<sub>cut</sub> 5, k = 2, c<sub>eff</sub> = 1</td></tr>
+<tr><td>Einheiten</td><td>r<sub>c</sub> = 7,376 Å, 1 Schritt = 84 ps (MFsim-Zeitskala)</td></tr>
+<tr><td>Start</td><td>gestreckte Lipide als Doppelschicht in der xy-Ebene, 100 Minimierungsschritte</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="note" style="margin-top:18px">Zwei Lesehilfen. Tabelle 6.4 teilt die Boxfläche durch alle Lipide; pro Monoschicht sind es 2L²/N, bei 1600 Lipiden also 121 Å² statt 60,5 Å². Und was MFD-FormulaOne 2014 intern genau verwendet hat (Thermostat-Temperatur, λ, Bindungslängen), ist nicht öffentlich. Die Werte oben sind die dokumentierten MFsim/Jdpd-Voreinstellungen. Wie weit Abweichungen bei Dicke und Flip-Flop daran liegen, grenzt die <a href="#abweichungen">Parameterstudie</a> ein.</p>
+<p class="cap">Quellen: <a href="https://github.com/zielesny/MFsim">github.com/zielesny/MFsim</a> (Partikelsätze, Einheiten, Bindungsregel), <a href="https://github.com/zielesny/Jdpd">github.com/zielesny/Jdpd</a> (Kräfte, DMPC-Testinput).</p>
+</div></section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => x.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+const ub = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const COL = {0: '#2fb9dc', 1: '#3aa548', 2: '#3aa548', 3: '#3563d6', 4: '#d7263d', 9: '#8b912d', 10: '#8b912d', 11: '#ef8a1f', 12: '#f0c419'};
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+
+async function load(url, onbytes) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ': ' + r.status);
+  const rd = r.body.getReader(), parts = [];
+  let n = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; onbytes(n); }
+  const all = new Uint8Array(n); let o = 0;
+  for (const p of parts) { all.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+
+/* ---------------- 3D viewer ---------------- */
+function viewer(M) {
+  const cv = $('gl'), gl = cv.getContext('webgl2', {antialias: true});
+  if (!gl) { $('load').textContent = 'WebGL2 ist in diesem Browser nicht verfügbar.'; return; }
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
+layout(location=0) in vec3 a_pos; layout(location=1) in float a_code;
+uniform mat4 u_mv, u_proj; uniform vec3 u_box; uniform float u_scale, u_slab; uniform int u_water, u_scheme; uniform vec3 u_col[16];
+out vec3 v_col;
+void main(){
+  int c = int(a_code + .5), t = c & 7, g = c >> 3;
+  vec3 p = (a_pos - .5) * u_box;
+  if ((u_water == 0 && t == 0) || (u_slab > 0. && abs(p.y) > u_slab)) { gl_Position = vec4(0., 0., 2., 1.); gl_PointSize = 0.; return; }
+  vec4 m = u_mv * vec4(p, 1.);
+  gl_Position = u_proj * m;
+  gl_PointSize = max(1.5, u_scale * (t == 0 ? .30 : .44) / -m.z);
+  v_col = u_col[(u_scheme == 1 && g == 1) ? t + 8 : t];
+}`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision mediump float; in vec3 v_col; out vec4 o;
+void main(){
+  vec2 q = gl_PointCoord * 2. - 1.; float d = dot(q, q); if (d > 1.) discard;
+  vec3 n = vec3(q.x, -q.y, sqrt(1. - d)), L = normalize(vec3(-.45, .6, .66));
+  float df = max(dot(n, L), 0.), sp = pow(max(dot(reflect(-L, n), vec3(0., 0., 1.)), 0.), 24.);
+  o = vec4((v_col * (.36 + .74 * df) + .22 * sp) * (1. - .25 * smoothstep(.7, 1., d)), 1.);
+}`));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr);
+  const U = n => gl.getUniformLocation(pr, n);
+  const cols = new Float32Array(48);
+  for (const k in COL) cols.set(hex(COL[k]), 3 * k);
+  const box = M.box, L = box[0];
+  // geometry sources
+  const mk = (pos, norm16, codes) => {
+    const va = gl.createVertexArray(); gl.bindVertexArray(va);
+    const b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, norm16 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_BYTE, true, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, codes); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.UNSIGNED_BYTE, false, 0, 0);
+    gl.bindVertexArray(null);
+    return {va, n: pos.length / 3};
+  };
+  const cbuf = a => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); return b; };
+  const fin = mk(new Uint16Array(ub(M.final.pos).buffer), true, cbuf(ub(M.final.code)));
+  const lc = ub(M.lip_code), fcode = new Uint8Array(lc.length + M.n_wat); fcode.set(lc);
+  const fcb = cbuf(fcode), cache = [];
+  const frame = i => {
+    if (!cache[i]) { const f = M.frames[i], a = ub(f.lip), w = ub(f.wat), p = new Uint8Array(a.length + w.length); p.set(a); p.set(w, a.length); cache[i] = mk(p, false, fcb); }
+    return cache[i];
+  };
+  const st = {i: M.frames.length - 1, full: true, slab: true, water: true, leaf: false, yaw: 0, pitch: 0, dist: 1, play: null};
+  const persp = (f, a, n, z) => { const t = 1 / Math.tan(f / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]; };
+  const look = (e, c, u) => {
+    const sub = (a, b) => a.map((x, i) => x - b[i]), nrm = a => { const l = Math.hypot(...a); return a.map(x => x / l); };
+    const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const z = nrm(sub(e, c)), x = nrm(cr(u, z)), y = cr(z, x);
+    return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1];
+  };
+  const FOV = 0.5;
+  function draw() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.clearColor(0.043, 0.067, 0.078, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+    const fit = 0.62 * L / Math.tan(FOV / 2) / Math.min(1, w / h), D = fit * st.dist;
+    const cp = Math.cos(st.pitch), e = [D * cp * Math.sin(st.yaw), -D * cp * Math.cos(st.yaw), D * Math.sin(st.pitch)];
+    gl.useProgram(pr);
+    gl.uniformMatrix4fv(U('u_mv'), false, look(e, [0, 0, 0], [0, 0, 1]));
+    gl.uniformMatrix4fv(U('u_proj'), false, persp(FOV, w / h, 1, 4 * D + 4 * L));
+    gl.uniform3fv(U('u_box'), box); gl.uniform3fv(U('u_col'), cols);
+    gl.uniform1f(U('u_scale'), cv.height / Math.tan(FOV / 2)); gl.uniform1f(U('u_slab'), st.slab ? 1.6 : 0);
+    gl.uniform1i(U('u_water'), st.water ? 1 : 0); gl.uniform1i(U('u_scheme'), st.leaf ? 1 : 0);
+    const g = st.full ? fin : frame(st.i);
+    gl.bindVertexArray(g.va); gl.drawArrays(gl.POINTS, 0, g.n);
+    // 10 nm scale bar at the centre plane
+    const pxPerRc = h / (2 * D * Math.tan(FOV / 2));
+    $('scale-bar').style.width = Math.round(100 / M.rc * pxPerRc) + 'px';
+    const f = M.frames[st.i];
+    $('h-t').textContent = 't = ' + fmt(f.t_us, 2) + ' µs';
+    $('h-s').textContent = st.full ? 'Endzustand, alle ' + M.final.n.toLocaleString('de-DE') + ' Beads' : 'Schritt ' + f.step.toLocaleString('de-DE') + ', jedes ' + M.water_stride + '. Wasserbead';
+  }
+  let raf = 0;
+  const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+  const ro = new ResizeObserver(req); ro.observe(cv);
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, st.yaw, st.pitch]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; st.yaw = drag[2] + (e.clientX - drag[0]) * 0.006; st.pitch = Math.max(-1.5, Math.min(1.5, drag[3] + (e.clientY - drag[1]) * 0.006)); req(); });
+  const up = () => { drag = null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); st.dist = Math.max(0.15, Math.min(3, st.dist * Math.exp(e.deltaY * 0.001))); req(); }, {passive: false});
+  const tog = (id, k) => $(id).addEventListener('click', () => { st[k] = !st[k]; $(id).setAttribute('aria-pressed', st[k]); req(); });
+  tog('b-slab', 'slab'); tog('b-water', 'water');
+  $('b-leaf').addEventListener('click', () => {
+    st.leaf = !st.leaf; $('b-leaf').setAttribute('aria-pressed', st.leaf);
+    $('legend').firstElementChild.textContent = st.leaf ? 'obere Schicht: rot/blau/grün' : 'TriMeNH2P (Cholin, +1)';
+    $('legend').children[1].textContent = st.leaf ? 'untere Schicht: gelb/orange/oliv' : 'DMPN (Phosphat, −1)';
+    $('legend').children[1].style.setProperty('--c', st.leaf ? 'var(--orange)' : 'var(--blue)');
+    req();
+  });
+  $('b-reset').addEventListener('click', () => { st.yaw = 0; st.pitch = 0; st.dist = 1; req(); });
+  const slider = $('slider'); slider.max = M.frames.length - 1;
+  const setI = i => { st.i = i; st.full = i === M.frames.length - 1 && !st.play; slider.value = i; req(); };
+  slider.addEventListener('input', () => setI(+slider.value));
+  const stop = () => { clearInterval(st.play); st.play = null; $('b-play').setAttribute('aria-pressed', 'false'); $('b-play').textContent = '▶ Verlauf abspielen'; setI(st.i); };
+  $('b-play').addEventListener('click', () => {
+    if (st.play) return stop();
+    $('b-play').setAttribute('aria-pressed', 'true'); $('b-play').textContent = '❚❚ Pause';
+    let i = st.i >= M.frames.length - 1 ? 0 : st.i;
+    st.play = setInterval(() => { setI(i); i++; if (i >= M.frames.length) { st.i = M.frames.length - 1; stop(); } }, 650);
+  });
+  addEventListener('keydown', e => { if (document.activeElement === slider) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (e.target.closest && e.target.closest('input,button')) return; } });
+  $('load').remove();
+  req();
+}
+
+/* ---------------- SVG charts ---------------- */
+function ticks(a, b, n) {
+  const s = (b - a) / n, p = Math.pow(10, Math.floor(Math.log10(s))), m = s / p, st = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  const t = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) t.push(+v.toFixed(6)); return t;
+}
+function chart(el, o) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(s);
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = {l: 46, r: o.rpad ?? 96, t: 14, b: 42};
+    if (W < 10) return;
+    const narrow = W < 520, X = v => m.l + (v - o.x[0]) / (o.x[1] - o.x[0]) * (W - m.l - m.r), Y = v => H - m.b - (v - o.y[0]) / (o.y[1] - o.y[0]) * (H - m.t - m.b);
+    let h = '';
+    const xt = ticks(o.x[0], o.x[1], narrow ? 4 : 7), yt = ticks(o.y[0], o.y[1], 5);
+    for (const v of yt) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`;
+    for (const v of xt) h += `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${fmt(v, o.xd ?? 0)}</text>`;
+    h += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--ink)"/>`;
+    h += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${o.xl}</text><text x="${m.l - 40}" y="${m.t - 2}" text-anchor="start">${o.yl}</text>`;
+    for (const a of o.areas || []) { const lo = a.lo.filter(p => p[0] >= o.x[0] && p[0] <= o.x[1]), hi = a.hi.filter(p => p[0] >= o.x[0] && p[0] <= o.x[1]).reverse(); h += `<polygon points="${lo.concat(hi).map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="${a.c}" fill-opacity="${a.op ?? 0.18}"/>`; }
+    for (const se of o.series) {
+      const pts = se.pts.filter(p => p[0] >= o.x[0] && p[0] <= o.x[1]);
+      if (se.line !== false) h += `<polyline fill="none" stroke="${se.c}" stroke-width="${se.w ?? 2.2}" ${se.op != null ? `stroke-opacity="${se.op}"` : ''} ${se.dash ? 'stroke-dasharray="5 4"' : ''} points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}"/>`;
+      if (se.dots) for (const p of pts) h += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${se.hollow ? 4.2 : 4.6}" fill="${se.hollow ? 'var(--bg)' : se.c}" stroke="${se.c}" stroke-width="2"/>`;
+      const lp = se.pts[se.at ?? se.pts.length - 1];
+      if (se.name && lp && lp[0] >= o.x[0] && lp[0] <= o.x[1]) h += `<text class="lab" x="${X(lp[0]) + (se.dx ?? (se.end ? -8 : 8))}" y="${Y(lp[1]) + (se.dy ?? 4)}" text-anchor="${se.end ? 'end' : 'start'}" style="fill:${se.c}">${se.name}</text>`;
+    }
+    for (const a of o.notes || []) h += `<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="lab" x="${X(a[0]) - 8}" y="${Y(a[1]) + (a[3] ?? 18)}" text-anchor="end">${a[2]}</text>`;
+    s.innerHTML = h;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+}
+
+/* ---------------- cross-section thumbnails ---------------- */
+function thumbs(S) {
+  const host = $('thumbs'), Lmax = Math.max(...S.map(r => r.box[0]));
+  for (const r of S) {
+    const f = document.createElement('figure'), c = document.createElement('canvas'), cap = document.createElement('figcaption');
+    const b1 = document.createElement('b'); b1.textContent = r.lipids + ' Lipide';
+    cap.append(b1, document.createElement('br'), fmt(r.area_thesis, 1) + ' Å² · ' + fmt(r.total, 0) + ' Å');
+    f.append(c, cap); host.appendChild(f);
+    const paint = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth; if (!w) return;
+      c.width = c.height = Math.round(w * dpr);
+      const x = c.getContext('2d'), k = c.width / Lmax, off = (Lmax - r.box[0]) * k / 2;
+      x.fillStyle = '#0b1114'; x.fillRect(0, 0, c.width, c.height);
+      const xz = ub(r.slice.xz), dp = ub(r.slice.depth), cd = ub(r.slice.code), L = r.box[0];
+      for (let i = 0; i < r.slice.n; i++) {
+        const t = cd[i] & 7, col = hex(COL[t]), sh = 0.55 + 0.45 * dp[i] / 255;
+        x.fillStyle = `rgb(${col.map(v => Math.round(v * 255 * sh)).join(',')})`;
+        const px = off + (xz[2 * i] + 0.5) / 256 * L * k, pz = c.height - off - (xz[2 * i + 1] + 0.5) / 256 * L * k;
+        x.beginPath(); x.arc(px, pz, Math.max(1, (t ? 0.42 : 0.3) * k), 0, 6.2832); x.fill();
+      }
+    };
+    const ro = new ResizeObserver(paint); ro.observe(c);
+  }
+}
+
+/* ---------------- main ---------------- */
+const ld = $('load');
+let got = 0;
+const prog = n => { got = n; ld.textContent = 'Lade Simulationsdaten … ' + fmt(n / 1048576, 1) + ' MB'; };
+Promise.all([load('data/membrane.json', prog), load('data/series.json', () => {}), load('data/flipflop.json', () => {})]).then(([M, SE, FF]) => {
+  try { viewer(M); } catch (e) { ld.textContent = 'Viewer-Fehler: ' + e; }
+  const S = SE.series;
+  const TH = {43: [37, 58], 46: [33, 53], 50: [26, 49], 55: [23, 49], 57.5: [23, 47], 60.5: [20, 46], 68: [17, 33]};
+  const th = k => Object.entries(TH).map(([a, v]) => [+a, v[k]]).sort((p, q) => p[0] - q[0]);
+  const ser = (arr, key) => arr.map(r => [r.area_thesis, r[key]]).sort((p, q) => p[0] - q[0]);
+  const our = key => ser(S, key);
+  chart($('c-hyd'), {x: [41, 70], y: [10, 45], xl: 'Fläche pro Lipid (Å², Kantenlänge²/N)', yl: 'Å', rpad: 128,
+    areas: [{lo: our('core10'), hi: our('core20'), c: 'var(--olive)', op: 0.22}], series: [
+    {pts: th(0), c: 'var(--ink)', dots: true, hollow: true, name: 'Arbeit', dy: 18, w: 1.5},
+    {pts: our('hydrophobic'), c: 'var(--green)', dots: true, name: 'Halbwertsbreite', dy: 5},
+    {pts: our('core10'), c: 'var(--olive)', dots: true, name: 'Kern ohne Köpfe', dy: -6}]});
+  const R05 = SE.r05 || [];
+  const tot = [{pts: th(1), c: 'var(--ink)', dots: true, hollow: true, name: 'Arbeit', dy: 5, w: 1.5},
+    {pts: our('total'), c: 'var(--red)', dots: true, name: 'MFsim-Längen', dy: -6}];
+  if (R05.length) tot.push({pts: ser(R05, 'total'), c: 'var(--red)', dash: true, dots: true, hollow: true, w: 1.6, name: 'r₀ = 0,5', dy: 14});
+  chart($('c-tot'), {x: [41, 70], y: [25, 70], xl: 'Fläche pro Lipid (Å², Kantenlänge²/N)', yl: 'Å', rpad: 112, series: tot});
+  thumbs(S);
+  const P = M.profiles, z = P.z_A, tails = P.tails;
+  const zr = Math.ceil(Math.max(...z.filter((v, i) => tails[i] > 0.02 || P.TriMeNH2P[i] > 0.02).map(Math.abs)) / 10) * 10 + 10;
+  const pz = k => z.map((v, i) => [v, P[k][i]]);
+  const peak = (k, side) => { let b = -1; z.forEach((v, i) => { if (v * side > 0 && (b < 0 || P[k][i] > P[k][b])) b = i; }); return b; };
+  chart($('c-prof'), {x: [-zr, zr], y: [0, Math.ceil(Math.max(...P.water, ...tails) + 0.5)], xl: 'Abstand von der Mittelfläche (Å)', yl: 'ρ', rpad: 16, series: [
+    {pts: pz('water'), c: 'var(--cyan)', name: 'H2O', at: z.findIndex(v => v >= -zr + 2), dy: -10},
+    {pts: pz('tails'), c: 'var(--green)', name: 'MeAc + Et', at: z.findIndex((v, i) => tails[i] === Math.max(...tails)), dy: -10},
+    {pts: pz('DMPN'), c: 'var(--blue)', name: 'DMPN', at: peak('DMPN', 1), dy: -10},
+    {pts: pz('TriMeNH2P'), c: 'var(--red)', name: 'TriMeNH2P', at: peak('TriMeNH2P', -1), dy: -10, end: true}]});
+  const OP = {'0,75': 0.4, '0,5': 0.6, '0,4': 1, '0,25': 0.6, '0': 0.4};
+  const ffs = (FF.r0 || []).map(r => r.label === 'MFsim'
+    ? {pts: r.t_us.map((t, i) => [t, r.other[i]]), c: 'var(--blue)', w: 2.6, name: 'MFsim-Längen', dy: -1}
+    : {pts: r.t_us.map((t, i) => [t, r.other[i]]), c: 'var(--ink)', op: OP[r.label] ?? 0.6, w: r.label === '0,4' ? 2.4 : 1.6, name: 'r₀ = ' + r.label, dy: r.label === '0,75' ? -4 : 4, dx: r.label === '0,4' ? 13 : 8});
+  if (!ffs.length) ffs.push({pts: FF.t_us.map((t, i) => [t, FF.other[i]]), c: 'var(--blue)', name: 'MFsim-Längen', dy: -8});
+  chart($('c-ff'), {x: [0, 4.4], xd: 1, y: [0, 480], xl: 'Zeit (µs)', yl: 'Lipide', rpad: 104, series: ffs, notes: [[4.2, 156, 'Arbeit: 156', -8]]});
+  const tb = document.querySelector('#sens tbody');
+  for (const e of (FF.sens || []).concat([{label: 'Arbeit (Kap. 6.1.1/6.1.2)', core10: 20, total: 46, other: 156, transitions: null, thesis: true}])) {
+    const tr = document.createElement('tr');
+    for (const [v, d] of [[e.label, null], [e.core10, 1], [e.total, 1], [e.other, 0], [e.transitions, 0]]) {
+      const td = document.createElement('td'); if (d == null) td.innerHTML = v; else td.textContent = v == null ? '–' : fmt(v, e.thesis ? 0 : d); tr.appendChild(td);
+    }
+    if (e.thesis) tr.style.fontWeight = '600';
+    tb.appendChild(tr);
+  }
+  const B = M.bench || [];
+  const mx = Math.max(...B.map(b => b.v), 1);
+  $('bars').innerHTML = B.map(b => `<div class="bar"><span></span><div class="t"><i class="${b.gpu ? 'g' : ''}" style="width:${(100 * b.v / mx).toFixed(1)}%"></i></div><b></b></div>`).join('');
+  [...$('bars').children].forEach((d, i) => { d.firstChild.textContent = B[i].label; d.lastChild.textContent = B[i].v.toLocaleString('de-DE', {maximumFractionDigits: 0}) + ' /s'; });
+}).catch(e => { ld.textContent = 'Daten konnten nicht geladen werden: ' + e.message; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+BuNH2: n-butylamine, 16 atoms, charge +0, radii cosmo
+  step   1  E = -213.87920571 Eh  |g|max = 0.01236
+  step   2  E = -213.88009000 Eh  |g|max = 0.00836
+  step   3  E = -213.88051341 Eh  |g|max = 0.00298
+  step   4  E = -213.88068164 Eh  |g|max = 0.00290
+  step   5  E = -213.88078174 Eh  |g|max = 0.00340
+  step   6  E = -213.88089637 Eh  |g|max = 0.00238
+  step   7  E = -213.88096533 Eh  |g|max = 0.00123
+  step   8  E = -213.88099247 Eh  |g|max = 0.00091
+BuNH2 done: 8 steps, 322 s, area 136.86 A^2, sigma -0.0101 ... +0.0220, outlying charge +0.0331 e

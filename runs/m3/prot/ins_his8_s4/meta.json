@@ -1,0 +1,10 @@
+{
+  "title": "Protein (thesis 7): 1 InsHis8 with centres 7.1 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall (lowest protein bead 5.1 r_c above), 266686 water, k_BB = 2, bb-range all",
+  "box": [49.59073257446289, 49.59073257446289, 41.41508483886719],
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "MeAcNHBB", "Pr", "Me", "HAcN", "AcNH2", "MeSHSS", "PrOH", "PhOH", "HAcNBB", "Ph", "Imidazole", "GuanidineP", "AzolidBB", "MeNH2P", "NaW", "ClW"],
+  "rc_angstrom": 5.646216173286171,
+  "step_ns": 0.06454430012719678,
+  "frame_every": 250,
+  "water_stride": 25,
+  "barostat": "off"
+}

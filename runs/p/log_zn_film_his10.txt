@@ -1,0 +1,89 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v60.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+warning: the a_ij of ZnAc are the estimate on the scale of AA_V01, not of the selected particle set
+ions: net charge of the solutes +0, 1672 salt units (150 mM), 1672 NaW and 1672 ClW
+Zn(Ri)2: 100 His10 (31 beads) as rods 8.9-21.3 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall; box 49.59 x 49.59 x 41.82 r_c = 28.0 x 28.0 x 23.6 nm, r_c = 5.646 A, walls in z: true
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 16.33 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  ZnAc: permittivity 6.2 (stand-in, not measured; MFD_ZNAC_EPS sets another value)
+  MeNH2PBB: R = 2.45 A (cavity of the ion), Born energy in a vacuum 109.9 kT, shell 1 holds 57 % of it; neighbour permittivity 9.40 (MeNH2)
+  HAcNBB: R = 2.70 A (cavity of the ion), Born energy in a vacuum 99.7 kT, shell 1 holds 52 % of it; neighbour permittivity 6.20 (HAc)
+  NaW: R = 2.43 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 111.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  ClW: R = 2.43 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 111.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  permittivities: H2O 74.20, ZnAc 6.20, Et 1.94, CisButene 1.96, MeOH 33.00, MeNH2PBB 9.40, Me 1.68, Imidazole 39.80, MeAcNHBB 178.90, HAcNBB 6.20, NaW 74.20, ClW 74.20
+== Zn(Ri)2 (thesis 7.3): 100 His10 (31 beads) as rods 8.9-21.3 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall
+N = 308500 beads, box = 49.591^3 r_c (28.0 nm), 272460 molecules, 36040 bonds, 3544 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 65.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+step     964/50000  192.4 steps/s  T = 1.0329  eta 255 s
+step    1745/50000  170.9 steps/s  T = 1.0337  eta 282 s
+step    2500/50000  161.6 steps/s  T = 1.0345  eta 294 s
+step    3281/50000  160.2 steps/s  T = 1.0333  eta 292 s
+step    4067/50000  158.3 steps/s  T = 1.0347  eta 290 s
+step    4852/50000  156.9 steps/s  T = 1.0345  eta 288 s
+step    5603/50000  155.1 steps/s  T = 1.0314  eta 286 s
+step    6396/50000  155.5 steps/s  T = 1.0335  eta 280 s
+step    7178/50000  154.8 steps/s  T = 1.0354  eta 277 s
+step    7955/50000  154.2 steps/s  T = 1.0325  eta 273 s
+step    8738/50000  153.9 steps/s  T = 1.0323  eta 268 s
+step    9500/50000  153.0 steps/s  T = 1.0302  eta 265 s
+step   10284/50000  153.3 steps/s  T = 1.0329  eta 259 s
+step   11064/50000  153.0 steps/s  T = 1.0303  eta 254 s
+step   11845/50000  152.8 steps/s  T = 1.0346  eta 250 s
+step   12600/50000  152.2 steps/s  T = 1.0333  eta 246 s
+step   13381/50000  152.4 steps/s  T = 1.0348  eta 240 s
+step   14161/50000  152.3 steps/s  T = 1.0325  eta 235 s
+step   14941/50000  152.2 steps/s  T = 1.0353  eta 230 s
+step   15700/50000  151.8 steps/s  T = 1.0305  eta 226 s
+step   16479/50000  152.0 steps/s  T = 1.0332  eta 221 s
+step   17265/50000  151.9 steps/s  T = 1.0351  eta 215 s
+step   18048/50000  151.8 steps/s  T = 1.0334  eta 210 s
+step   18800/50000  151.5 steps/s  T = 1.0348  eta 206 s
+step   19587/50000  151.7 steps/s  T = 1.0334  eta 200 s
+step   20367/50000  151.6 steps/s  T = 1.0350  eta 195 s
+step   21150/50000  151.6 steps/s  T = 1.0337  eta 190 s
+step   21934/50000  151.6 steps/s  T = 1.0325  eta 185 s
+step   22700/50000  151.3 steps/s  T = 1.0329  eta 180 s
+step   23483/50000  151.4 steps/s  T = 1.0340  eta 175 s
+step   24264/50000  151.4 steps/s  T = 1.0363  eta 170 s
+step   25038/50000  151.3 steps/s  T = 1.0346  eta 165 s
+step   25800/50000  151.1 steps/s  T = 1.0359  eta 160 s
+step   26589/50000  151.3 steps/s  T = 1.0332  eta 155 s
+step   27372/50000  151.3 steps/s  T = 1.0308  eta 150 s
+step   28152/50000  151.2 steps/s  T = 1.0340  eta 144 s
+step   28939/50000  151.2 steps/s  T = 1.0332  eta 139 s
+step   29700/50000  151.0 steps/s  T = 1.0316  eta 134 s
+step   30484/50000  151.1 steps/s  T = 1.0340  eta 129 s
+step   31267/50000  151.1 steps/s  T = 1.0304  eta 124 s
+step   32063/50000  151.2 steps/s  T = 1.0318  eta 119 s
+step   32843/50000  151.1 steps/s  T = 1.0340  eta 114 s
+step   33600/50000  151.0 steps/s  T = 1.0334  eta 109 s
+step   34388/50000  151.1 steps/s  T = 1.0322  eta 103 s
+step   35166/50000  151.1 steps/s  T = 1.0324  eta 98 s
+step   35951/50000  151.1 steps/s  T = 1.0333  eta 93 s
+step   36736/50000  151.1 steps/s  T = 1.0339  eta 88 s
+step   37500/50000  150.9 steps/s  T = 1.0342  eta 83 s
+step   38281/50000  151.0 steps/s  T = 1.0322  eta 78 s
+step   39065/50000  151.0 steps/s  T = 1.0331  eta 72 s
+step   39847/50000  151.0 steps/s  T = 1.0326  eta 67 s
+step   40600/50000  150.8 steps/s  T = 1.0345  eta 62 s
+step   41389/50000  151.0 steps/s  T = 1.0323  eta 57 s
+step   42169/50000  150.9 steps/s  T = 1.0333  eta 52 s
+step   42948/50000  150.9 steps/s  T = 1.0337  eta 47 s
+step   43700/50000  150.8 steps/s  T = 1.0322  eta 42 s
+step   44488/50000  150.9 steps/s  T = 1.0353  eta 37 s
+step   45271/50000  150.9 steps/s  T = 1.0326  eta 31 s
+step   46052/50000  150.9 steps/s  T = 1.0363  eta 26 s
+step   46800/50000  150.8 steps/s  T = 1.0320  eta 21 s
+step   47584/50000  150.8 steps/s  T = 1.0324  eta 16 s
+step   48366/50000  150.8 steps/s  T = 1.0366  eta 11 s
+step   49147/50000  150.8 steps/s  T = 1.0325  eta 6 s
+step   49900/50000  150.7 steps/s  T = 1.0318  eta 1 s
+step   50000/50000  150.7 steps/s  T = 1.0333  eta 0 s
+done: 50000 steps in 331.8 s (150.7 steps/s, 46.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/p/zn_film_his10

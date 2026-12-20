@@ -1,0 +1,21 @@
+{
+  "title": "DMPC=1,LMPC=4 self-assembly (random), 1200 lipids, 250000 water",
+  "n_beads": 263440,
+  "n_lipids": 1200,
+  "box_dpd": [44.44812774658203, 44.44812774658203, 44.44812774658203],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06494024069491218,
+  "steps": 300000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 2234.7792169,
+  "steps_per_second": 134.24144887840353,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "MeOH"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 20,
+  "final_largest_aggregate": 128,
+  "box_final": [44.44812774658203, 44.44812774658203, 44.44812774658203],
+  "barostat": "off"
+}

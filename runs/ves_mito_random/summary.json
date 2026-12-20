@@ -1,0 +1,20 @@
+{
+  "title": "Mito self-assembly (random), 1800 lipids, 300000 water",
+  "n_beads": 335100,
+  "n_lipids": 1800,
+  "box_dpd": [48.159767150878906, 48.159767150878906, 48.159767150878906],
+  "rc_angstrom": 7.373706614717505,
+  "step_ns": 0.0840426042765727,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 699.7292481,
+  "steps_per_second": 285.82483945478515,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 10,
+  "final_largest_aggregate": 437,
+  "box_final": [48.159767150878906, 48.159767150878906, 48.159767150878906],
+  "barostat": "off"
+}

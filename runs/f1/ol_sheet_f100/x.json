@@ -1,0 +1,129 @@
+{
+ "title": "OLA=0.0,OLN=1.0 bilayer, 3600 lipids, 196400 water",
+ "rc_A": 5.909760727369907,
+ "n_agg": 10,
+ "largest": 1232,
+ "largest_kind": "micelle",
+ "cavity": 0,
+ "n_micelle": 10,
+ "n_liposome": 0,
+ "asph": 0.40935847799297664,
+ "rg_A": 102.57809623209752,
+ "kinds": "micelle:1232:0;micelle:962:0;micelle:202:0;micelle:191:0;micelle:189:0;micelle:187:0;micelle:167:0;micelle:166:0;micelle:163:0;micelle:141:0",
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "sheet"
+  },
+  {
+   "t_us": 0.6785995596190594,
+   "n_agg": 1,
+   "largest": 3600,
+   "kind": "holes"
+  },
+  {
+   "t_us": 1.3571991192381188,
+   "n_agg": 2,
+   "largest": 3459,
+   "kind": "network"
+  },
+  {
+   "t_us": 2.0357986788571782,
+   "n_agg": 5,
+   "largest": 1517,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 2.7143982384762375,
+   "n_agg": 7,
+   "largest": 1517,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.3929977980952972,
+   "n_agg": 7,
+   "largest": 1517,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 4.0715973577143565,
+   "n_agg": 7,
+   "largest": 1517,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 4.750196917333416,
+   "n_agg": 7,
+   "largest": 1517,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.428796476952475,
+   "n_agg": 7,
+   "largest": 1517,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 6.107396036571535,
+   "n_agg": 7,
+   "largest": 1517,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 6.7859955961905944,
+   "n_agg": 8,
+   "largest": 1232,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.464595155809654,
+   "n_agg": 8,
+   "largest": 1232,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 8.143194715428713,
+   "n_agg": 8,
+   "largest": 1232,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 8.821794275047772,
+   "n_agg": 8,
+   "largest": 1232,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 9.500393834666832,
+   "n_agg": 9,
+   "largest": 1232,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 10.178993394285891,
+   "n_agg": 10,
+   "largest": 1232,
+   "kind": "micelle"
+  }
+ ],
+ "n_molecules": 3600,
+ "sizes": [
+  1232,
+  962,
+  202,
+  191,
+  189,
+  187,
+  167,
+  166,
+  163,
+  141
+ ],
+ "free_fraction": 0.0,
+ "mean_size": 360.0,
+ "HAcN_water": 0.8111817981449004,
+ "HAcN_buried": 0.0,
+ "na_bound": 0.7869444444444444
+}

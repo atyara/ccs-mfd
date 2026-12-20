@@ -1,0 +1,40 @@
+{
+  "title": "two DMPC bilayers of 500 lipids under osmotic stress, 3924 water between, marked water x = 0",
+  "n_beads": 29924,
+  "n_lipids": 1000,
+  "box_dpd": [
+    20.724102020263672,
+    20.724102020263672,
+    23.224531173706055
+  ],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.0827473757112534,
+  "steps": 2500000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 2501.1176237,
+  "steps_per_second": 999.5531502839332,
+  "threads": 32,
+  "types": [
+    "H2O",
+    "H2Om",
+    "TriMeNP",
+    "DMPN",
+    "MeAc",
+    "Et"
+  ],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 2,
+  "final_largest_aggregate": 500,
+  "box_final": [
+    20.953834533691406,
+    20.953834533691406,
+    22.717771530151367
+  ],
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps",
+  "temperature_k": 310.0,
+  "born_shells": "both",
+  "area_per_lipid_leaflet_A2": 61.52999286949072,
+  "area_per_lipid_thesis_A2": 30.76499643474536
+}

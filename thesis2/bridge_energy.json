@@ -1,0 +1,1243 @@
+{
+  "scope": "Unforced branches at sites with both outcomes. Local contributions only, no free energies.",
+  "averaging": "Per branch, then within outcome at each site, then equal weight per site.",
+  "born_self": "Two shells relative to water for DMPN and HAcN within radius 2 and half-height 1.9 r_c. Includes all neighbours within 2 r_c. Excludes pair corrections and the Ewald term.",
+  "water_chain": "Each H2O within radius 1.5 and half-height 1.9 r_c against all chain beads within 1 r_c. Each pair contributes a_ij (1 - r/r_c)^2 / (2 kT*) with kT* = T/298.",
+  "steps": [
+    0,
+    100,
+    200,
+    300,
+    400
+  ],
+  "time_window": "Common occupied cylinders up to step 1000, stopping before the first empty one.",
+  "temperature_K": 310,
+  "water_chain_aij": {
+    "Et": 43.8216,
+    "MeAc": 31.1781,
+    "Pr": 43.846,
+    "Bu": 43.8877,
+    "CisButene": 42.2781,
+    "Me": 43.5287
+  },
+  "branch_inputs_sha256": {
+    "mfd.exe": "29ac99ba111d9ffc0335638c37e881251651c1c5da4a6caa258c9545dc2a7b4f",
+    "AA_C08_v68.8.txt": "476ead3f2b99b6ecd6f4feec11201b3dc272a2b384566e334b46090c20bae477",
+    "bridge_sites.json": "15dc65b097b4f56506da0c3716c5be2554fcd3dcfc1258db1c27cf7c1cd1d140"
+  },
+  "n_sites": 4,
+  "n_branches": {
+    "opened": 7,
+    "other": 9
+  },
+  "means": {
+    "opened": {
+      "0": {
+        "heads": 7.5,
+        "water": 34.75,
+        "born_self_per_head_kT": 0.8449583712018893,
+        "born_self_sum_kT": 5.933603871634001,
+        "water_chain_per_water_kT": 1.6362331101289032,
+        "water_chain_sum_kT": 54.75638069177825
+      },
+      "100": {
+        "heads": 9.375,
+        "water": 41.041666666666664,
+        "born_self_per_head_kT": 0.7292558605653311,
+        "born_self_sum_kT": 6.722881046744808,
+        "water_chain_per_water_kT": 1.4731984628429793,
+        "water_chain_sum_kT": 58.96444384862636
+      },
+      "200": {
+        "heads": 10.791666666666666,
+        "water": 43.625,
+        "born_self_per_head_kT": 0.6533324310166557,
+        "born_self_sum_kT": 6.982733761661365,
+        "water_chain_per_water_kT": 1.0878777680045062,
+        "water_chain_sum_kT": 46.21402369005999
+      },
+      "300": {
+        "heads": 11.666666666666666,
+        "water": 47.458333333333336,
+        "born_self_per_head_kT": 0.6476146503529513,
+        "born_self_sum_kT": 7.469833230738924,
+        "water_chain_per_water_kT": 1.267851101302234,
+        "water_chain_sum_kT": 57.772776575543446
+      },
+      "400": {
+        "heads": 9.416666666666666,
+        "water": 42.083333333333336,
+        "born_self_per_head_kT": 0.6532579441133952,
+        "born_self_sum_kT": 6.221546337210709,
+        "water_chain_per_water_kT": 1.3018203306468892,
+        "water_chain_sum_kT": 52.917183485826676
+      }
+    },
+    "other": {
+      "0": {
+        "heads": 7.5,
+        "water": 34.75,
+        "born_self_per_head_kT": 0.8449583712018893,
+        "born_self_sum_kT": 5.933603871634001,
+        "water_chain_per_water_kT": 1.6362331101289032,
+        "water_chain_sum_kT": 54.75638069177825
+      },
+      "100": {
+        "heads": 6.874999999999999,
+        "water": 28.333333333333332,
+        "born_self_per_head_kT": 0.7877469293899935,
+        "born_self_sum_kT": 5.18467208567317,
+        "water_chain_per_water_kT": 2.0145083524566276,
+        "water_chain_sum_kT": 52.741699383049685
+      },
+      "200": {
+        "heads": 5.999999999999999,
+        "water": 22.166666666666668,
+        "born_self_per_head_kT": 0.8076262796169689,
+        "born_self_sum_kT": 4.47054971660491,
+        "water_chain_per_water_kT": 2.3223507065437876,
+        "water_chain_sum_kT": 41.324754608068346
+      },
+      "300": {
+        "heads": 4.083333333333334,
+        "water": 18.25,
+        "born_self_per_head_kT": 0.8394739138614017,
+        "born_self_sum_kT": 3.4112540307520067,
+        "water_chain_per_water_kT": 2.2354279021855445,
+        "water_chain_sum_kT": 36.94826444213937
+      },
+      "400": {
+        "heads": 3.583333333333333,
+        "water": 13.333333333333332,
+        "born_self_per_head_kT": 0.8759275552393646,
+        "born_self_sum_kT": 2.7804309285539275,
+        "water_chain_per_water_kT": 2.4316891248514145,
+        "water_chain_sum_kT": 30.23890783480121
+      }
+    }
+  },
+  "site_means": {
+    "r1_3": {
+      "opened": {
+        "0": {
+          "heads": 8.0,
+          "water": 33.0,
+          "born_self_per_head_kT": 0.7136245291657902,
+          "born_self_sum_kT": 5.708996233326322,
+          "water_chain_per_water_kT": 1.7628587116506147,
+          "water_chain_sum_kT": 58.174337484470286
+        },
+        "100": {
+          "heads": 8.0,
+          "water": 44.0,
+          "born_self_per_head_kT": 0.7738902033477326,
+          "born_self_sum_kT": 6.191121626781861,
+          "water_chain_per_water_kT": 1.0893267368831774,
+          "water_chain_sum_kT": 47.9303764228598
+        },
+        "200": {
+          "heads": 10.0,
+          "water": 38.0,
+          "born_self_per_head_kT": 0.6510987698934618,
+          "born_self_sum_kT": 6.510987698934618,
+          "water_chain_per_water_kT": 0.927303946819585,
+          "water_chain_sum_kT": 35.23754997914423
+        },
+        "300": {
+          "heads": 13.0,
+          "water": 46.0,
+          "born_self_per_head_kT": 0.7397195747220516,
+          "born_self_sum_kT": 9.616354471386671,
+          "water_chain_per_water_kT": 1.0153850469129255,
+          "water_chain_sum_kT": 46.70771215799457
+        },
+        "400": {
+          "heads": 9.0,
+          "water": 39.0,
+          "born_self_per_head_kT": 0.6695923064885094,
+          "born_self_sum_kT": 6.026330758396585,
+          "water_chain_per_water_kT": 1.4184505461786918,
+          "water_chain_sum_kT": 55.31957130096898
+        }
+      },
+      "other": {
+        "0": {
+          "heads": 8.0,
+          "water": 33.0,
+          "born_self_per_head_kT": 0.7136245291657902,
+          "born_self_sum_kT": 5.708996233326322,
+          "water_chain_per_water_kT": 1.7628587116506147,
+          "water_chain_sum_kT": 58.17433748447028
+        },
+        "100": {
+          "heads": 9.666666666666666,
+          "water": 38.666666666666664,
+          "born_self_per_head_kT": 0.6580055733172328,
+          "born_self_sum_kT": 6.278442589748649,
+          "water_chain_per_water_kT": 1.7691020661474124,
+          "water_chain_sum_kT": 68.74042484750673
+        },
+        "200": {
+          "heads": 9.666666666666666,
+          "water": 34.0,
+          "born_self_per_head_kT": 0.6787357081589426,
+          "born_self_sum_kT": 6.539323854823219,
+          "water_chain_per_water_kT": 1.4275283560008354,
+          "water_chain_sum_kT": 46.96101733183243
+        },
+        "300": {
+          "heads": 5.666666666666667,
+          "water": 29.0,
+          "born_self_per_head_kT": 0.8015183959570781,
+          "born_self_sum_kT": 4.521072865311538,
+          "water_chain_per_water_kT": 1.5632197362729274,
+          "water_chain_sum_kT": 44.541123053203876
+        },
+        "400": {
+          "heads": 5.333333333333333,
+          "water": 19.333333333333332,
+          "born_self_per_head_kT": 0.8194919283418852,
+          "born_self_sum_kT": 3.9047375261143693,
+          "water_chain_per_water_kT": 2.091052548621077,
+          "water_chain_sum_kT": 37.25949745979468
+        }
+      }
+    },
+    "r2_13": {
+      "opened": {
+        "0": {
+          "heads": 7.0,
+          "water": 28.0,
+          "born_self_per_head_kT": 0.8550776852875478,
+          "born_self_sum_kT": 5.985543797012834,
+          "water_chain_per_water_kT": 1.3278721711393813,
+          "water_chain_sum_kT": 37.18042079190268
+        },
+        "100": {
+          "heads": 6.5,
+          "water": 33.5,
+          "born_self_per_head_kT": 0.7996732028698907,
+          "born_self_sum_kT": 5.198149423908162,
+          "water_chain_per_water_kT": 1.7084541582677062,
+          "water_chain_sum_kT": 56.5747216872295
+        },
+        "200": {
+          "heads": 7.5,
+          "water": 37.5,
+          "born_self_per_head_kT": 0.7706173814600703,
+          "born_self_sum_kT": 5.847263823719261,
+          "water_chain_per_water_kT": 1.6758337033705728,
+          "water_chain_sum_kT": 62.884319774869525
+        },
+        "300": {
+          "heads": 10.0,
+          "water": 35.5,
+          "born_self_per_head_kT": 0.8507735503398652,
+          "born_self_sum_kT": 8.507735503398653,
+          "water_chain_per_water_kT": 1.8546542035033333,
+          "water_chain_sum_kT": 64.65640880201838
+        },
+        "400": {
+          "heads": 10.0,
+          "water": 33.0,
+          "born_self_per_head_kT": 0.7630867928937639,
+          "born_self_sum_kT": 7.7685802826886885,
+          "water_chain_per_water_kT": 1.607926162602229,
+          "water_chain_sum_kT": 52.563837656890755
+        }
+      },
+      "other": {
+        "0": {
+          "heads": 7.0,
+          "water": 28.0,
+          "born_self_per_head_kT": 0.8550776852875478,
+          "born_self_sum_kT": 5.985543797012834,
+          "water_chain_per_water_kT": 1.3278721711393813,
+          "water_chain_sum_kT": 37.18042079190268
+        },
+        "100": {
+          "heads": 5.5,
+          "water": 18.0,
+          "born_self_per_head_kT": 0.8660256790684374,
+          "born_self_sum_kT": 4.664634423124876,
+          "water_chain_per_water_kT": 2.9555695702715994,
+          "water_chain_sum_kT": 52.189302112533326
+        },
+        "200": {
+          "heads": 3.0,
+          "water": 12.0,
+          "born_self_per_head_kT": 0.9843566843985558,
+          "born_self_sum_kT": 2.9530700531956677,
+          "water_chain_per_water_kT": 2.5480204642257864,
+          "water_chain_sum_kT": 34.85444026112109
+        },
+        "300": {
+          "heads": 2.0,
+          "water": 13.0,
+          "born_self_per_head_kT": 0.751718187623605,
+          "born_self_sum_kT": 1.50343637524721,
+          "water_chain_per_water_kT": 2.6440051936015543,
+          "water_chain_sum_kT": 31.778360736141515
+        },
+        "400": {
+          "heads": 2.0,
+          "water": 9.0,
+          "born_self_per_head_kT": 0.6583900714257847,
+          "born_self_sum_kT": 1.289981593102262,
+          "water_chain_per_water_kT": 2.5351023282153897,
+          "water_chain_sum_kT": 19.354618359320916
+        }
+      }
+    },
+    "t11_365": {
+      "opened": {
+        "0": {
+          "heads": 10.0,
+          "water": 49.0,
+          "born_self_per_head_kT": 0.596843820885151,
+          "born_self_sum_kT": 5.96843820885151,
+          "water_chain_per_water_kT": 1.1749459658348569,
+          "water_chain_sum_kT": 57.572352325907985
+        },
+        "100": {
+          "heads": 11.0,
+          "water": 45.666666666666664,
+          "born_self_per_head_kT": 0.6352544579045599,
+          "born_self_sum_kT": 7.003786198619515,
+          "water_chain_per_water_kT": 0.9739176172491821,
+          "water_chain_sum_kT": 44.38776838657024
+        },
+        "200": {
+          "heads": 11.666666666666666,
+          "water": 51.0,
+          "born_self_per_head_kT": 0.5039315156551522,
+          "born_self_sum_kT": 5.945134725180438,
+          "water_chain_per_water_kT": 0.9782762985268758,
+          "water_chain_sum_kT": 49.76956308777866
+        },
+        "300": {
+          "heads": 12.666666666666666,
+          "water": 51.333333333333336,
+          "born_self_per_head_kT": 0.46300526903861533,
+          "born_self_sum_kT": 5.848680667746369,
+          "water_chain_per_water_kT": 1.0187584065772655,
+          "water_chain_sum_kT": 52.318400693882346
+        },
+        "400": {
+          "heads": 9.666666666666666,
+          "water": 50.333333333333336,
+          "born_self_per_head_kT": 0.5238030279131205,
+          "born_self_sum_kT": 5.1823274653338816,
+          "water_chain_per_water_kT": 1.0019046605283541,
+          "water_chain_sum_kT": 49.55132713464601
+        }
+      },
+      "other": {
+        "0": {
+          "heads": 10.0,
+          "water": 49.0,
+          "born_self_per_head_kT": 0.596843820885151,
+          "born_self_sum_kT": 5.96843820885151,
+          "water_chain_per_water_kT": 1.1749459658348569,
+          "water_chain_sum_kT": 57.572352325907985
+        },
+        "100": {
+          "heads": 7.0,
+          "water": 33.0,
+          "born_self_per_head_kT": 0.721587804910178,
+          "born_self_sum_kT": 5.051114634371246,
+          "water_chain_per_water_kT": 1.252242283054921,
+          "water_chain_sum_kT": 41.32399534081239
+        },
+        "200": {
+          "heads": 7.0,
+          "water": 30.0,
+          "born_self_per_head_kT": 0.6679817045692305,
+          "born_self_sum_kT": 4.675871931984613,
+          "water_chain_per_water_kT": 1.7934669659310325,
+          "water_chain_sum_kT": 53.80400897793098
+        },
+        "300": {
+          "heads": 3.0,
+          "water": 15.0,
+          "born_self_per_head_kT": 0.8527117077300611,
+          "born_self_sum_kT": 2.5581351231901834,
+          "water_chain_per_water_kT": 2.7664705715198834,
+          "water_chain_sum_kT": 41.49705857279825
+        },
+        "400": {
+          "heads": 3.0,
+          "water": 14.0,
+          "born_self_per_head_kT": 0.8014376100081998,
+          "born_self_sum_kT": 2.4043128300245993,
+          "water_chain_per_water_kT": 3.0177570538684217,
+          "water_chain_sum_kT": 42.248598754157904
+        }
+      }
+    },
+    "t9_59": {
+      "opened": {
+        "0": {
+          "heads": 5.0,
+          "water": 29.0,
+          "born_self_per_head_kT": 1.2142874494690683,
+          "born_self_sum_kT": 6.071437247345341,
+          "water_chain_per_water_kT": 2.27925559189076,
+          "water_chain_sum_kT": 66.09841216483204
+        },
+        "100": {
+          "heads": 12.0,
+          "water": 41.0,
+          "born_self_per_head_kT": 0.708205578139141,
+          "born_self_sum_kT": 8.498466937669692,
+          "water_chain_per_water_kT": 2.1210953389718514,
+          "water_chain_sum_kT": 86.96490889784592
+        },
+        "200": {
+          "heads": 14.0,
+          "water": 48.0,
+          "born_self_per_head_kT": 0.6876820570579386,
+          "born_self_sum_kT": 9.62754879881114,
+          "water_chain_per_water_kT": 0.7700971233009907,
+          "water_chain_sum_kT": 36.964661918447554
+        },
+        "300": {
+          "heads": 11.0,
+          "water": 57.0,
+          "born_self_per_head_kT": 0.5369602073112731,
+          "born_self_sum_kT": 5.906562280424005,
+          "water_chain_per_water_kT": 1.1826067482154123,
+          "water_chain_sum_kT": 67.4085846482785
+        },
+        "400": {
+          "heads": 9.0,
+          "water": 46.0,
+          "born_self_per_head_kT": 0.656549649158187,
+          "born_self_sum_kT": 5.908946842423683,
+          "water_chain_per_water_kT": 1.1789999532782818,
+          "water_chain_sum_kT": 54.23399785080096
+        }
+      },
+      "other": {
+        "0": {
+          "heads": 5.0,
+          "water": 29.0,
+          "born_self_per_head_kT": 1.2142874494690683,
+          "born_self_sum_kT": 6.071437247345341,
+          "water_chain_per_water_kT": 2.27925559189076,
+          "water_chain_sum_kT": 66.09841216483204
+        },
+        "100": {
+          "heads": 5.333333333333333,
+          "water": 23.666666666666668,
+          "born_self_per_head_kT": 0.9053686602641259,
+          "born_self_sum_kT": 4.744496695447906,
+          "water_chain_per_water_kT": 2.0811194903525774,
+          "water_chain_sum_kT": 48.71307523134629
+        },
+        "200": {
+          "heads": 4.333333333333333,
+          "water": 12.666666666666666,
+          "born_self_per_head_kT": 0.8994310213411464,
+          "born_self_sum_kT": 3.7139330264161394,
+          "water_chain_per_water_kT": 3.5203870400174964,
+          "water_chain_sum_kT": 29.679551861388887
+        },
+        "300": {
+          "heads": 5.666666666666667,
+          "water": 16.0,
+          "born_self_per_head_kT": 0.9519473641348628,
+          "born_self_sum_kT": 5.062371759259096,
+          "water_chain_per_water_kT": 1.9680161073478128,
+          "water_chain_sum_kT": 29.976515406413835
+        },
+        "400": {
+          "heads": 4.0,
+          "water": 11.0,
+          "born_self_per_head_kT": 1.2243906111815888,
+          "born_self_sum_kT": 3.5226917649744798,
+          "water_chain_per_water_kT": 2.08284456870077,
+          "water_chain_sum_kT": 22.09291676593133
+        }
+      }
+    }
+  },
+  "branches": {
+    "r1_3": [
+      {
+        "folder": "runs/oleate/branches/free_r1_3_0",
+        "replica": 0,
+        "noise": 731000,
+        "outcome": "opened",
+        "values": {
+          "0": {
+            "heads": 8,
+            "water": 33,
+            "born_self_per_head_kT": 0.7136245291657902,
+            "born_self_sum_kT": 5.708996233326322,
+            "water_chain_per_water_kT": 1.7628587116506147,
+            "water_chain_sum_kT": 58.174337484470286
+          },
+          "100": {
+            "heads": 8,
+            "water": 44,
+            "born_self_per_head_kT": 0.7738902033477326,
+            "born_self_sum_kT": 6.191121626781861,
+            "water_chain_per_water_kT": 1.0893267368831774,
+            "water_chain_sum_kT": 47.9303764228598
+          },
+          "200": {
+            "heads": 10,
+            "water": 38,
+            "born_self_per_head_kT": 0.6510987698934618,
+            "born_self_sum_kT": 6.510987698934618,
+            "water_chain_per_water_kT": 0.927303946819585,
+            "water_chain_sum_kT": 35.23754997914423
+          },
+          "300": {
+            "heads": 13,
+            "water": 46,
+            "born_self_per_head_kT": 0.7397195747220516,
+            "born_self_sum_kT": 9.616354471386671,
+            "water_chain_per_water_kT": 1.0153850469129255,
+            "water_chain_sum_kT": 46.70771215799457
+          },
+          "400": {
+            "heads": 9,
+            "water": 39,
+            "born_self_per_head_kT": 0.6695923064885094,
+            "born_self_sum_kT": 6.026330758396585,
+            "water_chain_per_water_kT": 1.4184505461786918,
+            "water_chain_sum_kT": 55.31957130096898
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_r1_3_1",
+        "replica": 1,
+        "noise": 731100,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 8,
+            "water": 33,
+            "born_self_per_head_kT": 0.7136245291657902,
+            "born_self_sum_kT": 5.708996233326322,
+            "water_chain_per_water_kT": 1.7628587116506147,
+            "water_chain_sum_kT": 58.174337484470286
+          },
+          "100": {
+            "heads": 10,
+            "water": 37,
+            "born_self_per_head_kT": 0.6655893436184191,
+            "born_self_sum_kT": 6.655893436184192,
+            "water_chain_per_water_kT": 1.9623288773513183,
+            "water_chain_sum_kT": 72.60616846199878
+          },
+          "200": {
+            "heads": 11,
+            "water": 35,
+            "born_self_per_head_kT": 0.6029836479147206,
+            "born_self_sum_kT": 6.632820127061927,
+            "water_chain_per_water_kT": 1.2104293497409648,
+            "water_chain_sum_kT": 42.36502724093377
+          },
+          "300": {
+            "heads": 5,
+            "water": 34,
+            "born_self_per_head_kT": 0.6661951827909083,
+            "born_self_sum_kT": 3.3309759139545414,
+            "water_chain_per_water_kT": 1.64747756169833,
+            "water_chain_sum_kT": 56.01423709774322
+          },
+          "400": {
+            "heads": 9,
+            "water": 29,
+            "born_self_per_head_kT": 0.7192339291786092,
+            "born_self_sum_kT": 6.473105362607483,
+            "water_chain_per_water_kT": 1.6213343915883394,
+            "water_chain_sum_kT": 47.01869735606184
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_r1_3_2",
+        "replica": 2,
+        "noise": 731200,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 8,
+            "water": 33,
+            "born_self_per_head_kT": 0.7136245291657902,
+            "born_self_sum_kT": 5.708996233326322,
+            "water_chain_per_water_kT": 1.7628587116506147,
+            "water_chain_sum_kT": 58.174337484470286
+          },
+          "100": {
+            "heads": 8,
+            "water": 37,
+            "born_self_per_head_kT": 0.7377556022014384,
+            "born_self_sum_kT": 5.9020448176115075,
+            "water_chain_per_water_kT": 1.3747882810594396,
+            "water_chain_sum_kT": 50.86716639919926
+          },
+          "200": {
+            "heads": 5,
+            "water": 27,
+            "born_self_per_head_kT": 0.7058442197374578,
+            "born_self_sum_kT": 3.529221098687289,
+            "water_chain_per_water_kT": 1.8744772289152405,
+            "water_chain_sum_kT": 50.61088518071149
+          },
+          "300": {
+            "heads": 5,
+            "water": 22,
+            "born_self_per_head_kT": 0.968138676791104,
+            "born_self_sum_kT": 4.84069338395552,
+            "water_chain_per_water_kT": 1.8553887776517344,
+            "water_chain_sum_kT": 40.81855310833816
+          },
+          "400": {
+            "heads": 5,
+            "water": 21,
+            "born_self_per_head_kT": 0.5875411680138442,
+            "born_self_sum_kT": 2.9377058400692206,
+            "water_chain_per_water_kT": 2.1188622299325437,
+            "water_chain_sum_kT": 44.496106828583414
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_r1_3_3",
+        "replica": 3,
+        "noise": 731300,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 8,
+            "water": 33,
+            "born_self_per_head_kT": 0.7136245291657902,
+            "born_self_sum_kT": 5.708996233326322,
+            "water_chain_per_water_kT": 1.7628587116506147,
+            "water_chain_sum_kT": 58.174337484470286
+          },
+          "100": {
+            "heads": 11,
+            "water": 42,
+            "born_self_per_head_kT": 0.5706717741318406,
+            "born_self_sum_kT": 6.277389515450246,
+            "water_chain_per_water_kT": 1.9701890400314792,
+            "water_chain_sum_kT": 82.74793968132212
+          },
+          "200": {
+            "heads": 13,
+            "water": 40,
+            "born_self_per_head_kT": 0.7273792568246491,
+            "born_self_sum_kT": 9.455930338720439,
+            "water_chain_per_water_kT": 1.1976784893463004,
+            "water_chain_sum_kT": 47.907139573852014
+          },
+          "300": {
+            "heads": 7,
+            "water": 31,
+            "born_self_per_head_kT": 0.7702213282892219,
+            "born_self_sum_kT": 5.391549298024553,
+            "water_chain_per_water_kT": 1.1867928694687182,
+            "water_chain_sum_kT": 36.790578953530265
+          },
+          "400": {
+            "heads": 2,
+            "water": 8,
+            "born_self_per_head_kT": 1.1517006878332023,
+            "born_self_sum_kT": 2.3034013756664047,
+            "water_chain_per_water_kT": 2.5329610243423484,
+            "water_chain_sum_kT": 20.263688194738787
+          }
+        }
+      }
+    ],
+    "r2_13": [
+      {
+        "folder": "runs/oleate/branches/free_r2_13_0",
+        "replica": 0,
+        "noise": 731002,
+        "outcome": "opened",
+        "values": {
+          "0": {
+            "heads": 7,
+            "water": 28,
+            "born_self_per_head_kT": 0.8550776852875478,
+            "born_self_sum_kT": 5.985543797012834,
+            "water_chain_per_water_kT": 1.3278721711393813,
+            "water_chain_sum_kT": 37.18042079190268
+          },
+          "100": {
+            "heads": 5,
+            "water": 30,
+            "born_self_per_head_kT": 0.7994907993673095,
+            "born_self_sum_kT": 3.9974539968365472,
+            "water_chain_per_water_kT": 1.8965949053358924,
+            "water_chain_sum_kT": 56.89784716007677
+          },
+          "200": {
+            "heads": 7,
+            "water": 36,
+            "born_self_per_head_kT": 0.6353504559226033,
+            "born_self_sum_kT": 4.447453191458223,
+            "water_chain_per_water_kT": 1.6487964377218765,
+            "water_chain_sum_kT": 59.35667175798755
+          },
+          "300": {
+            "heads": 10,
+            "water": 31,
+            "born_self_per_head_kT": 0.9682608708423143,
+            "born_self_sum_kT": 9.682608708423142,
+            "water_chain_per_water_kT": 2.1177242973588766,
+            "water_chain_sum_kT": 65.64945321812517
+          },
+          "400": {
+            "heads": 12,
+            "water": 28,
+            "born_self_per_head_kT": 0.8319429697692886,
+            "born_self_sum_kT": 9.983315637231463,
+            "water_chain_per_water_kT": 1.707471304398791,
+            "water_chain_sum_kT": 47.80919652316615
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_r2_13_1",
+        "replica": 1,
+        "noise": 731102,
+        "outcome": "opened",
+        "values": {
+          "0": {
+            "heads": 7,
+            "water": 28,
+            "born_self_per_head_kT": 0.8550776852875478,
+            "born_self_sum_kT": 5.985543797012834,
+            "water_chain_per_water_kT": 1.3278721711393813,
+            "water_chain_sum_kT": 37.18042079190268
+          },
+          "100": {
+            "heads": 8,
+            "water": 37,
+            "born_self_per_head_kT": 0.799855606372472,
+            "born_self_sum_kT": 6.398844850979776,
+            "water_chain_per_water_kT": 1.5203134111995198,
+            "water_chain_sum_kT": 56.25159621438223
+          },
+          "200": {
+            "heads": 8,
+            "water": 39,
+            "born_self_per_head_kT": 0.9058843069975373,
+            "born_self_sum_kT": 7.247074455980298,
+            "water_chain_per_water_kT": 1.7028709690192694,
+            "water_chain_sum_kT": 66.41196779175151
+          },
+          "300": {
+            "heads": 10,
+            "water": 40,
+            "born_self_per_head_kT": 0.7332862298374161,
+            "born_self_sum_kT": 7.332862298374161,
+            "water_chain_per_water_kT": 1.5915841096477898,
+            "water_chain_sum_kT": 63.66336438591159
+          },
+          "400": {
+            "heads": 8,
+            "water": 38,
+            "born_self_per_head_kT": 0.6942306160182392,
+            "born_self_sum_kT": 5.553844928145914,
+            "water_chain_per_water_kT": 1.5083810208056672,
+            "water_chain_sum_kT": 57.31847879061535
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_r2_13_2",
+        "replica": 2,
+        "noise": 731202,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 7,
+            "water": 28,
+            "born_self_per_head_kT": 0.8550776852875478,
+            "born_self_sum_kT": 5.985543797012834,
+            "water_chain_per_water_kT": 1.3278721711393813,
+            "water_chain_sum_kT": 37.18042079190268
+          },
+          "100": {
+            "heads": 4,
+            "water": 15,
+            "born_self_per_head_kT": 0.9316968869027906,
+            "born_self_sum_kT": 3.7267875476111625,
+            "water_chain_per_water_kT": 3.292552954390086,
+            "water_chain_sum_kT": 49.38829431585129
+          },
+          "200": {
+            "heads": 3,
+            "water": 8,
+            "born_self_per_head_kT": 0.9759720181534025,
+            "born_self_sum_kT": 2.9279160544602076,
+            "water_chain_per_water_kT": 1.478471791622874,
+            "water_chain_sum_kT": 11.827774332982992
+          },
+          "300": {
+            "heads": 2,
+            "water": 8,
+            "born_self_per_head_kT": 0.7755289969500696,
+            "born_self_sum_kT": 1.5510579939001392,
+            "water_chain_per_water_kT": 3.162746549737291,
+            "water_chain_sum_kT": 25.30197239789833
+          },
+          "400": {
+            "heads": 1,
+            "water": 3,
+            "born_self_per_head_kT": 0.6851886211750922,
+            "born_self_sum_kT": 0.6851886211750922,
+            "water_chain_per_water_kT": 3.1119860939849886,
+            "water_chain_sum_kT": 9.335958281954966
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_r2_13_3",
+        "replica": 3,
+        "noise": 731302,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 7,
+            "water": 28,
+            "born_self_per_head_kT": 0.8550776852875478,
+            "born_self_sum_kT": 5.985543797012834,
+            "water_chain_per_water_kT": 1.3278721711393813,
+            "water_chain_sum_kT": 37.18042079190268
+          },
+          "100": {
+            "heads": 7,
+            "water": 21,
+            "born_self_per_head_kT": 0.8003544712340842,
+            "born_self_sum_kT": 5.6024812986385895,
+            "water_chain_per_water_kT": 2.618586186153112,
+            "water_chain_sum_kT": 54.990309909215355
+          },
+          "200": {
+            "heads": 3,
+            "water": 16,
+            "born_self_per_head_kT": 0.9927413506437093,
+            "born_self_sum_kT": 2.978224051931128,
+            "water_chain_per_water_kT": 3.617569136828699,
+            "water_chain_sum_kT": 57.881106189259185
+          },
+          "300": {
+            "heads": 2,
+            "water": 18,
+            "born_self_per_head_kT": 0.7279073782971404,
+            "born_self_sum_kT": 1.4558147565942807,
+            "water_chain_per_water_kT": 2.125263837465817,
+            "water_chain_sum_kT": 38.254749074384705
+          },
+          "400": {
+            "heads": 3,
+            "water": 15,
+            "born_self_per_head_kT": 0.6315915216764773,
+            "born_self_sum_kT": 1.8947745650294316,
+            "water_chain_per_water_kT": 1.958218562445791,
+            "water_chain_sum_kT": 29.373278436686867
+          }
+        }
+      }
+    ],
+    "t11_365": [
+      {
+        "folder": "runs/oleate/branches/free_t11_365_0",
+        "replica": 0,
+        "noise": 731020,
+        "outcome": "opened",
+        "values": {
+          "0": {
+            "heads": 10,
+            "water": 49,
+            "born_self_per_head_kT": 0.596843820885151,
+            "born_self_sum_kT": 5.96843820885151,
+            "water_chain_per_water_kT": 1.1749459658348569,
+            "water_chain_sum_kT": 57.572352325907985
+          },
+          "100": {
+            "heads": 11,
+            "water": 46,
+            "born_self_per_head_kT": 0.7554731125543789,
+            "born_self_sum_kT": 8.310204238098168,
+            "water_chain_per_water_kT": 1.1112647491912515,
+            "water_chain_sum_kT": 51.118178462797566
+          },
+          "200": {
+            "heads": 13,
+            "water": 47,
+            "born_self_per_head_kT": 0.6028320794606477,
+            "born_self_sum_kT": 7.83681703298842,
+            "water_chain_per_water_kT": 1.0707087109859614,
+            "water_chain_sum_kT": 50.32330941634019
+          },
+          "300": {
+            "heads": 11,
+            "water": 53,
+            "born_self_per_head_kT": 0.4856146734934495,
+            "born_self_sum_kT": 5.341761408427945,
+            "water_chain_per_water_kT": 1.2384020203352017,
+            "water_chain_sum_kT": 65.63530707776569
+          },
+          "400": {
+            "heads": 11,
+            "water": 54,
+            "born_self_per_head_kT": 0.5255641529832625,
+            "born_self_sum_kT": 5.781205682815887,
+            "water_chain_per_water_kT": 0.8530686504395318,
+            "water_chain_sum_kT": 46.06570712373472
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_t11_365_1",
+        "replica": 1,
+        "noise": 731120,
+        "outcome": "opened",
+        "values": {
+          "0": {
+            "heads": 10,
+            "water": 49,
+            "born_self_per_head_kT": 0.596843820885151,
+            "born_self_sum_kT": 5.96843820885151,
+            "water_chain_per_water_kT": 1.1749459658348569,
+            "water_chain_sum_kT": 57.572352325907985
+          },
+          "100": {
+            "heads": 12,
+            "water": 45,
+            "born_self_per_head_kT": 0.5991258730836846,
+            "born_self_sum_kT": 7.189510477004215,
+            "water_chain_per_water_kT": 1.2373260206763843,
+            "water_chain_sum_kT": 55.67967093043729
+          },
+          "200": {
+            "heads": 11,
+            "water": 55,
+            "born_self_per_head_kT": 0.44227946803832763,
+            "born_self_sum_kT": 4.865074148421604,
+            "water_chain_per_water_kT": 0.9788126081669546,
+            "water_chain_sum_kT": 53.8346934491825
+          },
+          "300": {
+            "heads": 14,
+            "water": 49,
+            "born_self_per_head_kT": 0.46006585772000863,
+            "born_self_sum_kT": 6.440922008080121,
+            "water_chain_per_water_kT": 1.0698371215805234,
+            "water_chain_sum_kT": 52.422018957445644
+          },
+          "400": {
+            "heads": 8,
+            "water": 56,
+            "born_self_per_head_kT": 0.3463362971876152,
+            "born_self_sum_kT": 2.7706903775009217,
+            "water_chain_per_water_kT": 0.955321046882436,
+            "water_chain_sum_kT": 53.497978625416415
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_t11_365_2",
+        "replica": 2,
+        "noise": 731220,
+        "outcome": "opened",
+        "values": {
+          "0": {
+            "heads": 10,
+            "water": 49,
+            "born_self_per_head_kT": 0.596843820885151,
+            "born_self_sum_kT": 5.96843820885151,
+            "water_chain_per_water_kT": 1.1749459658348569,
+            "water_chain_sum_kT": 57.572352325907985
+          },
+          "100": {
+            "heads": 10,
+            "water": 46,
+            "born_self_per_head_kT": 0.5511643880756163,
+            "born_self_sum_kT": 5.5116438807561625,
+            "water_chain_per_water_kT": 0.5731620818799104,
+            "water_chain_sum_kT": 26.365455766475876
+          },
+          "200": {
+            "heads": 11,
+            "water": 51,
+            "born_self_per_head_kT": 0.4666829994664811,
+            "born_self_sum_kT": 5.1335129941312925,
+            "water_chain_per_water_kT": 0.8853075764277113,
+            "water_chain_sum_kT": 45.150686397813274
+          },
+          "300": {
+            "heads": 13,
+            "water": 52,
+            "born_self_per_head_kT": 0.4433352759023879,
+            "born_self_sum_kT": 5.763358586731043,
+            "water_chain_per_water_kT": 0.7480360778160714,
+            "water_chain_sum_kT": 38.89787604643571
+          },
+          "400": {
+            "heads": 10,
+            "water": 41,
+            "born_self_per_head_kT": 0.6995086335684837,
+            "born_self_sum_kT": 6.995086335684837,
+            "water_chain_per_water_kT": 1.1973242842630947,
+            "water_chain_sum_kT": 49.09029565478688
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_t11_365_3",
+        "replica": 3,
+        "noise": 731320,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 10,
+            "water": 49,
+            "born_self_per_head_kT": 0.596843820885151,
+            "born_self_sum_kT": 5.96843820885151,
+            "water_chain_per_water_kT": 1.1749459658348569,
+            "water_chain_sum_kT": 57.572352325907985
+          },
+          "100": {
+            "heads": 7,
+            "water": 33,
+            "born_self_per_head_kT": 0.721587804910178,
+            "born_self_sum_kT": 5.051114634371246,
+            "water_chain_per_water_kT": 1.252242283054921,
+            "water_chain_sum_kT": 41.32399534081239
+          },
+          "200": {
+            "heads": 7,
+            "water": 30,
+            "born_self_per_head_kT": 0.6679817045692305,
+            "born_self_sum_kT": 4.675871931984613,
+            "water_chain_per_water_kT": 1.7934669659310325,
+            "water_chain_sum_kT": 53.80400897793098
+          },
+          "300": {
+            "heads": 3,
+            "water": 15,
+            "born_self_per_head_kT": 0.8527117077300611,
+            "born_self_sum_kT": 2.5581351231901834,
+            "water_chain_per_water_kT": 2.7664705715198834,
+            "water_chain_sum_kT": 41.49705857279825
+          },
+          "400": {
+            "heads": 3,
+            "water": 14,
+            "born_self_per_head_kT": 0.8014376100081998,
+            "born_self_sum_kT": 2.4043128300245993,
+            "water_chain_per_water_kT": 3.0177570538684217,
+            "water_chain_sum_kT": 42.248598754157904
+          }
+        }
+      }
+    ],
+    "t9_59": [
+      {
+        "folder": "runs/oleate/branches/free_t9_59_0",
+        "replica": 0,
+        "noise": 731014,
+        "outcome": "opened",
+        "values": {
+          "0": {
+            "heads": 5,
+            "water": 29,
+            "born_self_per_head_kT": 1.2142874494690683,
+            "born_self_sum_kT": 6.071437247345341,
+            "water_chain_per_water_kT": 2.27925559189076,
+            "water_chain_sum_kT": 66.09841216483204
+          },
+          "100": {
+            "heads": 12,
+            "water": 41,
+            "born_self_per_head_kT": 0.708205578139141,
+            "born_self_sum_kT": 8.498466937669692,
+            "water_chain_per_water_kT": 2.1210953389718514,
+            "water_chain_sum_kT": 86.96490889784592
+          },
+          "200": {
+            "heads": 14,
+            "water": 48,
+            "born_self_per_head_kT": 0.6876820570579386,
+            "born_self_sum_kT": 9.62754879881114,
+            "water_chain_per_water_kT": 0.7700971233009907,
+            "water_chain_sum_kT": 36.964661918447554
+          },
+          "300": {
+            "heads": 11,
+            "water": 57,
+            "born_self_per_head_kT": 0.5369602073112731,
+            "born_self_sum_kT": 5.906562280424005,
+            "water_chain_per_water_kT": 1.1826067482154123,
+            "water_chain_sum_kT": 67.4085846482785
+          },
+          "400": {
+            "heads": 9,
+            "water": 46,
+            "born_self_per_head_kT": 0.656549649158187,
+            "born_self_sum_kT": 5.908946842423683,
+            "water_chain_per_water_kT": 1.1789999532782818,
+            "water_chain_sum_kT": 54.23399785080096
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_t9_59_1",
+        "replica": 1,
+        "noise": 731114,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 5,
+            "water": 29,
+            "born_self_per_head_kT": 1.2142874494690683,
+            "born_self_sum_kT": 6.071437247345341,
+            "water_chain_per_water_kT": 2.27925559189076,
+            "water_chain_sum_kT": 66.09841216483204
+          },
+          "100": {
+            "heads": 6,
+            "water": 28,
+            "born_self_per_head_kT": 0.7936798609422994,
+            "born_self_sum_kT": 4.762079165653796,
+            "water_chain_per_water_kT": 1.9815399638259195,
+            "water_chain_sum_kT": 55.48311898712574
+          },
+          "200": {
+            "heads": 7,
+            "water": 23,
+            "born_self_per_head_kT": 0.761729971794525,
+            "born_self_sum_kT": 5.332109802561675,
+            "water_chain_per_water_kT": 1.16143016505474,
+            "water_chain_sum_kT": 26.71289379625902
+          },
+          "300": {
+            "heads": 12,
+            "water": 29,
+            "born_self_per_head_kT": 0.8634356113557339,
+            "born_self_sum_kT": 10.361227336268806,
+            "water_chain_per_water_kT": 1.7053256729157498,
+            "water_chain_sum_kT": 49.45444451455674
+          },
+          "400": {
+            "heads": 5,
+            "water": 21,
+            "born_self_per_head_kT": 0.7079535711662468,
+            "born_self_sum_kT": 3.539767855831234,
+            "water_chain_per_water_kT": 1.822692833928676,
+            "water_chain_sum_kT": 38.2765495125022
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_t9_59_2",
+        "replica": 2,
+        "noise": 731214,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 5,
+            "water": 29,
+            "born_self_per_head_kT": 1.2142874494690683,
+            "born_self_sum_kT": 6.071437247345341,
+            "water_chain_per_water_kT": 2.27925559189076,
+            "water_chain_sum_kT": 66.09841216483204
+          },
+          "100": {
+            "heads": 7,
+            "water": 26,
+            "born_self_per_head_kT": 0.9260331402849221,
+            "born_self_sum_kT": 6.482231981994455,
+            "water_chain_per_water_kT": 2.0227991204413636,
+            "water_chain_sum_kT": 52.59277713147546
+          },
+          "200": {
+            "heads": 3,
+            "water": 5,
+            "born_self_per_head_kT": 0.993982310514616,
+            "born_self_sum_kT": 2.981946931543848,
+            "water_chain_per_water_kT": 6.334309552413968,
+            "water_chain_sum_kT": 31.671547762069842
+          },
+          "300": {
+            "heads": 3,
+            "water": 9,
+            "born_self_per_head_kT": 0.8410749794107749,
+            "born_self_sum_kT": 2.5232249382323246,
+            "water_chain_per_water_kT": 1.5121247865921241,
+            "water_chain_sum_kT": 13.609123079329118
+          },
+          "400": {
+            "heads": 6,
+            "water": 9,
+            "born_self_per_head_kT": 0.812617835342737,
+            "born_self_sum_kT": 4.875707012056422,
+            "water_chain_per_water_kT": 2.454113028128481,
+            "water_chain_sum_kT": 22.08701725315633
+          }
+        }
+      },
+      {
+        "folder": "runs/oleate/branches/free_t9_59_3",
+        "replica": 3,
+        "noise": 731314,
+        "outcome": "other",
+        "values": {
+          "0": {
+            "heads": 5,
+            "water": 29,
+            "born_self_per_head_kT": 1.2142874494690683,
+            "born_self_sum_kT": 6.071437247345341,
+            "water_chain_per_water_kT": 2.27925559189076,
+            "water_chain_sum_kT": 66.09841216483204
+          },
+          "100": {
+            "heads": 3,
+            "water": 17,
+            "born_self_per_head_kT": 0.9963929795651563,
+            "born_self_sum_kT": 2.989178938695469,
+            "water_chain_per_water_kT": 2.2390193867904493,
+            "water_chain_sum_kT": 38.06332957543764
+          },
+          "200": {
+            "heads": 3,
+            "water": 10,
+            "born_self_per_head_kT": 0.9425807817142982,
+            "born_self_sum_kT": 2.8277423451428945,
+            "water_chain_per_water_kT": 3.0654214025837803,
+            "water_chain_sum_kT": 30.654214025837803
+          },
+          "300": {
+            "heads": 2,
+            "water": 10,
+            "born_self_per_head_kT": 1.1513315016380796,
+            "born_self_sum_kT": 2.3026630032761592,
+            "water_chain_per_water_kT": 2.686597862535565,
+            "water_chain_sum_kT": 26.865978625355652
+          },
+          "400": {
+            "heads": 1,
+            "water": 3,
+            "born_self_per_head_kT": 2.1526004270357824,
+            "born_self_sum_kT": 2.1526004270357824,
+            "water_chain_per_water_kT": 1.9717278440451542,
+            "water_chain_sum_kT": 5.915183532135463
+          }
+        }
+      }
+    ]
+  }
+}

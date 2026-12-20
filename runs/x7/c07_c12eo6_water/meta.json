@@ -1,0 +1,10 @@
+{
+  "title": "C12EO6 self-assembly (random), 800 lipids, 200000 water",
+  "box": [41.2390022277832, 41.2390022277832, 41.2390022277832],
+  "types": ["H2O", "MeOH", "EO", "Et", "Me"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06399308847851565,
+  "frame_every": 2000,
+  "water_stride": 100,
+  "barostat": "off"
+}

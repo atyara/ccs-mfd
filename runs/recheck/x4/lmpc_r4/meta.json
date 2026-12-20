@@ -1,0 +1,11 @@
+{
+  "title": "DMPC=1,LMPC=4 bilayer, 2666 lipids, 200000 water",
+  "box": [42.472984313964844, 42.472984313964844, 42.472984313964844],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "MeOH"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.06853654268429878,
+  "frame_every": 1000,
+  "water_stride": 1,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

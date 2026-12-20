@@ -1,0 +1,15 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+== C12 bilayer, 1200 lipids, 12000 water
+N = 19200 beads, box = 18.566 x 18.566 x 18.566 r_c (11.0 x 11.0 x 11.0 nm), 13200 molecules, 6000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 69.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Iso, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps, p0 = 24.0500
+minimised 100 steps
+step    7360/20000  1471.3 steps/s  T = 1.0443  eta 9 s
+step   15790/20000  1578.1 steps/s  T = 1.0332  eta 3 s
+step   20000/20000  1620.2 steps/s  T = 1.0427  eta 0 s
+done: 20000 steps in 12.3 s (1619.9 steps/s, 31.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 38.1, total (head flanks) NaN, head-head NaN, water 50% 40.1
+area per lipid: 0.554 r_c^2 per leaflet = 19.4 A^2  (thesis convention L^2/N: 9.7 A^2)
+transmembrane exchange: 625 lipids in the other leaflet, 3233 transitions
+output written to runs/chain/d_et_ref

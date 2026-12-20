@@ -1,0 +1,23 @@
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+quantity & revised model, \set{AA\_V01} & revised model, \set{AA\_C08} & reference \\
+\midrule
+DMPC, 2000 lipids in the box & 63.4\,\si{\angstrom\squared}; $D_{\mathrm{HH}}$ 35.5\,\si{\angstrom}; chain core 28.2\,\si{\angstrom} & 63.4\,\si{\angstrom\squared}; $D_{\mathrm{HH}}$ 35.5\,\si{\angstrom}; chain core 28.5\,\si{\angstrom} & \qty{60.6}{\angstrom\squared}; 35.3; 25.4~\cite{kucerka2005} \\
+lipids in the other leaflet, 1600--2400 lipids & 4, 4, 11, 11, 13 & 0, 0, 0, 0, 0 & none expected~\cite{marquardt2017} \\
+400 lipids in the periodic box & one aggregate in 3 of 4 membranes (micelle, tube); 2 aggregates in 1 & one aggregate in 4 of 4 membranes (network, tube) & thesis: micelles, tubes \\
+vesicle from a bilayer patch & 4 of 4; lipid-free core of 360--440\,\si{\nano\metre\cubed} & 4 of 4; lipid-free core of 330--430\,\si{\nano\metre\cubed} & thesis: vesicle \\
+vesicle from a dispersed start & DMPC: one vesicle of 782 lipids; mixed membranes: 13--18 micelles, largest 219--240 lipids & all four membranes: 13--24 micelles, largest 144--237 lipids & thesis: vesicle \\
+fusion, box of the thesis & no pore in 3 runs; tension 24\,\si{\milli\newton\per\metre}; 81\,\% of the cargo still inside after \num{120000} steps & no pore in 3 runs; tension 35\,\si{\milli\newton\per\metre}; 95\,\% of the cargo still inside after \num{120000} steps & thesis: fusion \\
+fusion, stretched membrane & strain 55\,\%, 31\,\si{\milli\newton\per\metre}: hole after \num{5100} and \num{7700} steps; 84--85\,\% of the cargo across, 8\,\% still in the vesicle & strain 55\,\%, 42\,\si{\milli\newton\per\metre}: hole after \num{2900} and \num{7300} steps; 0--1\,\% of the cargo across, 95--98\,\% still in the vesicle &  \\
+fusion, smaller strain & -- & strain 47\,\%, 39\,\si{\milli\newton\per\metre}: no hole in 2 runs; 0\,\% of the cargo across; strain 51\,\%, 41\,\si{\milli\newton\per\metre}: hole in 1 of 2 runs after \num{22600} steps; 0\,\% of the cargo across &  \\
+fusion, stretched, without Born term & -- & strain 55\,\%, 42\,\si{\milli\newton\per\metre}: hole after \num{3400} and \num{3300} steps; 91--93\,\% of the cargo across, 4--5\,\% still in the vesicle &  \\
+calmodulin, backbone $R_{\mathrm g}$ & 21.4\,\si{\angstrom} at $k_{\mathrm{BB}}=2$; 18.3\,\si{\angstrom} without springs & 21.4\,\si{\angstrom} at $k_{\mathrm{BB}}=2$; 30.9\,\si{\angstrom} without springs & crystal 21.4 \\
+haemoglobin, backbone $R_{\mathrm g}$ & 27.0\,\si{\angstrom}; with contact springs 22.4\,\si{\angstrom} & 70.1\,\si{\angstrom}; with contact springs 23.6\,\si{\angstrom} & crystal 23.7 \\
+His$_6$, His$_8$, His$_{10}$ at the film & anchored film 35, 22, 12\,\%; free film 42, 40, 45\,\% & anchored film 20, 21, 14\,\%; free film 24, 26, 22\,\% & thesis 58, 50, 55\,\% \\
+histidine in mixtures, anchored film & histidine 5--8\,\%; partner more often in 4 of 6 mixtures & histidine 3--5\,\%; partner more often in 5 of 6 mixtures & thesis: histidine binds \\
+insulin staying at the film (imidazole beads at zinc) & wild type 7 of 8 (0.6); His$_6$ 2 of 3 (2.5); His$_8$ 7 of 8 (4.5) & wild type 2 of 5 (0.4); His$_6$ 3 of 3 (4.4); His$_8$ 4 of 5 (3.6) & thesis: only with tag \\
+kalata B1 & 67, 38, 79, 17\,\% at the membrane for 24, 144, 264, 350 peptides; amplitude 55, 57, 147, 57\,\si{\angstrom} & 38, 5, 5, 5\,\% at the membrane for 24, 144, 264, 350 peptides; amplitude 59, 59, 58, 58\,\si{\angstrom} & binds to membranes~\cite{huang2009} \\
+C$_{12}$E$_6$ at the water surface & 30.9\,\si{\milli\newton\per\metre} at \qty{2.2}{\pernmsq} without micelles; with micelles 2.2--2.4\,\si{\pernmsq}, 26--33\,\si{\milli\newton\per\metre} & 30.8\,\si{\milli\newton\per\metre} at \qty{2.7}{\pernmsq} without micelles; with micelles 2.5\,\si{\pernmsq}, 37\,\si{\milli\newton\per\metre} & \qty{1.8}{\pernmsq}~\cite{lu1994} \\
+cations with an anion in contact & 16.6\,\%; without charge 10.2\,\% & 12.6\,\%; without charge 7.9\,\% & \qty{11.6}{\percent} for an ideal solution \\
+\bottomrule
+\end{tabularx}

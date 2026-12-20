@@ -1,0 +1,11 @@
+NMeImidazole: N-methylimidazole, 12 atoms, charge +0, radii cosmo
+  step   1  E = -265.64141805 Eh  |g|max = 0.01558
+  step   2  E = -265.64203183 Eh  |g|max = 0.01437
+  step   3  E = -265.64253799 Eh  |g|max = 0.00468
+  step   4  E = -265.64283498 Eh  |g|max = 0.00658
+  step   5  E = -265.64295644 Eh  |g|max = 0.00238
+  step   6  E = -265.64302802 Eh  |g|max = 0.00197
+  step   7  E = -265.64305766 Eh  |g|max = 0.00257
+  step   8  E = -265.64306993 Eh  |g|max = 0.00116
+  step   9  E = -265.64307589 Eh  |g|max = 0.00080
+NMeImidazole done: 9 steps, 276 s, area 124.19 A^2, sigma -0.0093 ... +0.0198, outlying charge +0.0259 e

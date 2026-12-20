@@ -1,0 +1,6 @@
+# Stiff bond between the phosphate and the choline bead of a phosphatidylcholine, for mfd --chains.
+# bond A B r0/A k/(kT/A^2): rest length of the bond rule (about 4.5 A between P and N), k the largest
+#   the time step of 0.04 integrates (150 in engine units at 310 K).
+# Control of 2026-12-16 on the range of the repulsion between two bilayers (runs/run_q.sh pnstiff),
+# not part of the model: with the model spring (k = 4) the two beads are 7.2 +- 2.2 A apart.
+bond DMPN TriMeNP 4.5 4.13

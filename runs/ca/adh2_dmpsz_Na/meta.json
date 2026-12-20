@@ -1,0 +1,11 @@
+{
+  "title": "two DMPSZ bilayers of 500 lipids under osmotic stress, 2616 water between, marked water x = 0",
+  "box": [21.06667137145996, 21.06667137145996, 24.497264862060547],
+  "types": ["H2O", "H2Om", "GlyZ", "DMPN", "MeAc", "Et", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.08191782985726072,
+  "frame_every": 10000,
+  "water_stride": 1,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

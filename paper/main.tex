@@ -1,0 +1,95 @@
+% =====================================================================
+%  Molecular Fragment Dynamics revisited
+%  Build: latexmk main.tex   (pdfLaTeX + Biber, see .latexmkrc)
+%  Figures: MFD_LANG=en python tools/f_figs.py; ... tools/f_bilder.py; ... tools/paper_old.py;
+%           ... tools/paper_plates_old.py; ... tools/paper_overview.py      Tables: python tools/paper_tables.py
+% =====================================================================
+\documentclass[
+  fontsize=10pt,
+  paper=a4,
+  parskip=false,
+  numbers=noenddot,
+  bibliography=totoc,
+  abstract=true,
+  headings=normal,
+]{scrartcl}
+
+\newcommand{\paperauthor}{Andreas Truszkowski-Graw}
+\input{preamble}
+
+\begin{document}
+
+\title{Molecular Fragment Dynamics revisited:\\
+  the original parameters reproduced,\\
+  the model revised, and a particle set\\
+  anchored on measured activity coefficients}
+\author{\paperauthor}
+\date{December 2026}
+\maketitle
+
+\begin{abstract}
+\noindent
+We reimplemented Molecular Fragment Dynamics (MFD), a dissipative particle
+dynamics method that represents molecules by interacting fragments. With the
+original parameters the new Rust/CUDA engine reproduced three of thirteen
+experiments from a 2014 dissertation quantitatively and nine in trend.
+The lipid flip-flop rate could not be reproduced. The original membrane box
+imposed a tension of about \qty{24}{\milli\newton\per\metre}. Relaxing that
+tension suppressed vesicle fusion on the simulated time scale.
+
+With the original repulsions, molecular bead volumes, geometric bonds, an Ewald
+sum over Gaussian charge clouds and explicit ions brought the tension-free area
+of a DMPC bilayer from 77.4 to \qty{61.6}{\angstrom\squared} per lipid.
+A new particle set combines COSMO-SAC repulsions, measured limiting activity
+coefficients for nine fragment classes and a Born term based on local
+permittivity. It gave \qty{59.4}{\angstrom\squared} at \qty{310}{\kelvin},
+compared with \qty{60.6}{\angstrom\squared} measured at \qty{303}{\kelvin}.
+The new model reproduced electroporation and oil detachment qualitatively,
+captured parts of three further laboratory observations and failed to reproduce
+calcium-mediated adhesion. Peptide adsorption weakened and the pressure
+between bilayers exceeded the experimental curve at intermediate hydration.
+
+Three of the deficits were then addressed as options of the engine. Calcium
+pairs anchored on the measured association with dimethyl phosphate and acetate
+gave the measured binding at an anionic membrane, but two such membranes still
+did not adhere. A Poisson solver with the local permittivity lowered the
+membrane capacitance from 14.8 to
+\qty{0.94}{\micro\farad\per\centi\metre\squared}, against 0.51 measured.
+Chains with the real geometry and the volume and tension of the liquid alkane
+gave \qty{65}{\angstrom\squared}, the measured area modulus and an ordered
+phase 45 to \qty{75}{\kelvin} too cold, at the price of leaving the particle set.
+
+The appendices follow one of the laboratory observations, the opening of a DMPC
+membrane by oleate, across starts. At four oleates per DMPC, two of eight
+periodic sheets opened by step \num{150000} and six by step \num{500000}.
+Restarts from configurations with a water path through the membrane show that
+neither the number of charged heads at the path nor the mixing ratio alone
+determines whether such a defect grows or closes.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_intro}
+\input{sections/02_method}
+\input{sections/03_original}
+\input{sections/04_revision}
+\input{sections/05_set}
+\input{sections/06_new}
+\input{sections/06b_thesis}
+\input{sections/06c_tests}
+\input{sections/06d_built}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\appendix
+\input{sections/a_runs}
+\input{sections/b_repeats}
+\input{sections/c_oleate}
+\input{sections/d_bridges}
+\input{sections/e_composition}
+
+\clearpage
+\printbibliography
+
+\end{document}

@@ -1,0 +1,17 @@
+step,time_us,n_agg,largest,largest_kind,largest_rank,hole,n_micelle,n_liposome,n_tube,n_sheet,cavity,cav_total,asph,rg_A,kinds
+0,0,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+10000,0.679345,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+20000,1.35869,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+30000,2.03804,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+40000,2.71738,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+50000,3.39673,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+60000,4.07607,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+70000,4.75542,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+80000,5.43476,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+90000,6.11411,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+100000,6.79345,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+110000,7.4728,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+120000,8.15214,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+130000,8.83149,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+140000,9.51083,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0
+150000,10.1902,1,2134,sheet,2,0,0,0,0,1,0,0,nan,nan,sheet:2134:0

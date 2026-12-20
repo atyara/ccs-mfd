@@ -1,0 +1,43 @@
+{
+  "arguments": [
+    "membrane",
+    "--mix",
+    "DMPC=1,OLN=3",
+    "--lipids",
+    "2666",
+    "--water",
+    "200000",
+    "--ions",
+    "0",
+    "--temperature",
+    "310",
+    "--barostat",
+    "tension",
+    "--born",
+    "local",
+    "--set",
+    "data/AA_C08_v68.8.txt",
+    "--bead-volume",
+    "68.8",
+    "--bonds",
+    "geom",
+    "--elec",
+    "ewald",
+    "--seed",
+    "9",
+    "--steps",
+    "150000",
+    "--frames",
+    "150",
+    "--water-stride",
+    "1",
+    "--backend",
+    "gpu",
+    "--out",
+    "runs/oleate/composition/r3_s9"
+  ],
+  "sha256": {
+    "mfd.exe": "ceeb7286610ec94174fd2dd0effa8d3bb3506fea3a5eecc3cf9e4bd86f421c18",
+    "AA_C08_v68.8.txt": "476ead3f2b99b6ecd6f4feec11201b3dc272a2b384566e334b46090c20bae477"
+  }
+}

@@ -1,0 +1,4 @@
+# Keep the two inputs byte-identical to their archived SHA-256 digests.
+/thesis2/bridge_sites.json -text
+/data/AA_C08_v68.8.txt -text
+*.sh text eol=lf

@@ -1,0 +1,12 @@
+step,time_us,n_agg,largest,largest_kind,largest_rank,hole,n_micelle,n_liposome,n_tube,n_sheet,cavity,cav_total,asph,rg_A,kinds
+0,0,0,0,none,-1,nan,0,0,0,0,0,0,nan,nan,
+20000,1.27986,25,70,micelle,0,nan,25,0,0,0,0,0,0.33018,16.4623,micelle:70:0;micelle:67:0;micelle:57:0;micelle:56:0;micelle:56:0;micelle:52:0;micelle:48:0;micelle:40:0;micelle:37:0;micelle:37:0;micelle:29:0;micelle:23:0;micelle:22:0;micelle:20:0;micelle:19:0;micelle:18:0;micelle:18:0;micelle:17:0;micelle:16:0;micelle:16:0;micelle:15:0;micelle:14:0;micelle:12:0;micelle:12:0;micelle:10:0
+40000,2.55972,16,131,micelle,0,nan,16,0,0,0,0,0,0.178721,18.8187,micelle:131:0;micelle:86:0;micelle:80:0;micelle:67:0;micelle:60:0;micelle:56:0;micelle:55:0;micelle:48:0;micelle:47:0;micelle:40:0;micelle:36:0;micelle:29:0;micelle:16:0;micelle:15:0;micelle:14:0;micelle:12:0
+60000,3.83959,11,145,micelle,0,nan,11,0,0,0,0,0,0.182759,19.9112,micelle:145:0;micelle:116:0;micelle:102:0;micelle:96:0;micelle:86:0;micelle:76:0;micelle:56:0;micelle:48:0;micelle:40:0;micelle:15:0;micelle:12:0
+80000,5.11945,11,145,micelle,0,nan,11,0,0,0,0,0,0.303896,20.4102,micelle:145:0;micelle:116:0;micelle:102:0;micelle:96:0;micelle:86:0;micelle:84:0;micelle:56:0;micelle:48:0;micelle:40:0;micelle:15:0;micelle:12:0
+100000,6.39931,10,145,micelle,0,nan,10,0,0,0,0,0,0.0938073,19.33,micelle:145:0;micelle:116:0;micelle:102:0;micelle:96:0;micelle:86:0;micelle:84:0;micelle:68:0;micelle:48:0;micelle:40:0;micelle:15:0
+120000,7.67917,10,145,micelle,0,nan,10,0,0,0,0,0,0.212072,19.8066,micelle:145:0;micelle:116:0;micelle:102:0;micelle:96:0;micelle:86:0;micelle:84:0;micelle:68:0;micelle:48:0;micelle:40:0;micelle:15:0
+140000,8.95903,10,145,micelle,0,nan,10,0,0,0,0,0,0.194566,20.1235,micelle:145:0;micelle:116:0;micelle:102:0;micelle:96:0;micelle:86:0;micelle:84:0;micelle:68:0;micelle:48:0;micelle:40:0;micelle:15:0
+160000,10.2389,9,156,micelle,0,nan,9,0,0,0,0,0,0.208489,20.2141,micelle:156:0;micelle:145:0;micelle:102:0;micelle:96:0;micelle:86:0;micelle:84:0;micelle:68:0;micelle:48:0;micelle:15:0
+180000,11.5188,7,180,micelle,0,nan,7,0,0,0,0,0,0.121904,21.1318,micelle:180:0;micelle:156:0;micelle:145:0;micelle:102:0;micelle:86:0;micelle:83:0;micelle:48:0
+200000,12.7986,7,180,micelle,0,nan,7,0,0,0,0,0,0.159358,21.2993,micelle:180:0;micelle:156:0;micelle:145:0;micelle:102:0;micelle:86:0;micelle:83:0;micelle:48:0

@@ -1,0 +1,19 @@
+== Plasma bilayer, 1200 lipids, 200000 water
+N = 222320 beads, box = 42.004^3 r_c (30.9 nm), 201200 molecules, 21180 bonds, 2580 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.348 A, 1 step = 83.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    3100/20000  610.2 steps/s  T = 1.0475  eta 28 s
+step    5300/20000  522.3 steps/s  T = 1.0443  eta 28 s
+step    7500/20000  492.6 steps/s  T = 1.0506  eta 25 s
+step    9700/20000  477.3 steps/s  T = 1.0498  eta 22 s
+step   11900/20000  468.5 steps/s  T = 1.0464  eta 17 s
+step   14100/20000  462.4 steps/s  T = 1.0490  eta 13 s
+step   16300/20000  457.9 steps/s  T = 1.0486  eta 8 s
+step   18500/20000  454.6 steps/s  T = 1.0493  eta 3 s
+step   20000/20000  452.8 steps/s  T = 1.0460  eta 0 s
+done: 20000 steps in 44.2 s (452.8 steps/s, 100.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 23.9, total (head flanks) 48.3, head-head 35.3, water 50% 27.2
+area per lipid: 2.940 r_c^2 per leaflet = 158.8 A^2  (thesis convention L^2/N: 79.4 A^2)
+transmembrane exchange: 1 lipids in the other leaflet, 3 transitions
+output written to runs/mic_plasma_1200
+runs/mic_plasma_1200: t = 1.66 us, 1 aggregates, largest 1200 (sheet, rank 2, hole 0.000, cavity 0), micelles 0, liposomes 0, tubes 0 | sheet:1200:0

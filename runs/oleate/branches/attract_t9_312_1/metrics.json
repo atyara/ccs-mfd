@@ -1,0 +1,406 @@
+{
+ "local": [
+  {
+   "step": 0,
+   "nearest_bridge_rc": 0.0,
+   "oleate": 6,
+   "dmpc": 6,
+   "sodium": 4,
+   "water": 63,
+   "tails": 29
+  },
+  {
+   "step": 100,
+   "nearest_bridge_rc": 0.12875319347258882,
+   "oleate": 8,
+   "dmpc": 6,
+   "sodium": 7,
+   "water": 62,
+   "tails": 31
+  },
+  {
+   "step": 200,
+   "nearest_bridge_rc": 0.18974801082445658,
+   "oleate": 10,
+   "dmpc": 5,
+   "sodium": 11,
+   "water": 59,
+   "tails": 24
+  },
+  {
+   "step": 300,
+   "nearest_bridge_rc": 0.39875090234539345,
+   "oleate": 18,
+   "dmpc": 2,
+   "sodium": 12,
+   "water": 67,
+   "tails": 18
+  },
+  {
+   "step": 400,
+   "nearest_bridge_rc": 0.3110792703771538,
+   "oleate": 14,
+   "dmpc": 3,
+   "sodium": 13,
+   "water": 65,
+   "tails": 17
+  },
+  {
+   "step": 500,
+   "nearest_bridge_rc": 0.41714617922973446,
+   "oleate": 10,
+   "dmpc": 3,
+   "sodium": 11,
+   "water": 67,
+   "tails": 12
+  },
+  {
+   "step": 600,
+   "nearest_bridge_rc": 0.4805792870648414,
+   "oleate": 10,
+   "dmpc": 5,
+   "sodium": 10,
+   "water": 60,
+   "tails": 29
+  },
+  {
+   "step": 700,
+   "nearest_bridge_rc": 0.6771953556702253,
+   "oleate": 14,
+   "dmpc": 4,
+   "sodium": 7,
+   "water": 60,
+   "tails": 29
+  },
+  {
+   "step": 800,
+   "nearest_bridge_rc": 0.8916415234642179,
+   "oleate": 13,
+   "dmpc": 3,
+   "sodium": 10,
+   "water": 57,
+   "tails": 24
+  },
+  {
+   "step": 900,
+   "nearest_bridge_rc": 0.838870550810998,
+   "oleate": 12,
+   "dmpc": 3,
+   "sodium": 9,
+   "water": 61,
+   "tails": 12
+  },
+  {
+   "step": 1000,
+   "nearest_bridge_rc": 1.0549824709174034,
+   "oleate": 12,
+   "dmpc": 3,
+   "sodium": 9,
+   "water": 61,
+   "tails": 32
+  },
+  {
+   "step": 1100,
+   "nearest_bridge_rc": 1.017773596039423,
+   "oleate": 8,
+   "dmpc": 4,
+   "sodium": 8,
+   "water": 63,
+   "tails": 38
+  },
+  {
+   "step": 1200,
+   "nearest_bridge_rc": 0.6726845386888255,
+   "oleate": 7,
+   "dmpc": 4,
+   "sodium": 8,
+   "water": 64,
+   "tails": 25
+  },
+  {
+   "step": 1300,
+   "nearest_bridge_rc": 0.6541039166178418,
+   "oleate": 9,
+   "dmpc": 3,
+   "sodium": 13,
+   "water": 61,
+   "tails": 18
+  },
+  {
+   "step": 1400,
+   "nearest_bridge_rc": 0.9067985825118258,
+   "oleate": 13,
+   "dmpc": 3,
+   "sodium": 8,
+   "water": 63,
+   "tails": 18
+  },
+  {
+   "step": 1500,
+   "nearest_bridge_rc": 1.3031947939771449,
+   "oleate": 8,
+   "dmpc": 4,
+   "sodium": 10,
+   "water": 60,
+   "tails": 20
+  },
+  {
+   "step": 1600,
+   "nearest_bridge_rc": 1.3413564524566606,
+   "oleate": 11,
+   "dmpc": 3,
+   "sodium": 9,
+   "water": 64,
+   "tails": 19
+  },
+  {
+   "step": 1700,
+   "nearest_bridge_rc": 1.3211828581601242,
+   "oleate": 8,
+   "dmpc": 2,
+   "sodium": 7,
+   "water": 65,
+   "tails": 23
+  },
+  {
+   "step": 1800,
+   "nearest_bridge_rc": 1.111114150293556,
+   "oleate": 10,
+   "dmpc": 0,
+   "sodium": 12,
+   "water": 67,
+   "tails": 21
+  },
+  {
+   "step": 1900,
+   "nearest_bridge_rc": 1.1883997847207641,
+   "oleate": 13,
+   "dmpc": 1,
+   "sodium": 8,
+   "water": 71,
+   "tails": 4
+  },
+  {
+   "step": 2000,
+   "nearest_bridge_rc": 0.9563274248497138,
+   "oleate": 8,
+   "dmpc": 2,
+   "sodium": 10,
+   "water": 70,
+   "tails": 6
+  },
+  {
+   "step": 2100,
+   "nearest_bridge_rc": 0.716057037270523,
+   "oleate": 7,
+   "dmpc": 2,
+   "sodium": 9,
+   "water": 71,
+   "tails": 4
+  },
+  {
+   "step": 2200,
+   "nearest_bridge_rc": 1.2124631365126832,
+   "oleate": 5,
+   "dmpc": 2,
+   "sodium": 12,
+   "water": 73,
+   "tails": 11
+  },
+  {
+   "step": 2300,
+   "nearest_bridge_rc": 0.9828409047893013,
+   "oleate": 7,
+   "dmpc": 1,
+   "sodium": 8,
+   "water": 70,
+   "tails": 10
+  },
+  {
+   "step": 2400,
+   "nearest_bridge_rc": 1.0007423287518944,
+   "oleate": 12,
+   "dmpc": 0,
+   "sodium": 9,
+   "water": 70,
+   "tails": 4
+  },
+  {
+   "step": 2500,
+   "nearest_bridge_rc": 1.0436532371645018,
+   "oleate": 5,
+   "dmpc": 1,
+   "sodium": 5,
+   "water": 82,
+   "tails": 4
+  },
+  {
+   "step": 2600,
+   "nearest_bridge_rc": 0.6634614106722521,
+   "oleate": 7,
+   "dmpc": 2,
+   "sodium": 5,
+   "water": 83,
+   "tails": 1
+  },
+  {
+   "step": 2700,
+   "nearest_bridge_rc": 0.6847981463316094,
+   "oleate": 6,
+   "dmpc": 2,
+   "sodium": 9,
+   "water": 81,
+   "tails": 2
+  },
+  {
+   "step": 2800,
+   "nearest_bridge_rc": 0.5778907505507112,
+   "oleate": 4,
+   "dmpc": 0,
+   "sodium": 10,
+   "water": 78,
+   "tails": 3
+  },
+  {
+   "step": 2900,
+   "nearest_bridge_rc": 0.6294204896108375,
+   "oleate": 7,
+   "dmpc": 0,
+   "sodium": 7,
+   "water": 77,
+   "tails": 1
+  },
+  {
+   "step": 3000,
+   "nearest_bridge_rc": 0.5607910170742347,
+   "oleate": 2,
+   "dmpc": 0,
+   "sodium": 6,
+   "water": 76,
+   "tails": 0
+  },
+  {
+   "step": 4000,
+   "nearest_bridge_rc": null,
+   "oleate": 4,
+   "dmpc": 0,
+   "sodium": 4,
+   "water": 78,
+   "tails": 0
+  },
+  {
+   "step": 5000,
+   "nearest_bridge_rc": null,
+   "oleate": 4,
+   "dmpc": 0,
+   "sodium": 2,
+   "water": 82,
+   "tails": 0
+  },
+  {
+   "step": 6000,
+   "nearest_bridge_rc": null,
+   "oleate": 1,
+   "dmpc": 0,
+   "sodium": 2,
+   "water": 81,
+   "tails": 0
+  },
+  {
+   "step": 7000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 2,
+   "water": 78,
+   "tails": 0
+  },
+  {
+   "step": 8000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 1,
+   "water": 81,
+   "tails": 0
+  },
+  {
+   "step": 9000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 0,
+   "water": 84,
+   "tails": 0
+  },
+  {
+   "step": 10000,
+   "nearest_bridge_rc": null,
+   "oleate": 2,
+   "dmpc": 0,
+   "sodium": 0,
+   "water": 81,
+   "tails": 0
+  },
+  {
+   "step": 11000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 0,
+   "water": 78,
+   "tails": 0
+  },
+  {
+   "step": 12000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 3,
+   "water": 76,
+   "tails": 0
+  },
+  {
+   "step": 13000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 0,
+   "water": 78,
+   "tails": 0
+  },
+  {
+   "step": 14000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 2,
+   "water": 80,
+   "tails": 0
+  },
+  {
+   "step": 15000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 0,
+   "water": 78,
+   "tails": 0
+  },
+  {
+   "step": 16000,
+   "nearest_bridge_rc": null,
+   "oleate": 0,
+   "dmpc": 0,
+   "sodium": 0,
+   "water": 81,
+   "tails": 0
+  }
+ ],
+ "first_empty": {
+  "step": 900,
+  "distance_rc": 1.2351089163374482
+ },
+ "mean_kT": 1.0429444625,
+ "end_H": 0.095238
+}

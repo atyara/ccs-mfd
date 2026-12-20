@@ -1,0 +1,20 @@
+{
+  "title": "Zn(Ri)2 (thesis 7.3): 100 His8 (25 beads) as rods 6.6-15.9 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall",
+  "n_beads": 117500,
+  "n_lipids": 1000,
+  "box_dpd": [37.07200241088867, 37.07200241088867, 28.498666763305664],
+  "rc_angstrom": 7.55286936639509,
+  "step_ns": 0.08835087326566361,
+  "steps": 50000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 86.9479375,
+  "steps_per_second": 575.0567688854035,
+  "threads": 32,
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "Me", "Imidazole", "MeAcNHBB", "HAcNBB"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1000,
+  "box_final": [37.07200241088867, 37.07200241088867, 28.498666763305664],
+  "barostat": "off"
+}

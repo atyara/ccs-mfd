@@ -1,0 +1,13 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+TriMeNP: R = 3.28 A (cavity of the ion), Born energy in a vacuum 82.2 kT, shell 1 holds 45 % of it; neighbour permittivity 2.44 (TriMeN)
+DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+800 ions, 22800 beads in 19.66 x 19.66 x 19.66 r_c
+  pair term 249.030 of the energy 7526.405
+CPU engine: rms force (direct sum) 3.7016, largest 199.33; rms error 9.65e-7 (relative 2.61e-7), largest error 1.62e-5; net force 4.0e-5 -3.9e-5 -5.3e-5
+  virial direct -413.646 -866.909 -2443.133 | engine -413.646 -866.909 -2443.133
+  energy direct 7526.405 (9.04 kT per ion); time of the engine 0.0912 s
+  pair term 249.030 of the energy 7526.405
+GPU engine: rms force (direct sum) 3.7016, largest 199.33; rms error 4.57e-5 (relative 1.24e-5), largest error 6.11e-3; net force 6.2e-5 -2.7e-4 -2.6e-5
+  virial direct -413.646 -866.909 -2443.133 | engine -413.645 -866.913 -2443.139
+  energy direct 7526.405 | engine 7526.405 (9.04 kT per ion); time of the engine 0.0152 s

@@ -1,0 +1,21 @@
+{
+  "title": "DMPSZ vesicle fusion: membrane 5206, vesicle 3201/1490, cargo 45000, water 795795",
+  "n_beads": 1003352,
+  "n_lipids": 9897,
+  "box_dpd": [69.41351318359375, 69.41351318359375, 69.41351318359375],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.0693455630893484,
+  "steps": 60000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1995.9114608,
+  "steps_per_second": 30.061453715963353,
+  "threads": 32,
+  "types": ["H2O", "GlyZ", "DMPN", "MeAc", "Et", "CaW", "ClW"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 2,
+  "final_largest_aggregate": 5206,
+  "box_final": [69.41351318359375, 69.41351318359375, 69.41351318359375],
+  "barostat": "off"
+}

@@ -1,0 +1,111 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, TriMeNH2P): 1.00 -> 24.13 (uncharged parents)
+  a(TriMeNH2P, TriMeNH2P): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  TriMeNH2P: R = 3.28 A (cavity of the ion), Born energy in a vacuum 82.2 kT, shell 1 holds 45 % of it; neighbour permittivity 2.44 (TriMeN)
+  permittivities: H2O 74.20, Et 1.94, MeAc 7.07, DMPN 21.26, TriMeNH2P 2.44
+== DMPC bilayer, 1000 lipids, 200000 water
+N = 216000 beads, box = 41.602^3 r_c (24.6 nm), 201000 molecules, 15000 bonds, 2000 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 65.7 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    2080/100000  415.9 steps/s  T = 1.0475  eta 235 s
+step    3370/100000  335.4 steps/s  T = 1.0418  eta 288 s
+step    4520/100000  299.8 steps/s  T = 1.0422  eta 319 s
+step    5650/100000  281.3 steps/s  T = 1.0467  eta 335 s
+step    6790/100000  270.4 steps/s  T = 1.0415  eta 345 s
+step    7910/100000  262.6 steps/s  T = 1.0432  eta 351 s
+step    9050/100000  257.4 steps/s  T = 1.0396  eta 353 s
+step   10180/100000  253.3 steps/s  T = 1.0425  eta 355 s
+step   11314/100000  250.4 steps/s  T = 1.0412  eta 354 s
+step   12450/100000  247.8 steps/s  T = 1.0465  eta 353 s
+step   13580/100000  245.8 steps/s  T = 1.0452  eta 352 s
+step   14710/100000  244.0 steps/s  T = 1.0394  eta 349 s
+step   15830/100000  242.5 steps/s  T = 1.0449  eta 347 s
+step   16970/100000  241.3 steps/s  T = 1.0422  eta 344 s
+step   18080/100000  240.0 steps/s  T = 1.0422  eta 341 s
+step   19200/100000  239.0 steps/s  T = 1.0424  eta 338 s
+step   20310/100000  237.9 steps/s  T = 1.0452  eta 335 s
+step   21430/100000  237.1 steps/s  T = 1.0432  eta 331 s
+step   22540/100000  236.3 steps/s  T = 1.0403  eta 328 s
+step   23690/100000  235.9 steps/s  T = 1.0438  eta 323 s
+step   24810/100000  235.3 steps/s  T = 1.0403  eta 320 s
+step   25950/100000  235.0 steps/s  T = 1.0421  eta 315 s
+step   27060/100000  234.4 steps/s  T = 1.0408  eta 311 s
+step   28170/100000  233.8 steps/s  T = 1.0431  eta 307 s
+step   29280/100000  233.3 steps/s  T = 1.0421  eta 303 s
+step   30370/100000  232.7 steps/s  T = 1.0439  eta 299 s
+step   31480/100000  232.2 steps/s  T = 1.0398  eta 295 s
+step   32570/100000  231.6 steps/s  T = 1.0450  eta 291 s
+step   33670/100000  231.2 steps/s  T = 1.0433  eta 287 s
+step   34750/100000  230.7 steps/s  T = 1.0431  eta 283 s
+step   35840/100000  230.3 steps/s  T = 1.0432  eta 279 s
+step   36920/100000  229.8 steps/s  T = 1.0438  eta 275 s
+step   38000/100000  229.4 steps/s  T = 1.0409  eta 270 s
+step   39090/100000  229.0 steps/s  T = 1.0448  eta 266 s
+step   40160/100000  228.5 steps/s  T = 1.0451  eta 262 s
+step   41250/100000  228.2 steps/s  T = 1.0444  eta 257 s
+step   42330/100000  227.8 steps/s  T = 1.0419  eta 253 s
+step   43420/100000  227.5 steps/s  T = 1.0433  eta 249 s
+step   44500/100000  227.2 steps/s  T = 1.0424  eta 244 s
+step   45580/100000  226.9 steps/s  T = 1.0451  eta 240 s
+step   46660/100000  226.6 steps/s  T = 1.0429  eta 235 s
+step   47740/100000  226.3 steps/s  T = 1.0414  eta 231 s
+step   48821/100000  226.1 steps/s  T = 1.0416  eta 226 s
+step   49900/100000  225.8 steps/s  T = 1.0429  eta 222 s
+step   50980/100000  225.6 steps/s  T = 1.0429  eta 217 s
+step   52059/100000  225.4 steps/s  T = 1.0434  eta 213 s
+step   53140/100000  225.1 steps/s  T = 1.0442  eta 208 s
+step   54220/100000  224.9 steps/s  T = 1.0441  eta 204 s
+step   55300/100000  224.7 steps/s  T = 1.0423  eta 199 s
+step   56390/100000  224.5 steps/s  T = 1.0430  eta 194 s
+step   57470/100000  224.3 steps/s  T = 1.0434  eta 190 s
+step   58550/100000  224.1 steps/s  T = 1.0395  eta 185 s
+step   59630/100000  224.0 steps/s  T = 1.0425  eta 180 s
+step   60710/100000  223.8 steps/s  T = 1.0418  eta 176 s
+step   61790/100000  223.7 steps/s  T = 1.0416  eta 171 s
+step   62860/100000  223.5 steps/s  T = 1.0411  eta 166 s
+step   63950/100000  223.4 steps/s  T = 1.0445  eta 161 s
+step   65020/100000  223.2 steps/s  T = 1.0420  eta 157 s
+step   66100/100000  223.0 steps/s  T = 1.0428  eta 152 s
+step   67180/100000  222.9 steps/s  T = 1.0446  eta 147 s
+step   68260/100000  222.8 steps/s  T = 1.0416  eta 142 s
+step   69340/100000  222.7 steps/s  T = 1.0425  eta 138 s
+step   70410/100000  222.5 steps/s  T = 1.0434  eta 133 s
+step   71490/100000  222.4 steps/s  T = 1.0434  eta 128 s
+step   72570/100000  222.3 steps/s  T = 1.0422  eta 123 s
+step   73640/100000  222.2 steps/s  T = 1.0410  eta 119 s
+step   74720/100000  222.1 steps/s  T = 1.0438  eta 114 s
+step   75800/100000  222.0 steps/s  T = 1.0430  eta 109 s
+step   76890/100000  221.9 steps/s  T = 1.0396  eta 104 s
+step   77980/100000  221.8 steps/s  T = 1.0472  eta 99 s
+step   79080/100000  221.8 steps/s  T = 1.0439  eta 94 s
+step   80180/100000  221.7 steps/s  T = 1.0415  eta 89 s
+step   81290/100000  221.7 steps/s  T = 1.0397  eta 84 s
+step   82380/100000  221.6 steps/s  T = 1.0447  eta 80 s
+step   83470/100000  221.6 steps/s  T = 1.0430  eta 75 s
+step   84570/100000  221.5 steps/s  T = 1.0431  eta 70 s
+step   85670/100000  221.5 steps/s  T = 1.0429  eta 65 s
+step   86770/100000  221.4 steps/s  T = 1.0411  eta 60 s
+step   87850/100000  221.4 steps/s  T = 1.0416  eta 55 s
+step   88940/100000  221.3 steps/s  T = 1.0422  eta 50 s
+step   90040/100000  221.3 steps/s  T = 1.0414  eta 45 s
+step   91160/100000  221.3 steps/s  T = 1.0459  eta 40 s
+step   92270/100000  221.3 steps/s  T = 1.0428  eta 35 s
+step   93380/100000  221.3 steps/s  T = 1.0409  eta 30 s
+step   94490/100000  221.3 steps/s  T = 1.0404  eta 25 s
+step   95600/100000  221.3 steps/s  T = 1.0431  eta 20 s
+step   96700/100000  221.3 steps/s  T = 1.0426  eta 15 s
+step   97790/100000  221.2 steps/s  T = 1.0403  eta 10 s
+step   98840/100000  221.1 steps/s  T = 1.0416  eta 5 s
+step   99920/100000  221.0 steps/s  T = 1.0420  eta 0 s
+step  100000/100000  221.0 steps/s  T = 1.0434  eta 0 s
+done: 100000 steps in 452.5 s (221.0 steps/s, 47.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 31.6, total (head flanks) 51.6, head-head 39.0, water 50% 244.7
+area per lipid: 3.461 r_c^2 per leaflet = 120.9 A^2  (thesis convention L^2/N: 60.4 A^2)
+transmembrane exchange: 463 lipids in the other leaflet, 4899 transitions
+output written to runs/p/edge_c08_1000_s1

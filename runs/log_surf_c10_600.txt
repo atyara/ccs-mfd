@@ -1,0 +1,30 @@
+C10E6: 600 per interface, box 43.649 x 43.649 x 136.329 r_c (30.0 x 93.7 nm), water slab z = 15.68-120.65, r_c = 6.873 A, DME proxy EtOH, air repulsion 50
+== C10E6 x 600 per interface at water-air (double slab), 600000 water, 160000 air
+N = 779200 beads, box = 43.649^3 r_c (30.0 nm), 761200 molecules, 18000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 6.873 A, 1 step = 79.1 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    1060/20000  209.6 steps/s  T = 1.0027  eta 90 s
+step    1810/20000  179.1 steps/s  T = 1.0023  eta 102 s
+step    2550/20000  168.8 steps/s  T = 1.0026  eta 103 s
+step    3300/20000  163.7 steps/s  T = 1.0018  eta 102 s
+step    4050/20000  160.7 steps/s  T = 1.0039  eta 99 s
+step    4800/20000  158.7 steps/s  T = 1.0010  eta 96 s
+step    5540/20000  157.2 steps/s  T = 1.0024  eta 92 s
+step    6360/20000  158.0 steps/s  T = 1.0004  eta 86 s
+step    7490/20000  165.4 steps/s  T = 1.0024  eta 76 s
+step    8620/20000  171.4 steps/s  T = 1.0028  eta 66 s
+step    9760/20000  176.4 steps/s  T = 1.0022  eta 58 s
+step   10900/20000  180.6 steps/s  T = 1.0024  eta 50 s
+step   12030/20000  184.0 steps/s  T = 1.0021  eta 43 s
+step   13170/20000  187.1 steps/s  T = 1.0031  eta 37 s
+step   14320/20000  189.9 steps/s  T = 1.0034  eta 30 s
+step   15470/20000  192.4 steps/s  T = 1.0021  eta 24 s
+step   16620/20000  194.6 steps/s  T = 1.0022  eta 17 s
+step   17280/20000  191.1 steps/s  T = 1.0015  eta 14 s
+step   18040/20000  189.1 steps/s  T = 1.0015  eta 10 s
+step   18810/20000  187.2 steps/s  T = 1.0017  eta 6 s
+step   19570/20000  185.6 steps/s  T = 1.0018  eta 2 s
+step   20000/20000  184.7 steps/s  T = 1.0023  eta 0 s
+done: 20000 steps in 108.3 s (184.7 steps/s, 143.9 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/surf_c10_600
+runs/surf_c10_600: gamma 0.964 +- 0.017, coverage 0.666/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 2.34 nm

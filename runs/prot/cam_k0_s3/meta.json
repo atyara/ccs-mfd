@@ -1,0 +1,10 @@
+{
+  "title": "Protein (thesis 7): CaM (144 residues, 353 beads) in 50000 water, k_BB = 0, bb-range all",
+  "box": [25.603618621826172, 25.603618621826172, 25.603618621826172],
+  "types": ["H2O", "MeNH2PPD1", "HAcN", "MeAcNHBB", "Me", "AcNH2", "Pr", "PrOH", "Et", "Ph", "MeNH2P", "MeOH", "MeSH", "GuanidineP", "AzolidBB", "MeAcNHPD2", "PhOH", "MeAcNHPD3", "Imidazole", "MeAcNHPD4", "HAcNBB"],
+  "rc_angstrom": 7.124189525845582,
+  "step_ns": 0.07587703818132618,
+  "frame_every": 50,
+  "water_stride": 1000,
+  "barostat": "off"
+}

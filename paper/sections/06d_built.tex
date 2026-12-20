@@ -1,0 +1,501 @@
+% !TeX root = ../main.tex
+\section{Three open points built into the engine}\label{sec:built}
+
+Three deficits named in the preceding sections can be addressed inside the model: a calcium ion
+without affinity for phosphate and carboxylate (\cref{sec:ca}), one permittivity for the whole box
+in the long-range sum (\cref{sec:t-eps}), and chains that have neither the geometry nor the order
+of a lipid chain (\cref{sec:t-chain}). Each was built as an option of the engine that changes
+nothing unless it is set. The set \set{AA\_C08} and the results of the preceding sections are
+unaffected. The first two do what they were built for: the model then has the measured association
+constants of calcium with the two anionic fragments, and the capacitance of the membrane falls
+from 14.8 to 0.94~\si{\micro\farad\per\centi\metre\squared}. The laboratory finding behind the
+first, adhesion, still does not appear: two anionic bilayers take up water, or chains connect
+them, with sodium as with calcium. The third shows which two ingredients give ordered chains
+and an ordered phase, at the price of leaving the particle set, and what is still missing.
+
+\floatbarrier
+\subsection{Calcium anchored on association constants of the fragments}\label{sec:b-ca}
+
+\Cref{sec:ca} declined to anchor the pair calcium--phosphate on the binding constant measured at
+the membrane. A measurement on the fragments themselves exists. The phosphate bead of the set is
+dimethyl phosphate and the carboxylate bead is acetate, and for both the association with calcium
+in water, $\mathrm{M}+\mathrm{X}\rightleftharpoons\mathrm{MX}$, has been measured:
+$\log K^{\circ}=1.34\pm0.06$ for dimethyl phosphate by dielectric relaxation
+spectroscopy~\cite{kutus2022} and 1.18 for acetate in a critical compilation~\cite{nist46}, both
+at zero ionic strength. These are properties of two solutes in water, as the activity coefficients
+of \cref{sec:anchor} are properties of two liquids. The constant measured at the membrane remains
+a test.
+
+\paragraph{Reading the model like the measurement.}
+A new subcommand of the engine simulates a salt of free beads: 60 calcium beads and 120 anion
+beads in \num{81000} water beads (\qty{17.8}{\milli\molar}) at \qty{298}{\kelvin} for
+\num{200000} steps. A cation with at least one anion bead within the distance $R$ counts as a
+pair, $K=[\mathrm{MX}]/([\mathrm{M}][\mathrm{X}])$ follows from the three concentrations, and the
+Davies equation takes it to zero ionic strength, as the measurement does with an extended
+Debye--H\"uckel law. We take $R=\rc$, the range of the bead repulsion. With the values of the set,
+in which the ion bead is a water bead, the model gives $\log K^{\circ}=0.68$ and 0.64
+(\cref{tab:b-assoc}): the charge alone accounts for a fifth to a third of the measured constants. Runs
+with five other repulsions between the calcium bead and the phosphate bead and four between
+calcium and the carboxylate bead locate the values at which the model meets the measurement,
+$a=-6.3$ and $a=-8.3$. Two further runs with each give 1.32 and 1.17. A negative value makes the
+soft potential attractive: the ion gives up water for the anion. The two values enter through an
+option that sets single pairs. They are not part of the set.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Association of the hydrated cation beads with the two anionic fragments in water at
+    \qty{298}{\kelvin}, $\log K^{\circ}$ at zero ionic strength. Model: beads closer than $\rc$
+    count as a pair, \num{200000} steps; with the anchored value two runs. Last column: the
+    anchored value with the local permittivity in the long-range sum (\cref{sec:b-eps},
+    \num{60000} steps). $a$: repulsion between the cation bead and the anion bead; in the set it
+    is that of water. The counting error of each model value is about 0.01.}
+  \label{tab:b-assoc}
+  \input{tables/b_assoc}
+\end{table}
+
+Three checks delimit the anchor. The pair distance is a choice: with $R=0.75\,\rc$ the fitted
+values would be $-7.3$ and $-9.8$, with $1.25\,\rc$ they would be $-5.0$ and $-5.9$. The
+extrapolation holds over a factor of nine in concentration: at 6.0 and \qty{53}{\milli\molar} the
+anchored model gives 1.29 and 1.37 for dimethyl phosphate. And the reading has a floor. For sodium
+(\qty{89}{\milli\molar}) the model gives 0.24 with both anions where $-0.11\pm0.08$ and $-0.18$ are
+measured~\cite{kutus2022,nist46}; raising the repulsion to 30 and 40 lowers the value only to 0.02
+and $-0.04$, because two beads that meet by chance within $\rc$ count as a pair. Sodium was left
+unchanged. No temperature dependence of the calcium constants was used; the two values are applied
+unchanged at \qty{310}{\kelvin}.
+
+\paragraph{At the membrane.}
+The tension-free DMPS bilayer with calcium as the only counter-ion (2000 lipids, \num{100000}
+steps) was repeated with the two values and read as in \cref{sec:ca} (\cref{tab:b-bind}). The
+serine group of the model lipid is the zwitterionic glycine bead of the set
+(\cref{sec:set-history}), so only the phosphate pair acts at this membrane. The area
+falls from 63.2 to \qty{59.4}{\angstrom\squared}. \qty{92}{\percent} of the calcium ions now lie
+within $\rc$ of a phosphate, and such an ion touches 2.1 phosphates on average, one calcium to two
+lipids as in the complex of the laboratory~\cite{portis1979}. The apparent binding constant is 0.7
+to \qty{14}{\litre\per\mole} for a reference plane between 0.3 and \qty{0.8}{\nano\metre}. It still
+depends on the plane, but the range now includes the measured \qty{12}{\litre\per\mole}, and the
+model reaches the compensation of the measured constant \qty{0.80}{\nano\metre} in front of the
+phosphates instead of 1.05. The membrane constant did not enter the two values.
+
+\begin{table}[!ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Counter-ions at a DMPS membrane, as \cref{tab:bind}, with the anchored calcium pairs in
+    the last row. The first two rows repeat \cref{tab:bind}.}
+  \label{tab:b-bind}
+  \input{tables/b_binding}
+\end{table}
+
+\paragraph{Between two membranes.}
+Whether binding makes membranes adhere was tested in the smallest arrangement that can show it: two
+DMPS bilayers of 500 lipids each, with the counter-ions of the two facing leaflets in the water
+between them and the same number outside, 11 molecules of water per lipid in the gap at the start
+(10 with sodium), no osmotic agent, zero tension. For each counter-ion one run covers one million
+steps (\qty{82}{\micro\second}) and seven repeats with other seeds cover \num{300000} steps
+(\qty{25}{\micro\second}) each. Five further runs of that length use the local permittivity of
+\cref{sec:b-eps} in the long-range sum. A gap that adheres must lose water.
+
+Where the two bilayers stay apart, the gap gains water instead (\cref{tab:b-adh},
+\cref{fig:b-ca}a). After \qty{25}{\micro\second} it holds 12.5 to 12.8 molecules per lipid with the
+anchored pairs and 12.8 to 13.2 with the values of the set, after \qty{82}{\micro\second} 15.2 and
+16.8, and neither curve has levelled off. Between 19 and 27 calcium ions touch both bilayers after
+\qty{25}{\micro\second} and about ten after 82, with either set of values. With the local
+permittivity the gap takes up as much water or a little less (12.2 molecules with the anchored
+pairs). The anchored calcium slows the swelling and does not stop it.
+
+In eight of the 29 runs the bilayers do not stay apart: chains connect them
+(\cref{fig:b-bilayers,fig:b-stalk}). The connection begins as a patch of chains a few
+nanometres across that passes through both head-group layers. By the criterion of
+\cref{sec:thesis-new}, more than \qty{2}{\percent} of the chains nearer to the other bilayer, it
+is there after 1 to \qty{15}{\micro\second}. What becomes of it differs from run to run. In the
+long run with sodium the patch moves about, a fifth of the chain beads change bilayer through it,
+and after \qty{30}{\micro\second} it has closed: two separate bilayers remain, each with a fifth
+of the other's lipids. In the first run with anchored calcium and the local permittivity it grows
+into a band that crosses the box after \qty{8}{\micro\second} and has branched after 25. In two
+runs with sodium the connections cover a quarter of the plane after \qty{25}{\micro\second} and
+the lipids of the two bilayers are almost completely mixed. A layer of water remains between
+the bilayers in all eight. The connection forms in five of ten runs with the anchored pairs, in
+three of ten with sodium and in none of nine with calcium at the values of the set; of the five
+runs with the local permittivity it forms in one.
+
+\begin{table}[!ht]
+  \centering\small
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Two DMPS bilayers of 500 lipids with their counter-ions and no osmotic stress.
+    $\varepsilon$: permittivity in the long-range sum, uniform or local (\cref{sec:b-eps}).
+    Connected: runs in which more than \qty{2}{\percent} of the chain beads come to lie nearer to
+    the mid-plane of the other bilayer within \num{300000} steps. The next three columns are means
+    over steps \num{250000} to \num{300000} and give the range of the runs that did not connect.
+    Water: molecules between the mid-planes of the two bilayers per lipid of the facing leaflets;
+    bridging: cations within $\rc$ of a phosphate bead of both bilayers at once; $A$: area per
+    lipid. Last column: water over the last \num{100000} steps of the run of one million steps; no
+    value for sodium, whose long run connected. The mid-planes are those of the original bilayers
+    and give no reading of the gap once lipids have exchanged.}
+  \label{tab:b-adh}
+  \input{tables/b_adhesion}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{b_calcium}
+  \caption{Two DMPS bilayers with their counter-ions, all runs of \cref{tab:b-adh}.
+    \textbf{a}~Water between the mid-planes per lipid of the facing leaflets. \textbf{b}~Cations
+    that touch phosphates of both bilayers. In a and b a curve ends, with a circle, where chains
+    connect the bilayers. \textbf{c}~Chain beads nearer to the mid-plane of the other bilayer.}
+  \label{fig:b-ca}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{bild_b_bilayers}
+  \caption{Two DMPS bilayers with anchored calcium and the local permittivity, a slab of
+    \qty{3}{\nano\metre}. Left: the second run after \qty{25}{\micro\second}, the bilayers apart.
+    Right: the first run after \qty{3.3}{\micro\second}, with the patch of chains that connects
+    them.}
+  \label{fig:b-bilayers}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{b_stalk}
+  \caption{Chain beads in the plane between the two bilayers, seen along the membrane normal
+    (a layer of $1.5\,\rc$ at the minimum of the chain density). Left three panels: the long run
+    with sodium; the patch forms, moves and closes. Right three: the first run with anchored
+    calcium and the local permittivity; the patch grows into a band through the periodic box.}
+  \label{fig:b-stalk}
+\end{figure}
+
+In the laboratory calcium makes phosphatidylserine vesicles fuse and sodium does
+not~\cite{portis1979}. The connections of the model are not that effect. They form with sodium as
+with calcium, and they are a property the model has at low hydration without any divalent ion: of
+six runs with two DMPC bilayers at 13 molecules of water per lipid, five crossed the same
+threshold (\cref{sec:thesis-new}). The anchor does change how often they form with calcium: five runs of ten
+against none of nine (Fisher's exact test, $p=0.03$). Between anchored calcium and sodium ten runs
+each decide nothing ($p=0.65$). Both comparisons were made after the first connections had been
+seen; they were not planned before the runs.
+
+The experiment of \cref{sec:ca}, a DMPS vesicle under a DMPS membrane, was repeated with the
+anchored values as well. Over the second half of the run the gap is \qty{3.3}{\nano\metre}, where
+the values of the set gave 2.6 and sodium 6.5. \qty{92}{\percent} of the calcium ions are at a
+head group, no ion bridges vesicle and membrane at the end, no chains touch, and
+\qty{3.6}{\percent} of the cargo has left the vesicle.
+
+\paragraph{Assessment.}
+The affinity that \cref{sec:ca} found missing is now in the model, from a measurement that is not a
+membrane measurement, and the ions at a single membrane behave as the binding measurement says.
+Adhesion does not follow. No run ends with two bilayers that have come closer and kept their water
+layer: the gap swells, or chains connect the bilayers as they do with sodium. The expectation of
+\cref{sec:ca} holds: the strength of the binding was not what prevents adhesion. What does prevent
+it these runs do not show. Two properties of the model that earlier sections established point the
+same way: between 16 and 21 molecules of water per lipid the repulsion between two DMPC bilayers
+exceeds the measured curve several times (\cref{sec:t-range}), and the dehydrated complex of the
+laboratory is crystalline~\cite{hauser1984}, a state the model does not have
+(\cref{sec:b-chain}).
+
+\floatbarrier
+\subsection{The local permittivity in the long-range sum}\label{sec:b-eps}
+
+\Cref{sec:t-eps} listed what a position-dependent permittivity in the long-range sum requires. The
+option \code{--eps local} supplies it. At every step the engine solves
+\begin{equation}\label{eq:b-poisson}
+  \nabla\!\cdot\bigl(\varepsilon(\vr)\,\nabla\phi\bigr) = -4\pi\,\varrho(\vr)
+\end{equation}
+on the mesh of the Ewald sum, for the same Gaussian clouds $\varrho$ (lengths in $\rc$, energies
+in $\Gamma_0$ of \cref{eq:bornpair}). The permittivity of the cell around a mesh node is the mean
+of the permittivities of the beads near it, the values that \cref{eq:born} uses, weighted with a
+cubic B-spline; at the mesh spacing of $\rc/2$ the average runs over a bead and its nearest
+neighbours. Between two cells the harmonic mean applies, so that the flux through layers in series
+is exact. The potential is the stationary point of
+\begin{equation}\label{eq:b-energy}
+  U[\phi] = \Gamma_0\Bigl\{\int\!\varrho\,\phi\,\dd V
+            - \frac{1}{8\pi}\int\!\varepsilon\,\lvert\nabla\phi\rvert^{2}\,\dd V\Bigr\},
+\end{equation}
+and $U$ at that point is the electrostatic energy. Because $U$ is stationary in $\phi$, the forces
+are its partial derivatives at fixed potential: the force on each charge, and a force
+$(\Gamma_0/8\pi)\int(\partial\varepsilon/\partial\vr_j)\,\lvert\nabla\phi\rvert^{2}\,\dd V$ on
+every bead $j$, charged or not. It draws water to where the field is strong and pushes chain beads
+out. The pressure tensor follows in the same way. Between walls a uniform field along the normal
+is one more unknown of the same variational problem; with one permittivity it reduces to the
+correction of Yeh and Berkowitz~\cite{yeh1999}. The linear system is solved by conjugate gradients,
+preconditioned with the Fourier solution for a uniform permittivity and started from the potentials
+of the two preceding steps, to a relative residual of $10^{-4}$. The solver runs on the graphics
+card only.
+
+\paragraph{The Born term divided anew.}
+The mesh now holds the interaction of every pair of clouds at the local permittivity, so the pair
+term of \cref{eq:bornpair} is switched off. It also holds the Born energy of a cloud, which in a
+uniform medium is that of an ion of radius $\sqrt{\pi}\,\sigma_{\mathrm c}=0.89\,\rc$. The explicit
+term of \cref{eq:born} keeps the difference to the ion of radius $R_i$, in the same two shells
+with smaller weights: for the phosphate bead ($R_i=0.58\,\rc$) they are 0.29 and 0.05 of the
+vacuum energy $q_i^2\ell_0\kT/2R_i$ in place of 0.42 and 0.58.
+
+\paragraph{Tests of the solver.}
+With the permittivity of water everywhere, the energy agrees with the mesh Ewald sum to
+$2\times10^{-7}$ and the forces to $8\times10^{-7}$ (relative root mean square, 800 ions among
+\num{22800} beads). A reference implementation in double precision gives forces and a pressure
+tensor that equal finite differences of its energy within $2\times10^{-6}$, and the engine agrees
+with the reference within $2\times10^{-5}$ for permittivities from 1.9 to 74, in a periodic box
+and between walls. A layer of low permittivity between two charged sheets reproduces the capacitor
+in series to $10^{-6}$. Moving an ion from water into a medium of permittivity 20 or 2 costs the
+Born energy within $5\times10^{-4}$, mesh and explicit remainder taken together, and two ions in a
+uniform medium of low permittivity interact as two clouds in that medium within $2\times10^{-3}$.
+One test fails against its reference. Across a flat boundary between the permittivities 74 and 2,
+the interaction of two ions deviates from that of point charges with image charges by
+\qty{-8}{\percent} when the ions are four cloud widths from the boundary and by
+\qty{+45}{\percent} at two. The first is the error of the mesh; at half the spacing it is
+\qty{-0.4}{\percent}. The second does not change with the mesh: a cloud of width $0.5\,\rc$ at
+that distance has part of its near field in the other medium. Without the option the engine is
+unchanged.
+
+\paragraph{Capacitance.}
+A DMPC bilayer of 532 lipids between two walls, \qty{158}{\nano\metre\squared} with
+\qty{150}{\milli\molar} NaCl, carries a charge imbalance $Q$ between the two water layers, as in
+\cref{sec:pore}. The salt is placed at random on both sides, so $Q$ is counted from the
+trajectory. The potential step $\Delta V$ is the difference of the lateral mean of the mesh
+potential between the two water layers (\cref{fig:b-eps}a). In the runs with a
+charge of up to $5\,e$ no ion crosses in \qty{2.97}{\micro\second} (\cref{tab:b-eps}), and the
+potential step is proportional to the charge (\cref{fig:b-eps}b). The line through these runs has
+a slope of \qty{0.94}{\micro\farad\per\centi\metre\squared} and an offset of
+$-3$~\si{\milli\volt}; the single runs give 0.93 to 0.96. With the permittivity of water for
+every bead the same solver gives a step of \qty{0.096}{\volt} for $+14\,e$,
+\qty{14.8}{\micro\farad\per\centi\metre\squared}: this is the model of \cref{sec:pore}. The local
+permittivity lowers the capacitance by a factor of 16. Measured for POPC is
+$0.51\pm\qty{0.17}{\micro\farad\per\centi\metre\squared}$~\cite{maceklebar2021}; the model is
+still 1.8 times too high. The estimate of \cref{sec:t-eps}, layers in series with the
+laterally averaged permittivity, gives 1.5 to 1.8~\si{\micro\farad\per\centi\metre\squared} on
+the profiles of these runs. Averaging over a layer before adding the layers in series is an
+upper bound, and the solved field lies about \qty{40}{\percent} below it.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{A DMPC bilayer of 532 lipids between two walls with the local permittivity in the
+    long-range sum (\qty{158}{\nano\metre\squared}, \qty{150}{\milli\molar} NaCl, \num{40000}
+    steps, \qty{2.97}{\micro\second}). $Q$: charge of the upper water layer at the start;
+    $\lvert\Delta V\rvert$: potential step, mean of the run after the first 2000 steps or up to
+    the first crossing; crossings: ions that pass the membrane, and the time of the first;
+    $Q_{\mathrm{end}}$ and $\lvert\Delta V_{\mathrm{end}}\rvert$: after the last crossing; $C$:
+    charge per area over potential step, before the first crossing or, where ions crossed, after
+    the last; flips: lipids in the other leaflet at the end. A dash for $\lvert\Delta V\rvert$: the first ion crossed within the
+    first 2000 steps. $^{a,b}$Runs made with two earlier states of the solver code (see text); the
+    others with the engine as distributed.}
+  \label{tab:b-eps}
+  \input{tables/b_eps}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{b_eps}
+  \caption{\textbf{a}~Lateral mean of the electrostatic potential across the DMPC bilayer between
+    two walls, relative to the lower water layer, with the local permittivity and with the
+    permittivity of water in the whole box (same solver, option \code{--eps uniform}).
+    \textbf{b}~Charge per area against potential step for the runs of \cref{tab:b-eps}; lines:
+    fit through the runs without a crossing, and the run with the permittivity of water.}
+  \label{fig:b-eps}
+\end{figure}
+
+\paragraph{Ions cross above a threshold, without a pore in the chains.}
+At higher charge the membrane does not hold it. With $+4\,e$ (\qty{0.43}{\volt}) no ion crosses
+in either of two runs. With $+5\,e$ (\qty{0.53}{\volt}) one run keeps its charge and in the other
+two ions cross after \qty{0.74}{\micro\second}. With $+6\,e$ (\qty{0.61}{\volt}) four and five
+ions cross, the first after 1.37 and \qty{0.62}{\micro\second}, and with 7 to $10\,e$ five to
+seven cross, the first within \qty{0.35}{\micro\second}. After the last crossing 1 to
+$3\,e$ remain (0.11 to \qty{0.33}{\volt}), no further ion crosses, and the capacitance is the
+same as before, 0.91 to \qty{1.00}{\micro\farad\per\centi\metre\squared}. For this membrane and
+this duration the threshold lies near \qty{0.5}{\volt}. Planar POPC membranes
+break down at 0.54 to \qty{0.76}{\volt} under voltage ramps~\cite{maceklebar2021}. The
+events differ from the pore of \cref{sec:pore}. In no stored frame does the projection of the
+chain beads show a hole; at most two ions are in the chain region in a frame; the ions of a run cross within 0.03 to
+\qty{0.24}{\micro\second} and are first found on the other side within 2 to \qty{4}{\nano\metre}
+of one place; and 4 to 10 lipids are in the other leaflet afterwards. The frames are \qty{30}{\nano\second} apart, and the water beads were stored
+only in part, so these runs cannot tell whether the ions pass through a narrow thread of water or
+alone. The larger system of \cref{sec:pore}, in which a wide pore opened, was not run with the
+option.
+
+\paragraph{The tension-free bilayer.}
+A tension-free DMPC bilayer of the same size was run for \num{100000} steps with and without
+the option. The area is $60.17\pm0.08$ against $60.61\pm0.07\,\si{\angstrom\squared}$ (second
+half; this small system gives 60.6 where 1600 lipids give 59.4). The temperature is the same within
+0.0004, the solver needs 15 iterations per step, every step converged, and no lipid changed
+leaflet. With a residual of $10^{-3}$ the area was $60.17\pm\qty{0.11}{\angstrom\squared}$ after
+\num{30000} steps with 9 iterations per step (state $b$ of the code). The structure of the membrane does not depend on
+the option within \qty{1}{\percent}.
+
+\paragraph{Cost.}
+The two runs of the preceding paragraph made 1315 and 202 steps per second, a factor of 6.5,
+while another run shared the card. Runs of 1000 steps in alternation, made while the solver was
+built, gave a factor of 5.4, and 4.0 with a residual of $10^{-3}$. Between walls, where the
+mesh is three times as high as the box and the solver needs 23 iterations per step, the runs of
+\cref{tab:b-eps} made 67 to 72 steps per second.
+
+\paragraph{With the calcium pairs.}
+The association constants of \cref{sec:b-ca} change by 0.02 with the option
+(\cref{tab:b-assoc}), so the anchor holds for both forms of the long-range sum. Between two
+DMPS bilayers the option changes neither the uptake of water nor, within five runs, how often
+chains connect them (\cref{tab:b-adh}).
+
+\paragraph{What is open.}
+The runs marked $a$ and $b$ in \cref{tab:b-eps} were made while the solver was being built. From
+$a$ to $b$ a starting potential that already meets the tolerance is no longer iterated; $b$ and the
+engine as distributed differ by the merge with the other two options. Where no ion crosses, the
+repeats agree (0.218 against \qty{0.219}{\volt} at $-2\,e$, 0.431 against 0.432 at $+4\,e$).
+Where ions cross, the two runs of a charge differ in time and number, as runs on a graphics card
+do.
+All runs with the option have one system size, 532 lipids, and one or two runs per charge. The
+factor of 1.8 to the measured capacitance is unexplained. The permittivity of a cell is an
+arithmetic mean over a volume tied to the mesh spacing, so a finer mesh is not a converging limit,
+and the dependence of the capacitance on the mesh was not tested. In a periodic box of low
+permittivity the mesh includes the interaction of an ion with its own images at that permittivity;
+for one ion in a box of $8\,\rc$ and permittivity 2 this is \qty{19}{\percent} of the Born
+energy. The option was not run without the Born term, with vesicles, or with a barostat between
+walls. The pressure tensor of the present Ewald sum between walls lacks the term of the dipole
+correction, $2\pi\Gamma M_z^{2}/V$ with the dipole moment $M_z$ of the box; this was found in the
+comparison with the new solver and has not been changed, and no run of this paper uses a barostat
+between walls. Permeation of ions without a voltage, the pressure between two bilayers and the
+experiments of \cref{sec:new,sec:thesis-new} were not repeated with the option.
+
+\floatbarrier
+\subsection{Chain geometry, tension and an ordered phase}\label{sec:b-chain}
+
+\Cref{sec:t-chain} ended with a negative result: springs that hold the chain beads at their real
+distances raise the area of DMPC to \qty{70}{\angstrom\squared} and give no order. The following
+runs look for the cause on a smaller system (512 lipids, \num{20480} water beads,
+\qty{310}{\kelvin}, zero tension, \num{20000} steps; two seeds for the main variants). In this
+system the reference model gives 60.5 and \qty{60.2}{\angstrom\squared}, against 59.4 with 1600
+lipids. The order parameter $S$ is that of the vectors between bonded chain beads against the
+membrane normal; for the real chain axis it is about 0.4 (\cref{sec:t-chain}).
+
+\paragraph{Bonded terms of the real chain.}
+The springs of \cref{sec:t-chain} act on top of the repulsion between the bonded beads. Three
+closer copies of the real chain were built from the same rotational isomeric states, now with the
+thermal motion inside a state: bonds of the real length without repulsion between bonded beads;
+the same with springs between next-but-one beads and no repulsion between them; and, in place of
+those springs, the potential of the angle at the middle bead of every triple, tabulated from the
+distribution of that angle in the real chain. None of them helps (\cref{tab:b-chain}). The area
+is 72 to \qty{77}{\angstrom\squared}, $S$ stays below 0.06, and lipids change leaflet.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{DMPC with other chain models (512 lipids, tension-free, \qty{310}{\kelvin},
+    \num{20000} steps; two values: two seeds). $r_{12}$: mean distance of bonded chain beads over
+    that of the real chain. $\gamma$: tension between a slab of 1200 dodecane molecules of the
+    same chain model and water; about 52 is measured at room temperature~\cite{zeppieri2001}.
+    $d_{\mathrm{c}}$: width of the chain region, full width at half maximum of the density of
+    the chain beads. $S$: order parameter of
+    the bonds between chain beads against the membrane normal, mean of the seeds. Crossed: lipids
+    in the opposite leaflet at the end. Measured for DMPC at \qty{30}{\celsius}: area
+    \qty{60.6}{\angstrom\squared}~\cite{kucerka2005}, chain-axis order about 0.4.}
+  \label{tab:b-chain}
+  \input{tables/b_chain}
+\end{table}
+
+\paragraph{The tension between oil and water.}
+A slab of dodecane in water shows what these chain models do to the interface. The reference model
+has a tension of \qty{34}{\milli\newton\per\metre} between its dodecane and water; about 52 is
+measured at room temperature~\cite{zeppieri2001}. Every variant with the real distances has 17 to
+\qty{20}{\milli\newton\per\metre}. Chain beads at their real distance of $0.4\,\rc$ overlap, and a
+chain then offers water less repulsion per area of interface; a bilayer of such chains is held
+together by little more than a third of the real tension, spreads and leaks. Larger beads do not repair this.
+Chains of C$_3$ or C$_4$ beads with the bead volume of the set are far too dense (21 and
+\qty{16}{\angstrom\cubed} per carbon, where the chain region of a lipid has 29.8,
+\cref{sec:rev-vol}). With their real volume and the mixing rule of \cref{sec:rev-vol} the tension
+falls to \qty{11}{\milli\newton\per\metre} and the bilayer dissolves.
+
+\paragraph{Calibration on the liquid alkane.}
+Two numbers of the liquid alkane were therefore imposed, neither of them a membrane quantity.
+Variant P has chains of C$_3$ beads with three times the volume per carbon of \cref{sec:rev-vol},
+the bonds and the tabulated angle potential of the real chain, no repulsion within bonded pairs
+and triples, half the time step, and a like-bead repulsion chosen so that the dodecane slab has
+\qty{29.9}{\angstrom\cubed} per carbon under the pressure of the water ($a=70$). The repulsions
+against all other beads keep the Flory--Huggins parameter of the set per bead volume. This alone
+gives \qty{79}{\angstrom\squared}. Variant PW in addition raises the repulsion between the chain
+bead and water until the slab has the measured tension: $a=210$ in place of 67 gives
+\qty{50.6}{\milli\newton\per\metre}. The target was \qty{51}{\milli\newton\per\metre} for
+\qty{310}{\kelvin}. Variant EW is the same construction with C$_2$ beads ($a=28$ and 113,
+\qty{51.0}{\milli\newton\per\metre}, a quarter of the time step). C$_4$ beads cannot be
+calibrated: neither the volume nor the tension is reached with a soft repulsion
+(\qty{26.7}{\angstrom\cubed} per carbon and \qty{37}{\milli\newton\per\metre} at the largest
+values tried).
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{bild_b_chains}
+  \caption{Bilayers of 512 lipids at the end of three runs, drawn at one scale: sections through the
+    middle of the box, an eighth of the box deep. Water is not shown. Left: DMPC in the reference
+    model. Centre: DMPC in the variant PW. Right: DPPC in the variant PW after cooling to
+    \qty{224}{\kelvin}.}
+  \label{fig:b-chains}
+\end{figure}
+
+With geometry, volume and tension in place, the chains order (\cref{fig:b-chains}). PW gives 64.9 and
+\qty{65.0}{\angstrom\squared} with $S=0.26$, EW \qty{63.9}{\angstrom\squared} with $S=0.20$, and
+no lipid changes leaflet. A run of \num{100000} steps with the engine as distributed gives
+\qty{64.9}{\angstrom\squared} and $S=0.26$ for PW. Both ingredients are needed: the reference
+chain with the measured tension (RW, $a=66$ between chain bead and water) is compressed to
+\qty{54}{\angstrom\squared} and has no order, and the real chain without it has
+\qty{79}{\angstrom\squared}. The area follows the tension. With 100, 140 and 210 for the repulsion
+against water, PW has 33, 42 and \qty{51}{\milli\newton\per\metre} at the slab and 70.5, 67.6 and
+\qty{65.0}{\angstrom\squared} in the bilayer. The area of PW is \qty{7}{\percent} above the
+measured one, the order is two thirds of it, and the distance between the phosphate planes,
+\qty{34.0}{\angstrom}, is below the \qty{38.8}{\angstrom} of the reference model. The elastic
+response was not calibrated either. Runs of 288 lipids at fixed areas of 64, 68 and
+\qty{72}{\angstrom\squared} have tensions of $-4.2$, 11.0 and
+\qty{24.6}{\milli\newton\per\metre}: zero tension at \qty{65.1}{\angstrom\squared} and an area
+modulus of \qty{235}{\milli\newton\per\metre}, where 243 is measured~\cite{rawicz2000} and the
+original repulsions gave 94 (\cref{sec:rev-dmpc}). At 60.6 and \qty{56}{\angstrom\squared} the
+sheet buckles.
+
+\paragraph{An ordered phase, in the wrong place.}
+At \qty{310}{\kelvin} DMPC is fluid, and dipalmitoyl phosphatidylcholine (DPPC) and DMPE are not:
+their main transitions lie at 41 and \qty{50}{\celsius}~\cite{silvius1982}. In the variant PW all
+three are fluid, with 65.0, 67.0 and \qty{67.0}{\angstrom\squared} and the same order. The
+temperature of the thermostat was then lowered in steps and raised again, \num{20000} steps at
+each temperature, each run from the last frame of the one before, with the repulsions of
+\qty{310}{\kelvin} and the bonded terms of the real chain at each temperature
+(\cref{fig:b-scan}). The reference model shows no transition down to \qty{89}{\kelvin}: the
+area changes from 60.4 to \qty{58.5}{\angstrom\squared} and the hexagonal order of the chains in
+the plane stays at 0.37. PW with DPPC orders. Between 268 and \qty{224}{\kelvin} the area falls
+from 63.9 to \qty{54.4}{\angstrom\squared}, $S$ rises from 0.37 to 0.76 and the hexagonal order
+from 0.41 to 0.80. On heating the bilayer still has \qty{56.2}{\angstrom\squared} at
+\qty{253}{\kelvin}, where it had 61.8 on cooling, and is fluid again at \qty{268}{\kelvin}: a
+transition with hysteresis between about 240 and \qty{270}{\kelvin}, 45 to \qty{75}{\kelvin}
+below the measured one. DMPC and DMPE order only in part at \qty{224}{\kelvin} ($S=0.57$,
+hexagonal order 0.54), without hysteresis, and do not differ, where DMPE melts \qty{26}{\kelvin}
+above DMPC in the laboratory.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{b_scan}
+  \caption{Temperature scans of tension-free bilayers of 512 lipids, \num{20000} steps per
+    temperature; filled symbols and solid lines: cooling, open symbols and dashed lines: heating.
+    \textbf{a}~Area per lipid. \textbf{b}~Order parameter of the bonds between chain beads.
+    \textbf{c}~Hexagonal order of the chain positions in the plane. Reference: the model of
+    \cref{sec:new}; PW: chains with the real geometry, volume and tension against water. For DPPC
+    two scans are shown.}
+  \label{fig:b-scan}
+\end{figure}
+
+The ordered phase of the model is not the gel of the laboratory. Its chains stand upright (tilt
+11 to \qty{12}{\degree} at \qty{224}{\kelvin}, where the gel of DPPC is tilted by
+\qty{32}{\degree} and has \qty{47.9}{\angstrom\squared} at \qty{20}{\celsius}~\cite{nagle2000}).
+The lateral diffusion falls only by a factor of 2.5. And the volume per chain carbon grows on
+ordering, from 31 to \qty{33.5}{\angstrom\cubed}, where real chains become denser. At
+\qty{253}{\kelvin} the potential energy of the two branches, bonded terms included, differs by
+\qty{7.7}{\kilo\joule\per\mole} of lipid. Neither branch is a pure phase there, so this is a
+lower bound, but the enthalpy of the main transition of DPPC is about
+\qty{36}{\kilo\joule\per\mole}~\cite{mabrey1976}.
+
+\paragraph{Assessment.}
+The area of the bilayer can be made to follow from the chain: real geometry, the volume and the
+tension of the liquid alkane give 64 to \qty{65}{\angstrom\squared}, the measured area modulus and
+about two thirds of the measured chain order, where the reference model has the area for a reason
+that \cref{sec:t-chain} could not defend. The price is that two repulsions per variant leave the
+particle set: the repulsion between the chain bead and water rises from 44 to 210, far from what
+the activity coefficients of \cref{sec:anchor} give. Partition between water and chains and the
+critical micelle concentrations would change with it, and were not tested. PW and EW are therefore
+a diagnosis and not a replacement for \set{AA\_C08}. What still fails is the ordered phase at the
+right temperature, the gel structure, and any effect of the head group. Soft beads that only repel
+gain nothing from packing densely, which is where the enthalpy of melting of real chains comes
+from. An attraction between chain beads that depends on the local density, calibrated on the heat
+of vaporisation and on the melting of the liquid alkane, would be the next term to try; that it
+suffices is an inference from these scans and has not been tested. The scans are short and follow
+one path per lipid, so the width of the hysteresis depends on the rate, and below
+\qty{310}{\kelvin} the repulsions were not adapted to the temperature.

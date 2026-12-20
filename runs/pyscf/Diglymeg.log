@@ -1,0 +1,8 @@
+Diglymeg: diglyme, tgt-tgt, 23 atoms, charge +0, radii cosmo
+  step   1  E = -462.87792798 Eh  |g|max = 0.01223
+  step   2  E = -462.87935548 Eh  |g|max = 0.00667
+  step   3  E = -462.87975868 Eh  |g|max = 0.00178
+  step   4  E = -462.87985694 Eh  |g|max = 0.00122
+  step   5  E = -462.87994261 Eh  |g|max = 0.00154
+  step   6  E = -462.87997624 Eh  |g|max = 0.00074
+Diglymeg done: 6 steps, 325 s, area 201.78 A^2, sigma -0.0059 ... +0.0154, outlying charge +0.0370 e

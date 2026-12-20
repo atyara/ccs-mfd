@@ -1,0 +1,48 @@
+ions: net charge of the proteins -2, 1545 salt pairs (150 mM)
+protein: 1 Ins with centres 7.1 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 4.0 r_c above), 266908 water; k_BB = 2, bb-range all, potentials per molecule [1275]; box 49.59 x 49.59 x 38.65 r_c = 28.0 x 28.0 x 21.8 nm, r_c = 5.646 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcN): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PBB, GuanidineP): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2PBB, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, NaW): 16.42 -> 19.42 (uncharged parents)
+  a(MeNH2PBB, ClW): 16.42 -> 19.42 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcN, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(HAcN, NaW): 12.41 -> 17.41 (uncharged parents)
+  a(HAcN, ClW): 12.41 -> 17.41 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcNBB, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcNBB, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(HAcNBB, NaW): 12.41 -> 17.41 (uncharged parents)
+  a(HAcNBB, ClW): 12.41 -> 17.41 (uncharged parents)
+  a(GuanidineP, GuanidineP): 50.00 -> 23.03 (uncharged parents)
+  a(GuanidineP, MeNH2P): 50.00 -> 17.64 (uncharged parents)
+  a(GuanidineP, NaW): 22.41 -> 24.59 (uncharged parents)
+  a(GuanidineP, ClW): 22.41 -> 24.59 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, NaW): 16.42 -> 19.42 (uncharged parents)
+  a(MeNH2P, ClW): 16.42 -> 19.42 (uncharged parents)
+  a(NaW, NaW): 23.03 -> 23.03 (uncharged parents)
+  a(NaW, ClW): 23.03 -> 23.03 (uncharged parents)
+  a(ClW, ClW): 23.03 -> 23.03 (uncharged parents)
+== Protein (thesis 7): 1 Ins with centres 7.1 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 4.0 r_c above), 266908 water, k_BB = 2, bb-range all
+N = 285125 beads, box = 49.591^3 r_c (28.0 nm), 271001 molecules, 15401 bonds, 3102 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 62.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    4700/50000  935.3 steps/s  T = 1.0316  eta 48 s
+step    9392/50000  936.3 steps/s  T = 1.0321  eta 43 s
+step   14074/50000  934.0 steps/s  T = 1.0340  eta 38 s
+step   18750/50000  931.8 steps/s  T = 1.0343  eta 34 s
+step   23446/50000  933.2 steps/s  T = 1.0325  eta 28 s
+step   28100/50000  931.1 steps/s  T = 1.0315  eta 24 s
+step   32750/50000  930.7 steps/s  T = 1.0329  eta 19 s
+step   37415/50000  931.0 steps/s  T = 1.0319  eta 14 s
+step   42093/50000  931.1 steps/s  T = 1.0303  eta 8 s
+step   46750/50000  930.4 steps/s  T = 1.0309  eta 3 s
+step   50000/50000  930.4 steps/s  T = 1.0394  eta 0 s
+done: 50000 steps in 53.7 s (930.4 steps/s, 265.3 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m2/prot/ins_wt_s4

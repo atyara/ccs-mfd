@@ -1,0 +1,18 @@
+bead masses (molar, mean 1): [0.8622712, 1.4388732, 3.5447862, 6.031592, 2.82846]
+== DMPC bilayer, 1600 lipids, 200000 water
+N = 225600 beads, box = 42.209^3 r_c (31.1 nm), 201600 molecules, 24000 bonds, 3200 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.376 A, 1 step = 84.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+step    6979/50000  1394.1 steps/s  T = 1.0468  eta 31 s
+step   13800/50000  1369.8 steps/s  T = 1.0472  eta 26 s
+step   20600/50000  1364.4 steps/s  T = 1.0489  eta 22 s
+step   27400/50000  1360.1 steps/s  T = 1.0498  eta 17 s
+step   34168/50000  1358.5 steps/s  T = 1.0476  eta 12 s
+step   40895/50000  1354.2 steps/s  T = 1.0475  eta 7 s
+step   47600/50000  1349.9 steps/s  T = 1.0500  eta 2 s
+step   50000/50000  1349.3 steps/s  T = 1.0477  eta 0 s
+done: 50000 steps in 37.1 s (1349.3 steps/s, 304.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.6, total (head flanks) 47.1, head-head 38.4, water 50% 32.1
+area per lipid: 2.227 r_c^2 per leaflet = 121.2 A^2  (thesis convention L^2/N: 60.6 A^2)
+transmembrane exchange: 6 lipids in the other leaflet, 10 transitions
+output written to runs/pv_masses

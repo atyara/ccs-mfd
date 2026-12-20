@@ -1,0 +1,48 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+ions: net charge of the solutes -900, 0 salt units (0 mM), 900 NaW and 0 ClW
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.156 A (eps_r = 78.36), Gamma = 1.2109; contact energy of an opposite pair -1.37 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 78.36)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  HAcN: R = 2.70 A (cavity of the ion), Born energy in a vacuum 103.7 kT, shell 1 holds 54 % of it; neighbour permittivity 6.20 (HAc)
+  NaW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 110.3 kT, shell 1 holds 57 % of it; neighbour permittivity 78.36 (H2O)
+  ClW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 110.3 kT, shell 1 holds 57 % of it; neighbour permittivity 78.36 (H2O)
+  permittivities: H2O 78.36, HAc 6.20, Et 1.94, Pr 1.67, CisButene 1.96, Me 1.68, HAcN 6.20, NaW 78.36, ClW 78.36
+== OLA=0.75,OLN=0.25 bilayer, 3600 lipids, 199100 water
+N = 228800 beads, box = 42.408 x 42.408 x 42.408 r_c (25.1 x 25.1 x 25.1 nm), 203600 molecules, 25200 bonds, 1800 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 67.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    6090/150000  1217.1 steps/s  T = 1.0012  eta 118 s
+step   12110/150000  1210.4 steps/s  T = 1.0041  eta 114 s
+step   18140/150000  1208.8 steps/s  T = 1.0002  eta 109 s
+step   24100/150000  1204.2 steps/s  T = 1.0009  eta 105 s
+step   30140/150000  1204.8 steps/s  T = 1.0043  eta 99 s
+step   36090/150000  1202.2 steps/s  T = 1.0007  eta 95 s
+step   42000/150000  1199.1 steps/s  T = 1.0029  eta 90 s
+step   47900/150000  1196.6 steps/s  T = 1.0048  eta 85 s
+step   53820/150000  1195.1 steps/s  T = 1.0018  eta 80 s
+step   59720/150000  1193.6 steps/s  T = 1.0005  eta 76 s
+step   65610/150000  1192.1 steps/s  T = 1.0000  eta 71 s
+step   71490/150000  1190.7 steps/s  T = 1.0019  eta 66 s
+step   77410/150000  1190.1 steps/s  T = 1.0009  eta 61 s
+step   83370/150000  1190.2 steps/s  T = 1.0015  eta 56 s
+step   89360/150000  1190.6 steps/s  T = 1.0008  eta 51 s
+step   95360/150000  1191.2 steps/s  T = 1.0005  eta 46 s
+step  101363/150000  1191.8 steps/s  T = 1.0003  eta 41 s
+step  107380/150000  1192.3 steps/s  T = 1.0010  eta 36 s
+step  113380/150000  1192.7 steps/s  T = 1.0037  eta 31 s
+step  119400/150000  1193.2 steps/s  T = 1.0021  eta 26 s
+step  125410/150000  1193.6 steps/s  T = 1.0007  eta 21 s
+step  131430/150000  1194.0 steps/s  T = 1.0001  eta 16 s
+step  137380/150000  1193.8 steps/s  T = 1.0000  eta 11 s
+step  143260/150000  1193.0 steps/s  T = 1.0015  eta 6 s
+step  149133/150000  1192.3 steps/s  T = 1.0013  eta 1 s
+step  150000/150000  1192.1 steps/s  T = 1.0027  eta 0 s
+done: 150000 steps in 125.8 s (1192.1 steps/s, 272.8 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 57.5, total (head flanks) 87.0, head-head NaN, water 50% 60.7
+area per lipid: 0.515 r_c^2 per leaflet = 18.0 A^2  (thesis convention L^2/N: 9.0 A^2)
+transmembrane exchange: 1387 lipids in the other leaflet, 52149 transitions
+output written to runs/recheck/ol_sheet_f025

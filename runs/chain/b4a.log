@@ -1,0 +1,44 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(TriMeNP, TriMeNP): 50.00 -> 23.03 (uncharged parents)
+  a(TriMeNP, DMPN): 1.00 -> 24.13 (uncharged parents)
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  TriMeNP: R = 3.28 A (cavity of the ion), Born energy in a vacuum 82.2 kT, shell 1 holds 45 % of it; neighbour permittivity 2.44 (TriMeN)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  permittivities: H2O 74.20, TriMeNP 2.44, DMPN 21.26, MeAc 7.07, Bu 1.77
+chains (data/chains_bend_310.txt): 3072 bonds and 0 springs across a bonded triple with the parameters of the real chain
+  2048 bending terms from 2 tables
+  bend Bu-Bu-Bu: U / kT at 180, 150, 120, 90 degrees 0.00 0.47 1.42 3.37
+  bend Bu-Bu-MeAc: U / kT at 180, 150, 120, 90 degrees 0.00 0.51 1.39 3.46
+  bead repulsion taken out of 3072 bonded pairs and 2048 pairs across a triple (--exclude 13)
+  bond Bu-Bu: r0 = 0.7266 r_c, k = 150.0
+  bond Bu-MeAc: r0 = 0.7267 r_c, k = 150.0
+== DMPC4 bilayer, 512 lipids, 20480 water
+N = 25600 beads, box = 20.435 x 20.435 x 20.435 r_c (12.1 x 12.1 x 12.1 nm), 20992 molecules, 6656 bonds, 1024 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 78.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step     950/20000  189.1 steps/s  T = 1.0477  eta 101 s
+step    1890/20000  187.9 steps/s  T = 1.0399  eta 96 s
+step    2880/20000  190.7 steps/s  T = 1.0369  eta 90 s
+step    3950/20000  196.3 steps/s  T = 1.0434  eta 82 s
+step    4980/20000  198.1 steps/s  T = 1.0456  eta 76 s
+step    6030/20000  200.0 steps/s  T = 1.0400  eta 70 s
+step    7450/20000  211.9 steps/s  T = 1.0363  eta 59 s
+step    8940/20000  222.5 steps/s  T = 1.0410  eta 50 s
+step   10400/20000  230.1 steps/s  T = 1.0286  eta 42 s
+step   11760/20000  234.2 steps/s  T = 1.0485  eta 35 s
+step   13070/20000  236.7 steps/s  T = 1.0402  eta 29 s
+step   14560/20000  241.7 steps/s  T = 1.0410  eta 23 s
+step   16620/20000  254.8 steps/s  T = 1.0385  eta 13 s
+step   18960/20000  269.9 steps/s  T = 1.0437  eta 4 s
+step   20000/20000  276.0 steps/s  T = 1.0452  eta 0 s
+done: 20000 steps in 72.5 s (276.0 steps/s, 7.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 17.8, total (head flanks) 36.7, head-head 22.5, water 50% 20.9
+area per lipid: 1.721 r_c^2 per leaflet = 60.1 A^2  (thesis convention L^2/N: 30.1 A^2)
+transmembrane exchange: 64 lipids in the other leaflet, 92 transitions
+output written to runs/chain/b4a

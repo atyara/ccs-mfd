@@ -1,0 +1,64 @@
+== DMPC bilayer, 400 lipids, 200000 water
+N = 206400 beads, box = 40.976^3 r_c (29.4 nm), 200400 molecules, 6000 bonds, 800 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.180 A, 1 step = 77.6 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    2800/100000  548.2 steps/s  T = 1.0463  eta 177 s
+step    4700/100000  458.3 steps/s  T = 1.0460  eta 208 s
+step    6584/100000  431.4 steps/s  T = 1.0450  eta 217 s
+step    8471/100000  414.7 steps/s  T = 1.0437  eta 221 s
+step   10300/100000  400.9 steps/s  T = 1.0411  eta 224 s
+step   12100/100000  393.4 steps/s  T = 1.0420  eta 223 s
+step   13900/100000  388.1 steps/s  T = 1.0425  eta 222 s
+step   15720/100000  385.2 steps/s  T = 1.0458  eta 219 s
+step   17576/100000  383.2 steps/s  T = 1.0435  eta 215 s
+step   19400/100000  380.0 steps/s  T = 1.0483  eta 212 s
+step   21200/100000  377.8 steps/s  T = 1.0425  eta 209 s
+step   23000/100000  376.3 steps/s  T = 1.0460  eta 205 s
+step   24800/100000  375.0 steps/s  T = 1.0458  eta 201 s
+step   27091/100000  380.8 steps/s  T = 1.0428  eta 191 s
+step   29490/100000  386.7 steps/s  T = 1.0492  eta 182 s
+step   31900/100000  391.4 steps/s  T = 1.0455  eta 174 s
+step   34400/100000  397.3 steps/s  T = 1.0458  eta 165 s
+step   36700/100000  400.5 steps/s  T = 1.0458  eta 158 s
+step   38900/100000  401.8 steps/s  T = 1.0458  eta 152 s
+step   40600/100000  398.8 steps/s  T = 1.0467  eta 149 s
+step   42400/100000  396.7 steps/s  T = 1.0476  eta 145 s
+step   44200/100000  394.9 steps/s  T = 1.0430  eta 141 s
+step   46000/100000  393.0 steps/s  T = 1.0451  eta 137 s
+step   47800/100000  391.3 steps/s  T = 1.0450  eta 133 s
+step   49600/100000  389.7 steps/s  T = 1.0428  eta 129 s
+step   51400/100000  388.3 steps/s  T = 1.0420  eta 125 s
+step   53200/100000  386.8 steps/s  T = 1.0435  eta 121 s
+step   55000/100000  385.5 steps/s  T = 1.0453  eta 117 s
+step   56800/100000  384.5 steps/s  T = 1.0434  eta 112 s
+step   58600/100000  383.4 steps/s  T = 1.0463  eta 108 s
+step   60388/100000  382.5 steps/s  T = 1.0452  eta 104 s
+step   62100/100000  380.7 steps/s  T = 1.0443  eta 100 s
+step   63893/100000  380.0 steps/s  T = 1.0444  eta 95 s
+step   65699/100000  379.1 steps/s  T = 1.0477  eta 90 s
+step   67500/100000  377.9 steps/s  T = 1.0436  eta 86 s
+step   69300/100000  377.1 steps/s  T = 1.0417  eta 81 s
+step   71100/100000  376.3 steps/s  T = 1.0444  eta 77 s
+step   72900/100000  375.6 steps/s  T = 1.0458  eta 72 s
+step   74700/100000  375.0 steps/s  T = 1.0482  eta 67 s
+step   76500/100000  374.3 steps/s  T = 1.0435  eta 63 s
+step   78300/100000  373.7 steps/s  T = 1.0449  eta 58 s
+step   80098/100000  373.3 steps/s  T = 1.0473  eta 53 s
+step   81900/100000  372.6 steps/s  T = 1.0438  eta 49 s
+step   83700/100000  372.2 steps/s  T = 1.0415  eta 44 s
+step   85500/100000  371.8 steps/s  T = 1.0430  eta 39 s
+step   87300/100000  371.4 steps/s  T = 1.0459  eta 34 s
+step   89100/100000  371.0 steps/s  T = 1.0461  eta 29 s
+step   90900/100000  370.5 steps/s  T = 1.0482  eta 25 s
+step   92684/100000  370.2 steps/s  T = 1.0447  eta 20 s
+step   94483/100000  369.8 steps/s  T = 1.0453  eta 15 s
+step   96261/100000  369.3 steps/s  T = 1.0443  eta 10 s
+step   98064/100000  368.9 steps/s  T = 1.0445  eta 5 s
+step   99800/100000  368.3 steps/s  T = 1.0479  eta 1 s
+step  100000/100000  368.2 steps/s  T = 1.0505  eta 0 s
+done: 100000 steps in 271.6 s (368.2 steps/s, 76.0 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 76.6, total (head flanks) 109.1, head-head 4.3, water 50% 292.8
+area per lipid: 8.395 r_c^2 per leaflet = 432.8 A^2  (thesis convention L^2/N: 216.4 A^2)
+transmembrane exchange: 208 lipids in the other leaflet, 4282 transitions
+output written to runs/mic_dmpc_400_long
+runs/mic_dmpc_400_long: t = 7.76 us, 1 aggregates, largest 400 (micelle, rank 0, hole nan, cavity 0), micelles 1, liposomes 0, tubes 0 | micelle:400:0

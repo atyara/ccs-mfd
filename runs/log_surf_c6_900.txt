@@ -1,0 +1,30 @@
+C6E6: 900 per interface, box 43.569 x 43.569 x 137.247 r_c (30.0 x 94.5 nm), water slab z = 15.94-121.30, r_c = 6.886 A, DME proxy EtOH, air repulsion 50
+== C6E6 x 900 per interface at water-air (double slab), 600000 water, 160000 air
+N = 781600 beads, box = 43.569^3 r_c (30.0 nm), 761800 molecules, 19800 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 6.886 A, 1 step = 79.5 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    1050/20000  209.6 steps/s  T = 1.0041  eta 90 s
+step    2170/20000  216.7 steps/s  T = 1.0045  eta 82 s
+step    3310/20000  219.9 steps/s  T = 1.0045  eta 76 s
+step    4440/20000  221.4 steps/s  T = 1.0031  eta 70 s
+step    5580/20000  222.6 steps/s  T = 1.0043  eta 65 s
+step    6720/20000  223.4 steps/s  T = 1.0033  eta 59 s
+step    7870/20000  224.2 steps/s  T = 1.0029  eta 54 s
+step    9010/20000  224.6 steps/s  T = 1.0006  eta 49 s
+step   10160/20000  225.1 steps/s  T = 1.0018  eta 44 s
+step   11310/20000  225.5 steps/s  T = 1.0003  eta 39 s
+step   12460/20000  225.8 steps/s  T = 1.0038  eta 33 s
+step   13130/20000  218.1 steps/s  T = 1.0012  eta 32 s
+step   13890/20000  213.0 steps/s  T = 1.0016  eta 29 s
+step   14650/20000  208.6 steps/s  T = 1.0015  eta 26 s
+step   15410/20000  204.8 steps/s  T = 1.0032  eta 22 s
+step   16170/20000  201.5 steps/s  T = 1.0020  eta 19 s
+step   16930/20000  198.6 steps/s  T = 1.0030  eta 15 s
+step   17690/20000  196.0 steps/s  T = 1.0030  eta 12 s
+step   18450/20000  193.6 steps/s  T = 1.0023  eta 8 s
+step   19210/20000  191.5 steps/s  T = 1.0023  eta 4 s
+step   19970/20000  189.6 steps/s  T = 1.0023  eta 0 s
+step   20000/20000  189.5 steps/s  T = 1.0009  eta 0 s
+done: 20000 steps in 105.5 s (189.5 steps/s, 148.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/surf_c6_900
+runs/surf_c6_900: gamma 0.236 +- 0.015, coverage 0.987/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 1.95 nm

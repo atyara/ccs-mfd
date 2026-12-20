@@ -1,0 +1,21 @@
+{
+  "title": "C12EO6 self-assembly (random), 800 lipids, 200000 water",
+  "n_beads": 210400,
+  "n_lipids": 800,
+  "box_dpd": [41.2390022277832, 41.2390022277832, 41.2390022277832],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06399308847851565,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 298.0036431,
+  "steps_per_second": 671.1327348870253,
+  "threads": 32,
+  "types": ["H2O", "MeOH", "EO", "Et", "Me"],
+  "born": "off",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 4,
+  "final_largest_aggregate": 278,
+  "box_final": [41.2390022277832, 41.2390022277832, 41.2390022277832],
+  "barostat": "off"
+}

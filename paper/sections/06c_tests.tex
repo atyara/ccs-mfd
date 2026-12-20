@@ -1,0 +1,324 @@
+% !TeX root = ../main.tex
+\section{Four steps towards a more realistic model, each put to a measurement}\label{sec:tests}
+
+The results so far point to four places where the model could be brought closer to the real
+system: measured anchors for the side-chain fragments, the real geometry of the alkyl chains, the
+range of the hydration repulsion, and the local permittivity in the long-range electrostatic sum.
+Each was examined on a measured quantity before anything was adopted. One changes the particle set
+in twelve values, one fails and shows what the area of the model bilayer rests on, one finds a
+deviation whose cause control runs narrow down but do not settle, and one was assessed here and
+built afterwards (\cref{sec:built}).
+
+\floatbarrier
+\subsection{Side-chain fragments against measured distribution coefficients}\label{sec:t-partition}
+
+Several polar side-chain fragments lack water anchors in \set{AA\_C08}. The alcohols have
+water anchors but none against alkanes (\cref{sec:anchor}). For the
+uncharged analogs of the amino-acid side chains the distribution between water and cyclohexane has
+been measured~\cite{wolfenden2015}, and an earlier series of the same laboratory exists for
+pH~7~\cite{wolfenden2007}. With the solute dilute in both phases the distribution coefficient
+$K = c_{\mathrm{cyclohexane}}/c_{\mathrm{water}}$ (both concentrations in mol per litre) is
+\begin{equation}\label{eq:partition}
+  \ln K = \ln\ginf_{\mathrm{water}} - \ln\ginf_{\mathrm{cyclohexane}}
+          + \ln\frac{\rho_{\mathrm{cyclohexane}}}{\rho_{\mathrm{water}}},
+\end{equation}
+with the molar densities $\rho$ of the two solvents (9.20 and \qty{55.3}{\mole\per\litre}). This is
+a measure of the preference of an isolated analogue for water or a hydrocarbon solvent.
+\Cref{tab:partition} compares it with the COSMO-SAC model of \cref{sec:cosmo}, without any anchor;
+the profiles of the ten analogs that are not fragments of the set, and of cyclohexane, were computed
+in the same way as those of the fragments.
+
+\begin{table}[!ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \caption{Distribution of the uncharged side-chain analogs between water and cyclohexane at
+    \qty{25}{\celsius}, $\log K$ with $K=c_{\mathrm{cyclohexane}}/c_{\mathrm{water}}$. Measured:
+    2015~\cite{wolfenden2015}; 1988, the earlier series at pH~7 as tabulated
+    in~\cite{wolfenden2007}, for the analogs that do not ionize. Model: COSMO-SAC with the profiles of
+    this work, no anchors.}
+  \label{tab:partition}
+  \input{tables/partition}
+\end{table}
+
+Over the 18 analogs the root mean square deviation from the 2015 series is 0.71 in $\log_{10} K$
+(\qty{0.97}{\kilo\cal\per\mole}). For the 13 analogs common to both series, the deviations are
+0.67 from the 2015 series and 0.43 from the 1988 series. The two series differ by 0.52 on the
+same scale. For the alkanes and methanethiol the later values are 0.6 to 1.1 higher.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{partition}
+  \caption{The distribution coefficients of \cref{tab:partition}: model against the measurement of
+    2015 (filled) and, for the analogs that do not ionize, against the series of 1988 (open). Dashed:
+    equal values. The four hydrogen-bond donors on a hydrocarbon body lie below the line, the three
+    bases above it.}
+  \label{fig:partition}
+\end{figure}
+
+Three things can be read from the table and from \cref{fig:partition}, which shows that the model
+follows the measurement over nine orders of magnitude in $K$ and where it leaves it. First, the amides and the carboxylic acids, which the list
+of limits names as unanchored, deviate by $-0.13$ to $+0.38$ and with no common sign within either
+pair. Their root mean square deviation is 0.28. Second, the hydrogen-bond donors with a hydroxyl or an N--H group on a hydrocarbon body
+(methanol, ethanol, 4-methylphenol, 3-methylindole) come out 0.4 to 0.7 too low in both series: the
+model keeps them out of the alkane too strongly. Third, 4-methylimidazole, the neutral amine and the
+neutral guanidine are 0.6 to 1.4 too high. The last two were measured in strong base, and in the
+model lysine and arginine are charged.
+
+For methanol and ethanol the activity coefficient in water has been measured as well
+(\cref{tab:anchors}), so \cref{eq:partition} gives the one in cyclohexane: $\ln\ginf = 5.19$ and
+3.77. The model has 6.46 and 5.80. This is the term that enters the bead pair, the donor at infinite
+dilution in the alkane (\cref{sec:cosmo}). The two measurements allow the water and cyclohexane
+contributions to be evaluated separately. The set \set{AA\_C09} corrects the latter by the rule of the
+water anchors: the error per surface segment of the measured molecule, times the segments of a bead,
+is added to $\chi$ of the alcohol beads against the alkyl beads; 1-propanol, for which no
+distribution coefficient was measured, takes the error per segment of ethanol. Twelve values change;
+at \qty{310}{\kelvin} the repulsion of an ethane bead against an ethanol bead falls from 35.2 to
+30.7 and against a methanol bead from 41.2 to 37.5. Everything else is \set{AA\_C08}.
+4-Methylphenol and 3-methylindole were not anchored: with one measured number each, the error cannot
+be assigned to the water side or the alkane side.
+
+Two experiments of \cref{sec:thesis-new} that contain serine and threonine beads next to alkyl
+beads were repeated with \set{AA\_C09}. Over the last 20 samples the mean fraction of
+24 kalata~B1 peptides at the membrane rounds to \qty{38}{\percent} with both sets.
+For 144 peptides it rises from 5 to \qty{10}{\percent} (one run per set and loading).
+Without backbone springs the calmodulin backbone radius of gyration changes from
+$31\pm\qty{1}{\angstrom}$ to $27\pm\qty{5}{\angstrom}$ (mean and population standard
+deviation of three run medians each, crystal \qty{21.4}{\angstrom}).
+Two of the three runs are more compact. The alcohol correction alone does little to
+explain the peptide results. The distribution measurements concern neutral molecules and leave
+the charged side chains untested. What keeps most kalata~B1 off the membrane remains
+open. The backbone bead is the obvious next candidate: its repulsion against the chain beads rose
+from 22 to 32 with the new set, and no distribution coefficient of \emph{N}-methylacetamide into
+an alkane was found to test it.
+
+\floatbarrier
+\subsection{The real geometry of the alkyl chain}\label{sec:t-chain}
+
+The bond rule of \cref{sec:rev-bonds} sets the rest length of two bonded ethane beads to
+\qty{2.54}{\angstrom}. It does not set their distance. The spring is soft ($k=4$), the beads repel
+each other, and in the bilayer two bonded chain beads are $6.35\pm\qty{2.14}{\angstrom}$ apart
+with the new set (\cref{tab:chain}). This mean distance is 2.6 times that of
+neighbouring ethane units in the chain model below. There is no explicit bending potential.
+
+The real chain can be stated without a simulation. In the rotational isomeric state model an alkyl
+chain has a C--C bond of \qty{1.53}{\angstrom}, a bond angle of \qty{112}{\degree}, a gauche state
+\qty{500}{\cal\per\mole} above trans and \qty{2000}{\cal\per\mole} more for two gauche states of
+opposite sign in a row~\cite{flory1969}; Raman spectra of liquid undecane to tetradecane give
+$508\pm\qty{50}{\cal\per\mole}$ for the first number~\cite{scherer1980}. Enumerating all states of a
+C$_{14}$ chain at \qty{310}{\kelvin} gives the distances between the centres of C$_2$ units in the
+first row of \cref{tab:chain}. A spring between bonded beads with the largest stable constant
+tested ($k=150$, compared with about 1800 for the real chain and an unstable run at 600) and a
+spring between the outer beads of every bonded triple, fitted to the mean and the variance of that
+distance in the real chain ($k=116$, rest length $0.773\,\rc$), reproduce these distances to within
+\qty{0.5}{\angstrom}.
+
+\begin{table}[!ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \caption{Chain geometry and the DMPC bilayer (2000 lipids, tension-free, \qty{310}{\kelvin},
+    \set{AA\_C08}, single runs of \num{20000} steps, \num{30000} in the last row). Distances between the ethane beads
+    of a chain, mean and standard deviation over all pairs at each separation in the second
+    half of the trajectory. The chain region is the full width at half maximum of the chain-bead
+    density. The last column counts lipids in the opposite leaflet at the end. The first row
+    gives the real chain from the rotational isomeric state model and the measured
+    bilayer at \qty{30}{\celsius}~\cite{kucerka2005}.}
+  \label{tab:chain}
+  \begin{tabular}{@{}l r r r r r r@{}}
+    \toprule
+     & \multicolumn{3}{c}{distance / \si{\angstrom}} & area & chain region & \\
+    \cmidrule(lr){2-4}
+     & 1--2 & 1--3 & 1--4 & / \si{\angstrom\squared} & / \si{\angstrom} & crossed \\
+    \midrule
+    real chain, measured bilayer & $2.43\pm0.14$ & $4.57\pm0.35$ & $6.53\pm0.58$ & 60.6 & & \\
+    \addlinespace
+    model, $k=4$ & $6.35\pm2.14$ & $8.92\pm3.33$ & $10.93\pm4.19$ & 59.9 & 30.1 & 0 \\
+    $k=150$ & $2.96\pm0.46$ & $4.77\pm0.95$ & $6.31\pm1.29$ & 73.1 & 24.4 & 31 \\
+    $k=150$ and 1--3 springs & $2.57\pm0.42$ & $4.48\pm0.47$ & $6.09\pm0.81$ & 69.6 & 23.7 & 1 \\
+    the same with fragment volumes & $2.52\pm0.42$ & $4.41\pm0.47$ & $5.98\pm0.82$ & 68.6 & 21.7 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With the springs derived from the rotational isomeric states the area rises from 59.9 to
+\qty{69.6}{\angstrom\squared}, where \qty{60.6}{\angstrom\squared} is measured, and the chain region
+thins from 30 to \qty{24}{\angstrom}. Giving the chain beads their real volume as well
+(\cref{sec:rev-vol}) changes this by one \si{\angstrom\squared}. Stiff bonds alone, without the 1--3
+springs, give \qty{73}{\angstrom\squared}. The tracker records 677 transitions in \num{20000}
+steps, with 31 lipids in the opposite leaflet at the end. Adding the 1--3 springs reduces both
+counts to one. In all four variants the order parameter of the vector between next-but-one beads
+against the membrane normal lies between $-0.007$ and 0.033, where deuterium NMR gives a plateau of 0.21 for the C--D bonds of DMPC at
+\qty{30}{\celsius}~\cite{petrache2000}, which is about 0.4 for the chain axis.
+
+We retained the original springs. The sensitivity of the area to bond stiffness limits
+what can be inferred from the agreement of the reference area of
+\qty{59.4}{\angstrom\squared} with experiment (\cref{sec:new-base}). Bringing the mean
+intrachain distances closer to those of a free alkyl chain does not reproduce the order of
+chains in a bilayer. Soft beads may provide too little resistance to interpenetration.
+These runs do not isolate the effect of packing. The low area modulus of
+\cref{sec:rev-dmpc} was measured with the original repulsions. \Cref{sec:b-chain} takes the
+question up again.
+
+\floatbarrier
+\subsection{The range of the hydration repulsion}\label{sec:t-range}
+
+\Cref{sec:thesis-new} compared the pressure between two bilayers with one measured point at
+nonzero pressure. The
+measurements on DMPC at \qty{30}{\celsius} have also been summarised in a
+curve~\cite{nagle2000}: an exponential hydration repulsion
+$P_{\mathrm{h}}\,e^{-a/\lambda}$ with $P_{\mathrm{h}} = \qty{1300}{\atm}$ and a decay length
+$\lambda = \qty{1.91}{\angstrom}$ in the steric water spacing $a$, less the van der Waals
+attraction (Hamaker constant $7.1\times10^{-14}$\,erg), plus a fluctuation pressure that decays with
+\qty{5.9}{\angstrom}. For the reconstruction we use
+$a=2n_{\mathrm w}V_{\mathrm w}/A-\qty{7.15}{\angstrom}$, with $V_{\mathrm w}=\qty{30}{\angstrom\cubed}$
+and $A$ interpolated linearly from 57.9 to \qty{59.7}{\angstrom\squared} between 13.0 and
+25.7 water molecules per lipid~\cite{petrache1998}, held constant outside that interval.
+The steric bilayer thickness is \qty{44.5}{\angstrom}. We set the fluctuation pressure
+prefactor by requiring zero net pressure at 25.7 molecules per lipid.
+Five more runs of two to six million steps, at 11.5 molecules of water per
+lipid under \qty{58}{\atm} and at 16 (two runs), 19 and 22 without osmotic stress, give the pressure of the
+model between 12 and 24 molecules per lipid. Each flux interval enters the bin of its mean
+water content at the two endpoints. We omit the first \qty{5}{\percent} of each run
+(\qty{30}{\percent} in the long run from 13 to exclude the initial period of mixing).
+Bins one molecule per lipid wide with at least 400 crossings in each direction per run
+are pooled by inverse variance (\cref{fig:p-curve}). The errors propagate the counting
+uncertainty of the two fluxes assuming independent events. They do not measure variation between runs.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.55\textwidth]{p_curve}
+  \caption{Pressure between two DMPC bilayers against the water between them. Model: \set{AA\_C08},
+    runs of the complete model with a pressure estimate in \cref{tab:p-osmotic}, from the water flux in bins of one
+    molecule per lipid; light, the single runs. Line: the curve reconstructed from fit parameters at
+    \qty{30}{\celsius}~\cite{nagle2000} as described in the text and
+    extrapolated beyond the measured range, which ends at \qty{27}{\atm}; squares: the two measured
+    points~\cite{petrache1998}.}
+  \label{fig:p-curve}
+\end{figure}
+
+Under \qty{58}{\atm} the gap averages 12.1 molecules per lipid over the last third of the run,
+where the extrapolated curve
+gives \qty{58}{\atm}. Pooled between 11 and 13 molecules the model gives $57\pm\qty{10}{\atm}$
+and the curve 60, evaluated at the weighted mean water content. This rests on one run,
+which crossed the mixing threshold (\cref{tab:p-osmotic}). Further out the pressure
+falls more slowly than the reconstructed curve. Between 13 and 15 molecules per lipid
+it is $42\pm\qty{6}{\atm}$ where the curve has 24,
+between 16 and 18 it is $30\pm\qty{6}{\atm}$ against 4, between 18 and 21 it is
+$16\pm\qty{4}{\atm}$ against 1, and between 21 and 25 still $10\pm\qty{5}{\atm}$ against 0.1.
+The runs starting at 16 and 19 show net uptake over their final third and end at 19 to
+21 molecules per lipid. The run from 18 stays near 19.5 in its second half, and the run from 22
+near 24.0 over its last three million steps. An exponential fit to the ten pooled points
+more than two counting errors above zero gives an apparent decay length of \qty{8.1}{\angstrom}.
+This describes the selected total pressures. The experimental \qty{1.9}{\angstrom} describes
+the hydration component alone.
+
+The model thus agrees with the extrapolation near 12 molecules per lipid and overestimates
+the pressure at intermediate hydration. The last range rests on a single run. At 24.1 molecules
+per lipid the individual bin gives $2\pm\qty{9}{\atm}$, consistent with zero. These runs
+do not establish a unique equilibrium spacing in excess water.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Control runs on the range of the repulsion: two DMPC bilayers that start with 16
+    molecules of water per lipid, no osmotic stress, \num{4000000} steps each (the first run of
+    the complete model \num{6000000}). Water: molecules per lipid in the gap, mean of the last
+    \num{100000} of the first four million steps, excluding runs that have already crossed
+    the mixing threshold of \cref{tab:p-osmotic}. $P$ pools flux counts over the indicated water
+    contents after the first \qty{5}{\percent} of each run and strictly before the threshold.
+    We require at least 400 counts each way per variant and range.
+    $^{*}$The single-shell variants with the pair term heat up (second-half temperatures 1.12
+    and 1.59 for a target of 1.04). Too few water beads cross for a pressure estimate.}
+  \label{tab:p-range}
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/p_range}
+\end{table}
+
+\paragraph{Range of the Born term.}
+A water layer of about \qty{23}{\angstrom} spans four cut-off radii,
+the distance at which the pair term of \cref{eq:bornpair} is switched off and up to which the
+second shells of two facing ions overlap. \Cref{tab:p-range} tests whether these cut-offs
+determine the extent of the repulsion.
+Without the pair term the gap takes up water as before, and the pressure is not lower
+($61\pm15$ and $26\pm\qty{7}{\atm}$ in the two ranges, against $30\pm6$ and $19\pm5$). With
+the whole Born energy placed in the inner shell, so that the term reaches no further than one
+cut-off radius, \qty{5.9}{\angstrom}, the gap swells to 19.8 molecules per lipid and the
+pressure agrees within counting error ($38\pm10$ and $22\pm\qty{8}{\atm}$). With the whole
+energy in the outer shell the pressures rise to $88\pm20$ and $44\pm\qty{9}{\atm}$.
+Without the Born term the mixing threshold is reached at step \num{35000}. With the
+inner shell alone, retaining 42 to \qty{45}{\percent} of the energy and omitting the
+pair term, it is reached at step \num{57500}. Placing the full Born energy in that
+shell maintains separation and still leaves excess pressure in both intervals.
+
+\paragraph{The head-group bond.}
+The head groups themselves reach far. The bond between the phosphate and the choline bead has a
+rest length of \qty{4.5}{\angstrom}, and as for the chains (\cref{sec:t-chain}) the soft spring
+does not hold it. The beads are $7.2\pm\qty{2.2}{\angstrom}$ apart. The 95th percentile of
+choline height is 9 to \qty{10}{\angstrom} above the mean phosphate plane of its leaflet.
+In the bins from 16 to 17, 20 to 21 and 24 to 25 molecules of water per lipid,
+about 17, 9 and \qty{3}{\percent} of the charged beads of the two facing leaflets
+have a lipid bead of the other bilayer within one cut-off radius.
+We stiffened the phosphate--choline bond in two runs of the complete model
+($k=150$, distance $4.7\pm\qty{0.5}{\angstrom}$).
+One reaches the mixing threshold after \num{875000} steps at 16.6 molecules of
+water per lipid. We exclude later intervals of this run. In the other the choline beads reach
+about \qty{1.7}{\angstrom} less far and the contact fractions fall by about half.
+The pooled pressure at 16 to 18 molecules per lipid changes little
+($28\pm8$ against $30\pm\qty{6}{\atm}$). In the run below the mixing threshold the moving
+average over \num{100000} steps rises to 19.1 molecules per lipid and falls
+back to 18.1 at four million steps, when the complete model gives 19.8 and 19.2.
+Between two and four million steps this run gives $-2\pm\qty{9}{\atm}$ at 18.5 molecules
+per lipid. The two complete-model runs pooled over the same interval give
+$25\pm\qty{6}{\atm}$ at 18.6. The difference of two and a half combined counting errors suggests
+that the long head-group bond contributes to the pressure at this water content. Only one
+stiff-bond run contributes to this comparison. The stiff-bond runs start at 16 molecules
+per lipid and do not test the interval from 13 to 15. The cause of the excess at intermediate
+hydration is open. The roughness of the phosphate
+planes themselves (a standard deviation of about 3.5 to \qty{3.9}{\angstrom} in the box of
+\qty{12}{\nano\metre}) was not tested. We retained the original bond. One of the two
+stiff-bond runs crossed the mixing threshold, compared with neither run of the complete
+model, and the effect on the other experiments is unknown.
+
+Three reservations apply to the comparison. The reconstructed curve passes \qty{10}{\atm} above the measured
+point at 13.0 molecules per lipid. The bilayers of the model, 500 lipids in a box of
+\qty{12}{\nano\metre}, cannot support the longest undulations of a real stack. The effect on
+the pressure difference has not been quantified. Each bin above 14 molecules per lipid
+rests on one to four runs.
+
+\floatbarrier
+\subsection{Local permittivity in the long-range sum}\label{sec:t-eps}
+
+The Ewald sum uses the permittivity of water in the whole box. The resulting specific capacitance
+of the DMPC membrane is about \qty{15}{\micro\farad\per\centi\metre\squared}. The experimental
+comparison is \qty{0.51}{\micro\farad\per\centi\metre\squared} for a planar POPC bilayer
+(\cref{sec:pore}). We estimate the effect of local permittivity from stored DMPC trajectories. For a
+flat membrane and a field along its normal the layers lie in series,
+\begin{equation}
+  \frac{1}{C} = \frac{1}{\varepsilon_0}\int\!\mathrm{d}z\,
+     \Bigl[\frac{1}{\bar\varepsilon(z)} - \frac{1}{\varepsilon_{\mathrm{w}}}\Bigr],
+\end{equation}
+where $\bar\varepsilon(z)$ is the mean of the permittivities of the beads in the layer at $z$, the
+same values the Born term uses (\cref{sec:ions}). We centre each frame on the chains and pool
+bead counts and permittivity sums in layers of width $0.1\,\rc$ over the second half of the run
+before taking the reciprocal of each layer mean. We repeated the DMPC run of \cref{tab:base}
+and the $k=4$ run of \cref{tab:chain}, saving every water bead. The longer run
+(\num{100000} steps, 1600 lipids) gives \qty{1.39}{\micro\farad\per\centi\metre\squared},
+2.7 times the POPC value. The shorter run (\num{20000} steps, 2000 lipids) gives
+\qty{1.52}{\micro\farad\per\centi\metre\squared}. Halving or doubling the layer width
+changes either estimate by less than \qty{0.01}{\micro\farad\per\centi\metre\squared}.
+The original trajectories retained one water bead in 100 and one in 25, respectively.
+Weighting each by its sampling interval gives 1.33 and
+\qty{1.29}{\micro\farad\per\centi\metre\squared}. Sampling accounts for part of the
+difference (\cref{sec:repeats}). Lateral averaging over an undulating membrane can
+also make the insulating layer appear thinner.
+
+The estimate leaves the electrostatic forces in the trajectories unchanged. The present mesh
+solver uses a constant permittivity and one pair of Fourier transforms. A spatially varying
+relative permittivity would require solving
+$\nabla\!\cdot(\varepsilon_0\varepsilon(\mathbf{r})\nabla\phi)=-\rho_{\mathrm{free}}$
+at each step, including the forces arising from the dependence of $\varepsilon$ on bead
+positions and the corresponding contributions to the pressure tensor. The short-range
+Born energy and pair term of \cref{sec:ions} would need to be separated anew from the mesh
+solution to avoid double counting. Ion permeability, lipid flip-flop and osmotic pressures
+would then have to be tested again. A laterally averaged field treats an isolated water bead
+in the chain region as part of a continuous layer and cannot resolve the local field around
+a nascent pore. Neither extension enters the results up to this point, and the voltage scale of
+\cref{sec:pore} remains uncertain. \Cref{sec:b-eps} builds the first.

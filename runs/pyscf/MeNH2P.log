@@ -1,0 +1,8 @@
+MeNH2P: methylammonium, 8 atoms, charge +1, radii cosmo
+  step   1  E = -96.37028116 Eh  |g|max = 0.01050
+  step   2  E = -96.37045854 Eh  |g|max = 0.00269
+  step   3  E = -96.37054919 Eh  |g|max = 0.00180
+  step   4  E = -96.37061273 Eh  |g|max = 0.00127
+  step   5  E = -96.37064462 Eh  |g|max = 0.00125
+  step   6  E = -96.37066142 Eh  |g|max = 0.00065
+MeNH2P done: 6 steps, 31 s, area 75.62 A^2, sigma -0.0201 ... -0.0039, outlying charge +0.0107 e

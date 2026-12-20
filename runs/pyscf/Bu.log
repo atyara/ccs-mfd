@@ -1,0 +1,10 @@
+Bu: n-butane, 14 atoms, charge +0, radii cosmo
+  step   1  E = -158.50346374 Eh  |g|max = 0.00724
+  step   2  E = -158.50386614 Eh  |g|max = 0.00475
+  step   3  E = -158.50411186 Eh  |g|max = 0.00307
+  step   4  E = -158.50432937 Eh  |g|max = 0.00167
+  step   5  E = -158.50440645 Eh  |g|max = 0.00172
+  step   6  E = -158.50451055 Eh  |g|max = 0.00113
+  step   7  E = -158.50454706 Eh  |g|max = 0.00071
+  step   8  E = -158.50455680 Eh  |g|max = 0.00043
+Bu done: 8 steps, 292 s, area 120.79 A^2, sigma -0.0036 ... +0.0032, outlying charge +0.0317 e

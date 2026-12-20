@@ -1,0 +1,11 @@
+{
+  "title": "DMPC3 bilayer, 288 lipids, 11520 water",
+  "box": [17.229694366455078, 17.229694366455078, 17.59064292907715],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Pr"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.03829437515297932,
+  "frame_every": 1500,
+  "water_stride": 1,
+  "barostat": "off"
+}

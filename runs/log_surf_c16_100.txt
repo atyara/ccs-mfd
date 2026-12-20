@@ -1,0 +1,32 @@
+C16E6: 100 per interface, box 43.887 x 43.887 x 132.288 r_c (30.0 x 90.4 nm), water slab z = 14.23-118.06, r_c = 6.836 A, DME proxy EtOH, air repulsion 50
+== C16E6 x 100 per interface at water-air (double slab), 600000 water, 160000 air
+N = 764400 beads, box = 43.887^3 r_c (30.0 nm), 760200 molecules, 4200 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 6.836 A, 1 step = 78.3 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    1090/20000  215.8 steps/s  T = 1.0032  eta 88 s
+step    1980/20000  196.7 steps/s  T = 1.0035  eta 92 s
+step    3130/20000  207.3 steps/s  T = 1.0010  eta 81 s
+step    3960/20000  196.4 steps/s  T = 1.0025  eta 82 s
+step    4730/20000  187.6 steps/s  T = 1.0041  eta 81 s
+step    5500/20000  181.9 steps/s  T = 1.0006  eta 80 s
+step    6270/20000  177.9 steps/s  T = 1.0023  eta 77 s
+step    7040/20000  174.9 steps/s  T = 1.0014  eta 74 s
+step    7820/20000  172.7 steps/s  T = 1.0029  eta 71 s
+step    8600/20000  170.8 steps/s  T = 1.0025  eta 67 s
+step    9380/20000  169.4 steps/s  T = 1.0031  eta 63 s
+step   10150/20000  168.1 steps/s  T = 1.0027  eta 59 s
+step   11300/20000  172.7 steps/s  T = 1.0029  eta 50 s
+step   12110/20000  171.9 steps/s  T = 1.0007  eta 46 s
+step   12880/20000  170.7 steps/s  T = 1.0006  eta 42 s
+step   13650/20000  169.5 steps/s  T = 1.0038  eta 37 s
+step   14420/20000  168.6 steps/s  T = 1.0023  eta 33 s
+step   15190/20000  167.7 steps/s  T = 1.0023  eta 29 s
+step   15960/20000  167.0 steps/s  T = 1.0020  eta 24 s
+step   16730/20000  166.3 steps/s  T = 1.0010  eta 20 s
+step   17500/20000  165.7 steps/s  T = 1.0037  eta 15 s
+step   18460/20000  166.8 steps/s  T = 1.0017  eta 9 s
+step   19380/20000  167.5 steps/s  T = 1.0026  eta 4 s
+step   20000/20000  166.8 steps/s  T = 1.0017  eta 0 s
+done: 20000 steps in 119.9 s (166.8 steps/s, 127.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/surf_c16_100
+runs/surf_c16_100: gamma 1.993 +- 0.013, coverage 0.109/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 2.46 nm

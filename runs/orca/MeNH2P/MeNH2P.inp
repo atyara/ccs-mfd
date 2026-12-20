@@ -1,0 +1,32 @@
+# MeNH2P: methylammonium (C[NH3+]), charge 1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 1 1
+C     -0.752097     0.028617     0.027346
+N      0.721524    -0.027454    -0.026234
+H     -1.140065    -0.661368    -0.724339
+H     -1.055264     1.054919    -0.188110
+H     -1.061342    -0.269637     1.030860
+H      1.073431     0.244873    -0.953511
+H      1.145983     0.605894     0.664090
+H      1.067830    -0.975845     0.169898
+*

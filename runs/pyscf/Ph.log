@@ -1,0 +1,7 @@
+Ph: benzene, 12 atoms, charge +0, radii cosmo
+  step   1  E = -232.32889672 Eh  |g|max = 0.00369
+  step   2  E = -232.32906553 Eh  |g|max = 0.00222
+  step   3  E = -232.32919254 Eh  |g|max = 0.00099
+  step   4  E = -232.32919380 Eh  |g|max = 0.00075
+  step   5  E = -232.32919558 Eh  |g|max = 0.00031
+Ph done: 5 steps, 201 s, area 122.35 A^2, sigma -0.0067 ... +0.0066, outlying charge +0.0268 e

@@ -1,0 +1,21 @@
+{
+  "title": "Plasma self-assembly (brick), 1800 lipids, 295406 water",
+  "n_beads": 333480,
+  "n_lipids": 1800,
+  "box_dpd": [48.082035064697266, 48.082035064697266, 48.082035064697266],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06672409084228605,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1185.5272215,
+  "steps_per_second": 168.7013139579773,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "MeAcNH", "NaW", "ClW"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1800,
+  "box_final": [48.082035064697266, 48.082035064697266, 48.082035064697266],
+  "barostat": "off"
+}

@@ -1,0 +1,51 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+ions: net charge of the solutes -300, 1382 salt units (150 mM), 1682 NaW and 1382 ClW
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(TriMeNP, TriMeNP): 50.00 -> 23.03 (uncharged parents)
+  a(TriMeNP, DMPN): 1.00 -> 24.13 (uncharged parents)
+  a(TriMeNP, MeNH2P): 50.00 -> 24.35 (uncharged parents)
+  a(TriMeNP, HAcN): 1.00 -> 24.55 (uncharged parents)
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, MeNH2P): 1.00 -> 19.48 (uncharged parents)
+  a(DMPN, HAcN): 50.00 -> 22.82 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2P, HAcN): 1.00 -> 15.62 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  TriMeNP: R = 3.28 A (cavity of the ion), Born energy in a vacuum 82.2 kT, shell 1 holds 45 % of it; neighbour permittivity 2.44 (TriMeN)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  MeNH2P: R = 2.45 A (cavity of the ion), Born energy in a vacuum 109.9 kT, shell 1 holds 58 % of it; neighbour permittivity 9.40 (MeNH2)
+  HAcN: R = 2.70 A (cavity of the ion), Born energy in a vacuum 99.7 kT, shell 1 holds 54 % of it; neighbour permittivity 6.20 (HAc)
+  NaW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 106.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  ClW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 106.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  permittivities: H2O 74.20, TriMeNP 2.44, DMPN 21.26, MeAc 7.07, Et 1.94, Pr 1.67, CisButene 1.96, MeNH2P 9.40, MeOH 33.00, HAcN 6.20, MeAcNH 178.90, NaW 74.20, ClW 74.20
+== Plasma bilayer, 1200 lipids, 196936 water
+N = 222320 beads, box = 42.004^3 r_c (24.8 nm), 201200 molecules, 21180 bonds, 5644 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 66.7 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    1589/20000  317.7 steps/s  T = 1.0464  eta 58 s
+step    2789/20000  275.2 steps/s  T = 1.0419  eta 63 s
+step    3991/20000  261.3 steps/s  T = 1.0417  eta 61 s
+step    5200/20000  253.8 steps/s  T = 1.0433  eta 58 s
+step    6400/20000  249.8 steps/s  T = 1.0387  eta 54 s
+step    7600/20000  247.1 steps/s  T = 1.0455  eta 50 s
+step    8800/20000  245.4 steps/s  T = 1.0439  eta 46 s
+step   10000/20000  244.0 steps/s  T = 1.0431  eta 41 s
+step   11200/20000  243.0 steps/s  T = 1.0413  eta 36 s
+step   12398/20000  242.6 steps/s  T = 1.0421  eta 31 s
+step   13587/20000  241.6 steps/s  T = 1.0439  eta 27 s
+step   14775/20000  240.9 steps/s  T = 1.0430  eta 22 s
+step   15971/20000  240.4 steps/s  T = 1.0436  eta 17 s
+step   17164/20000  239.8 steps/s  T = 1.0424  eta 12 s
+step   18356/20000  239.3 steps/s  T = 1.0403  eta 7 s
+step   19549/20000  238.8 steps/s  T = 1.0422  eta 2 s
+step   20000/20000  238.3 steps/s  T = 1.0430  eta 0 s
+done: 20000 steps in 83.9 s (238.3 steps/s, 53.0 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 19.8, total (head flanks) 40.6, head-head 24.8, water 50% 22.8
+area per lipid: 2.940 r_c^2 per leaflet = 102.7 A^2  (thesis convention L^2/N: 51.3 A^2)
+transmembrane exchange: 0 lipids in the other leaflet, 2 transitions
+output written to runs/p/mic_plasma_1200
+runs/p/mic_plasma_1200: t = 1.33 us, 1 aggregates, largest 1200 (sheet, rank 2, hole 0.000, cavity 0), micelles 0, liposomes 0, tubes 0 | sheet:1200:0

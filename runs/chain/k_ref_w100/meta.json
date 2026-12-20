@@ -1,0 +1,11 @@
+{
+  "title": "C12 bilayer, 1200 lipids, 12000 water",
+  "box": [18.566354751586914, 18.566354751586914, 18.566354751586914],
+  "types": ["H2O", "Et"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.06990316932058499,
+  "frame_every": 2000,
+  "water_stride": 1,
+  "barostat": "Iso, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps, p0 = 24.0500"
+}

@@ -1,0 +1,33 @@
+# Imidazole: imidazole (c1c[nH]cn1), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 0 1
+C     -0.676046    -1.030839     0.069267
+C     -0.941705     0.293379    -0.187078
+N      0.271643     0.919360    -0.110666
+C      1.206467    -0.032220     0.183326
+N      0.662110    -1.221624     0.298027
+H     -1.375192    -1.856493     0.101479
+H     -1.855747     0.824812    -0.409108
+H      0.451676     1.904613    -0.245656
+H      2.256793     0.199013     0.300409
+*

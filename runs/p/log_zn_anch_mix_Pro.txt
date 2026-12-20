@@ -1,0 +1,71 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v60.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+warning: the a_ij of ZnAc are the estimate on the scale of AA_V01, not of the selected particle set
+ions: net charge of the solutes +0, 1548 salt units (150 mM), 1548 NaW and 1548 ClW
+Zn(Ri)2: 100 His + 100 Pro above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 17.9 r_c; box 49.59 x 49.59 x 38.71 r_c = 28.0 x 28.0 x 21.9 nm, r_c = 5.646 A, walls in z: true
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 16.33 (uncharged parents)
+  a(MeNH2PBB, AzolidPBB): 50.00 -> 23.55 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcNBB, AzolidPBB): 1.00 -> 20.18 (uncharged parents)
+  a(AzolidPBB, AzolidPBB): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  ZnAc: permittivity 6.2 (stand-in, not measured; MFD_ZNAC_EPS sets another value)
+  MeNH2PBB: R = 2.45 A (cavity of the ion), Born energy in a vacuum 109.9 kT, shell 1 holds 57 % of it; neighbour permittivity 9.40 (MeNH2)
+  HAcNBB: R = 2.70 A (cavity of the ion), Born energy in a vacuum 99.7 kT, shell 1 holds 52 % of it; neighbour permittivity 6.20 (HAc)
+  AzolidPBB: R = 3.10 A (cavity of the ion), Born energy in a vacuum 87.0 kT, shell 1 holds 45 % of it; neighbour permittivity 8.30 (Azolid)
+  NaW: R = 2.43 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 111.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  ClW: R = 2.43 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 111.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  permittivities: H2O 74.20, ZnAc 6.20, Et 1.94, CisButene 1.96, MeOH 33.00, MeNH2PBB 9.40, Me 1.68, Imidazole 39.80, HAcNBB 6.20, AzolidPBB 8.30, NaW 74.20, ClW 74.20
+== Zn(Ri)2 (thesis 7.3): 100 His + 100 Pro above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 17.9 r_c
+N = 285600 beads, box = 49.591^3 r_c (28.0 nm), 271200 molecules, 14400 bonds, 3496 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 62.1 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+anchored: the last bead of 1000 ZnRi2 molecules is fixed for the whole run
+fixed phase: 600 beads (tags [8]) frozen for 5000 steps
+step    1066/40000  212.7 steps/s  T = 1.0347  eta 183 s
+step    1900/40000  185.5 steps/s  T = 1.0363  eta 205 s
+step    2755/40000  180.7 steps/s  T = 1.0386  eta 206 s
+step    3600/40000  175.1 steps/s  T = 1.0339  eta 208 s
+step    4460/40000  174.5 steps/s  T = 1.0351  eta 204 s
+fixed phase ended at step 5000
+step    5300/40000  171.7 steps/s  T = 1.0344  eta 202 s
+step    6154/40000  171.5 steps/s  T = 1.0332  eta 197 s
+step    7000/40000  169.7 steps/s  T = 1.0356  eta 194 s
+step    7856/40000  169.9 steps/s  T = 1.0356  eta 189 s
+step    8700/40000  168.7 steps/s  T = 1.0322  eta 186 s
+step    9555/40000  168.8 steps/s  T = 1.0350  eta 180 s
+step   10400/40000  168.1 steps/s  T = 1.0351  eta 176 s
+step   11261/40000  168.4 steps/s  T = 1.0366  eta 171 s
+step   12100/40000  167.7 steps/s  T = 1.0351  eta 166 s
+step   12949/40000  167.8 steps/s  T = 1.0370  eta 161 s
+step   13937/40000  169.2 steps/s  T = 1.0326  eta 154 s
+step   15000/40000  171.4 steps/s  T = 1.0335  eta 146 s
+step   16098/40000  174.0 steps/s  T = 1.0350  eta 137 s
+step   17192/40000  176.0 steps/s  T = 1.0356  eta 130 s
+step   18283/40000  177.8 steps/s  T = 1.0334  eta 122 s
+step   19377/40000  179.5 steps/s  T = 1.0337  eta 115 s
+step   20478/40000  181.0 steps/s  T = 1.0325  eta 108 s
+step   21576/40000  182.4 steps/s  T = 1.0327  eta 101 s
+step   22671/40000  183.7 steps/s  T = 1.0349  eta 94 s
+step   23778/40000  184.9 steps/s  T = 1.0315  eta 88 s
+step   24867/40000  185.9 steps/s  T = 1.0335  eta 81 s
+step   25961/40000  186.9 steps/s  T = 1.0355  eta 75 s
+step   27065/40000  187.9 steps/s  T = 1.0366  eta 69 s
+step   28161/40000  188.8 steps/s  T = 1.0320  eta 63 s
+step   29251/40000  189.5 steps/s  T = 1.0377  eta 57 s
+step   30344/40000  190.3 steps/s  T = 1.0340  eta 51 s
+step   31439/40000  191.0 steps/s  T = 1.0339  eta 45 s
+step   32500/40000  191.4 steps/s  T = 1.0338  eta 39 s
+step   33599/40000  192.2 steps/s  T = 1.0326  eta 33 s
+step   34700/40000  192.7 steps/s  T = 1.0332  eta 28 s
+step   35799/40000  193.4 steps/s  T = 1.0361  eta 22 s
+step   36890/40000  193.9 steps/s  T = 1.0355  eta 16 s
+step   37980/40000  194.4 steps/s  T = 1.0334  eta 10 s
+step   39080/40000  194.9 steps/s  T = 1.0374  eta 5 s
+step   40000/40000  195.2 steps/s  T = 1.0342  eta 0 s
+done: 40000 steps in 205.0 s (195.2 steps/s, 55.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/p/zn_anch_mix_Pro

@@ -1,0 +1,12 @@
+inss_his8_s1     1000 Zn(Ri)2, frame 100: 0 of 196 cells empty, 1 thin, CV 0.14; heads at 0.5 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_his8_s1     1000 Zn(Ri)2, frame 200: 0 of 196 cells empty, 0 thin, CV 0.15; heads at 0.5 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_his8_s2     1000 Zn(Ri)2, frame 100: 0 of 196 cells empty, 1 thin, CV 0.14; heads at 0.5 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_his8_s2     1000 Zn(Ri)2, frame 200: 0 of 196 cells empty, 0 thin, CV 0.14; heads at 0.5 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_his8_s3     1000 Zn(Ri)2, frame 100: 0 of 196 cells empty, 0 thin, CV 0.14; heads at 0.5 1.0 1.2 1.4 1.7 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_his8_s3     1000 Zn(Ri)2, frame 200: 0 of 196 cells empty, 0 thin, CV 0.14; heads at 0.5 1.0 1.2 1.4 1.7 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_wt_s1       1000 Zn(Ri)2, frame 100: 0 of 196 cells empty, 0 thin, CV 0.14; heads at 0.6 1.0 1.2 1.4 1.7 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_wt_s1       1000 Zn(Ri)2, frame 200: 0 of 196 cells empty, 0 thin, CV 0.14; heads at 0.6 1.0 1.2 1.5 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_wt_s2       1000 Zn(Ri)2, frame 100: 0 of 196 cells empty, 0 thin, CV 0.14; heads at 0.5 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_wt_s2       1000 Zn(Ri)2, frame 200: 0 of 196 cells empty, 0 thin, CV 0.15; heads at 0.5 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_wt_s3       1000 Zn(Ri)2, frame 100: 0 of 196 cells empty, 0 thin, CV 0.15; heads at 0.5 1.0 1.2 1.4 1.7 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+inss_wt_s3       1000 Zn(Ri)2, frame 200: 0 of 196 cells empty, 0 thin, CV 0.12; heads at 0.6 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm

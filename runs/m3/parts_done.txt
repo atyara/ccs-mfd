@@ -1,0 +1,17 @@
+cam
+fix
+ins
+fus
+zn
+mem
+hb
+mic
+surf
+fus2
+fus3
+kb1
+ves
+kb2
+kb3
+ves2
+ves3

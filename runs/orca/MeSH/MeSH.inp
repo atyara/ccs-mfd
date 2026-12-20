@@ -1,0 +1,30 @@
+# MeSH: methanethiol (CS), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[16] 2.16
+end
+
+* xyz 0 1
+C     -0.492129     0.002379     0.041909
+S      1.176978    -0.274882     0.667750
+H     -0.670632    -0.628467    -0.832417
+H     -0.612408     1.050269    -0.243985
+H     -1.224015    -0.243314     0.815262
+H      1.822205     0.094015    -0.448518
+*

@@ -1,0 +1,16 @@
+AcNH2: acetamide, 9 atoms, charge +0, radii cosmo
+  step   1  E = -209.32369788 Eh  |g|max = 0.02062
+  step   2  E = -209.32323115 Eh  |g|max = 0.03102
+  step   3  E = -209.32427581 Eh  |g|max = 0.00498
+  step   4  E = -209.32447622 Eh  |g|max = 0.00384
+  step   5  E = -209.32463702 Eh  |g|max = 0.00415
+  step   6  E = -209.32472411 Eh  |g|max = 0.00300
+  step   7  E = -209.32482877 Eh  |g|max = 0.00234
+  step   8  E = -209.32487195 Eh  |g|max = 0.00206
+  step   9  E = -209.32488878 Eh  |g|max = 0.00208
+  step  10  E = -209.32490940 Eh  |g|max = 0.00212
+  step  11  E = -209.32494199 Eh  |g|max = 0.00170
+  step  12  E = -209.32497162 Eh  |g|max = 0.00104
+  step  13  E = -209.32498319 Eh  |g|max = 0.00108
+  step  14  E = -209.32500025 Eh  |g|max = 0.00077
+AcNH2 done: 14 steps, 168 s, area 98.18 A^2, sigma -0.0153 ... +0.0173, outlying charge +0.0218 e

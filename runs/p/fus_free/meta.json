@@ -1,0 +1,10 @@
+{
+  "title": "DMPC vesicle fusion: membrane 4000, vesicle 2200/1800, cargo 45000, water 800000",
+  "box": [68.7063980102539, 68.7063980102539, 68.7063980102539],
+  "types": ["H2O", "Et", "MeAc", "DMPN", "TriMeNH2P"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06804562160947854,
+  "frame_every": 100,
+  "water_stride": 200,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

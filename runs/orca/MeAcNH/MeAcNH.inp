@@ -1,0 +1,37 @@
+# MeAcNH: N-methylacetamide (CC(=O)NC), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C      1.886464     0.017389     0.028040
+C      0.473443     0.471241     0.279137
+O      0.219666     1.555270     0.793428
+N     -0.486386    -0.425863    -0.131617
+C     -1.887343    -0.098625    -0.048188
+H      2.293913     0.569536    -0.822778
+H      1.933538    -1.054100    -0.185586
+H      2.489026     0.214195     0.919141
+H     -0.210137    -1.194272    -0.728347
+H     -2.465100    -1.022939    -0.119875
+H     -2.141975     0.562695    -0.880599
+H     -2.105111     0.405474     0.897245
+*

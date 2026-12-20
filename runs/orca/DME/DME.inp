@@ -1,0 +1,33 @@
+# DME: dimethyl ether (COC), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C      1.158892     0.197573     0.019660
+O      0.049549    -0.194988     0.816504
+C     -1.153994    -0.216847     0.061050
+H      1.009397     1.207583    -0.374109
+H      2.052851     0.196785     0.649045
+H      1.309322    -0.509068    -0.802261
+H     -1.969708    -0.523971     0.721030
+H     -1.078192    -0.936859    -0.759535
+H     -1.378117     0.779792    -0.331384
+*

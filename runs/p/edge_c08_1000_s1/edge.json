@@ -1,0 +1,14 @@
+{
+ "run": "runs/p/edge_c08_1000_s1",
+ "gamma_mN_m": 2.97912734160375,
+ "gamma_sem": 0.2171371628306845,
+ "box_nm": 24.585595657816725,
+ "membrane_share": 0.5263993114392533,
+ "rank": 2,
+ "rank_share": 1.0,
+ "steps": 100000,
+ "shape": "hole",
+ "radius_nm": 9.545791868964875,
+ "lambda_pN": 28.43812955409202,
+ "lambda_sem": 2.07274616339925
+}

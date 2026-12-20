@@ -1,0 +1,29 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010) 2.0.0.0 (data/AA_C03_v68.8.txt)
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, TriMeNH2P): 1.00 -> 24.13 (uncharged parents)
+  a(TriMeNH2P, TriMeNH2P): 50.00 -> 23.03 (uncharged parents)
+== DMPC bilayer, 1600 lipids, 200000 water
+N = 225600 beads, box = 42.209^3 r_c (24.9 nm), 201600 molecules, 24000 bonds, 3200 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 67.3 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    7510/100000  1500.9 steps/s  T = 1.0422  eta 62 s
+step   15040/100000  1502.5 steps/s  T = 1.0429  eta 57 s
+step   22600/100000  1505.0 steps/s  T = 1.0430  eta 51 s
+step   30140/100000  1505.5 steps/s  T = 1.0420  eta 46 s
+step   37710/100000  1506.9 steps/s  T = 1.0446  eta 41 s
+step   45240/100000  1506.7 steps/s  T = 1.0450  eta 36 s
+step   52710/100000  1504.7 steps/s  T = 1.0416  eta 31 s
+step   60280/100000  1505.7 steps/s  T = 1.0390  eta 26 s
+step   67900/100000  1507.6 steps/s  T = 1.0413  eta 21 s
+step   75470/100000  1508.1 steps/s  T = 1.0429  eta 16 s
+step   83030/100000  1508.3 steps/s  T = 1.0426  eta 11 s
+step   90560/100000  1508.1 steps/s  T = 1.0463  eta 6 s
+step   98060/100000  1507.4 steps/s  T = 1.0433  eta 1 s
+step  100000/100000  1507.3 steps/s  T = 1.0420  eta 0 s
+done: 100000 steps in 66.3 s (1507.3 steps/s, 340.0 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.5, total (head flanks) 49.4, head-head 40.2, water 50% 31.4
+area per lipid: 1.817 r_c^2 per leaflet = 63.5 A^2  (thesis convention L^2/N: 31.7 A^2)
+transmembrane exchange: 0 lipids in the other leaflet, 0 transitions
+output written to runs/c01/mem_c03

@@ -1,0 +1,38 @@
+ions: net charge of the solutes -2, 1656 salt pairs (150 mM)
+protein: 1 InsHis8 with centres 7.1 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall (lowest protein bead 4.0 r_c above), 266686 water; k_BB = 2, bb-range all, potentials per molecule [1275]; box 49.59 x 49.59 x 41.42 r_c = 28.0 x 28.0 x 23.4 nm, r_c = 5.646 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcN): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PBB, GuanidineP): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2PBB, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcN, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcNBB, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcNBB, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(GuanidineP, GuanidineP): 50.00 -> 23.03 (uncharged parents)
+  a(GuanidineP, MeNH2P): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+== Protein (thesis 7): 1 InsHis8 with centres 7.1 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall (lowest protein bead 4.0 r_c above), 266686 water, k_BB = 2, bb-range all
+N = 305549 beads, box = 49.591^3 r_c (28.0 nm), 272361 molecules, 34465 bonds, 3324 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 64.5 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    4078/50000  813.4 steps/s  T = 1.0344  eta 56 s
+step    8100/50000  805.6 steps/s  T = 1.0338  eta 52 s
+step   12163/50000  807.5 steps/s  T = 1.0325  eta 47 s
+step   16200/50000  805.0 steps/s  T = 1.0321  eta 42 s
+step   20250/50000  804.1 steps/s  T = 1.0341  eta 37 s
+step   24300/50000  804.3 steps/s  T = 1.0327  eta 32 s
+step   28361/50000  805.1 steps/s  T = 1.0362  eta 27 s
+step   32400/50000  804.2 steps/s  T = 1.0334  eta 22 s
+step   35700/50000  787.8 steps/s  T = 1.0342  eta 18 s
+step   39000/50000  774.8 steps/s  T = 1.0353  eta 14 s
+step   43058/50000  778.0 steps/s  T = 1.0315  eta 9 s
+step   46999/50000  778.2 steps/s  T = 1.0358  eta 4 s
+step   49750/50000  759.9 steps/s  T = 1.0333  eta 0 s
+step   50000/50000  758.4 steps/s  T = 1.0348  eta 0 s
+done: 50000 steps in 65.9 s (758.4 steps/s, 231.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m3/prot/ins_his8_s1

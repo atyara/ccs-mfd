@@ -1,0 +1,35 @@
+{
+ "run": "runs/p/zn_anch_mix_Trp",
+ "walls": true,
+ "species": [
+  "His",
+  "Trp"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Trp": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.062085152604681525,
+ "t_end_us": 2.483406104187261,
+ "end": {
+  "z_surf": 2.3742363899946213,
+  "pulled": 0.0,
+  "zone_His": 0.03700000000000001,
+  "contact_His": 0.026000000000000002,
+  "tails_His": 0.031000000000000007,
+  "zoneall_His": 0.043000000000000003,
+  "contactall_His": 0.039000000000000014,
+  "deep_His": 0.018500000000000003,
+  "zone_Trp": 0.131,
+  "contact_Trp": 0.1255,
+  "tails_Trp": 0.12400000000000003,
+  "zoneall_Trp": 0.131,
+  "contactall_Trp": 0.1255,
+  "deep_Trp": 0.10800000000000001,
+  "cluster": 1.129,
+  "largest": 2.6
+ },
+ "frames": 201
+}

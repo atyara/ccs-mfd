@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alle Versuche der Arbeit nachgerechnet</title>
+<meta name="claude:search" content="Ergebnisseite zur Nachrechnung aller Simulationsversuche einer Doktorarbeit über Molekulare-Fragmentdynamik (MFD/DPD) mit einer Rust/CUDA-Engine: Tenside an der Wasser-Luft-Grenzfläche, Ionenpaare, Mizellen- und Vesikelbildung aus vier Membrantypen, Aminosäuren und Histidinpeptide auf Zinkricinoleat und das Peptid Kalata B1 auf einer Plasmamembran. Statustabelle, Vergleichsdiagramme mit den Werten der Arbeit und drehbare 3D-Ansichten jedes Laufs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a lab report that closes the reproduction of the thesis, precise and calm (sister page of the DMPC and fusion pages)
+   IDEA   the experiment plan of a thesis: one row per experiment with the thesis finding, the re-run and a verdict
+   PICTURE the plan table as a ledger, then per experiment the comparison chart and a live 3D bead view of every run
+   COLOUR white ground (night: deep slate); verdict chips green/amber/red/grey; beads in the thesis colours
+   TYPE   Source Serif 4 for titles + Inter for text and figures
+   LAYOUT title, key figures, plan; then one band per experiment: finding, chart(s), table, viewer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1417);--ink:light-dark(#14181b,#e6ecef);--mute:light-dark(#56626b,#9aa8b1);--rule:light-dark(#dfe5e8,#25313a);--panel:light-dark(#f2f5f6,#151e23);--stage:#0b1114;--blue:#3563d6;--green:#3aa548;--orange:#ef8a1f;--yellow:#f0c419;--red:#d7263d;--grey:light-dark(#8a959c,#7d8a92);--ok:light-dark(#1f8a3b,#4cc26a);--part:light-dark(#b7791f,#e0a640);--dev:light-dark(#c0392b,#f06a5c);--accent:light-dark(#d7263d,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:28ch}
+h2{font-size:clamp(23px,2.6vw,30px);margin-bottom:10px;max-width:40ch}
+h3{font-size:clamp(18px,1.9vw,21px);margin:22px 0 8px}
+p{margin:0 0 12px;max-width:74ch}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.band.tight{padding-bottom:18px}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:1px solid var(--rule)}
+.lede{color:var(--mute);margin-top:14px;font-size:17px}
+.sec{font:600 14px Inter,sans-serif;color:var(--mute);margin-bottom:6px}
+.jump{margin-top:18px;font-size:15px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin-top:26px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 16px 4px 0}
+.kpi b{display:block;font:600 clamp(24px,2.7vw,32px)/1.1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;font-size:14px;color:var(--mute)}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+table.full{width:100%}
+table.full tr.grp td{border-top:1.5px solid var(--mute)}
+#k4-t{min-width:900px}
+#k4-t td:nth-child(1){font-weight:600}
+#k4-pt{min-width:900px}
+#k4-pt td{white-space:nowrap}
+table.plan{width:100%;min-width:760px}
+table.plan td:nth-child(1){white-space:nowrap;font-weight:600}
+table.plan td:nth-child(2){width:18%}
+table.plan td:nth-child(3),table.plan td:nth-child(4){width:31%}
+.chip{display:inline-block;font:600 13px Inter,sans-serif;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1.5px solid currentColor}
+.ok{color:var(--ok)}.part{color:var(--part)}.dev{color:var(--dev)}.open{color:var(--grey)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 12%,transparent)}.chip.part{background:color-mix(in srgb,var(--part) 14%,transparent)}.chip.dev{background:color-mix(in srgb,var(--dev) 12%,transparent)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px;margin-top:8px}
+.sev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px;margin-top:8px}
+.mult h4{margin:0;font-size:15px;font-weight:600}
+.fig{position:relative;min-height:300px}
+.fig.sm{min-height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:600}
+.cap{font-size:14px;color:var(--mute);margin-top:8px;max-width:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:6px 0 4px}
+.key i{display:inline-block;width:22px;height:0;border-top:2.5px solid var(--c);vertical-align:4px;margin-right:6px}
+.key i.d{border-top-style:dashed}
+.key i.f{width:10px;height:13px;border:0;background:var(--c);border-radius:2px;vertical-align:-2px}
+.key i.b{width:9px;height:13px;border:1.5px solid var(--c);border-radius:2px;vertical-align:-2px}
+.fig.box{min-height:330px}
+.key i.o{width:9px;height:9px;border:0;border-radius:50%;background:var(--c);vertical-align:0}
+.note{background:var(--panel);padding:14px 16px;border-radius:6px;font-size:15px;max-width:none}
+.mgrid{width:100%;min-width:720px;table-layout:fixed}
+.mgrid th:first-child{width:13%;hyphens:auto}
+.mgrid td{padding:4px}
+.mx{max-width:560px;margin-top:14px}
+.mgrid button,.mx button{display:block;width:100%;min-height:76px;text-align:left;font:14px/1.3 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid transparent;border-left:5px solid var(--c);border-radius:5px;padding:7px 9px;cursor:pointer}
+.mgrid button b,.mx button b{display:block;font-weight:600}
+.mgrid button span,.mx button span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.mgrid button[aria-pressed=true],.mx button[aria-pressed=true]{border-color:var(--ink);border-left-color:var(--c)}
+.mgrid button:focus-visible,.mx button:focus-visible,.runs button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;margin-top:10px;font-size:14px}
+.bars .t{height:16px;background:var(--panel);border-radius:3px;position:relative}
+.bars .t i{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:3px}
+.bars .t u{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink)}
+.bars .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.stageband{background:var(--stage);color:#e8eef0;padding:0;margin-top:22px}
+.runs{display:flex;flex-wrap:wrap;gap:8px;max-width:1240px;margin:0 auto;padding:14px max(5vw,16px) 0}
+.runs button,.ctl button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #3a4850;background:#121b20;color:#e8eef0;cursor:pointer}
+.runs button[aria-pressed=true],.ctl button[aria-pressed=true]{background:#e8eef0;color:#0b1114;border-color:#e8eef0}
+.stage{position:relative;height:min(62vh,600px);min-height:360px;max-width:1400px;margin:0 auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.hud{position:absolute;left:16px;top:14px;right:16px;font-size:14px;line-height:1.4;pointer-events:none;text-shadow:0 1px 2px #000}
+.hud b{font-size:19px;font-variant-numeric:tabular-nums}
+.scale{position:absolute;right:18px;bottom:16px;font-size:13px;text-align:center;pointer-events:none}
+.scale i{display:block;height:3px;background:#e8eef0;margin-bottom:4px}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#b9c6cc;text-align:center;padding:16px;background:var(--stage)}
+.load[hidden]{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;max-width:1240px;margin:0 auto;padding:14px max(5vw,16px) 12px}
+.ctl button:focus-visible,.ctl input[type=range]:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.ctl input[type=range]{flex:1 1 200px;accent-color:#e8eef0;height:44px}
+.ctl [hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#b9c6cc;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 20px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend span:not([style])::before{display:none}
+ul{margin:0 0 12px;padding-left:20px;max-width:74ch}
+li{margin-bottom:6px}
+a{color:inherit}
+@media(max-width:1000px){.quad,.sev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.quad,.sev{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}table{font-size:13px}th,td{padding:6px 5px}.stage{height:58vh}.bars{grid-template-columns:max-content minmax(0,1fr) max-content}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1 id="h1">Die Versuche der Arbeit, nachgerechnet: Formen und Trends kommen fast überall wieder, Zeitskalen und Zahlen oft nicht</h1>
+<p class="lede" id="lede">Gerechnet mit der Rust/CUDA-Engine aus der Nachrechnung der DMPC-Membran, mit dem Parametersatz der Arbeit (AA_V01) und den Einstellungen aus den Kapiteln 4 bis 7.</p>
+<div class="kpis" id="kpis"></div>
+<p class="jump">Springen zu: <a href="#plan">Versuchsplan</a> · <a href="#k4">Kap. 4 Tenside</a> · <a href="#k5">Kap. 5 Ionen</a> · <a href="#k613">6.1.3 Mizellen</a> · <a href="#k614">6.1.4 Vesikel</a> · <a href="#k7p">7.1–7.2 Calmodulin, Hämoglobin</a> · <a href="#k73">7.3 Zinkricinoleat</a> · <a href="#k733">7.3.3 Insulin</a> · <a href="#k74">7.4 Kalata B1</a></p>
+</div></header>
+
+<section id="plan" class="band rule"><div class="wrap">
+<h2>Versuchsplan: was die Arbeit fand und was der Nachbau zeigt</h2>
+<p>Eine Zeile pro Versuch. Grün: Befund der Arbeit wiedergefunden. Gelb: Trend gleich, Zahlen oder Zeitskala anders. Rot: anderes Ergebnis. Grau: noch nicht gerechnet.</p>
+<div class="tablewrap"><table class="plan" id="plan-table">
+<thead><tr><th>Abschnitt</th><th>Versuch</th><th>Arbeit</th><th>Nachbau</th><th>Urteil</th></tr></thead>
+<tbody></tbody>
+</table></div>
+</div></section>
+
+<!-- ======================================================= ch. 4 -->
+<section id="k4" class="band rule" aria-labelledby="k4-h"><div class="wrap">
+<p class="sec">Kapitel 4 · Nichtionische Tenside CₓE₆ an der Wasser-Luft-Grenzfläche</p>
+<h2 id="k4-h">Wie in der Arbeit senken die Tenside die Spannung; ideal mischende Luft gibt die Trends mit der Kettenlänge wieder, abstoßende die Mizellen</h2>
+<div id="k4-p"></div>
+<div class="key"><span><i style="--c:var(--accent)"></i>Nachbau, Ketten und Luft mischen ideal (a = 23,03)</span><span id="k4-vkey"><i style="--c:var(--blue)"></i>Nachbau, Ketten und Luft stoßen sich ab (a = 30)</span><span><i class="d" style="--c:var(--grey)"></i>Arbeit (Abb. 4.6 / 4.8)</span></div>
+<h3>Grenzflächenspannung γ gegen Tenside je Grenzfläche</h3>
+<div class="quad" id="k4-g"></div>
+<h3>Bedeckung der Grenzfläche</h3>
+<div class="quad" id="k4-c"></div>
+<div class="tablewrap"><table class="full" id="k4-t"><thead><tr><th>Tensid</th><th>Rechnung</th><th class="num">erste Mizellen bei N</th><th class="num">Bedeckung gesättigt ab N</th><th class="num">max. Bedeckung pro nm²</th><th class="num">γ-Minimum in mN/m (bei N)</th><th class="num">γ bei 1500 in mN/m</th><th class="num">Mizellen bei 1500</th><th class="num">Ketten reichen bei 1500 in die Luft</th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="k4-cap"></p>
+<div id="k4-pwrap" hidden>
+<h3>Wie die Abstoßung zwischen Ketten und Luft die Trends verschiebt</h3>
+<div class="tablewrap"><table class="full" id="k4-pt"><thead><tr><th>Ketten–Luft a</th><th class="num">γ bei 400 in mN/m</th><th class="num">max. Bedeckung pro nm²</th><th class="num">Mizellen bei 1200</th><th class="num">Mizellen bei 1500</th><th class="num">Ketten reichen bei 1500 in die Luft (nm)</th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="k4-pcap"></p>
+</div>
+</div>
+<div class="stageband" id="v4">
+<div class="runs" data-r="runs"></div>
+<div class="stage"><canvas data-r="gl" aria-label="Tensidschicht an der oberen Grenzfläche; ziehen zum Drehen, Strg + Mausrad zum Zoomen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>10 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false" hidden>▶ Abspielen</button><input data-act="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Zeitpunkt" hidden>
+<button data-act="slab" aria-pressed="false">Schnitt</button><button data-hide="2" aria-pressed="true">Gibbs-Fläche</button><button data-act="below">Von unten</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#3aa548">Alkylkette (Me)</span><span style="--c:#3563d6">Ethylenoxid (DME)</span><span style="--c:#d7263d">Kopf (MeOH)</span><span style="--c:#2fb9dc">Gibbs-Trennfläche des Wassers</span><span>Moleküle der oberen Grenzfläche; Wasser darunter, Luft darüber, beide ausgeblendet.</span></div>
+</div>
+</section>
+
+<!-- ======================================================= ch. 5 -->
+<section id="k5" class="band rule" aria-labelledby="k5-h"><div class="wrap">
+<p class="sec">Kapitel 5 · Einfluss der effektiven Ladung auf die Aggregation von Ionen</p>
+<h2 id="k5-h">Mit höherer Ladung bleiben die Ionenpaare länger zusammen, aber nicht so lange wie in der Arbeit</h2>
+<p id="k5-p">1000 Paare aus Methylammonium und Acetat in 10⁵ Wasser, 310 K, 5000 Schritte wie in Kap. 5; gemessen wird, wie weit die ursprünglichen Partner auseinanderlaufen. Die Reihenfolge stimmt: Bis c<sub>eff</sub> = 2 trennen sich die Paare fast sofort, ab 3 immer langsamer. Im Nachbau trennen sie sich aber zwei- bis dreimal so schnell wie in der Arbeit. Bei c<sub>eff</sub> = 4 liegt R<sub>g</sub> nach 380 ns bei 68 statt 33 Å, bei 5 bei 36 statt 15 Å; den Endwert der Arbeit erreicht der Nachbau bei 4 schon nach 120 ns, bei 5 nach 150 ns. Rechnet man mit den molaren Massen statt gleicher Massen für alle Fragmente, bleiben bei c<sub>eff</sub> = 5 alle Paare die ganzen 380 ns zusammen (R<sub>g</sub> ≈ 1 Å), bei c<sub>eff</sub> = 0 ändert sich nichts. Die Dynamik geladener Paare hängt also stark an den Massen; welche Massen MFsim benutzt hat, ist offen.</p>
+<div class="key"><span><i style="--c:var(--accent)"></i>Nachbau</span><span><i class="o" style="--c:var(--grey)"></i>Arbeit (Tab. 5.2)</span><span id="k5-molkey"><i class="d" style="--c:var(--blue)"></i>Nachbau mit molaren Massen</span></div>
+<div class="sev" id="k5-g"></div>
+<div class="tablewrap"><table class="full" id="k5-t"><thead><tr><th>c<sub>eff</sub></th><th class="num">R<sub>g</sub> nach 380 ns, Arbeit</th><th class="num">R<sub>g</sub> nach 380 ns, Nachbau</th><th class="num">gepaart (2. Hälfte)</th><th class="num">mittlere Clustergröße</th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="k5-cap"></p>
+</div>
+<div class="stageband" id="v5">
+<div class="runs" data-r="runs"></div>
+<div class="stage"><canvas data-r="gl" aria-label="Ionen in der Box; ziehen zum Drehen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>5 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false" hidden>▶ Abspielen</button><input data-act="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Zeitpunkt" hidden>
+<button data-act="slab" aria-pressed="false">Schnitt</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#3563d6">Methylammonium (MeNH2P)</span><span style="--c:#d7263d">Acetat (HAcN)</span><span>Ganze Box (23 nm), Wasser ausgeblendet, Endzustand nach 380 ns.</span></div>
+</div>
+</section>
+
+<!-- ======================================================= 6.1.3 -->
+<section id="k613" class="band rule" aria-labelledby="k613-h"><div class="wrap">
+<p class="sec">Kapitel 6.1.3 · Mizellenbildung aus Membranen mit zu wenig Lipiden</p>
+<h2 id="k613-h">Mit weniger Lipiden wird aus der Membran ein Netz, dann eine Röhre; Mizellen bilden sich erst später als in der Arbeit</h2>
+<p id="k613-p">Jede der vier Membranen (Zusammensetzung nach Tab. 6.1) kommt mit 1200 bis 400 Lipiden in eine Box, deren Fläche für 1600 Lipide bemessen ist, dazu 2·10⁵ Wasser, 310 K, 2·10⁴ Schritte wie in der Arbeit. Mit sinkender Lipidzahl wechselt die Form in derselben Reihenfolge wie dort: geschlossene Doppelschicht, Löcher und verzweigte Röhren, eine einzelne Röhre. Wo die Arbeit nach 1,6 µs schon Mizellen und Liposomen zeigt (400 Lipide, bei DMPC schon 600), liegt im Nachbau noch eine Röhre quer durch die Box. Der Zusatzlauf unter der Tabelle zeigt, dass das eine Frage der Zeit ist: DMPC mit 400 Lipiden, fünfmal so lange gerechnet.</p>
+<div class="tablewrap"><table class="mgrid" id="k613-t"><thead><tr><th>Membran</th></tr></thead><tbody></tbody></table></div>
+<p class="cap">Zustand nach 2·10⁴ Schritten (1,55 bis 1,67 µs). Fett: Einordnung des Nachbaus aus der Periodizität der Aggregate, Löchern in Schichten und eingeschlossenem Wasser. Darunter die Beschreibung der Arbeit (Abb. 6.9 bis 6.12). Ein Klick zeigt den Lauf unten in 3D. Randfarbe: grün wie in der Arbeit, gelb verwandte Form, rot andere Form.</p>
+<div class="mx" id="k613-x"></div>
+</div>
+<div class="stageband" id="v613">
+<div class="stage"><canvas data-r="gl" aria-label="Lipidaggregate nach 1,6 µs; ziehen zum Drehen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>10 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false" hidden>▶ Abspielen</button><input data-act="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Zeitpunkt" hidden>
+<button data-act="slab" aria-pressed="false">Schnitt</button><button data-hide="1" aria-pressed="true">Fettsäuren</button><button data-hide="2" aria-pressed="true">Kopfgruppen</button><button data-act="below">Von oben</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#3aa548">Fettsäuren</span><span style="--c:#7f93b5">Phosphat</span><span style="--c:#3563d6">PC</span><span style="--c:#2fb9dc">PE</span><span style="--c:#ef8a1f">PS</span><span style="--c:#d7263d">PIP2</span><span style="--c:#8e5bd6">CL</span><span style="--c:#f0c419">SM</span><span>Ganze Box (≈ 30 nm), um das größte Aggregat zentriert, Wasser ausgeblendet. „Schnitt“ zeigt eine Scheibe von 3,2 r<sub>c</sub>.</span></div>
+</div>
+</section>
+
+<!-- ======================================================= 6.1.4 -->
+<section id="k614" class="band rule" aria-labelledby="k614-h"><div class="wrap">
+<p class="sec">Kapitel 6.1.4 · Spontane Vesikelbildung</p>
+<h2 id="k614-h">Als Ziegel gestartet schließen sich alle vier Membranen zum Vesikel; zufällig verteilt bleiben nach 16,4 µs mehrere Aggregate</h2>
+<p id="k614-p"></p>
+<div class="tablewrap"><table class="full" id="k614-t"><thead><tr><th>Lauf</th><th>0,08 µs</th><th>0,42 µs</th><th>2,40 µs</th><th>16,4 µs</th><th>Arbeit</th></tr></thead><tbody></tbody></table></div>
+<div class="two" style="margin-top:18px">
+<div><h3>Zahl der Aggregate</h3><div class="key" id="k614-key"></div><div class="fig" id="k614-n"></div></div>
+<div><h3>Wasser im größten Aggregat</h3><div class="key"><span>eingeschlossene leere Voxel (1 r<sub>c</sub>³) ohne Lipid</span></div><div class="fig" id="k614-w"></div></div>
+</div>
+<p class="cap" id="k614-cap"></p>
+</div>
+<div class="stageband" id="v614">
+<div class="runs" data-r="runs"></div>
+<div class="stage"><canvas data-r="gl" aria-label="Vesikelbildung zu vier Zeitpunkten; ziehen zum Drehen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>10 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false">▶ Zeitpunkte abspielen</button><input data-act="slider" type="range" min="0" max="3" value="3" step="1" aria-label="Zeitpunkt">
+<button data-act="slab" aria-pressed="true">Schnitt</button><button data-hide="1" aria-pressed="true">Fettsäuren</button><button data-hide="2" aria-pressed="true">Kopfgruppen</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#3aa548">Fettsäuren</span><span style="--c:#7f93b5">Phosphat</span><span style="--c:#3563d6">PC</span><span style="--c:#2fb9dc">PE</span><span style="--c:#ef8a1f">PS</span><span style="--c:#d7263d">PIP2</span><span style="--c:#8e5bd6">CL</span><span style="--c:#f0c419">SM</span><span>Ganze Box (35 nm), um das größte Aggregat zentriert, Wasser ausgeblendet. Schnitt durch die Mitte wie in Abb. 6.13 bis 6.16.</span></div>
+</div>
+</section>
+
+<!-- ======================================================= 7.1, 7.2 -->
+<section id="k7p" class="band rule" aria-labelledby="k7p-h"><div class="wrap">
+<p class="sec">Kapitel 7.1 und 7.2 · Proteine aus Kristallstrukturen</p>
+<h2 id="k7p-h">Die Stabilisierungspotentiale halten Calmodulin und Hämoglobin wie in der Arbeit in Form; der Gyrationsradius liegt knapp 1 Å tiefer</h2>
+<p id="k7p-p">Beide Proteine sind aus ihren Kristallstrukturen aufgebaut (Kasten unten). Gemessen wird wie in der Arbeit an vier Sondenfragmenten im Rückgrat: ihre Abstände und Winkel, dazu der Gyrationsradius R_g über alle Fragmente des Proteins.</p>
+<h3 id="k71" style="margin-top:30px">7.1 · Calmodulin: Kraftkonstante k_BB</h3>
+<p id="k71-p"></p>
+<div class="key"><span><i class="f" style="--c:var(--blue)"></i>Nachbau</span><span><i class="b" style="--c:var(--mute)"></i>Arbeit (Abb. 7.6 und 7.8)</span><span><i class="o" style="--c:var(--blue)"></i>Mittel der zwei Wiederholungen</span><span>Kasten: mittlere Hälfte, Strich: Median, Linie: kleinster bis größter Wert</span></div>
+<div class="two">
+<div><h3>Gyrationsradius</h3><div class="fig" id="k71-rg"></div></div>
+<div><h3>Abstand der Sonden 1 und 3</h3><div class="fig" id="k71-d"></div></div>
+</div>
+<p class="cap" id="k71-cap"></p>
+<h3 style="margin-top:30px">7.1 · Calmodulin: kurze, lange oder beide Reichweiten (k_BB = 2)</h3>
+<p id="k71w-p"></p>
+<div class="key"><span><i class="f" style="--c:var(--red)"></i>kurz</span><span><i class="f" style="--c:var(--blue)"></i>lang</span><span><i class="f" style="--c:var(--green)"></i>kombiniert</span><span><i class="f" style="--c:var(--grey)"></i>keine bzw. alle Potentiale</span><span><i class="b" style="--c:var(--mute)"></i>Arbeit (Abb. 7.9 und 7.10)</span></div>
+<h3>Gyrationsradius gegen die Zahl der Potentiale</h3><div class="fig box" id="k71-wrg"></div>
+<h3>Abstand der Sonden 1 und 3 gegen die Zahl der Potentiale</h3><div class="fig box" id="k71-wd"></div>
+<p class="cap" id="k71-wcap"></p>
+<h3 id="k72" style="margin-top:34px">7.2 · Hämoglobin über 76,5 µs</h3>
+<p id="k72-p"></p>
+<div class="two">
+<div><h3>Gyrationsradius (Abb. 7.14)</h3><div class="key"><span><i style="--c:var(--accent)"></i>Nachbau</span><span><i class="d" style="--c:var(--mute)"></i>Mittel der Arbeit, Experiment</span></div><div class="fig" id="k72-rg"></div></div>
+<div><h3>Sondenabstände (Abb. 7.15)</h3><div class="key"><span><i style="--c:var(--blue)"></i>Sonden 1–2</span><span><i style="--c:var(--orange)"></i>Sonden 1–3</span><span><i class="d" style="--c:var(--mute)"></i>Kristallstruktur</span></div><div class="fig" id="k72-d"></div></div>
+</div>
+<div class="tablewrap"><table class="full" id="k72-t"><thead><tr><th>Größe</th><th class="num">Kristall</th><th class="num">Arbeit</th><th class="num">Nachbau</th><th class="num">größter Wert, Arbeit</th><th class="num">größter Wert, Nachbau</th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="k72-cap"></p>
+<div class="note" id="k7p-note" style="margin-top:16px"></div>
+</div>
+<div class="stageband" id="v7p">
+<div class="runs" data-r="runs"></div>
+<div class="stage"><canvas data-r="gl" aria-label="Calmodulin und Hämoglobin; ziehen zum Drehen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>2 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false">▶ Abspielen</button><input data-act="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Bild">
+<button data-hide="1" aria-pressed="true">Rückgrat</button><button data-hide="2" aria-pressed="true">Sonden</button><button data-hide="4" aria-pressed="false">Seitenketten</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#d4a017">α-C-Fragmente (Calmodulin)</span><span style="--c:#a8b4c4">α₁</span><span style="--c:#c49a6c">β₁</span><span style="--c:#7d8fa8">α₂</span><span style="--c:#a07850">β₂ (Hämoglobin)</span><span style="--c:#d7263d">Sonde 1</span><span style="--c:#3aa548">Sonde 2</span><span style="--c:#3563d6">Sonde 3</span><span style="--c:#f0c419">Sonde 4</span><span style="--c:#6b7680">Seitenketten</span><span>Der Regler geht bei Calmodulin durch die Läufe (je das letzte Bild), bei Hämoglobin durch die Zeit. Alle Bilder auf die Kristallstruktur gedreht, Wasser ausgeblendet; Farben wie in Abb. 7.4 und 7.13.</span></div>
+</div>
+</section>
+
+<!-- ======================================================= 7.3 -->
+<section id="k73" class="band rule" aria-labelledby="k73-h"><div class="wrap">
+<p class="sec">Kapitel 7.3.1 und 7.3.2 · Aminosäuren und Histidinpeptide auf Zinkricinoleat</p>
+<h2 id="k73-h">Kein Vorzug für Histidin; His6 und His10 binden etwa wie in der Arbeit</h2>
+<p id="k73-p"></p>
+<div class="two">
+<div><h3>Histidinpeptide an der Schicht nach 4,4 µs (7.3.2)</h3><div class="key"><span><i class="o" style="--c:var(--accent)"></i>Nachbau</span><span><i class="d" style="--c:var(--ink)"></i>Arbeit (Abb. 7.26)</span></div><div class="bars" id="k73-b"></div>
+<p class="cap" id="k73-bcap"></p></div>
+<div><h3>Ein einzelnes Histidin: Abstand zum nächsten Zinkacetat (7.3.1)</h3><div class="key"><span><i style="--c:var(--accent)"></i>Imidazol bis nächstes ZnAc</span><span><i class="d" style="--c:var(--mute)"></i>Kontakt (1 r<sub>c</sub>)</span></div><div class="fig sm" id="k73-d"></div>
+<p class="cap" id="k73-dcap"></p></div>
+</div>
+<h3>Aminosäuren im 1:1-Gemisch mit Histidin nach 3,5 µs (7.3.1)</h3>
+<div class="tablewrap"><table class="full" id="k73-t"><thead><tr><th>Partner</th><th class="num">His an der Schicht</th><th class="num">Partner an der Schicht</th><th class="num">His eingetaucht</th><th class="num">Partner eingetaucht</th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="k73-tcap"></p>
+<div class="note" id="k73-note" style="margin-top:16px"></div>
+</div>
+<div class="stageband" id="v73">
+<div class="runs" data-r="runs"></div>
+<div class="stage"><canvas data-r="gl" aria-label="Zinkricinoleat-Schicht mit Aminosäuren; ziehen zum Drehen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>10 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false">▶ Abspielen</button><input data-act="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Zeitpunkt">
+<button data-act="slab" aria-pressed="false">Schnitt</button><button data-hide="1" aria-pressed="true">Zn(Ri)₂</button><button data-hide="2" aria-pressed="true">Histidin</button><button data-hide="4" aria-pressed="true">Partner</button><button data-act="below">Von oben</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#3aa548">Ricinolsäure</span><span style="--c:#9a6b3f">MeOH der Kette</span><span style="--c:#d7263d">Zinkacetat (ZnAc)</span><span style="--c:#f0c419">Imidazol</span><span style="--c:#3563d6">übriges Histidin</span><span style="--c:#eef2f4">Partner-Aminosäure</span><span>Farben wie in Abb. 7.20 bis 7.24. Wasser ausgeblendet.</span></div>
+</div>
+</section>
+
+<!-- ======================================================= 7.3.3 -->
+<section id="k733" class="band rule" aria-labelledby="k733-h"><div class="wrap">
+<p class="sec">Kapitel 7.3.3 · Insulin auf Zinkricinoleat</p>
+<h2 id="k733-h">Insulin bindet mit und ohne His-Tag an das Zinkricinoleat; einen Vorzug für den His-Tag gibt es wie in der Arbeit nicht</h2>
+<p id="k733-p"></p>
+<div class="key"><span><i style="--c:#2fb9dc"></i>Wildtyp</span><span><i style="--c:var(--orange)"></i>His₆-Tag</span><span><i style="--c:var(--blue)"></i>His₈-Tag</span><span>dick: erster Lauf, dünn: Wiederholungen</span><span><i class="d" style="--c:var(--mute)"></i>Kontakt (1 r_c)</span></div>
+<div class="quad" id="k733-g"></div>
+<p class="cap" id="k733-gcap"></p>
+<div class="tablewrap"><table class="full" id="k733-t"><thead><tr><th>Insulin</th><th class="num">Moleküle (Läufe)</th><th class="num">an der Schicht nach 2,2 µs</th><th class="num">am Ende (4,4 µs)</th><th>Arbeit (je ein Lauf)</th><th class="num">Imidazole an ZnAc</th><th class="num">Schwerpunkt am Ende</th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="k733-cap"></p>
+</div>
+<div class="stageband" id="v733">
+<div class="runs" data-r="runs"></div>
+<div class="stage"><canvas data-r="gl" aria-label="Insulin über der Zinkricinoleat-Schicht; ziehen zum Drehen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>5 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false">▶ Zeitpunkte abspielen</button><input data-act="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Zeitpunkt">
+<button data-act="slab" aria-pressed="false">Schnitt</button><button data-hide="1" aria-pressed="true">Ricinolsäure</button><button data-hide="8" aria-pressed="true">ZnAc</button><button data-hide="2" aria-pressed="true">Insulin</button><button data-hide="4" aria-pressed="true">Wildtyp im Gemisch</button><button data-act="below">Von oben</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#3aa548">Ricinolsäure</span><span style="--c:#9a6b3f">MeOH der Kette</span><span style="--c:#d7263d">Zinkacetat (ZnAc)</span><span style="--c:#f0c419">Imidazol</span><span style="--c:#3563d6">übriges Insulin</span><span style="--c:#2fb9dc">Wildtyp im Gemisch</span><span>Start, 2,2 µs und Ende des ersten Laufs. Wie in Abb. 7.29 und 7.30 als Querschnitt (2,4 nm dick, beim einzelnen Insulin mittig durch das Protein); „Schnitt“ zeigt die ganze Box (28 nm). Wasser ausgeblendet.</span></div>
+</div>
+</section>
+
+<!-- ======================================================= 7.4 -->
+<section id="k74" class="band rule" aria-labelledby="k74-h"><div class="wrap">
+<p class="sec">Kapitel 7.4 · Kalata B1 auf einer Plasmamembran</p>
+<h2 id="k74-h">Kalata B1 wellt die Membran wie in der Arbeit, ab 240 Peptiden stärker; die Pore entsteht wie dort, wird aber 1,7-mal so groß</h2>
+<p id="k74-p"></p>
+<div class="two">
+<div><h3>Auslenkung der Membran gegen die Zahl der Peptide</h3><div class="key"><span><i style="--c:var(--accent)"></i>Nachbau</span><span><i class="d" style="--c:var(--grey)"></i>Arbeit (Tab. 7.9)</span></div><div class="fig" id="k74-a"></div></div>
+<div><h3>Amplitude über die Zeit</h3><div class="key" id="k74-key"></div><div class="fig" id="k74-ts"></div></div>
+</div>
+<div class="tablewrap"><table class="full" id="k74-t"><thead><tr><th class="num">KB1</th><th class="num">Amplitude, Arbeit</th><th class="num">Amplitude, Nachbau</th><th class="num">Max, Arbeit</th><th class="num">Max, Nachbau</th><th class="num">Min, Arbeit</th><th class="num">Min, Nachbau</th><th class="num">adsorbiert</th><th class="num">Lipide herausgezogen</th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="k74-cap"></p>
+<div class="note" id="k74-note" style="margin-top:14px"></div>
+</div>
+<div class="stageband" id="v74">
+<div class="runs" data-r="runs"></div>
+<div class="stage"><canvas data-r="gl" aria-label="Kalata B1 auf der Plasmamembran; ziehen zum Drehen"></canvas>
+<div class="hud"><b data-r="t"></b><br><span data-r="s"></span></div>
+<div class="scale"><i data-r="bar" style="width:60px"></i><span>10 nm</span></div>
+<div class="load" data-r="load">Lade Simulationsdaten …</div></div>
+<div class="ctl"><button data-act="play" aria-pressed="false">▶ Zeitpunkte abspielen</button><input data-act="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Zeitpunkt">
+<button data-act="slab" aria-pressed="false">Schnitt</button><button data-hide="1" aria-pressed="true">Fettsäuren</button><button data-hide="2" aria-pressed="true">Kopfgruppen</button><button data-hide="4" aria-pressed="true">Kalata B1</button><button data-act="below">Von oben</button><button data-act="reset">Ansicht zurücksetzen</button></div>
+<div class="legend"><span style="--c:#3aa548">Fettsäuren</span><span style="--c:#3563d6">PC</span><span style="--c:#2fb9dc">PE</span><span style="--c:#8e5bd6">PS, PIP2</span><span style="--c:#5b7bd6">SM</span><span style="--c:#f0c419">KB1: hydrophober Bereich</span><span style="--c:#ef8a1f">KB1: Schleifen 2 und 3</span><span style="--c:#d7263d">KB1: geladene Seitenketten</span><span style="--c:#eef2f4">KB1: übrige</span><span>Ganze Box (33 nm), Wasser ausgeblendet.</span></div>
+</div>
+</section>
+
+<footer class="band rule"><div class="wrap">
+<h3 style="margin-top:0">Aufbau</h3>
+<ul>
+<li>Engine: Groot-Warren-Velocity-Verlet mit λ = 0,65, Δt = 0,04, kT* = T/298 K, σ = 3, harmonische Bindungen k = 4 mit volumenbasierten Ruhelängen, Elektrostatik nach Gl. 3.9 (F<sub>max</sub> 100, r<sub>damp</sub> 5, c<sub>damp</sub> 1, r<sub>cut</sub> 5). Einheiten wie in MFsim: r<sub>c</sub> aus dem mittleren Fragmentvolumen, Zeit aus der mittleren Masse.</li>
+<li>Parameter: Satz „Amino Acids / Biomembrane“ 1.0.0.0 (AA_V01) mit den Spalten 293, 298 und 310 K. Für Zinkacetat, DME und Luft gibt es keine Einträge; ihre Werte sind in den Abschnitten genannt.</li>
+<li>Neu in der Engine für diese Versuche: Wände in z mit Spiegelung (7.3), festgehaltene Moleküle für die Anfangsphase (7.3.1), Stabilisierungspotentiale zwischen allen α-C-Paaren (7.4), Mischmembranen nach Tab. 6.1, Proteine aus PDB-Dateien mit mehreren Ketten und Disulfidbrücken, Stabilisierungspotentiale je Untereinheit und nach Sequenzabstand (7.1 bis 7.3.3).</li>
+<li>Die früheren Versuche: <a href="https://claude.ai/artifact/DUiyL4YtWScZfRMP3cM9CZ">DMPC-Membran und Flip-Flop (6.1.1, 6.1.2)</a> · <a href="https://claude.ai/artifact/P9SexH4yZXbiq6dumhfrSn">Fusion von Vesikel und Mizelle (6.1.5)</a>.</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => (x == null || !isFinite(x)) ? '–' : x.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x, d = 0) => x == null ? '–' : fmt(100 * x, d) + ' %';
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const unb64 = t => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t); const b = atob(t), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; };
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const td = (tr, t, cls) => { const e = mk('td', cls, t); tr.appendChild(e); return e; };
+/* "c_eff", "R_g", "r_c", "P_zz" in plain text become real subscripts */
+const SUBT = /\b([A-Za-z])_([A-Za-z]{1,3})\b/, SUBG = new RegExp(SUBT.source, 'g');
+function subs(root) {
+  if (!root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  while (w.nextNode()) if (SUBT.test(w.currentNode.data) && !w.currentNode.parentElement.closest('svg')) list.push(w.currentNode);
+  for (const n of list) {
+    const f = document.createDocumentFragment(); let last = 0;
+    for (const m of n.data.matchAll(SUBG)) { f.append(n.data.slice(last, m.index) + m[1], mk('sub', null, m[2])); last = m.index + m[0].length; }
+    f.append(n.data.slice(last)); n.replaceWith(f);
+  }
+}
+
+async function fetchJSON(url, onbytes) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ': ' + r.status);
+  if (!r.body || !onbytes) return r.json();
+  const rd = r.body.getReader(), parts = [];
+  let n = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; onbytes(n); }
+  const all = new Uint8Array(n); let o = 0;
+  for (const p of parts) { all.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+
+/* ---------------- colours of the bead codes (group = code >> 3) ---------------- */
+const K = {green: '#3aa548', blue: '#3563d6', cyan: '#2fb9dc', orange: '#ef8a1f', red: '#d7263d', yellow: '#f0c419', purple: '#8e5bd6', brown: '#9a6b3f', white: '#eef2f4', grey: '#8a959c', steel: '#7f93b5', sm: '#5b7bd6'};
+const COL = {
+  lipid: c => ({1: K.green, 2: K.steel, 9: K.blue, 10: K.cyan, 11: K.orange, 12: K.red, 13: K.purple, 14: K.yellow})[c] || K.grey,
+  kb1: c => ({1: K.green, 2: K.steel, 9: K.blue, 10: K.cyan, 11: K.purple, 12: K.purple, 13: K.purple, 14: K.sm, 17: K.yellow, 18: K.orange, 19: K.red, 20: K.white})[c] || K.grey,
+  surf: c => ({1: K.green, 2: K.blue, 3: K.red, 4: K.grey, 8: K.cyan})[c] || K.grey,
+  ion: c => ({1: K.blue, 2: K.red})[c] || K.grey,
+  zn: c => ({1: K.green, 2: K.brown, 3: K.red, 9: K.yellow, 10: K.blue, 17: K.white})[c] || K.grey,
+};
+const decode = s => { const u = unb64(s.b64); return {n: s.n, xyz: u.subarray(0, 3 * s.n), code: u.subarray(3 * s.n, 4 * s.n), size: s.size, rc: s.rc, t_us: s.t_us, step: s.step, view: s.view}; };
+
+/* ---------------- 3D viewer: one per section, datasets switch ---------------- */
+function viewer(root, O) {
+  const q = s => root.querySelector(s), load = q('[data-r=load]');
+  const cv = q('[data-r=gl]'), gl = cv.getContext('webgl2', {antialias: true});
+  const msg = t => { load.hidden = !t; if (t) load.textContent = t; };
+  if (!gl) { msg('WebGL2 ist in diesem Browser nicht verfügbar.'); return {show() {}, msg}; }
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
+layout(location=0) in vec3 a_pos; layout(location=1) in float a_code;
+uniform mat4 u_mv, u_proj; uniform vec3 u_box; uniform float u_scale, u_slab; uniform int u_hide; uniform vec3 u_col[32];
+out vec3 v_col;
+void main(){
+  int c = int(a_code + .5), g = c >> 3;
+  vec3 p = (a_pos * 255. / 256. + .5 / 256. - .5) * u_box;
+  if (c > 31 || ((u_hide >> g) & 1) == 1 || (u_slab > 0. && abs(p.y) > u_slab)) { gl_Position = vec4(0., 0., 2., 1.); gl_PointSize = 0.; return; }
+  vec4 m = u_mv * vec4(p, 1.);
+  gl_Position = u_proj * m;
+  gl_PointSize = max(1.5, u_scale * .44 / -m.z);
+  v_col = u_col[c];
+}`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision mediump float; in vec3 v_col; out vec4 o;
+void main(){
+  vec2 q = gl_PointCoord * 2. - 1.; float d = dot(q, q); if (d > 1.) discard;
+  vec3 n = vec3(q.x, -q.y, sqrt(1. - d)), L = normalize(vec3(-.45, .6, .66));
+  float df = max(dot(n, L), 0.), sp = pow(max(dot(reflect(-L, n), vec3(0., 0., 1.)), 0.), 24.);
+  o = vec4((v_col * (.36 + .74 * df) + .22 * sp) * (1. - .25 * smoothstep(.7, 1., d)), 1.);
+}`));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw gl.getProgramInfoLog(pr);
+  const U = n => gl.getUniformLocation(pr, n);
+  const cols = new Float32Array(96);
+  for (let c = 0; c < 32; c++) cols.set(hex(O.col(c)), 3 * c);
+  const bufs = new Map();
+  const st = {ds: null, i: 0, slab: false, yaw: 0, pitch: 0, dist: 1, play: null};
+  const frame = () => {
+    const key = st.ds.key + '/' + st.i;
+    let g = bufs.get(key);
+    if (!g) {
+      const f = st.ds.frames[st.i], va = gl.createVertexArray(); gl.bindVertexArray(va);
+      const b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, f.xyz, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+      const b2 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b2); gl.bufferData(gl.ARRAY_BUFFER, f.code, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.UNSIGNED_BYTE, false, 0, 0);
+      gl.bindVertexArray(null);
+      g = {va, n: f.n}; bufs.set(key, g);
+    }
+    return g;
+  };
+  const hideBtns = [...root.querySelectorAll('[data-hide]')], bSlab = q('[data-act=slab]'), bBelow = q('[data-act=below]');
+  const hideMask = () => hideBtns.reduce((m, b) => b.getAttribute('aria-pressed') === 'true' ? m : m | +b.dataset.hide, 0);
+  const persp = (f, a, n, z) => { const t = 1 / Math.tan(f / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]; };
+  const look = (e, c, u) => {
+    const sub = (a, b) => a.map((x, i) => x - b[i]), nrm = a => { const l = Math.hypot(...a); return a.map(x => x / l); };
+    const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const z = nrm(sub(e, c)), x = nrm(cr(u, z)), y = cr(z, x);
+    return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1];
+  };
+  const FOV = 0.5;
+  function draw() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h || !st.ds) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.clearColor(0.043, 0.067, 0.078, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+    const f = st.ds.frames[st.i], box = f.size, L = Math.max(...box);
+    const fit = (O.fit ?? 0.6) * L / Math.tan(FOV / 2) / Math.min(1, w / h), D = fit * st.dist;
+    const cp = Math.cos(st.pitch), e = [D * cp * Math.sin(st.yaw), -D * cp * Math.cos(st.yaw), D * Math.sin(st.pitch)];
+    const up = Math.abs(st.pitch) > 1.4 ? [0, 1, 0] : [0, 0, 1];
+    gl.useProgram(pr);
+    gl.uniformMatrix4fv(U('u_mv'), false, look(e, [0, 0, 0], up));
+    gl.uniformMatrix4fv(U('u_proj'), false, persp(FOV, w / h, 1, 4 * D + 4 * L));
+    gl.uniform3fv(U('u_box'), box); gl.uniform3fv(U('u_col'), cols);
+    gl.uniform1f(U('u_scale'), cv.height / Math.tan(FOV / 2)); gl.uniform1f(U('u_slab'), st.slab ? (O.slab ?? 1.6) : 0);
+    gl.uniform1i(U('u_hide'), hideMask());
+    const g = frame();
+    gl.bindVertexArray(g.va); gl.drawArrays(gl.POINTS, 0, g.n);
+    const pxPerRc = h / (2 * D * Math.tan(FOV / 2));
+    q('[data-r=bar]').style.width = Math.round((O.barNm ?? 10) * 10 / f.rc * pxPerRc) + 'px';
+    const [a, b] = st.ds.hud(st.i);
+    q('[data-r=t]').textContent = a; q('[data-r=s]').textContent = b; subs(q('[data-r=t]')); subs(q('[data-r=s]'));
+  }
+  let raf = 0;
+  const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+  new ResizeObserver(req).observe(cv);
+  const setSlab = v => { st.slab = v; if (bSlab) bSlab.setAttribute('aria-pressed', v); };
+  const setBelow = () => bBelow && bBelow.setAttribute('aria-pressed', Math.abs(st.pitch) > 1.4);
+  const home = () => { const top = st.ds && st.ds.frames[st.i].view === 'top'; st.yaw = 0; st.pitch = top ? 1.55 : 0; st.dist = 1; setBelow(); };
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, st.yaw, st.pitch]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; st.yaw = drag[2] + (e.clientX - drag[0]) * 0.006; st.pitch = Math.max(-1.55, Math.min(1.55, drag[3] + (e.clientY - drag[1]) * 0.006)); setBelow(); req(); });
+  const upd = () => { drag = null; };
+  cv.addEventListener('pointerup', upd); cv.addEventListener('pointercancel', upd);
+  cv.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); st.dist = Math.max(0.15, Math.min(3, st.dist * Math.exp(e.deltaY * 0.001))); req(); }, {passive: false});
+  if (bSlab) bSlab.addEventListener('click', () => { setSlab(!st.slab); req(); });
+  hideBtns.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); req(); }));
+  if (bBelow) bBelow.addEventListener('click', () => {
+    const flip = O.belowSign ?? 1;
+    if (Math.abs(st.pitch) > 1.4) st.pitch = 0; else { st.pitch = 1.55 * flip; st.yaw = 0; setSlab(false); }
+    setBelow(); req();
+  });
+  q('[data-act=reset]').addEventListener('click', () => { home(); setSlab(O.slabDefault ?? false); req(); });
+  const slider = q('[data-act=slider]'), bPlay = q('[data-act=play]');
+  const setI = i => { const v = st.ds.frames[i].view !== st.ds.frames[st.i].view; st.i = i; slider.value = i; if (v) home(); req(); };
+  slider.addEventListener('input', () => setI(+slider.value));
+  const stop = () => { clearInterval(st.play); st.play = null; bPlay.setAttribute('aria-pressed', 'false'); bPlay.textContent = O.playLabel ?? '▶ Zeitpunkte abspielen'; };
+  bPlay.addEventListener('click', () => {
+    if (st.play) return stop();
+    bPlay.setAttribute('aria-pressed', 'true'); bPlay.textContent = '❚❚ Pause';
+    let i = st.i >= st.ds.frames.length - 1 ? 0 : st.i + 1;
+    setI(i);
+    st.play = setInterval(() => { i++; if (i >= st.ds.frames.length) return stop(); setI(i); }, O.dt ?? 1100);
+  });
+  setSlab(O.slabDefault ?? false);
+  return {
+    msg,
+    show(ds) {
+      if (st.play) stop();
+      const n = ds.frames.length, first = !st.ds;
+      st.ds = ds; st.i = Math.min(ds.start ?? n - 1, n - 1);
+      slider.max = n - 1; slider.value = st.i; slider.hidden = bPlay.hidden = n < 2;
+      if (first || ds.frames[st.i].view === 'top' || O.rehome) home();
+      msg(''); req();
+    },
+  };
+}
+
+/* lazily loaded datasets behind run buttons */
+function runPicker(V, host, items, open) {
+  const cache = new Map(), btns = [];
+  let cur = null;
+  const pick = async it => {
+    cur = it.key;
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === it.key));
+    try {
+      let ds = cache.get(it.key);
+      if (!ds) {
+        V.msg('Lade ' + it.label + ' …');
+        ds = await open(it, kb => V.msg('Lade ' + it.label + ' … ' + fmt(kb / 1024, 0) + ' KB'));
+        cache.set(it.key, ds);
+      }
+      if (cur === it.key) V.show(ds);
+    } catch (e) { V.msg('Konnte ' + it.label + ' nicht laden (' + e.message + ').'); }
+  };
+  for (const it of items) {
+    if (!host) break;
+    const b = mk('button', null, it.label); b.dataset.k = it.key; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => pick(it)); host.appendChild(b); btns.push(b);
+  }
+  return {pick, btns, init: it => { if (cur == null) pick(it); }};
+}
+const whenNear = (el, f) => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); f(); } }, {rootMargin: '600px'}); io.observe(el); };
+
+/* ---------------- charts ---------------- */
+function ticks(a, b, n) {
+  const s = (b - a) / n, p = Math.pow(10, Math.floor(Math.log10(s))), m = s / p, st = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  const t = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) t.push(+v.toFixed(6)); return t;
+}
+function chart(el, o) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(s);
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = {l: o.lpad ?? 46, r: o.rpad ?? 20, t: 14, b: 40};
+    if (W < 10) return;
+    const narrow = W < 360, lx = o.logx, f = v => lx ? Math.log10(v) : v;
+    const X = v => m.l + (f(v) - f(o.x[0])) / (f(o.x[1]) - f(o.x[0])) * (W - m.l - m.r), Y = v => H - m.b - (v - o.y[0]) / (o.y[1] - o.y[0]) * (H - m.t - m.b);
+    let h = '';
+    const xt = o.xt ?? (lx ? [0.01, 0.1, 1, 10].filter(v => v >= o.x[0] && v <= o.x[1]) : ticks(o.x[0], o.x[1], narrow ? 3 : (o.nx ?? 5))), yt = o.yt ?? ticks(o.y[0], o.y[1], o.ny ?? 4);
+    for (const v of yt) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 7}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, o.yd ?? 0)}</text>`;
+    for (const v of xt) h += `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${fmt(v, o.xd ?? (lx && v < 1 ? 2 : 0))}</text>`;
+    h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.y[0])}" y2="${Y(o.y[0])}" stroke="var(--ink)"/>`;
+    h += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle">${o.xl}</text><text x="${m.l - 38}" y="${m.t - 2}" text-anchor="start">${o.yl}</text>`;
+    for (const a of o.hlines || []) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(a[0])}" y2="${Y(a[0])}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${W - m.r - 4}" y="${Y(a[0]) - 5}" text-anchor="end">${a[1]}</text>`;
+    for (const se of o.series) {
+      const pts = se.pts.filter(p => p[1] != null && isFinite(p[1]) && p[0] >= o.x[0] && p[0] <= o.x[1]);
+      if (!pts.length) continue;
+      if (se.dots) for (const p of pts) h += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${se.r ?? 3}" fill="${se.c}"/>`;
+      if (!se.dots || se.line) h += `<polyline fill="none" stroke="${se.c}" stroke-width="${se.w ?? 2.2}" ${se.dash ? `stroke-dasharray="${se.dash === true ? '5 4' : se.dash}"` : ''} stroke-linejoin="round" points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`;
+      const lp = pts[pts.length - 1];
+      if (se.name) h += `<text class="lab" x="${X(lp[0]) + (se.dx ?? 6)}" y="${Y(lp[1]) + (se.dy ?? 4)}" style="fill:${se.c}">${se.name}</text>`;
+    }
+    s.innerHTML = h;
+  };
+  new ResizeObserver(draw).observe(s);
+}
+function multiples(host, list) {
+  for (const it of list) {
+    const d = mk('div', 'mult'); d.appendChild(mk('h4', null, it.title));
+    const f = mk('div', 'fig sm'); d.appendChild(f); host.appendChild(d); chart(f, it.o);
+  }
+}
+
+const D = {};
+const load = n => fetchJSON('data/' + n + '.json').then(j => (D[n] = j)).catch(() => null);
+
+/* ======================================================= ch. 4 */
+function k4(J) {
+  const NS = Array.from({length: 15}, (_, i) => 100 * (i + 1)), chains = [16, 12, 10, 6], ord = [6, 10, 12, 16], X = J.extra || {}, VA = J.variant;
+  const name = x => 'C' + x + 'E6', num = n => String(n);
+  const vrows = x => (VA && VA.chains[x]) || [];
+  const ser = (x, f, tf) => [{pts: NS.map((n, i) => [n, tf[x][i]]), c: 'var(--grey)', dash: true, w: 1.8},
+    ...(vrows(x).length ? [{pts: vrows(x).map(r => [r.n, r[f]]), c: 'var(--blue)', dots: true, line: true}] : []),
+    {pts: (J.chains[x] || []).map(r => [r.n, r[f]]), c: 'var(--accent)', dots: true, line: true}];
+  multiples($('k4-g'), chains.map(x => ({title: name(x), o: {x: [0, 1500], y: [20, 76], xl: 'Tenside je Grenzfläche', yl: 'mN/m', hlines: [[72, 'Wasser']], series: ser(x, 'g', J.thesis_g)}})));
+  multiples($('k4-c'), chains.map(x => ({title: name(x), o: {x: [0, 1500], y: [0, 1.2], yd: 1, xl: 'Tenside je Grenzfläche', yl: 'pro nm²', series: ser(x, 'cov', J.thesis_cov)}})));
+  if (!VA) $('k4-vkey').remove();
+  // per model and chain: saturation (first N within 5 % of the maximum coverage), minimum, first micelles
+  const stats = rows => {
+    if (!rows.length) return null;
+    const cmax = Math.max(...rows.map(r => r.cov)), sat = rows.find(r => r.cov >= 0.95 * cmax), m = rows.reduce((a, r) => r.g < a.g ? r : a), last = rows.find(r => r.n === 1500);
+    // first micelles: first N with at least one micelle on average; 'sparse' if fewer than half of the runs from there on have one
+    const mic = rows.find(r => r.mic >= 1), after = mic ? rows.filter(r => r.n >= mic.n) : [], withMic = rows.filter(r => r.mic >= 1);
+    return {rows, full: rows.length === 15, cmax, sat, min: m, last, mic, sparse: mic && after.filter(r => r.mic >= 1).length <= 0.5 * after.length, withMic};
+  };
+  const thesis = x => { const g = J.thesis_g[x], c = J.thesis_cov[x], cmax = Math.max(...c), i = g.indexOf(Math.min(...g));
+    return {cmax, sat: NS[c.findIndex(v => v >= 0.95 * cmax)], min: {n: NS[i], g: g[i]}, g1500: g[14], onset: J.thesis_onset[x]}; };
+  const A = {}, B = {}, T = {};
+  for (const x of chains) { A[x] = stats(J.chains[x] || []); B[x] = stats(vrows(x)); T[x] = thesis(x); }
+  const tb = $('k4-t').tBodies[0];
+  for (const x of chains) {
+    const add = (model, cells, cls) => { const tr = mk('tr'); if (cls) tr.className = cls; td(tr, model === 'Arbeit' ? name(x) : ''); td(tr, model); cells.forEach(c => td(tr, c, 'num')); tb.appendChild(tr); };
+    const t = T[x];
+    add('Arbeit', [num(t.onset), num(t.sat), fmt(t.cmax, 2), `${fmt(t.min.g, 1)} (${t.min.n})`, fmt(t.g1500, 1), 'ja', '–'], 'grp');
+    for (const [model, s] of [['Nachbau, ideal (a = 23,03)', A[x]], ['Nachbau, abstoßend (a = 30)', B[x]]]) {
+      if (!s && model.includes('30') && !VA) continue;
+      if (!s || !s.full) { add(model, [`rechnet noch (${s ? s.rows.length : 0} von 15)`, '', '', '', '', '', '']); continue; }
+      add(model, [!s.mic ? 'keine' : s.sparse ? 'nur bei ' + s.withMic.map(r => r.n).join(', ') : num(s.mic.n), num(s.sat.n), fmt(s.cmax, 2), `${fmt(s.min.g, 1)} (${s.min.n})`, fmt(s.last.g, 1), fmt(s.last.mic, 1), fmt(s.last.reach, 1) + ' nm']);
+    }
+  }
+  const full = M => ord.every(x => M[x] && M[x].full), rng = (a, d = 1) => a.length ? (Math.min(...a) === Math.max(...a) ? fmt(a[0], d) : fmt(Math.min(...a), d) + ' bis ' + fmt(Math.max(...a), d)) : '–';
+  const falling = a => a.every((v, i) => !i || v < a[i - 1]), early = a => a.every((v, i) => !i || v <= a[i - 1]);
+  const PR = (J.probes || []).filter(p => ord.every(x => (p.chains[x] || []).length >= 4)), PN = [400, 800, 1200, 1500];
+  const at = (rows, n) => (rows || []).find(r => r.n === n), rising = a => a.every((v, i) => !i || v > a[i - 1]);
+  let t4 = 'Statt der einen Grenzfläche der Arbeit zwischen zwei Wänden rechnet der Nachbau eine Wasserschicht mit Luft auf beiden Seiten, periodisch in allen Richtungen und mit gleich vielen Tensiden an jeder Grenzfläche. Wie in der Arbeit ist jede Grenzfläche 30 × 30 nm groß, die Tenside stehen zu Beginn aufrecht an ihr, und jeder Lauf hat 2·10⁴ Schritte bei 298 K. Die Spannung kommt aus dem Drucktensor und ist wie in der Arbeit auf zwei Punkte geeicht: reines Wasser 72 mN/m, C6E6 mit 1000 Molekülen 32 mN/m. ';
+  t4 += `Wie stark sich Alkylketten und Luft abstoßen, gibt die Arbeit nicht an; sie macht nur Wasser, Ethylenoxid (DME) und Kopf (MeOH) stark abstoßend zur Luft. Der Nachbau rechnet die Serie deshalb ${VA ? 'zweimal' : 'zunächst'}: mit ideal mischender Luft (a = 23,03, wie Methan unter sich)${VA ? ' und mit abstoßender (a = 30; zum Vergleich Methan–Ethanol 28,4, Methan–Wasser 36,8)' : ''}${PR.length ? `, dazu Stichproben mit a = ${PR.map(p => fmt(p.me_air, 1)).join(' und ')}` : ''}. `;
+  if (full(A)) {
+    const s = ord.map(x => A[x]), cmA = s.map(r => r.cmax);
+    t4 += `\n\nMit ideal mischender Luft fällt γ bis zur Sättigung auf ${rng(s.map(r => r.min.g))} mN/m (Arbeit: Minima ${rng(ord.map(x => T[x].min.g))} mN/m) und steigt danach wieder. `;
+    t4 += `Bei 400 Molekülen senkt wie in der Arbeit die längere Kette die Spannung stärker, der Abstand zwischen C6E6 und C16E6 ist aber kleiner (${fmt(s[0].rows[3].g - s[3].rows[3].g, 1)} statt ${fmt(J.thesis_g[6][3] - J.thesis_g[16][3], 1)} mN/m). `;
+    t4 += `${early(s.map(r => r.sat.n)) ? 'Wie in der Arbeit ist die Grenzfläche umso früher gesättigt, je länger die Kette' : 'Gesättigt ist die Grenzfläche'}: C6E6 ab ${s[0].sat.n}, C10E6 ab ${s[1].sat.n}, C12E6 ab ${s[2].sat.n}, C16E6 ab ${s[3].sat.n} Molekülen (Arbeit: erste Mizellen bei ${ord.map(x => T[x].onset).join(', ')})${falling(cmA) ? `, und sie fasst umso weniger Moleküle (höchstens ${cmA.map(v => fmt(v, 2)).join(', ')} pro nm²; Arbeit ${ord.map(x => fmt(T[x].cmax, 2)).join(', ')})` : ''}. `;
+    const all = ord.flatMap(x => A[x].rows), nm = all.filter(r => r.mic >= 1).length, nd = all.filter(r => r.det >= 0.5).length;
+    t4 += nm ? `Mizellen unter der Schicht, wie sie die Arbeit nach der Sättigung zeigt (Abb. 4.4 und 4.5), gibt es nur in ${nm} von 60 Läufen, verstreut über die Beladungen${nd ? '' : ' und alle noch an der Schicht hängend'}. ` : 'Mizellen unter der Schicht, wie sie die Arbeit nach der Sättigung zeigt (Abb. 4.4 und 4.5), entstehen in keinem der 60 Läufe. ';
+    t4 += `Der Überschuss bleibt in der Grenzfläche, und die zerfließt: Die Schicht faltet sich ins Wasser (bei 1500 Molekülen liegen ${rng(s.map(r => 100 * r.last.tw), 0)} % der Alkylketten mehr als 1,4 nm unter der Trennfläche) und quillt in die Luft, bis sich Wasser, Tensid und Luft in einer breiten Mischzone durchdringen. Die äußersten Ketten reichen ${rng(s.map(r => r.last.reach))} nm in die Luft, bei C16E6 verbindet die Schicht die beiden Grenzflächen quer durch den Luftspalt. Schon bei Sättigung ist die Kettenschicht ${rng(s.map(r => r.sat.fwhm))} nm dick (Halbwertsbreite), in der Arbeit etwa 1,5 nm für alle vier Tenside. `;
+  }
+  const SD = J.seeds || {}, spread = (m, x, f, d = 1) => SD[m] && SD[m][x] ? rng(SD[m][x].map(r => r[f]), d) : null;
+  if (SD.ideal && Object.values(SD.ideal).every(a => a.every(r => r.mic < 1))) t4 += `Wiederholungen mit anderen Zufallszahlen (${Object.keys(SD.ideal).map(x => name(+x)).join(' und ')} bei 1500, je drei Läufe) ändern daran nichts. `;
+  for (const Lg of [6, 16].map(x => X['c' + x + '_1500_long']).filter(Boolean)) {
+    const base = A[Lg.x] && A[Lg.x].last, tS = Lg.t_us * 20000 / Lg.steps, ser = Lg.series || [];
+    const pre = ser.filter(q => Lg.t_first_mic == null || q[0] < Lg.t_first_mic), wPre = pre.length ? Math.max(...pre.map(q => q[3])) : null;
+    if (Lg.t_first_mic != null && Lg.det >= 1) t4 += `Ein fünfmal so langer Lauf mit 1500 ${name(Lg.x)} (${fmt(Lg.t_us, 1)} µs) zeigt, dass dort auch Zeit fehlt: Die Mischzone ist zunächst bis zu ${fmt(wPre, 0)} nm dick. Nach ${fmt(Lg.t_first_mic, 1)} µs (die Serienläufe enden nach ${fmt(tS, 1)} µs) lösen sich ${fmt(Lg.det, 0)} Mizellen mit zusammen ${Math.round(Lg.in_mic)} Molekülen von der Schicht; danach schrumpft die Mischzone auf ${fmt(Lg.mix_nm, 0)} nm, die Ketten reichen nur noch ${fmt(Lg.reach, 1)}${base ? ` statt ${fmt(base.reach, 1)}` : ''} nm in die Luft, und γ liegt bei ${fmt(Lg.g, 1)} mN/m (Arbeit ${fmt(T[Lg.x].g1500, 1)}). `;
+    else {
+      const big = ser.find(q => q[3] >= 0.8 * Lg.mix_nm);
+      t4 += `Bei ${name(Lg.x)} hilft auch die fünffache Zeit nicht: Die Mischzone ist ${big && big[0] < tS ? `schon nach ${fmt(big[0], 1)} µs` : `nach ${fmt(tS, 1)} µs`} ${fmt(big && big[0] < tS ? big[3] : Lg.mix_nm_ser, 0)} nm dick und bleibt so (${fmt(Lg.mix_nm, 0)} nm nach ${fmt(Lg.t_us, 1)} µs); keine Mizelle löst sich. `;
+    }
+  }
+  if (VA && full(B)) {
+    const s = ord.map(x => B[x]);
+    t4 += `\n\nMit abstoßender Luft (a = 30) bleibt die Schicht flach und kompakt: Die Ketten reichen bei 1500 Molekülen nur ${rng(s.map(r => r.last.reach))} nm in die Luft, die Kettenschicht ist bei Sättigung ${rng(s.map(r => r.sat.fwhm))} nm dick (Arbeit etwa 1,5 nm). `;
+    const mic = s.map(r => r.mic ? r.mic.n : null);
+    t4 += mic.every(v => v != null) && !s.some(r => r.sparse) ? `Der Überschuss bildet nun wie in der Arbeit Mizellen direkt unter der Schicht, erstmals bei ${mic.join(', ')} Molekülen für C6, C10, C12 und C16 (Arbeit ${ord.map(x => T[x].onset).join(', ')}). ` : `Mizellen unter der Schicht bilden ${ord.filter((x, i) => mic[i] != null).map(name).join(', ') || 'keine der Ketten'}${mic.some(v => v != null) ? `, erstmals bei ${ord.map((x, i) => mic[i] != null ? `${mic[i]} (${name(x)})` : null).filter(Boolean).join(', ')} Molekülen` : ''}. `;
+    const cm = s.map(r => r.cmax), tc = ord.map(x => T[x].cmax), g4 = s.map(r => r.rows[3].g);
+    if (Math.abs(cm[0] - tc[0]) <= 0.1 && mic[0] != null && Math.abs(mic[0] - T[6].onset) <= 200) t4 += `Für C6E6 trifft das die Arbeit gut: höchstens ${fmt(cm[0], 2)} Moleküle pro nm² (Arbeit ${fmt(tc[0], 2)}), Mizellen ab ${mic[0]} statt ${T[6].onset} Molekülen. `;
+    if (rising(cm)) t4 += `Mit längerer Kette kehren sich die Trends aber um: Die Schicht nimmt umso mehr Moleküle auf (höchstens ${cm.slice(1).map(v => fmt(v, 2)).join(', ')} pro nm² für C10E6, C12E6 und C16E6; Arbeit ${tc.slice(1).map(v => fmt(v, 2)).join(', ')})${mic.every((v, i) => v != null && (!i || v >= mic[i - 1])) ? ', die Mizellen kommen später statt früher' : ''}${g4[3] > g4[0] ? `, und bei 400 Molekülen senkt C16E6 die Spannung weniger als C6E6 (auf ${fmt(g4[3], 1)} gegenüber ${fmt(g4[0], 1)} mN/m; Arbeit ${fmt(J.thesis_g[16][3], 1)} gegenüber ${fmt(J.thesis_g[6][3], 1)})` : ''}. Dichter gepackt sind längere Ketten allerdings auch im Experiment, wie die Arbeit selbst anmerkt: 1,52 Moleküle pro nm² für C6E6 bis 2,63 für C16E6 (Rosen); in ihren Rechnungen lagen die Ketten dagegen in Schlaufen, die mehr Fläche brauchen. `;
+    t4 += `γ fällt bis auf ${rng(s.map(r => r.min.g))} mN/m und liegt bei 1500 Molekülen bei ${rng(s.map(r => r.last.g))} mN/m (Arbeit ${rng(ord.map(x => T[x].g1500))}). `;
+    if (SD.ma30) t4 += `Wie viele Mizellen es bei 1500 Molekülen sind, hängt auch vom Zufall ab: Drei Läufe mit verschiedenen Zufallszahlen ergeben ${Object.keys(SD.ma30).map(x => `für ${name(+x)} ${spread('ma30', x, 'mic')}`).join(', ')}. `;
+  } else if (VA) {
+    const c10 = vrows(10).find(r => r.n === 1500);
+    t4 += `\n\nDie Serie mit abstoßender Luft rechnet noch (${ord.reduce((a, x) => a + vrows(x).length, 0)} von 60 Läufen fertig). `;
+    if (c10 && c10.mic >= 1) t4 += `Schon der erste Lauf mit 1500 C10E6 zeigt, was sich ändert: Die Schicht bleibt flach (die Ketten reichen nur ${fmt(c10.reach, 1)} nm in die Luft), und darunter hängen ${fmt(c10.mic, 1)} Mizellen wie in Abb. 4.5 der Arbeit. `;
+  }
+  // all chain-air values side by side, from the loadings every version ran (the probes only ran four)
+  if (PR.length && full(A)) {
+    const M = [{lab: 'Arbeit (Abb. 4.6 / 4.8)', thesis: true}, {lab: '23,03 · ideal, Serie', a: 23.03, rows: x => J.chains[x], cal: true},
+      ...PR.map(p => ({lab: fmt(p.me_air, 1) + ' · Stichprobe', a: p.me_air, rows: x => p.chains[x], cal: p.cal_ok, p})),
+      ...(VA && full(B) ? [{lab: '30 · Serie', a: 30, rows: x => vrows(x), cal: true}] : [])].sort((u, v) => u.thesis ? -1 : v.thesis ? 1 : u.a - v.a);
+    const cells = m => m.thesis ? [ord.map(x => fmt(J.thesis_g[x][3], 1)), ord.map(x => fmt(Math.max(...PN.map(n => J.thesis_cov[x][n / 100 - 1])), 2)),
+        ord.map(x => T[x].onset <= 1200 ? 'ja' : 'nein'), ord.map(x => T[x].onset <= 1500 ? 'ja' : 'nein'), ['–']]
+      : [m.cal ? ord.map(x => fmt(at(m.rows(x), 400).g, 1)) : ['–'], ord.map(x => fmt(Math.max(...PN.map(n => at(m.rows(x), n).cov)), 2)),
+        ord.map(x => fmt(at(m.rows(x), 1200).mic, 1)), ord.map(x => fmt(at(m.rows(x), 1500).mic, 1)), ord.map(x => fmt(Math.max(0, at(m.rows(x), 1500).reach), 1))];
+    const tb2 = $('k4-pt').tBodies[0];
+    for (const m of M) { const tr = mk('tr'); td(tr, m.lab); cells(m).forEach(c => td(tr, c.join(' · '), 'num')); tb2.appendChild(tr); }
+    const nocal = PR.filter(p => !p.cal_ok);
+    $('k4-pcap').textContent = `Je Zelle die Werte für C6E6 · C10E6 · C12E6 · C16E6, in allen Zeilen aus denselben Beladungen (400, 800, 1200 und 1500 Tenside je Grenzfläche); die Stichproben haben nur diese vier gerechnet. a: Abstoßung zwischen Alkylketten (Me) und Luft; 23,03 entspricht idealer Mischung, zwischen Ketten und Wasser sind es 36,8. γ ist wie oben mit dem eigenen C6E6-Lauf bei 1000 Molekülen geeicht${nocal.length ? `; bei a = ${nocal.map(p => fmt(p.me_air, 1)).join(', ')} senkt dieser Lauf die Spannung kaum (Rohwert ${nocal.map(p => fmt(p.g1_raw, 2)).join(', ')} gegenüber ${fmt(J.g0, 2)} kT/r_c² für reines Wasser), die Eichung greift dort nicht` : ''}. Mizellen und Reichweite wie oben; bei der Arbeit steht „ja“, wenn sie bei dieser Beladung schon Mizellen zeigt.`;
+    $('k4-pwrap').hidden = false;
+    // the probes, and which version shows which finding of the thesis
+    const P37 = PR.find(p => !p.cal_ok), P26 = PR.find(p => p.cal_ok);
+    t4 += '\n\nZwei Stichproben mit je vier Beladungen grenzen den Wert ein (Tabelle unten). ';
+    if (P37) { const m8 = ord.map(x => at(P37.chains[x], 800)); t4 += `Mit a = ${fmt(P37.me_air, 1)}, so stark wie zwischen Ketten und Wasser, verlassen die Tenside die Grenzfläche: Bei 800 Molekülen liegen schon ${rng(m8.map(r => r.mic), 0)} Mizellen im Wasser, die Bedeckung bleibt bei ${rng(m8.map(r => r.cov), 2)} pro nm², und C6E6 senkt die Spannung bei 1000 Molekülen kaum, sodass die Eichung der Arbeit hier nicht greift. `; }
+    if (P26) {
+      const g4 = ord.map(x => at(P26.chains[x], 400).g), m12 = ord.map(x => at(P26.chains[x], 1200).mic), l16 = at(P26.chains[16], 1500);
+      t4 += `Mit a = ${fmt(P26.me_air, 1)}, zwischen idealer Mischung und a = 30, ${m12.every(v => v >= 1) ? 'zeigen bei 1200 Molekülen wie in der Arbeit alle vier Tenside Mizellen' : `zeigen bei 1200 Molekülen ${ord.filter((x, i) => m12[i] >= 1).map(name).join(', ') || 'keine der Ketten'} Mizellen`}${rising(g4) ? `; bei 400 Molekülen senkt aber auch hier die längere Kette die Spannung weniger (${g4.map(v => fmt(v, 1)).join(', ')} mN/m von C6E6 bis C16E6)` : ''}${l16.mic < 1 && l16.reach > 4 ? `, und bei 1500 Molekülen zerfließt die C16E6-Schicht wie bei idealer Mischung (die Ketten reichen ${fmt(l16.reach, 1)} nm in die Luft)` : ''}. `;
+    }
+    const ms = M.filter(m => !m.thesis && m.cal), aLab = m => 'a = ' + fmt(m.a, Math.round(m.a * 100) % 10 ? 2 : Math.round(m.a * 10) % 10 ? 1 : 0);
+    const trendM = ms.filter(m => at(m.rows(16), 400).g < at(m.rows(6), 400).g), micM = ms.filter(m => ord.every(x => Math.max(at(m.rows(x), 1200).mic, at(m.rows(x), 1500).mic) >= 1));
+    const list = a => a.map(aLab).join(' und '), word = n => ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs'][n] || String(n);
+    const gap = m => at(m.rows(6), 400).g - at(m.rows(16), 400).g, byA = ms.slice().sort((u, v) => u.a - v.a), gaps = byA.map(gap);
+    const tgap = J.thesis_g[6][3] - J.thesis_g[16][3], turns = gaps.every((v, i) => !i || v < gaps[i - 1]) && gaps[gaps.length - 1] < 0;
+    if (trendM.length === 1 && micM.length && !micM.includes(trendM[0])) t4 += `\n\nDie Arbeit liegt damit zwischen den Fassungen: Dass längere Ketten die Spannung bei 400 Molekülen stärker senken, zeigt der Nachbau nur mit ${aLab(trendM[0])}, und auch dort mit ${fmt(gap(trendM[0]), 1)} statt ${fmt(tgap, 1)} mN/m Abstand zwischen C6E6 und C16E6${turns ? '; mit stärkerer Abstoßung kehrt sich der Trend um' : ''}. Mizellen unter einer gesättigten Schicht bei allen vier Tensiden bildet er dagegen nur mit ${list(micM)}. Keiner der ${word(M.length - 1)} geprüften Werte liefert beides.`;
+  }
+  if (!full(A)) t4 += `Noch in Rechnung: ${ord.filter(x => !(A[x] && A[x].full)).map(x => name(x) + ' (' + (J.chains[x] || []).length + ' von 15 Läufen fertig)').join(', ')}.`;
+  $('k4-p').replaceChildren(...t4.split(/\n\n/).map(t => { const p = mk('p'); p.textContent = t.trim(); return p; }));
+  $('k4-cap').textContent = `Spannung aus dem Drucktensor der Wasserschicht (Luft an beiden Seiten): γ = L_z/2 · (P_zz − (P_xx + P_yy)/2), gemittelt über die zweite Hälfte von 2·10⁴ Schritten. Wie in der Arbeit auf zwei Punkte geeicht: reines Wasser = 72 mN/m, C6E6 bei 1000 Molekülen = 32 mN/m, jede Fassung mit ihrem eigenen C6E6-Lauf (1 kT/r_c² = ${fmt(J.kt_mN, 2)} mN/m). Bedeckung: Moleküle, deren Schwerpunkt höchstens 3 r_c (2 nm) von der Gibbs-Trennfläche des Wassers entfernt liegt und die in keiner Mizelle stecken, je nm²; gesättigt ab der ersten Zahl, bei der sie 95 % ihres Maximums erreicht (für die Arbeit aus Abb. 4.8 genauso bestimmt). Mizelle: mindestens 10 Moleküle, deren Alkylketten (Mittel der Me-Fragmente) mehr als 2 r_c unter der Trennfläche liegen und sich berühren (Me-Abstand unter 1 r_c), kompakt (über höchstens die halbe Boxkante), an der Schicht hängend oder abgelöst; Falten und Röhren der Schicht zählen nicht. Reichweite in die Luft: Abstand der äußersten 5 % der Alkylketten über der Trennfläche. Kettenschicht: Halbwertsbreite des Me-Profils der Moleküle an der Grenzfläche. Mischzone (lange Läufe): Abstand zwischen 90 % und 10 % der Dichte des reinen Wassers, Mittel beider Grenzflächen, Profil über 5 r_c (3,5 nm) geglättet.`;
+  const V = viewer($('v4'), {col: COL.surf, fit: 0.62, barNm: 10, belowSign: -1, slab: 1.6});
+  const lab = k => {
+    const [, tag, c, n] = k.match(/^(?:(ma\d+)_)?c(\d+)_(\d+)$/), pr = tag && tag !== 'ma30' ? (J.probes || []).find(p => p.tag === tag) : null;
+    const rows = tag === 'ma30' ? vrows(c) : pr ? pr.chains[c] : J.chains[c];
+    const suf = tag === 'ma30' ? ' · a = 30' : pr ? ' · a = ' + fmt(pr.me_air, 1) : '', tsuf = tag === 'ma30' ? ' · Ketten und Luft stoßen sich ab (a = 30)' : pr ? ' · Ketten–Luft a = ' + fmt(pr.me_air, 1) + ' (Stichprobe)' : ' · Ketten und Luft mischen ideal';
+    return {key: k, label: 'C' + c + 'E6 · ' + n + suf, title: 'C' + c + 'E6 · ' + n + ' Tenside je Grenzfläche' + tsuf, r: (rows || []).find(r => r.n === +n)};
+  };
+  const items = (J.snaps || []).concat((VA && VA.snaps) || [], ...(J.probes || []).map(p => p.snaps || [])).map(lab)
+    .concat([6, 16].filter(x => X['c' + x + '_1500_long']).map(x => { const L = X['c' + x + '_1500_long']; return {key: 'c' + x + '_1500_long', label: name(x) + ' · 1500 · 5× länger', title: name(x) + ' · 1500 Tenside je Grenzfläche · fünfmal so lang (' + fmt(L.t_us, 1) + ' µs)', r: L}; }));
+  const P = runPicker(V, $('v4').querySelector('[data-r=runs]'), items, async (it, prog) => {
+    const S = await fetchJSON('data/ch4/' + it.key + '.json', prog), r = it.r;
+    return {key: it.key, frames: [decode(S.snap)], hud: () => [it.title, r ? `${r.g != null ? `γ = ${fmt(r.g, 1)} mN/m · ` : ''}${fmt(r.cov, 2)} Moleküle pro nm² · ${fmt(r.mic, 1)} Mizellen · Ketten reichen ${fmt(Math.max(0, r.reach), 1)} nm in die Luft` : '']};
+  });
+  if (items.length) whenNear($('v4'), () => P.init(items.find(it => it.key === 'ma30_c10_1500') || items.find(it => it.key === 'c6_1500') || items[0])); else $('v4').querySelector('[data-r=load]').textContent = 'Die Läufe rechnen noch.';
+}
+
+/* ======================================================= ch. 5 */
+function k5(J) {
+  const cs = ['0.0', '0.1', '1.0', '2.0', '3.0', '4.0', '5.0'], mol = Object.fromEntries((J.molar || []).map(r => [fmt(r.c, 1), r]));
+  if (!J.molar) $('k5-molkey').remove();
+  multiples($('k5-g'), J.runs.map(r => {
+    const ser = [{pts: J.thesis.t.map((t, i) => [t, J.thesis[cs.find(c => +c === r.c)][i]]), c: 'var(--grey)', dots: true}, {pts: r.t.map((t, i) => [t, r.rg[i]]), c: 'var(--accent)', w: 2}];
+    const m = mol[fmt(r.c, 1)]; if (m) ser.splice(1, 0, {pts: m.t.map((t, i) => [t, m.rg[i]]), c: 'var(--blue)', dash: true, w: 1.6});
+    return {title: 'c_eff = ' + fmt(r.c, 1), o: {x: [0, 384], y: [0, 80], xl: 'Zeit (ns)', yl: 'Å', series: ser}};
+  }));
+  const tb = $('k5-t').tBodies[0];
+  for (const r of J.runs) {
+    const tr = mk('tr'), c = cs.find(c => +c === r.c);
+    td(tr, fmt(r.c, 1)); td(tr, fmt(J.thesis[c][11], 1) + ' Å', 'num'); td(tr, fmt(r.rg_end, 1) + ' Å', 'num'); td(tr, pct(r.paired_2), 'num'); td(tr, fmt(r.cluster_2, 2), 'num');
+    tb.appendChild(tr);
+  }
+  $('k5-cap').textContent = `R_g: mittlere Ausdehnung der Paare aus Methylammonium und Acetat, je Paar 0,474 · |r₁ − r₂| (Schwerpunktsabstand mit den molaren Massen 31,06 und 60,05 g/mol), wie in Kap. 5. 10⁵ Wasser und 1000 Paare in einer Box von ${fmt(J.box_A / 10, 1)} nm, 310 K, ${fmt(J.step_ps, 1)} ps pro Schritt, 5000 Schritte. Gepaart: Partner näher als 1 r_c.`;
+  const V = viewer($('v5'), {col: COL.ion, fit: 0.62, barNm: 5});
+  const items = Object.keys(J.snaps).map(c => ({key: c, label: 'c_eff = ' + fmt(+c, 0)}));
+  const P = runPicker(V, $('v5').querySelector('[data-r=runs]'), items, async it => {
+    const r = J.runs.find(r => r.c === +it.key);
+    return {key: it.key, frames: [decode(J.snaps[it.key])], hud: () => [it.label + ' · nach ' + fmt(J.snaps[it.key].t_us * 1000, 0) + ' ns', `${pct(r.paired[r.paired.length - 1])} gepaart · R_g ${fmt(r.rg[r.rg.length - 1], 1)} Å`]};
+  });
+  whenNear($('v5'), () => P.init(items[items.length - 1]));
+}
+
+/* ======================================================= 6.1.3 */
+const KIND = {sheet: 'Doppelschicht', holes: 'Doppelschicht mit Loch', network: 'Netz aus Röhren', tube: 'Röhre', liposome: 'Liposom', micelle: 'Mizelle'};
+const MEM = {dmpc: 'DMPC', er: 'ER', mito: 'Mitochondrium', plasma: 'Plasma'};
+const T613 = {dmpc: ['net', 'net', 'net', 'mic', 'lip'], er: ['hole', 'net', 'net', 'tube', 'lip'], mito: ['sheet', 'hole', 'hole', 'tube', 'lip'], plasma: ['sheet', 'net', 'net', 'tube', 'lip']};
+const VERD = {sheet: {sheet: 'ok', hole: 'part'}, holes: {hole: 'ok', sheet: 'part', net: 'part'}, network: {net: 'ok', hole: 'part', tube: 'part'}, tube: {tube: 'ok', net: 'part'}, micelle: {mic: 'ok', lip: 'part'}, liposome: {lip: 'ok', mic: 'part'}};
+const verdict = (ours, th) => (VERD[ours] || {})[th] || 'dev';
+const kindsText = s => s.split(';').filter(Boolean).map(p => { const [k, n] = p.split(':'); return (KIND[k] || k) + ' (' + n + ')'; }).join(', ');
+function k613(J) {
+  const head = $('k613-t').tHead.rows[0];
+  for (const n of J.ns) head.appendChild(mk('th', null, n + ' Lipide'));
+  const tb = $('k613-t').tBodies[0], V = viewer($('v613'), {col: COL.lipid, fit: 0.6, barNm: 10, belowSign: 1, slab: 1.6});
+  const btns = [];
+  let cur = null;
+  const cache = new Map();
+  const open = async (key, label, r, th, b) => {
+    cur = key; btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    try {
+      let ds = cache.get(key);
+      if (!ds) {
+        V.msg('Lade ' + label + ' …');
+        const S = await fetchJSON('data/mic/' + key + '.json', kb => V.msg('Lade ' + label + ' … ' + fmt(kb / 1024, 0) + ' KB'));
+        const hole = r.hole != null && r.largest_kind !== 'tube' ? ', ' + pct(r.hole) + ' Löcher' : '';
+        ds = {key, frames: [decode(S.snap)], hud: () => [label + ' · ' + fmt(r.t_us, 2) + ' µs', (KIND[r.largest_kind] || r.largest_kind) + hole + ' · Arbeit: ' + th]};
+        cache.set(key, ds);
+      }
+      if (cur === key) V.show(ds);
+    } catch (e) { V.msg('Konnte ' + label + ' nicht laden.'); }
+  };
+  let first = null;
+  const tally = D.t613 = {ok: 0, part: 0, dev: 0};
+  for (const k of Object.keys(MEM)) {
+    const tr = mk('tr'), th0 = mk('th', null, MEM[k]); tr.appendChild(th0);
+    J.ns.forEach((n, i) => {
+      const r = J.runs[k + '_' + n], cell = mk('td');
+      if (r) {
+        const v = verdict(r.largest_kind, T613[k][i]), b = mk('button');
+        tally[v]++;
+        b.style.setProperty('--c', `var(--${v})`); b.setAttribute('aria-pressed', 'false');
+        const hole = r.hole != null && ['network', 'holes'].includes(r.largest_kind) ? ' · ' + pct(r.hole) + ' Löcher' : '';
+        b.append(mk('b', null, (r.n_agg > 1 ? kindsText(r.kinds) : KIND[r.largest_kind] || r.largest_kind) + hole), mk('span', null, 'Arbeit: ' + J.thesis[k][i]));
+        const label = MEM[k] + ' · ' + n + ' Lipide';
+        b.setAttribute('aria-label', label + ': ' + b.textContent);
+        b.addEventListener('click', () => open(k + '_' + n, label, r, J.thesis[k][i], b));
+        cell.appendChild(b); btns.push(b);
+        if (k === 'dmpc' && n === 1000) first = () => open(k + '_' + n, label, r, J.thesis[k][i], b);
+      }
+      tr.appendChild(cell);
+    });
+    tb.appendChild(tr);
+  }
+  const x = J.extra && J.extra.dmpc_400_long;
+  if (x) {
+    const b = mk('button'), label = 'DMPC · 400 Lipide · 10⁵ Schritte';
+    b.style.setProperty('--c', 'var(--grey)'); b.setAttribute('aria-pressed', 'false');
+    b.append(mk('b', null, `Zusatzlauf, fünfmal so lang: Die Röhre reißt nach ${fmt(x.t_break, 1)} µs, am Ende (${fmt(x.t_us, 1)} µs) ein rundes Aggregat aus allen ${x.largest} Lipiden ohne Wasser`), mk('span', null, 'Arbeit nach 1,6 µs: Liposom mit Wasser'));
+    b.addEventListener('click', () => open('dmpc_400_long', label, x, 'Liposom mit Wasser', b));
+    $('k613-x').appendChild(b); btns.push(b);
+  }
+  if (first) whenNear($('v613'), () => { if (cur == null) first(); });
+}
+
+/* ======================================================= 6.1.4 */
+const T614 = {dmpc_random: 'viele kleine Mizellen → eine große Mizelle → Vesikel mit Wasser', dmpc_brick: 'flach bis 0,42 µs → mizellenartig ab 2,40 µs → mehrere Wasserzentren', mito_random: 'wie DMPC: Mizellen verschmelzen, am Ende Vesikel mit Wasser', mito_brick: 'flach bis 2,40 µs → Vesikel mit einem Wasserzentrum', er_random: '„wie die Mitochondrienmembran“ (ohne Abbildung)', er_brick: '„wie die Mitochondrienmembran“', plasma_random: '„wie die Mitochondrienmembran“', plasma_brick: '„wie die Mitochondrienmembran“'};
+const START = {random: 'zufällig verteilt', brick: 'Doppelschicht-Ziegel'};
+const shortState = a => (a.n_agg === 1 ? `1 Aggregat aus ${a.largest} Lipiden` : `${a.n_agg} Aggregate, das größte aus ${a.largest} Lipiden`) + (a.largest_kind === 'liposome' ? `, geschlossen mit Wasserkern (${a.cavity} r_c³)` : a.largest_kind === 'micelle' ? ', ohne eingeschlossenes Wasser' : ', ' + (KIND[a.largest_kind] || a.largest_kind));
+function k614(J) {
+  const keys = Object.keys(J.runs), tb = $('k614-t').tBodies[0];
+  for (const k of keys) {
+    const r = J.runs[k], [m, s] = k.split('_'), tr = mk('tr');
+    td(tr, MEM[m] + ', ' + START[s]);
+    for (const a of r.at) td(tr, shortState(a));
+    td(tr, T614[k] || '');
+    tb.appendChild(tr);
+  }
+  const nd = keys.length, R6 = J.runs, starts = st => keys.filter(k => k.endsWith('_' + st)).map(k => R6[k]);
+  const span = (arr, f) => { const v = arr.map(f); const a = Math.min(...v), b = Math.max(...v); return a === b ? String(a) : a + ' bis ' + b; };
+  const bricks = starts('brick'), rnd = starts('random');
+  let t6 = 'Wie in Kap. 6.1.4 kommen 1800 Lipide jeder Membran mit 3·10⁵ Wasser in eine Box, einmal zufällig verteilt, einmal als flacher Ziegel aus einer Doppelschicht; 310 K, 2·10⁵ Schritte (16,4 µs). ';
+  if (bricks.length) t6 += `${bricks.length === 4 ? 'Alle vier Ziegel bleiben' : 'Die Ziegel bleiben'} bis 0,42 µs flach, krümmen sich und schließen sich bis 16,4 µs zu einem fast kugelrunden Vesikel mit einem einzigen Wasserkern. Die Arbeit zeigt das für die Mitochondrienmembran ebenso, für DMPC mit mehreren Wasserzentren, und beschreibt ER und Plasmamembran als gleich. `;
+  if (rnd.length) t6 += `Aus der zufälligen Verteilung entstehen wie in der Arbeit zuerst viele kleine Mizellen (${span(rnd, r => r.at[0].n_agg)} nach 0,08 µs), die nach und nach verschmelzen. Nach 16,4 µs sind es aber noch ${span(rnd, r => r.at[3].n_agg)} Aggregate ohne Wasserkern; bei der Plasmamembran ist das größte schon hohl, aber noch nicht geschlossen. Die Arbeit zeigt für DMPC zu diesem Zeitpunkt schon ein Vesikel mit Wasser. Dass der zufällige Start länger braucht, sieht auch die Arbeit, im Nachbau dauert es aber deutlich länger. `;
+  if (nd < 8) t6 += `Fertig sind ${nd} von 8 Läufen; die übrigen Membranen rechnen noch.`;
+  $('k614-p').textContent = t6;
+  $('k614-cap').textContent = 'Aggregate: zusammenhängende Lipide mit Kontakt der Fettsäuren (Abstand unter 1 r_c), ab 10 Lipiden. Wasserkern: leere Voxel von 1 r_c³ ohne Lipid, die nicht mit dem übrigen Wasser verbunden sind. Zeitachse logarithmisch.';
+  const colOf = {dmpc: 'var(--blue)', er: 'var(--orange)', mito: 'var(--green)', plasma: 'var(--red)'};
+  const ser = (f, lab) => keys.map(k => { const r = J.runs[k], [m, s] = k.split('_'); return {pts: r.series.t.map((t, i) => [Math.max(t, 0.01), f(r.series, i)]), c: colOf[m], dash: s === 'brick' ? true : false, w: s === 'brick' ? 1.6 : 2.2}; });
+  $('k614-key').innerHTML = Object.keys(colOf).map(m => `<span><i style="--c:${colOf[m]}"></i>${MEM[m]}</span>`).join('') + '<span><i class="d" style="--c:var(--grey)"></i>Ziegel-Start</span>';
+  const tmax = Math.max(...keys.map(k => J.runs[k].series.t.at(-1)), 1);
+  chart($('k614-n'), {x: [0.01, tmax], logx: true, y: [0, Math.max(10, ...keys.map(k => Math.max(...J.runs[k].series.n_agg)))], xl: 'Zeit (µs, logarithmisch)', yl: 'Aggregate', series: ser((S, i) => S.n_agg[i])});
+  chart($('k614-w'), {x: [0.01, tmax], logx: true, y: [0, Math.max(10, ...keys.map(k => Math.max(...J.runs[k].series.cavity.map(v => v ?? 0))))], xl: 'Zeit (µs, logarithmisch)', yl: 'Voxel', series: ser((S, i) => S.cavity[i])});
+  const V = viewer($('v614'), {col: COL.lipid, fit: 0.6, barNm: 10, slab: 1.6, slabDefault: true});
+  const items = keys.map(k => { const [m, s] = k.split('_'); return {key: k, label: MEM[m] + ' · ' + (s === 'random' ? 'zufällig' : 'Ziegel')}; });
+  const P = runPicker(V, $('v614').querySelector('[data-r=runs]'), items, async (it, prog) => {
+    const S = await fetchJSON('data/ves/' + it.key + '.json', prog), r = J.runs[it.key];
+    return {key: it.key, frames: S.snaps.map(decode), hud: i => [it.label + ' · ' + fmt(S.snaps[i].t_us, 2) + ' µs', shortState(r.at[i])]};
+  });
+  if (items.length) whenNear($('v614'), () => P.init(items[0])); else $('v614').querySelector('[data-r=load]').textContent = 'Die Läufe rechnen noch.';
+}
+
+/* ======================================================= 7.3 */
+const PART = {phe: 'Phenylalanin', ala: 'Alanin', leu: 'Leucin', ile: 'Isoleucin', pro: 'Prolin', trp: 'Tryptophan'};
+function k73(J) {
+  const bars = $('k73-b');
+  for (const n of [6, 8, 10]) {
+    const r = J.runs['his' + n], th = J.thesis['his' + n], v = r ? r.end['zone_His' + n] : null;
+    bars.append(mk('span', null, 'His' + n));
+    const t = mk('span', 't'); const i = mk('i'); i.style.setProperty('--c', 'var(--accent)'); i.style.width = v == null ? '0' : (100 * v).toFixed(1) + '%';
+    const u = mk('u'); u.style.left = (100 * th).toFixed(1) + '%'; t.append(i, u); bars.append(t);
+    bars.append(mk('span', 'v', (v == null ? 'rechnet noch' : pct(v)) + ' · Arbeit ' + pct(th)));
+  }
+  const his = n => J.runs['his' + n], cl = n => his(n) ? fmt(his(n).end.cluster, 0) : '–';
+  $('k73-bcap').textContent = `Gebunden: mindestens ein Imidazol zwischen dem Boden der Box und 1 r_c über der Oberkante der ZnAc-Köpfe (75. Perzentil ihrer Höhe), die Zählung der Arbeit. Mittel über die letzten 0,44 µs, je 100 Peptide. Die Peptide verklumpen wie in der Arbeit; mittlere Aggregatgröße am Ende (nach Molekülen gewichtet): His6 ${cl(6)}, His8 ${cl(8)}, His10 ${cl(10)} Peptide.`;
+  const tb = $('k73-t').tBodies[0];
+  for (const p of Object.keys(PART)) {
+    const r = J.runs['mix_' + p], tr = mk('tr'), sp = r ? r.species.find(s => s !== 'His') : null;
+    td(tr, PART[p]);
+    for (const k of ['zoneall_His', 'zoneall_' + sp, 'deep_His', 'deep_' + sp]) td(tr, r ? pct(r.end[k]) : '–', 'num');
+    tb.appendChild(tr);
+  }
+  $('k73-tcap').textContent = 'An der Schicht: mindestens ein Fragment bis 1 r_c über der Oberkante der ZnAc-Köpfe. Eingetaucht: ein Fragment der Seitenkette liegt tiefer als die mittlere Höhe der ZnAc-Köpfe, also zwischen den Köpfen bei den Ketten. Mittel über die letzten 0,35 µs, je 100 Moleküle (Zählfehler etwa ±5 Prozentpunkte). Wie in der Arbeit 40 % des Wassers über der Schicht, die Aminosäuren mit den übrigen 60 % darüber und in den ersten 440 ns festgehalten.';
+  const s1 = J.runs.single;
+  if (s1) {
+    const S = s1.series, nm = s1.rc / 10, c = S.contact_His;
+    const on = c.reduce((a, v) => a + v, 0) / c.length, dtn = (S.time_us[1] - S.time_us[0]) * 1000;
+    let run = 0, longest = 0, eps = 0;
+    for (const v of c) { if (v > 0.5) { if (!run) eps++; run++; longest = Math.max(longest, run); } else run = 0; }
+    chart($('k73-d'), {x: [0, S.time_us.at(-1)], y: [0, 3], yd: 1, xd: 1, xl: 'Zeit (µs)', yl: 'nm', hlines: [[nm, '1 ' + SUBTX('r', 'c')]], series: [{pts: S.time_us.map((t, i) => [t, S.d_zn[i] * nm]), c: 'var(--accent)', w: 1.5}]});
+    $('k73-dcap').textContent = `Periodische Box (${fmt(s1.box[0] * nm, 1)} nm) mit 1600 Zn(Ri)₂ als Doppelschicht in der Mitte, 2·10⁵ Wasser und einem Histidin, 1,7 µs. Das Imidazol berührt in ${pct(on)} der gespeicherten Zeitpunkte ein ZnAc (näher als 1 r_c), in ${eps} getrennten Kontakten; der längste dauert etwa ${fmt(Math.round(longest * dtn / 10) * 10, 0)} ns.`;
+    D.zn_single = {on, longest: Math.round(longest * dtn / 10) * 10};
+  }
+  const z = [6, 8, 10].map(n => his(n) ? his(n).end['zone_His' + n] : null), mix = k => J.runs['mix_' + k];
+  const hyd = ['phe', 'trp', 'leu', 'ile'].filter(k => mix(k));
+  const more = hyd.filter(k => { const r = mix(k), sp = r.species.find(s => s !== 'His'); return r.end['zoneall_' + sp] > r.end.zoneall_His + 0.05; });
+  $('k73-p').textContent = `Für Zinkacetat gibt es keine Parameter; die hier verwendeten sind aus Abb. 3.14 geschätzt (Kasten unten). Damit verhält sich ein einzelnes Histidin wie in der Arbeit beschrieben: Es bleibt an der Oberfläche, das Imidazol berührt in ${pct(D.zn_single.on)} der Zeit ein ZnAc, aber höchstens etwa ${D.zn_single.longest} ns am Stück. Im 1:1-Gemisch zieht die Schicht Histidin nicht vor, wie in der Arbeit. Anders als dort liegen die hydrophoben Partner (${more.map(k => PART[k]).join(', ')}) aber häufiger an der Schicht als Histidin und schieben ihre Seitenkette zwischen die Köpfe; Prolin kommt kaum heran. Die Arbeit fand Phe und Trp ebenfalls im hydrophoben Teil, aber geringfügig mehr Histidin an der Oberfläche. Von den Peptiden binden His6 (${pct(z[0])}, Arbeit 58 %) und His10 (${pct(z[2])}, Arbeit 55 %) ähnlich wie in der Arbeit. His8 ballt sich ab etwa 3 µs zu einem Aggregat aus rund 80 der 100 Peptide, das an der oberen Wand der Box hängt; gebunden sind nur ${pct(z[1])} (Arbeit 50 %).`;
+  $('k73-note').innerHTML = '<b>Geschätzte Parameter für Zinkacetat.</b> ZnAc steht in keinem vorliegenden Parametersatz. Die Abstoßungsparameter a<sub>ij</sub> sind aus den Farben der Matrix in Abb. 3.14 abgelesen (etwa ±5): Wasser 4,7, Essigsäure 5,1, Imidazol 4,7, MeOH 6,7, geladene Gruppen 3,0 bis 6,7, Amide und Alkohole 10 bis 32, alle Alkyl- und Aromatenfragmente sowie CisButene 47,2 (zum Vergleich ZnAc–ZnAc 23,0). Masse 183,5 g/mol wie Zinkacetat, Volumen 1150 Å³: Damit ergeben sich genau die Boxen der Arbeit (28 × 28 × 21 nm³ und 32 nm). Alle Zahlen in 7.3 hängen an dieser Schätzung. Die Wände in z spiegeln Teilchen nur und üben keine Kraft aus; Wasser, einzelne ZnAc-Köpfe und Peptide erreichen deshalb die untere Wand, und das His8-Aggregat hängt an der oberen. Wie MFsim die nicht periodische Grenze umsetzt, steht nicht in der Arbeit.';
+  const V = viewer($('v73'), {col: COL.zn, fit: 0.6, barNm: 10, belowSign: 1, slab: 1.6});
+  const AA3 = {phe: 'Phe', ala: 'Ala', leu: 'Leu', ile: 'Ile', pro: 'Pro', trp: 'Trp'};
+  const label = k => k === 'single' ? 'ein His' : k.startsWith('mix_') ? 'His + ' + AA3[k.slice(4)] : 'His' + k.slice(3);
+  const items = (J.snaps || []).map(k => ({key: k, label: label(k)}));
+  const P = runPicker(V, $('v73').querySelector('[data-r=runs]'), items, async (it, prog) => {
+    const S = await fetchJSON('data/zn/' + it.key + '.json', prog), r = J.runs[it.key];
+    const hud = i => {
+      const f = S.snaps[i], T = r.series.time_us, k = T.reduce((b, t, j) => Math.abs(t - f.t_us) < Math.abs(T[b] - f.t_us) ? j : b, 0);
+      const sp = r.species, Sx = r.series;
+      const txt = it.key === 'single' ? 'Imidazol ' + (Sx.contact_His[k] > 0.5 ? 'an einem ZnAc' : 'frei') + ' · Abstand ' + fmt(Sx.d_zn[k] * r.rc / 10, 1) + ' nm'
+        : sp.map(s => s + ': ' + pct(Sx[(it.key.startsWith('mix_') ? 'zoneall_' : 'zone_') + s][k]) + ' an der Schicht').join(' · ') + (Sx.largest ? ' · größtes Aggregat ' + Sx.largest[k] : '');
+      return [it.label + ' · ' + fmt(f.t_us, 2) + ' µs', txt];
+    };
+    return {key: it.key, frames: S.snaps.map(decode), hud};
+  });
+  if (items.length) whenNear($('v73'), () => P.init(items.find(i => i.key === 'his6') || items[0])); else $('v73').querySelector('[data-r=load]').textContent = 'Die Läufe rechnen noch.';
+}
+
+/* ======================================================= 7.4 */
+function k74(J) {
+  const T = J.thesis, ns = Object.keys(J.runs).filter(k => k !== 'pore').map(Number).sort((a, b) => a - b), R = k => J.runs[String(k)].summary;
+  const yLo = Math.min(-60, ...ns.map(n => R(n).min_A - 8)), yHi = Math.max(110, ...ns.map(n => R(n).amp_A + 8));
+  chart($('k74-a'), {x: [0, 360], y: [yLo, yHi], xl: 'Kalata B1 in der Box', yl: 'Å', hlines: [[0, 'Membranmitte']],
+    series: [{pts: T.n.map((n, i) => [n, T.amp[i]]), c: 'var(--grey)', dash: true, w: 1.8}, {pts: T.n.map((n, i) => [n, T.max[i]]), c: 'var(--grey)', dash: true, w: 1.4}, {pts: T.n.map((n, i) => [n, T.min[i]]), c: 'var(--grey)', dash: true, w: 1.4},
+      {pts: ns.map(n => [n, R(n).amp_A]), c: 'var(--accent)', dots: true, line: true, name: 'Amplitude'}, {pts: ns.map(n => [n, R(n).max_A]), c: 'var(--accent)', dots: true, line: true, w: 1.4, name: 'Max'}, {pts: ns.map(n => [n, R(n).min_A]), c: 'var(--accent)', dots: true, line: true, w: 1.4, name: 'Min'}], rpad: 84});
+  const show = [24, 144, 264, 350].filter(n => J.runs[String(n)]), shade = ['var(--grey)', 'var(--blue)', 'var(--orange)', 'var(--accent)'];
+  $('k74-key').innerHTML = show.map((n, i) => `<span><i style="--c:${shade[i]}"></i>${n} KB1</span>`).join('');
+  const tmax = Math.max(...show.map(n => J.runs[String(n)].series.time_us.at(-1)), 1);
+  const aHi = Math.max(110, ...show.map(n => Math.max(...J.runs[String(n)].series.amp_A.filter(v => v != null)) + 5));
+  chart($('k74-ts'), {x: [0, tmax], y: [50, aHi], xl: 'Zeit (µs)', yl: 'Å', series: show.map((n, i) => ({pts: J.runs[String(n)].series.time_us.map((t, j) => [t, J.runs[String(n)].series.amp_A[j]]), c: shade[i], w: 1.6}))});
+  const tb = $('k74-t').tBodies[0];
+  T.n.forEach((n, i) => {
+    const r = J.runs[String(n)], s = r && r.summary, tr = mk('tr');
+    td(tr, String(n), 'num'); td(tr, fmt(T.amp[i], 1), 'num'); td(tr, s ? fmt(s.amp_A, 1) : 'rechnet noch', 'num');
+    td(tr, fmt(T.max[i], 1), 'num'); td(tr, s ? fmt(s.max_A, 1) : '–', 'num'); td(tr, fmt(T.min[i], 1), 'num'); td(tr, s ? fmt(s.min_A, 1) : '–', 'num');
+    td(tr, s ? pct(s.adsorbed) : '–', 'num'); td(tr, s ? fmt(s.extracted, 1) : '–', 'num');
+    tb.appendChild(tr);
+  });
+  const flat = ns.filter(n => n <= 264).map(n => R(n)), rng = (f, d = 1) => { const v = flat.map(f); return fmt(Math.min(...v), d) + ' bis ' + fmt(Math.max(...v), d); };
+  let t7 = 'Wie in Kap. 7.4: 1600 Lipide einer Plasmamembran (40 % PC, 20 % PE, 5 % PI, 10 % PS, 25 % SM) im unteren Drittel einer Box mit 2·10⁵ Wasser, darüber 24 bis 350 Kalata B1 in einer Schicht 5 nm über der Membran; 310 K, 4·10⁵ Schritte (rund 35 µs), Stabilisierungspotentiale mit k = 0,1 zwischen allen α-C-Paaren eines Peptids. ';
+  const dA = n => R(n).amp_A - T.amp[T.n.indexOf(n)], low = ns.filter(n => n <= 216), high = ns.filter(n => n > 216);
+  if (low.length) t7 += `Bis 216 Peptide wächst die Auslenkung der Membran wie in der Arbeit nur langsam, von ${fmt(R(low[0]).amp_A, 1)} auf ${fmt(R(low.at(-1)).amp_A, 1)} Å (Arbeit ${fmt(T.amp[T.n.indexOf(low[0])], 1)} auf ${fmt(T.amp[T.n.indexOf(low.at(-1))], 1)} Å), und liegt dabei ${fmt(Math.min(...low.map(dA)), 1)} bis ${fmt(Math.max(...low.map(dA)), 1)} Å über ihr. `;
+  if (high.length) t7 += `Darüber wellt sich die Membran im Nachbau deutlich stärker: ${high.map(n => `${n} KB1 ${fmt(R(n).amp_A, 1)} Å (Arbeit ${fmt(T.amp[T.n.indexOf(n)], 1)})`).join(', ')}${J.runs['350'] ? '; bei 350 Peptiden knickt sie V-förmig ein' : ''}. `;
+  if (high.length) {
+    const farMax = Math.max(...high.map(n => Math.max(...J.runs[String(n)].series.far.filter(v => v != null)))), exMax = Math.max(...high.map(n => Math.max(...J.runs[String(n)].series.extracted.filter(v => v != null))));
+    t7 += `Dabei liegen zeitweise bis zu ${farMax} Lipide mehr als 3,8 nm (5 r_c) neben der Mittelfläche der Membran, als eigenes Aggregat lösen sich aber höchstens ${exMax} ab. In der Arbeit zieht Kalata B1 ab 300 Peptiden Lipide säulenförmig heraus, die über der Membran Kugeln bilden (Abb. 7.36). `;
+  }
+  if (flat.length) t7 += `Bis 264 Peptide liegen die adsorbierten Kalata B1 so an wie in Abb. 7.33: Der hydrophobe Bereich liegt ${rng(r => -r.hp_A)} Å näher an der Membran als der Schwerpunkt des Peptids, die Schleifen 2 und 3 zeigen ins Wasser, und die geladenen Seitenketten sitzen ${rng(r => -r.chg_head_A)} Å unter der Ebene der Kopfgruppen, also auf ihrer Höhe. `;
+  const PS = J.runs.pore && J.runs.pore.series;
+  if (PS) {
+    const p = PS.pore_nm.map(v => v ?? 0), t = PS.time_us, iOpen = p.findIndex((v, i) => p.slice(i).every(w => w > 2)), ads = PS.adsorbed;
+    if (iOpen > 0) {
+      const closed = ads.slice(Math.floor(iOpen / 2), iOpen).filter(v => v != null), adsClosed = closed.reduce((a, b) => a + b, 0) / closed.length;
+      t7 += `Mit 10 % weniger Lipiden (1450) und 216 Kalata B1 öffnet sich wie in der Arbeit eine Pore, nach ${fmt(t[iOpen], 1)} µs. Bei ${fmt(t.at(-1), 1)} µs ist sie ${fmt(p.at(-1), 1)} nm weit, in der Arbeit zum selben Zeitpunkt 8,0 nm (Literatur 4,1 bis 4,7 nm). Solange die Membran geschlossen ist, liegen ${pct(adsClosed)} der Peptide an, mit offener Pore ${pct(ads.at(-1))}. `;
+      const D = J.runs.pore.detail;
+      if (D) t7 += `Im Bereich der Pore sitzen ${D.kb1_over} Kalata B1, ${D.kb1_mid} davon auf Höhe der Membran, und an ihrem Rand reichen ${D.heads_mid} Kopfgruppenfragmente bis zur Membranmitte: Die Lipide biegen sich in die Pore hinein wie bei der Ringkernpore der Arbeit. `;
+    } else t7 += `Mit 10 % weniger Lipiden (1450) und 216 Kalata B1 öffnet sich bis ${fmt(t.at(-1), 1)} µs keine Pore (Arbeit: 8,0 nm nach 26,9 µs). `;
+  }
+  if (ns.length < 15 || !J.runs.pore) t7 += `Fertig sind ${ns.length} von 15 Läufen${J.runs.pore ? '' : ', die Pore rechnet noch'}.`;
+  $('k74-p').textContent = t7;
+  $('k74-cap').textContent = 'Auslenkung wie in der Arbeit (Abb. 7.34): Höhe der geladenen Kopfgruppenfragmente; Max und Min sind die Mittel der höchsten und tiefsten 5 % relativ zum Mittel aller, die Amplitude ist ihre Differenz. Beide Schichten zählen mit, eine flache Membran hat schon etwa 66 Å. Mittel über die zweite Hälfte des Laufs. Adsorbiert: Schwerpunkt des Peptids weniger als 2,5 r_c über der lokalen Kopfgruppenebene. Herausgezogen: Lipide, die nicht mehr zum Aggregat der Membran gehören.';
+  const V = viewer($('v74'), {col: COL.kb1, fit: 0.6, barNm: 10, belowSign: 1, slab: 1.6});
+  const items = (J.snaps || []).map(k => ({key: k, label: k === 'pore' ? 'Pore (1450 Lipide)' : k + ' KB1'}));
+  const P = runPicker(V, $('v74').querySelector('[data-r=runs]'), items, async (it, prog) => {
+    const S = await fetchJSON('data/kb1/' + it.key + '.json', prog), r = J.runs[it.key], s = r && r.summary;
+    const hud = i => {
+      const f = S.snaps[i];
+      if (it.key === 'pore') { const ps = r.series, j = ps.time_us.reduce((b, t, i) => Math.abs(t - f.t_us) < Math.abs(ps.time_us[b] - f.t_us) ? i : b, 0);
+        return ['Pore · ' + fmt(f.t_us, 1) + ' µs · ' + (f.view === 'top' ? 'Aufsicht' : 'Seitenansicht'), 'größte lipidfreie Fläche ≈ ' + fmt(ps.pore_nm[j], 1) + ' nm Durchmesser · Arbeit 8,0 nm nach 26,9 µs']; }
+      const k = r.series.time_us.reduce((b, t, j) => Math.abs(t - f.t_us) < Math.abs(r.series.time_us[b] - f.t_us) ? j : b, 0);
+      return [it.label + ' · ' + fmt(f.t_us, 2) + ' µs (Schritt ' + f.step.toLocaleString('de-DE') + ')', 'Amplitude ' + fmt(r.series.amp_A[k], 1) + ' Å · ' + pct(r.series.adsorbed[k]) + ' adsorbiert'];
+    };
+    return {key: it.key, frames: S.snaps.map(decode), hud};
+  });
+  if (items.length) whenNear($('v74'), () => P.init(items.find(i => i.key === '144') || items[0]));
+}
+
+/* ======================================================= 7.1, 7.2, 7.3.3: proteins */
+COL.prot = c => ({1: '#d4a017', 2: '#a8b4c4', 3: '#c49a6c', 4: '#7d8fa8', 5: '#a07850', 9: K.red, 10: K.green, 11: K.blue, 12: K.yellow, 17: '#6b7680'})[c] || K.grey;
+COL.ins = c => c === 17 ? K.cyan : c === 24 ? K.red : COL.zn(c);
+const nnum = v => { const r = String(Math.round(v)); return r.length > 4 ? r.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : r; };
+const kLab = v => String(v).replace('.', ',');
+const sgn = (v, d = 1) => (v < 0 ? '−' : '+') + fmt(Math.abs(v), d);
+const five = s => [s.min, s.q1, s.med, s.q3, s.max];
+const fiveTxt = (f, u, d = 1) => `Median ${fmt(f[2], d)} ${u}, mittlere Hälfte ${fmt(f[1], d)} bis ${fmt(f[3], d)}, ganz ${fmt(f[0], d)} bis ${fmt(f[4], d)} ${u}`;
+const SUBTX = (a, b) => `${a}<tspan dy="4" font-size="10">${b}</tspan>`;
+const median = a => { const v = [...a].sort((x, y) => x - y), n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
+
+/* box plots: groups of slots; a slot shows our five numbers (filled) and the thesis ones (outlined),
+   or only the thesis median as a diamond where the slot is too narrow for two boxes */
+function boxplot(el, o) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(s);
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = {l: 46, r: 10, t: 14, b: 40};
+    if (W < 10) return;
+    const Y = v => H - m.b - (Math.max(o.y[0], Math.min(o.y[1], v)) - o.y[0]) / (o.y[1] - o.y[0]) * (H - m.t - m.b);
+    const G = o.groups, gw = (W - m.l - m.r) / G.length, every = gw < 46 ? 2 : 1;
+    let h = '';
+    G.forEach((g, gi) => { if (gi % 2 === 0) h += `<rect x="${(m.l + gi * gw).toFixed(1)}" y="${m.t}" width="${gw.toFixed(1)}" height="${H - m.t - m.b}" fill="var(--panel)"/>`; });
+    for (const v of ticks(o.y[0], o.y[1], o.ny ?? 4)) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 7}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, o.yd ?? 0)}</text>`;
+    for (const a of o.hlines || []) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(a[0])}" y2="${Y(a[0])}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${W - m.r - 4}" y="${Y(a[0]) - 5}" text-anchor="end">${a[1]}</text>`;
+    G.forEach((g, gi) => {
+      const x0 = m.l + gi * gw, n = g.slots.length, pad = Math.min(8, gw * 0.1), sw = (gw - 2 * pad) / n, pair = sw >= 22;
+      if (gi % every === 0 || gi === G.length - 1) h += `<text x="${(x0 + gw / 2).toFixed(1)}" y="${H - m.b + 18}" text-anchor="middle">${g.label}</text>`;
+      g.slots.forEach((sl, k) => {
+        const xc = x0 + pad + (k + 0.5) * sw, bw = Math.min(pair ? sw * 0.4 : sw * 0.72, 26), xa = pair ? xc - bw - 1 : xc - bw / 2;
+        const box = (f, x, w, ours) => {
+          const xm = (x + w / 2).toFixed(1), y3 = Y(f[3]);
+          return `<line x1="${xm}" x2="${xm}" y1="${Y(f[0])}" y2="${Y(f[4])}" stroke="${ours ? sl.c : 'var(--mute)'}" stroke-width="1.3"/>` +
+            `<rect x="${x.toFixed(1)}" y="${y3}" width="${w.toFixed(1)}" height="${Math.max(2, Y(f[1]) - y3)}" rx="1.5" ${ours ? `fill="${sl.c}"` : 'fill="var(--bg)" stroke="var(--mute)" stroke-width="1.4"'}/>` +
+            `<line x1="${x.toFixed(1)}" x2="${(x + w).toFixed(1)}" y1="${Y(f[2])}" y2="${Y(f[2])}" stroke="${ours ? '#fff' : 'var(--ink)'}" stroke-width="2"/>`;
+        };
+        let b = `<g><title>${sl.title || ''}</title><rect x="${(xc - sw / 2).toFixed(1)}" y="${m.t}" width="${sw.toFixed(1)}" height="${H - m.t - m.b}" fill="transparent"/>`;
+        if (sl.s) b += box(sl.s, xa, bw, true);
+        if (sl.th && pair) b += box(sl.th, xc + 1, bw * 0.8, false);
+        else if (sl.th) { const y = Y(sl.th[2]); b += `<path d="M${xc} ${y - 4.5}L${xc + 4.5} ${y}L${xc} ${y + 4.5}L${xc - 4.5} ${y}Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/>`; }
+        for (const v of sl.rep || []) b += `<circle cx="${(xa + bw / 2).toFixed(1)}" cy="${Y(v)}" r="3" fill="var(--bg)" stroke="${sl.c}" stroke-width="1.5"/>`;
+        h += b + '</g>';
+      });
+    });
+    h += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--ink)"/>`;
+    h += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle">${o.xl}</text><text x="${m.l - 38}" y="${m.t - 2}" text-anchor="start">${o.yl}</text>`;
+    s.innerHTML = h;
+  };
+  new ResizeObserver(draw).observe(s);
+}
+
+const KS = [0, 0.01, 0.1, 1, 2, 3, 4, 5, 10];
+function k71(J) {
+  const C = J.cam, T = J.thesis, M = J.models.cam, ks = C.k, R = k => ks.find(r => r.k === k);
+  const tip = (lab, s, th, u, rep) => lab + '\nNachbau: ' + fiveTxt(s, u) + (rep && rep.length ? '\nWiederholungen (Mittel): ' + rep.map(v => fmt(v, 1)).join(' und ') + ' ' + u : '') + (th ? '\nArbeit: ' + fiveTxt(th, u) : '');
+  const kGroups = (key, thK) => ks.map(r => {
+    const th = T[thK][KS.indexOf(r.k)], rep = r.seeds.map(x => x[key]);
+    return {label: kLab(r.k), slots: [{c: 'var(--blue)', s: five(r.stats[key]), th, rep, title: tip('k = ' + kLab(r.k) + ' (alle 10 296 Potentiale)', five(r.stats[key]), th, 'Å', rep)}]};
+  });
+  const kx = 'Kraftkonstante ' + SUBTX('k', 'BB');
+  boxplot($('k71-rg'), {y: [19, 25.5], yl: 'Å', xl: kx, hlines: [[21.5, 'Experiment 21,5 Å']], groups: kGroups('rg', 'k_rg')});
+  boxplot($('k71-d'), {y: [0, 62], yl: 'Å', xl: kx, hlines: [[M.d13, 'Kristall ' + fmt(M.d13, 1) + ' Å']], groups: kGroups('d13', 'k_d13')});
+  const plat = ks.filter(r => r.k >= 0.01), rgLo = Math.min(...plat.map(r => r.stats.rg.med)), rgHi = Math.max(...plat.map(r => r.stats.rg.med));
+  const thPlat = T.k_rg.slice(1).map(f => f[2]), r0 = R(0), dk0 = [r0.stats.d13.mean, ...r0.seeds.map(x => x.d13)].map(v => M.d13 - v);
+  const bb = R(10) ? R(10).stats.rg_bb.mean : null;
+  D.cam_dk0 = [Math.min(...dk0), Math.max(...dk0)];
+  $('k71-p').textContent = `Wie in der Arbeit: Calmodulin aus PDB 4BW8 (Kette B, 144 Reste) mitten in 5·10⁴ Wasser, Box ${fmt(C.box_nm, 1)} nm, 2·10⁴ Schritte (${fmt(C.t_end_us, 2)} µs), ausgewertet ab Schritt 5000; Sonden an den α-C-Fragmenten 1, 50, 100 und 144, alle 10 296 Potentiale. Ohne Potentiale (k_BB = 0) kollabiert die zentrale Helix wie dort: R_g sinkt auf ${fmt(r0.stats.rg.mean, 1)} Å (Arbeit 21,0 Å), und die Sonden 1 und 3 rücken im Mittel um ${fmt(D.cam_dk0[0], 1)} bis ${fmt(D.cam_dk0[1], 1)} Å zusammen (drei Läufe; Arbeit 13,9 Å). Schon mit k_BB = 0,01 bleibt die Hantel im Mittel offen; ab 0,1 liegt d₁₃ wie in der Arbeit beim Kristallwert, und je größer k_BB, desto enger wird seine Verteilung. Der Gyrationsradius liegt dabei durchweg unter dem der Arbeit, ${fmt(rgLo, 1)} bis ${fmt(rgHi, 1)} Å gegen ${fmt(Math.min(...thPlat), 1)} bis ${fmt(Math.max(...thPlat), 1)} Å (Mediane ab k_BB = 0,01).` + (bb ? ` Das Rückgrat allein trifft mit ${fmt(bb, 1)} Å den Wert des Kristalls (${fmt(M.rg_ca, 1)} Å); der Unterschied steckt also in den Seitenketten, die im Nachbau im Mittel näher am Schwerpunkt liegen.` : '');
+  const dRg = Math.max(...ks.flatMap(r => r.seeds.map(x => Math.abs(x.rg - r.stats.rg.mean)))), hiK = ks.filter(r => r.k >= 1), dD = Math.max(...hiK.flatMap(r => r.seeds.map(x => Math.abs(x.d13 - r.stats.d13.mean)))), loK = ks.filter(r => r.k < 1), dDlo = Math.max(...loK.flatMap(r => r.seeds.map(x => Math.abs(x.d13 - r.stats.d13.mean))));
+  $('k71-cap').textContent = `Je ein Wert alle 50 Schritte ab Schritt 5000, wie in der Arbeit. Graue Kästen: die Verteilungen der Arbeit, aus Abb. 7.6 am Seitenbild gemessen (auf etwa 0,05 Å) und aus Abb. 7.8 abgelesen (auf etwa 0,3 Å). Für k_BB = 0 bis 2 und 10 gibt es zwei Wiederholungen mit anderen Startgeschwindigkeiten (Kreise): R_g weicht im Mittel höchstens ${fmt(dRg, 1)} Å vom ersten Lauf ab, d₁₃ ab k_BB = 1 höchstens ${fmt(dD, 1)} Å, darunter bis ${fmt(dDlo, 1)} Å. Für alle Kästen gibt es die Zahlen beim Zeigen mit der Maus.`;
+  // windows of sequence distance at k_BB = 2 (thesis fig. 7.9 and 7.10)
+  const WC = {s: 'var(--red)', l: 'var(--blue)', c: 'var(--green)'}, WN = {s: 'kurz', l: 'lang', c: 'kombiniert'}, k0 = R(0), k2 = R(2);
+  const wGroups = key => {
+    const g = [{label: '0', slots: [{c: 'var(--grey)', s: five(k0.stats[key]), th: T[key].s[0], title: tip('keine Potentiale (k = 0)', five(k0.stats[key]), T[key].s[0], 'Å')}]}];
+    for (let i = 0; i < 7; i++) {
+      const rows = ['s', 'l', 'c'].map(w => C[w][i]);
+      if (rows.some(r => !r)) continue;
+      const n = rows.reduce((a, r) => a + r.n_pots, 0) / 3;
+      g.push({label: '≈' + nnum(Math.round(n / 100) * 100), slots: ['s', 'l', 'c'].map((w, j) => ({c: WC[w], s: five(rows[j].stats[key]), th: T[key][w][i + 1], title: tip(`${WN[w]}: Sequenzabstände ${rows[j].label}, ${nnum(rows[j].n_pots)} Potentiale`, five(rows[j].stats[key]), T[key][w][i + 1], 'Å')}))});
+    }
+    g.push({label: nnum(k2.n_pots), slots: [{c: 'var(--grey)', s: five(k2.stats[key]), th: T[key].s[8], title: tip('alle 10 296 Potentiale', five(k2.stats[key]), T[key].s[8], 'Å')}]});
+    return g;
+  };
+  boxplot($('k71-wrg'), {y: [17.5, 26], yl: 'Å', xl: 'aktive Rückgratpotentiale', groups: wGroups('rg')});
+  boxplot($('k71-wd'), {y: [0, 62], yl: 'Å', xl: 'aktive Rückgratpotentiale', hlines: [[M.d13, 'Kristall ' + fmt(M.d13, 1) + ' Å']], groups: wGroups('d13')});
+  const W = (w, i) => C[w][i].stats, med = (w, i, a) => W(w, i)[a].med;
+  const sConv = C.s.find(r => Math.abs(r.stats.rg.med - k2.stats.rg.med) < 0.3), cConv = C.c.find(r => Math.abs(r.stats.rg.med - k2.stats.rg.med) < 0.3);
+  const sLow = C.s.filter(r => r.n_pots < 4000).map(r => r.stats.d13.med);
+  $('k71w-p').textContent = `Mit k_BB = 2 und nur einem Teil der 10 296 Potentiale: kurze Reichweiten (Sequenzabstand 1 bis b), lange (L bis 143) oder beides, mit den Zahlen aus Tab. 7.2. Wie in der Arbeit halten die langen Potentiale das Protein mit den wenigsten Potentialen zusammen: Mit ${nnum(C.l[0].n_pots)} liegt R_g schon bei ${fmt(med('l', 0, 'rg'), 1)} Å und d₁₃ bei ${fmt(med('l', 0, 'd13'), 1)} Å, ab ${nnum(C.l[1].n_pots)} ist R_g wie mit allen Potentialen. Die kurzen sind am schwächsten: R_g erreicht diesen Wert erst ab ${sConv ? nnum(sConv.n_pots) : '–'} Potentialen (Arbeit: Mittelwert ab 3968, kleine Spannweite ab 6468), und unter 4000 kurzen Potentialen kollabiert die Helix (d₁₃ ${fmt(Math.min(...sLow), 1)} bis ${fmt(Math.max(...sLow), 1)} Å). Die kombinierten liegen dazwischen und erreichen den Endwert ab ${cConv ? nnum(cConv.n_pots) : '–'}, wie in der Arbeit ab 3992. Abweichend bleibt d₁₃ bei 2670 kurzen Potentialen nicht erhalten (Nachbau ${fmt(med('s', 1, 'd13'), 1)} Å, Arbeit 37,7 Å), und mit allen Potentialen liegt es beim Kristallwert (${fmt(k2.stats.d13.med, 1)} Å; Arbeit 36,4 Å in Abb. 7.10, 37,8 Å in Abb. 7.8).`;
+  $('k71-wcap').textContent = 'Gruppiert wie Abb. 7.9 und 7.10: links keine, rechts alle Potentiale (je ein Lauf), dazwischen die sieben Fenster mit je einem kurzen, langen und kombinierten Lauf und rund gleich vielen Potentialen. Die Kästen der Arbeit sind am Seitenbild der PDF gemessen (auf etwa 0,05 Å bei R_g und 0,1 Å bei d₁₃); wo der Platz nicht für zwei Kästen reicht, steht nur ihr Median als Raute. Fenster und genaue Zahlen beim Zeigen mit der Maus.';
+}
+
+function k72(J) {
+  const H = J.hb;
+  if (!H) return;
+  const M = J.models.hb, S = H.stats;
+  const TH = {rg: [28.5, 0.5], d12: [47.9, 5.3], d13: [44.8, 8.8], a234: [63.0, 10.0], a143: [56.3, 16.9]}, TMAX = {d13: 83.0, a143: 163.9};
+  chart($('k72-rg'), {x: [0, H.t_end_us], y: [25, 31], yd: 0, xl: 'Zeit (µs)', yl: 'Å', hlines: [[28.5, 'Arbeit 28,5 Å'], [29, 'Experiment 29 Å']], series: [{pts: H.t_us.map((t, i) => [t, H.rg[i]]), c: 'var(--accent)', w: 1.2}]});
+  chart($('k72-d'), {x: [0, H.t_end_us], y: [20, 85], yd: 0, xl: 'Zeit (µs)', yl: 'Å', hlines: [[M.d12, 'Kristall 1–2'], [M.d13, 'Kristall 1–3']], series: [{pts: H.t_us.map((t, i) => [t, H.d12[i]]), c: 'var(--blue)', w: 1.1}, {pts: H.t_us.map((t, i) => [t, H.d13[i]]), c: 'var(--orange)', w: 1.1}]});
+  const tb = $('k72-t').tBodies[0];
+  for (const [lab, k, u] of [['R_g', 'rg', 'Å'], ['Abstand Sonden 1–2', 'd12', 'Å'], ['Abstand Sonden 1–3', 'd13', 'Å'], ['Winkel 2-3-4', 'a234', '°'], ['Winkel 1-4-3', 'a143', '°']]) {
+    const tr = mk('tr'); td(tr, lab);
+    const U = u === '°' ? '°' : ' ' + u;
+    td(tr, M[k] != null && k !== 'rg' ? fmt(M[k], k === 'd13' ? 2 : 1) + U : '–', 'num');
+    td(tr, fmt(TH[k][0], 1) + ' ± ' + fmt(TH[k][1], 1) + U + (k === 'rg' ? ' (Experiment 29 ± 2)' : ''), 'num');
+    td(tr, fmt(S[k].mean, 1) + ' ± ' + fmt(S[k].sd, 1) + U, 'num');
+    td(tr, TMAX[k] ? fmt(TMAX[k], 1) + U : '–', 'num');
+    td(tr, fmt(H.max[k].v, 1) + U + ' bei ' + fmt(H.max[k].t, 1) + ' µs', 'num');
+    tb.appendChild(tr);
+  }
+  const dd = k => S[k].mean - M[k];
+  $('k72-p').textContent = `Wie in der Arbeit: Hämoglobin aus PDB 2HHB (vier Untereinheiten, 574 Reste) mitten in einer Box von ${fmt(H.box_nm, 1)} nm mit 10⁵ Wasser, k_BB = 2 nur innerhalb jeder Untereinheit (${nnum(H.n_pots)} Potentiale), 10⁶ Schritte = ${fmt(H.t_end_us, 1)} µs. Die Untereinheiten bleiben beisammen: R_g ${fmt(S.rg.mean, 1)} ± ${fmt(S.rg.sd, 1)} Å (Arbeit 28,5 ± 0,5 Å, Experiment 29 ± 2 Å). Wie dort entfernen sich die Sonden im Mittel um einige Å vom Kristall, 1–2 um ${fmt(dd('d12'), 1)} Å (Arbeit 6,1 Å) und 1–3 um ${fmt(dd('d13'), 1)} Å (9,8 Å), und die Winkel 2-3-4 und 1-4-3 öffnen sich um ${fmt(dd('a234'), 1)}° und ${fmt(dd('a143'), 1)}° (10,2° und 13,4°). Die zwei Ausreißer der Arbeit bei 27 und 34 µs, in denen das Molekül fast eben wird (d₁₃ bis 83 Å, Winkel 1-4-3 bis 163,9°), treten in diesem Lauf nicht auf: d₁₃ erreicht höchstens ${fmt(H.max.d13.v, 1)} Å, der Winkel ${fmt(H.max.a143.v, 1)}°.`;
+  $('k72-cap').textContent = `Ein Wert alle 500 Schritte (${fmt(500 * H.step_ns, 0)} ns), gezeichnet jeder zweite; Mittel und Streuung in der Tabelle ab Schritt 5000. Sonden: die α-C-Fragmente von α₁70, β₁73, α₂70 und β₂73. Die Arbeit nennt die Reste nicht; mit diesen vier kommen ihre Kristallwerte genau heraus. Winkel mit dem Scheitel an der mittleren Sonde.`;
+  $('k7p-note').innerHTML = '<b>So entstehen die Proteinmodelle.</b> Aus der PDB-Datei wird je Rest ein α-C-Fragment an die Position des α-C-Atoms gesetzt, die Seitenketten folgen der Aminosäuretabelle von AA_V01 bei pH 7,4 (Asp und Glu als HAcN, Lys und Arg positiv, His neutral), Disulfidbrücken werden geschlossen, N- und C-Terminus nach den Regeln der Tabelle gebaut. Calmodulin: 4BW8, Kette B (Reste 2 bis 145); Hämoglobin: 2HHB, alle vier Ketten; Insulin (7.3.3): 4INS, Ketten A und B mit den Disulfiden A6–A11, A7–B7 und A20–B19. Ca²⁺ des Calmodulins, die vier Hämgruppen des Hämoglobins und das Zink des Insulins fehlen, weil die Tabelle dafür keine Fragmente hat. Die Stabilisierungspotentiale sind harmonische Federn zwischen α-C-Paaren derselben Kette mit dem Kristallabstand als Ruhelänge (Gl. 7.1); ihre Zahl stimmt für alle Fenster mit Tab. 7.2 überein. <b>Winkel 1-3-4.</b> Für Calmodulin nennt die Arbeit 113,0° (Spannweite 31,6°) mit allen Potentialen. Im Kristall misst der Winkel an Sonde 3 zwischen 1 und 4 aber nur 19°; zu 113° passt der Winkel an Sonde 4 zwischen 2 und 3 (Kristall 114,7°). Den misst der Nachbau mit allen Potentialen zu ' + fmt(J.cam.k.find(r => r.k === 2).stats.a243.mean, 1) + '° (Spannweite ' + fmt(J.cam.k.find(r => r.k === 2).stats.a243.max - J.cam.k.find(r => r.k === 2).stats.a243.min, 1) + '°), mit 2628 langen Potentialen zu ' + fmt(J.cam.l[1].stats.a243.mean, 1) + '° (Arbeit 103,2°).';
+}
+
+function k733(J) {
+  const R = J.ins_runs, S = J.ins_sum, I = J.ins;
+  if (!R || !S.wt) return;
+  const nm = I.wt.rc / 10, RC = SUBTX('r', 'c'), KC = {wt: '#2fb9dc', his6: 'var(--orange)', his8: 'var(--blue)'}, KL = {wt: 'Wildtyp', his6: 'His₆-Tag', his8: 'His₈-Tag'};
+  const tEnd = R.wt[0].t_us.at(-1), cnt = e => `${e.at_end} von ${e.mol}`;
+  const list = ['wt', 'his6', 'his8'].filter(k => R[k] && S[k]).map(k => ({title: `${KL[k]}: ${cnt(S[k])}`,
+    o: {x: [0, tEnd], y: [0, 6], yd: 0, xl: 'Zeit (µs)', yl: 'nm', hlines: [[nm, '1 ' + RC]], series: R[k].map((e, i) => ({pts: e.t_us.map((t, j) => [t, Math.min(6, e.dmin[j])]), c: KC[k], w: i ? 0.9 : 2.2})).reverse()}}));
+  if (R.mix && S.mix_his && S.mix_wt) {
+    const avg = kd => R.mix[0].t_us.map((t, j) => [t, R.mix.reduce((a, e) => a + e[kd][j], 0) / R.mix.length]);
+    list.push({title: '5 + 5 im Gemisch', o: {x: [0, tEnd], y: [0, 5], yd: 0, xl: 'Zeit (µs)', yl: 'an der Schicht', series: [{pts: [[2.2, 0], [2.2, 5]], c: 'var(--mute)', dash: '2 3', w: 1}, {pts: avg('wt'), c: KC.wt, w: 2}, {pts: avg('his'), c: KC.his8, w: 2}]}});
+  }
+  multiples($('k733-g'), list);
+  $('k733-gcap').textContent = `Die ersten drei Bilder: kleinster Abstand eines Fragments des Insulins zu einem ZnAc, für alle Läufe (über 6 nm am oberen Rand). In der Überschrift: wie viele Läufe am Ende an der Schicht liegen. Rechts: Gemisch aus fünf Wildtyp- und fünf His₈-Insulinen, Zahl der Moleküle an der Schicht, gemittelt über ${R.mix ? R.mix.length : 0} Läufe; gestrichelt 2,2 µs, der Zeitpunkt von Abb. 7.30.`;
+  const TH = {wt: 'keine dauerhafte Bindung', his6: 'sofort und dauerhaft', his8: 'sofort und dauerhaft', mix_his: '3 von 5 nach 2,2 µs, alle 5 am Ende', mix_wt: '2 von 5 nach 2,2 µs, 4 am Ende'};
+  const tb = $('k733-t').tBodies[0];
+  for (const [k, lab] of [['wt', 'Wildtyp, einzeln'], ['his6', 'His₆-Tag, einzeln'], ['his8', 'His₈-Tag, einzeln'], ['mix_his', 'His₈-Tag im Gemisch'], ['mix_wt', 'Wildtyp im Gemisch']]) {
+    const e = S[k]; if (!e) continue;
+    const tr = mk('tr'), hm = median(e.h_end_all); td(tr, lab);
+    td(tr, `${e.mol} (${e.runs})`, 'num'); td(tr, `${e.at22} von ${e.mol}`, 'num'); td(tr, cnt(e), 'num'); td(tr, TH[k]);
+    td(tr, e.im == null ? '–' : fmt(e.im, 1), 'num'); td(tr, sgn(hm) + ' nm', 'num');
+    tb.appendChild(tr);
+  }
+  const deep = Object.values(S).flatMap(e => e.h_end_all).filter(v => v < 0);
+  $('k733-cap').textContent = 'An der Schicht: ein Fragment des Insulins näher als 1 r_c (' + fmt(nm, 2) + ' nm) an einem ZnAc, nach 2,2 µs gemittelt über fünf Bilder, am Ende über das letzte Zehntel des Laufs. Imidazole: so viele Imidazolfragmente des Moleküls liegen näher als 1 r_c an einem ZnAc, gemittelt über die Zeit an der Schicht (das Wildtyp-Insulin hat zwei Histidine, B5 und B10). Schwerpunkt: Median der Höhe über der Oberkante der ZnAc-Köpfe (75. Perzentil ihrer Höhe) im letzten Zehntel; negativ heißt in die Schicht eingesunken. Je fünf Läufe für die einzelnen Insuline und drei für das Gemisch, mit anderen Startorientierungen und Startgeschwindigkeiten.';
+  $('k733-p').textContent = `Wie in der Arbeit: Box 28 × 28 × 20,8 nm mit 1000 Zn(Ri)₂ als Schicht am Boden und 10⁵ Wasser, darüber Insulin aus PDB 4INS (Ketten A und B, 51 Reste), mit dem Schwerpunkt 4 nm über der Schicht; k_BB = 2, pH 7,4, 5·10⁴ Schritte (4,4 µs). Der His-Tag hängt als gestreckte Kette ohne Stabilisierungspotentiale am C-Terminus der B-Kette; die Arbeit nennt keine Lage. Das His₈-Insulin bindet in ${cnt(S.his8)} Läufen und bleibt an der Schicht, das His₆-Insulin in ${cnt(S.his6)}. Wie in der Arbeit läuft der Kontakt über die Imidazole: An der Schicht liegen im Mittel ${fmt(S.his6.im, 1)} (His₆) und ${fmt(S.his8.im, 1)} (His₈) Imidazole an einem ZnAc. Anders als im einen Lauf der Arbeit bindet aber auch das Wildtyp-Insulin, in ${cnt(S.wt)} Läufen, fast ohne Imidazolkontakt (${fmt(S.wt.im, 1)}). Gebundene Insuline sinken ${fmt(-Math.max(...deep), 1)} bis ${fmt(-Math.min(...deep), 1)} nm tief in die weiche Schicht ein; das erwartet die Arbeit in ihrer Zusammenfassung für Proteine ohne His-Tag, weil die weichen Potentiale ein Durchdringen erlauben.` + (S.mix_his ? ` Im Gemisch aus fünf Wildtyp- und fünf His₈-Insulinen liegen nach 2,2 µs ${S.mix_his.at22} von ${S.mix_his.mol} His₈ und ${S.mix_wt.at22} von ${S.mix_wt.mol} Wildtyp an der Schicht (Arbeit 3 und 2 von 5), am Ende ${S.mix_his.at_end} und ${S.mix_wt.at_end} von ${S.mix_his.mol} (Arbeit 5 und 4 von 5). Einen klaren Vorzug für den His-Tag gibt es damit wie in der Arbeit nicht.` : '');
+}
+
+function v7p(J) {
+  const V = viewer($('v7p'), {col: COL.prot, fit: 0.5, barNm: 2, playLabel: '▶ Abspielen', dt: 900});
+  const W = {cam_s: 'kurze Potentiale', cam_l: 'lange Potentiale', cam_c: 'kurze und lange Potentiale'};
+  const items = [['cam_k', 'Calmodulin: k_BB'], ['cam_s', 'Calmodulin: kurz'], ['cam_l', 'Calmodulin: lang'], ['cam_c', 'Calmodulin: kombiniert'], ['hb', 'Hämoglobin']].filter(([k]) => J.snaps[k]).map(([key, label]) => ({key, label}));
+  const P = runPicker(V, $('v7p').querySelector('[data-r=runs]'), items, async (it, prog) => {
+    const S = await fetchJSON('data/prot/' + it.key + '.json', prog);
+    const hud = i => {
+      const f = S.snaps[i];
+      if (it.key === 'hb') return ['Hämoglobin · ' + fmt(f.t_us, 1) + ' µs', `R_g ${fmt(f.rg, 1)} Å · Sonden 1–3: ${fmt(f.d13, 1)} Å (Kristall ${fmt(J.models.hb.d13, 1)}) · Winkel 1-4-3: ${fmt(f.a143, 0)}° (Kristall ${fmt(J.models.hb.a143, 0)}°)`];
+      const what = it.key === 'cam_k' ? 'k_BB = ' + kLab(f.k) : f.label === 'aus' ? 'ohne Potentiale' : f.label === 'alle' ? 'alle Potentiale' : W[it.key] + ', Sequenzabstände ' + f.label;
+      return ['Calmodulin · ' + what, `${nnum(f.n_pots)} Potentiale · nach ${fmt(f.t_us, 2)} µs: R_g ${fmt(f.rg, 1)} Å, Sonden 1–3: ${fmt(f.d13, 1)} Å (Kristall ${fmt(J.models.cam.d13, 1)})`];
+    };
+    return {key: it.key, frames: S.snaps.map(decode), hud, start: it.key === 'hb' ? undefined : 0};
+  });
+  if (items.length) whenNear($('v7p'), () => P.init(items[0]));
+}
+
+function v733(J) {
+  const V = viewer($('v733'), {col: COL.ins, fit: 0.6, barNm: 5, belowSign: 1, slab: 1.6, slabDefault: true});
+  const LAB = {wt: 'Wildtyp', his6: 'His₆-Tag', his8: 'His₈-Tag', mix: '5 Wildtyp + 5 His₈'};
+  const items = ['wt', 'his6', 'his8', 'mix'].filter(k => J.snaps['ins_' + k] && J.ins[k]).map(k => ({key: k, label: LAB[k]}));
+  const P = runPicker(V, $('v733').querySelector('[data-r=runs]'), items, async (it, prog) => {
+    const S = await fetchJSON('data/prot/ins_' + it.key + '.json', prog), I = J.ins[it.key];
+    const hud = i => {
+      const f = S.snaps[i], k = I.t_us.reduce((b, t, j) => Math.abs(t - f.t_us) < Math.abs(I.t_us[b] - f.t_us) ? j : b, 0);
+      if (it.key === 'mix') {
+        const c = kd => I.kinds.reduce((a, kk, m) => a + (kk === kd ? I.contact[k][m] : 0), 0);
+        return [it.label + ' · ' + fmt(f.t_us, 2) + ' µs', `an der Schicht: His₈ ${c('his')} von 5, Wildtyp ${c('wt')} von 5`];
+      }
+      const h = I.h[k][0];
+      return [it.label + ' · ' + fmt(f.t_us, 2) + ' µs', (I.contact[k][0] ? `an der Schicht, ${I.im[k][0]} Imidazole an ZnAc` : `frei, ${fmt(I.dmin[k][0], 1)} nm von der Schicht`) + ` · Schwerpunkt ${fmt(Math.abs(h), 1)} nm ${h < 0 ? 'unter' : 'über'} der Oberkante der Köpfe`];
+    };
+    return {key: it.key, frames: S.snaps.map(decode), hud};
+  });
+  if (items.length) whenNear($('v733'), () => P.init(items.find(i => i.key === 'his8') || items[0]));
+}
+
+/* ======================================================= plan table and key figures */
+const DMPC = 'https://claude.ai/artifact/DUiyL4YtWScZfRMP3cM9CZ', FUS = 'https://claude.ai/artifact/P9SexH4yZXbiq6dumhfrSn';
+const VLAB = {ok: 'wie in der Arbeit', part: 'teilweise', dev: 'anders', open: 'offen', run: 'rechnet noch'};
+function plan() {
+  const rows = [], add = (sec, href, name, th, ours, v) => rows.push({sec, href, name, th, ours, v});
+  const Z = D.zn && D.zn.runs, zz = n => Z && Z['his' + n] ? pct(Z['his' + n].end['zone_His' + n]) : '–';
+  const S = D.summary || {};
+  add('4', '#k4', 'Tenside CₓE₆ an der Wasser-Luft-Grenzfläche', 'γ sinkt mit der Zahl der Tenside bis zur Sättigung, die bei längerer Kette früher erreicht ist; danach bilden sich Mizellen unter der Grenzfläche (C6E6 ab 1100, C16E6 ab 600 Molekülen), und die Spannung schwankt', S.k4 || 'rechnet noch', S.k4v || 'run');
+  add('5', '#k5', 'Ionenpaare bei c_eff 0 bis 5', 'R_g nach 380 ns um 70 Å bis c_eff = 3, dann 33 Å (4) und 15 Å (5)', 'um 72 Å bis c_eff = 3, dann 68 Å (4) und 36 Å (5): gleiche Reihenfolge, die Paare trennen sich zwei- bis dreimal so schnell', 'part');
+  add('6.1.1', DMPC, 'DMPC-Membran mit 1600 Lipiden', 'stabile Doppelschicht, Gesamtdicke 46 Å, hydrophobe Dicke 20 Å; mit mehr Lipiden dicker', 'stabil, Gesamtdicke 49 Å, Kern ohne Kopfgruppen 21 Å; gleicher Trend mit der Lipidzahl', 'ok');
+  add('6.1.2', DMPC, 'Flip-Flop der Lipide', '156 Lipide in der anderen Schicht nach 50 000 Schritten', '7 mit den volumenbasierten Bindungslängen; 158 erst mit r₀ = 0,4 r_c für alle Bindungen, die dann aber die Fusion verzögern', 'dev');
+  const t = D.t613;
+  add('6.1.3', '#k613', 'Mizellen aus Membranen mit zu wenig Lipiden (4 Membranen, 400 bis 1200 Lipide)', 'Röhren und Löcher bei 800 bis 1200 Lipiden, Mizellen und Liposomen bei 400', t ? `${t.ok} von 20 Läufen wie in der Arbeit, ${t.part} mit verwandter Form, ${t.dev} anders; bei 400 Lipiden Röhren statt Mizellen und Liposomen` : 'rechnet noch', S.k613v || (t ? 'part' : 'run'));
+  add('6.1.4', '#k614', 'Spontane Vesikelbildung (4 Membranen, zufällig oder als Ziegel)', 'Mizellen verschmelzen, nach 16,4 µs ein Vesikel mit Wasser', S.k614 || 'rechnet noch', S.k614v || 'run');
+  add('6.1.5', FUS, 'Fusion von Vesikel und Mizelle mit der Membran', 'Pore nach 0,60 µs, der Inhalt gelangt auf die andere Seite', 'Pore nach 0,58 und 0,56 µs, 92 % der Fracht auf der anderen Seite; die Mizelle wird zu 90 % aufgenommen', 'ok');
+  const PR = D.prot, PC = PR && PR.cam && PR.cam.k.length ? PR.cam : null, PH = PR && PR.hb, PS = PR && PR.ins_sum;
+  if (PC) {
+    const r0 = PC.k.find(r => r.k === 0), pl = PC.k.filter(r => r.k >= 0.01).map(r => r.stats.rg.med), dk = D.cam_dk0 || [0, 0];
+    add('7.1', '#k71', 'Calmodulin mit Stabilisierungspotentialen', 'k_BB = 0: die zentrale Helix kollabiert (R_g 21,0 Å, Sonden 1 und 3 rücken 13,9 Å zusammen); ab k_BB = 0,1 bleibt die Hantel erhalten (R_g 23,2 bis 23,6 Å). Lange Potentiale stabilisieren mit den wenigsten Potentialen, kurze am schlechtesten', `gleiches Bild: k_BB = 0 kollabiert (R_g ${fmt(r0.stats.rg.mean, 1)} Å, Sonden ${fmt(dk[0], 1)} bis ${fmt(dk[1], 1)} Å näher), ab 0,1 Hantel wie im Kristall; R_g durchweg knapp 1 Å kleiner (${fmt(Math.min(...pl), 1)} bis ${fmt(Math.max(...pl), 1)} Å); lange Potentiale am besten, kurze am schlechtesten`, 'part');
+  } else add('7.1', '#k71', 'Calmodulin mit Stabilisierungspotentialen', 'R_g und Sondenabstände gegen Kraftkonstante und Zahl der Potentiale', 'rechnet noch', 'run');
+  if (PH) {
+    const M = PR.models.hb, d = k => fmt(PH.stats[k].mean - M[k], 0);
+    add('7.2', '#k72', 'Hämoglobin über 76,5 µs', 'Quartärstruktur bleibt erhalten, R_g 28,5 ± 0,5 Å (Experiment 29 ± 2 Å); Sondenabstände +6 und +10 Å, Winkel +10 und +13°; bei 27 und 34 µs zweimal fast eben', `R_g ${fmt(PH.stats.rg.mean, 1)} ± ${fmt(PH.stats.rg.sd, 1)} Å; Abstände +${d('d12')} und +${d('d13')} Å, Winkel +${d('a234')} und +${d('a143')}°; keine ebene Phase (Winkel 1-4-3 höchstens ${fmt(PH.max.a143.v, 0)}°)`, 'ok');
+  } else add('7.2', '#k72', 'Hämoglobin über 76,5 µs', 'Quartärstruktur bleibt erhalten, R_g 28,5 Å', 'rechnet noch', 'run');
+  add('7.3.1', '#k73', 'Aminosäuren auf Zinkricinoleat', 'Histidin berührt ZnAc oft, aber nicht dauerhaft; kein Vorzug für Histidin; Phe und Trp im hydrophoben Teil', D.zn_single ? `einzelnes Histidin ${pct(D.zn_single.on)} der Zeit an ZnAc, nie dauerhaft; kein Vorzug für Histidin, aber Phe, Trp, Leu und Ile häufiger an der Schicht als Histidin` : 'rechnet noch', Z ? 'part' : 'run');
+  add('7.3.2', '#k73', 'Histidinpeptide auf Zinkricinoleat', 'gebunden: His6 58 %, His8 50 %, His10 55 %; die Peptide aggregieren', Z ? `His6 ${zz(6)}, His8 ${zz(8)}, His10 ${zz(10)}; die Peptide aggregieren, His8 zu einem großen Klumpen an der oberen Wand` : 'rechnet noch', Z ? 'part' : 'run');
+  if (PS && PS.wt && PS.mix_his) add('7.3.3', '#k733', 'Insulin mit His-Tag auf Zinkricinoleat', 'His₆- und His₈-Insulin binden sofort und dauerhaft über die Imidazole, der Wildtyp nicht dauerhaft; im Gemisch am Ende alle 5 His₈ und 4 von 5 Wildtyp an der Schicht: kein Vorzug für den His-Tag', `einzeln binden His₈ in ${PS.his8.at_end} von ${PS.his8.mol}, His₆ in ${PS.his6.at_end} und Wildtyp in ${PS.wt.at_end} von ${PS.wt.mol} Läufen, der Wildtyp fast ohne Imidazolkontakt; im Gemisch am Ende ${PS.mix_his.at_end} von ${PS.mix_his.mol} His₈ und ${PS.mix_wt.at_end} von ${PS.mix_wt.mol} Wildtyp: kein Vorzug für den His-Tag`, 'part');
+  else add('7.3.3', '#k733', 'Insulin mit His-Tag auf Zinkricinoleat', 'Adsorption von Wildtyp, His6- und His8-Insulin', 'rechnet noch', 'run');
+  add('7.4', '#k74', 'Kalata B1 auf der Plasmamembran (24 bis 350 Peptide, dazu eine Pore)', 'Auslenkung der Membran steigt von 66 auf 99 Å, ab 300 Peptiden werden Lipide herausgezogen; mit 10 % weniger Lipiden (1450) eine Ringkernpore von 8,0 nm', S.k74 || 'rechnet noch', S.k74v || 'run');
+  const tb = $('plan-table').tBodies[0];
+  tb.textContent = '';
+  for (const r of rows) {
+    const tr = mk('tr'), c0 = mk('td'), a = mk('a', null, r.sec);
+    a.href = r.href; if (!r.href.startsWith('#')) a.target = '_blank';
+    c0.appendChild(a); tr.appendChild(c0);
+    td(tr, r.name); td(tr, r.th); td(tr, r.ours);
+    const c = mk('td'); c.appendChild(mk('span', 'chip ' + (r.v === 'run' ? 'open' : r.v), VLAB[r.v])); tr.appendChild(c);
+    tb.appendChild(tr);
+  }
+  const n = v => rows.filter(r => r.v === v).length, done = rows.length - n('open') - n('run');
+  const kp = [[`${done} von ${rows.length}`, 'Versuchen nachgerechnet'], [n('ok'), 'wie in der Arbeit'], [n('part'), 'teilweise: Trend gleich, Zahlen anders'], [n('dev'), 'anders als in der Arbeit'], [n('open') + n('run'), n('run') ? 'offen oder in Rechnung' : 'offen']];
+  $('kpis').textContent = '';
+  for (const [b, sp] of kp) { const d = mk('div', 'kpi'); d.append(mk('b', null, String(b)), mk('span', null, sp)); $('kpis').appendChild(d); }
+}
+
+Promise.all(['ch4', 'ch5', 'mic', 'ves', 'zn', 'kb1', 'prot', 'summary'].map(load)).then(() => {
+  const run = (f, k) => { try { if (D[k]) f(D[k]); } catch (e) { console.error(k, e); } };
+  run(k4, 'ch4'); run(k5, 'ch5'); run(k613, 'mic'); run(k614, 'ves'); run(k73, 'zn'); run(k74, 'kb1'); run(k71, 'prot'); run(k72, 'prot'); run(k733, 'prot'); run(v7p, 'prot'); run(v733, 'prot');
+  try { plan(); } catch (e) { console.error('plan', e); }
+  document.querySelectorAll('.wrap, .runs').forEach(subs);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# TriMeN: trimethylamine (CN(C)C), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 0 1
+C     -1.048165    -0.878003     0.237065
+N      0.053547    -0.210435    -0.455267
+C      1.302580    -0.384213     0.285313
+C     -0.241340     1.210832    -0.633544
+H     -1.976541    -0.784035    -0.337351
+H     -1.219125    -0.466547     1.238568
+H     -0.847238    -1.950733     0.334749
+H      1.546401    -1.447934     0.383877
+H      1.254115     0.052972     1.289330
+H      2.136554     0.079948    -0.252931
+H     -1.154993     1.342915    -1.223846
+H      0.564463     1.704098    -1.188554
+H     -0.370258     1.731134     0.322592
+*

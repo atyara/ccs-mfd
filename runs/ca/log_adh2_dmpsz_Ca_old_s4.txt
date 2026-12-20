@@ -1,0 +1,109 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+counter-ions: 250 CaW and 0 ClW between the bilayers, the same number outside
+osmotic stress: two DMPSZ bilayers of 500 lipids, 2616 water between them (1.16 nm), outside 14000 water and 0 marked water (x = 0.0000, ideal osmotic pressure -0.0000 kT/r_c^3 at density 3); a(H2Om, Et) = 100; box 21.07 x 21.07 x 24.50 r_c, r_c = 5.910 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  CaW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 424.1 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  ClW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 106.0 kT, shell 1 holds 57 % of it; neighbour permittivity 74.20 (H2O)
+  permittivities: H2O 74.20, H2Om 74.20, GlyZ 78.40, DMPN 21.26, MeAc 7.07, Et 1.94, CaW 74.20, ClW 74.20
+== two DMPSZ bilayers of 500 lipids under osmotic stress, 2616 water between, marked water x = 0
+N = 32616 beads, box = 21.067 x 21.067 x 24.497 r_c (12.4 x 12.4 x 14.5 nm), 17616 molecules, 15000 bonds, 1500 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 81.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    5210/300000  1039.9 steps/s  T = 1.0409  eta 283 s
+step    9190/300000  917.4 steps/s  T = 1.0466  eta 317 s
+step   13180/300000  877.2 steps/s  T = 1.0379  eta 327 s
+step   17180/300000  857.9 steps/s  T = 1.0435  eta 330 s
+step   21180/300000  846.0 steps/s  T = 1.0339  eta 330 s
+step   25160/300000  837.6 steps/s  T = 1.0433  eta 328 s
+step   29150/300000  831.9 steps/s  T = 1.0351  eta 326 s
+step   33120/300000  827.1 steps/s  T = 1.0459  eta 323 s
+step   37120/300000  823.9 steps/s  T = 1.0455  eta 319 s
+step   41100/300000  821.0 steps/s  T = 1.0454  eta 315 s
+step   45120/300000  819.3 steps/s  T = 1.0447  eta 311 s
+step   49110/300000  817.5 steps/s  T = 1.0386  eta 307 s
+step   53080/300000  815.6 steps/s  T = 1.0380  eta 303 s
+step   57250/300000  816.8 steps/s  T = 1.0471  eta 297 s
+step   61760/300000  822.4 steps/s  T = 1.0337  eta 290 s
+step   65780/300000  821.2 steps/s  T = 1.0424  eta 285 s
+step   69750/300000  819.5 steps/s  T = 1.0342  eta 281 s
+step   73750/300000  818.3 steps/s  T = 1.0424  eta 276 s
+step   77810/300000  817.9 steps/s  T = 1.0465  eta 272 s
+step   81790/300000  816.8 steps/s  T = 1.0479  eta 267 s
+step   85800/300000  816.0 steps/s  T = 1.0358  eta 263 s
+step   89760/300000  814.9 steps/s  T = 1.0474  eta 258 s
+step   93730/300000  813.9 steps/s  T = 1.0423  eta 253 s
+step   97760/300000  813.6 steps/s  T = 1.0447  eta 249 s
+step  101770/300000  813.1 steps/s  T = 1.0423  eta 244 s
+step  105770/300000  812.6 steps/s  T = 1.0419  eta 239 s
+step  109760/300000  812.0 steps/s  T = 1.0377  eta 234 s
+step  113740/300000  811.4 steps/s  T = 1.0411  eta 230 s
+step  117740/300000  811.0 steps/s  T = 1.0477  eta 225 s
+step  121700/300000  810.3 steps/s  T = 1.0405  eta 220 s
+step  125690/300000  809.9 steps/s  T = 1.0470  eta 215 s
+step  129680/300000  809.4 steps/s  T = 1.0429  eta 210 s
+step  133700/300000  809.3 steps/s  T = 1.0496  eta 205 s
+step  137700/300000  809.0 steps/s  T = 1.0442  eta 201 s
+step  141750/300000  809.0 steps/s  T = 1.0401  eta 196 s
+step  145770/300000  808.8 steps/s  T = 1.0435  eta 191 s
+step  149768/300000  808.5 steps/s  T = 1.0453  eta 186 s
+step  153790/300000  808.3 steps/s  T = 1.0401  eta 181 s
+step  157790/300000  808.1 steps/s  T = 1.0487  eta 176 s
+step  161820/300000  808.0 steps/s  T = 1.0377  eta 171 s
+step  165810/300000  807.8 steps/s  T = 1.0472  eta 166 s
+step  169822/300000  807.7 steps/s  T = 1.0418  eta 161 s
+step  173840/300000  807.5 steps/s  T = 1.0323  eta 156 s
+step  177864/300000  807.5 steps/s  T = 1.0390  eta 151 s
+step  181840/300000  807.2 steps/s  T = 1.0357  eta 146 s
+step  185810/300000  806.9 steps/s  T = 1.0452  eta 142 s
+step  189800/300000  806.7 steps/s  T = 1.0345  eta 137 s
+step  193790/300000  806.5 steps/s  T = 1.0430  eta 132 s
+step  197770/300000  806.2 steps/s  T = 1.0479  eta 127 s
+step  201730/300000  805.9 steps/s  T = 1.0423  eta 122 s
+step  205700/300000  805.7 steps/s  T = 1.0436  eta 117 s
+step  209700/300000  805.5 steps/s  T = 1.0459  eta 112 s
+step  213700/300000  805.4 steps/s  T = 1.0357  eta 107 s
+step  217690/300000  805.2 steps/s  T = 1.0495  eta 102 s
+step  221730/300000  805.3 steps/s  T = 1.0372  eta 97 s
+step  225760/300000  805.3 steps/s  T = 1.0393  eta 92 s
+step  229740/300000  805.1 steps/s  T = 1.0421  eta 87 s
+step  233770/300000  805.1 steps/s  T = 1.0418  eta 82 s
+step  237750/300000  804.9 steps/s  T = 1.0520  eta 77 s
+step  241780/300000  804.9 steps/s  T = 1.0424  eta 72 s
+step  245760/300000  804.8 steps/s  T = 1.0397  eta 67 s
+step  249714/300000  804.6 steps/s  T = 1.0464  eta 63 s
+step  253670/300000  804.3 steps/s  T = 1.0379  eta 58 s
+step  257630/300000  804.1 steps/s  T = 1.0430  eta 53 s
+step  261610/300000  804.0 steps/s  T = 1.0379  eta 48 s
+step  265580/300000  803.8 steps/s  T = 1.0396  eta 43 s
+step  269590/300000  803.8 steps/s  T = 1.0410  eta 38 s
+step  273600/300000  803.7 steps/s  T = 1.0306  eta 33 s
+step  277590/300000  803.6 steps/s  T = 1.0358  eta 28 s
+step  281620/300000  803.6 steps/s  T = 1.0433  eta 23 s
+step  285593/300000  803.5 steps/s  T = 1.0368  eta 18 s
+step  289580/300000  803.4 steps/s  T = 1.0430  eta 13 s
+step  293600/300000  803.4 steps/s  T = 1.0424  eta 8 s
+step  299200/300000  807.6 steps/s  T = 1.0388  eta 1 s
+step  300000/300000  808.3 steps/s  T = 1.0420  eta 0 s
+done: 300000 steps in 371.1 s (808.3 steps/s, 26.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/ca/adh2_dmpsz_Ca_old_s4
+runs/ca/adh2_dmpsz_Ca_old_s4: CaW, 500 lipids per bilayer, 61 frames
+   step     gap/nm  waters/lipid  cations between  bridging  mixed chains  area/A2
+          0   1.18       10.9          250          3      0.000      62.0
+      30000   0.98       11.1          250         39      0.001      58.9
+      60000   0.98       11.4          250         41      0.001      59.3
+      90000   0.99       11.5          250         38      0.001      59.0
+     120000   1.01       11.8          250         37      0.001      59.3
+     150000   1.05       12.0          250         30      0.001      59.1
+     180000   1.02       12.3          250         39      0.001      59.6
+     210000   1.05       12.7          250         30      0.001      59.9
+     240000   1.08       12.9          250         32      0.001      59.7
+     270000   1.11       13.1          250         16      0.001      60.5
+     300000   1.09       13.4          250         30      0.001      60.5
+     300000   1.09       13.4          250         30      0.001      60.5

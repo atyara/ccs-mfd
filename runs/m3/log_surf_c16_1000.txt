@@ -1,0 +1,33 @@
+C16E6: 1000 per interface, box 58.480 x 58.480 x 78.364 r_c (30.0 x 40.2 nm), water slab z = 9.94-68.42, r_c = 5.130 A, DME proxy EtOH, air repulsion 50, Me-air 30
+== C16E6 x 1000 per interface at water-air (double slab), 600000 water, 160000 air
+N = 804000 beads, box = 58.480^3 r_c (30.0 nm), 762000 molecules, 42000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.130 A, 1 step = 59.1 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     890/20000  176.3 steps/s  T = 1.0002  eta 108 s
+step    1770/20000  175.4 steps/s  T = 1.0016  eta 104 s
+step    2640/20000  174.9 steps/s  T = 1.0027  eta 99 s
+step    3520/20000  174.9 steps/s  T = 1.0027  eta 94 s
+step    4400/20000  174.9 steps/s  T = 1.0016  eta 89 s
+step    5280/20000  175.0 steps/s  T = 1.0016  eta 84 s
+step    6160/20000  175.1 steps/s  T = 1.0002  eta 79 s
+step    7040/20000  175.1 steps/s  T = 1.0028  eta 74 s
+step    7929/20000  175.3 steps/s  T = 1.0026  eta 69 s
+step    8800/20000  175.1 steps/s  T = 1.0026  eta 64 s
+step    9670/20000  174.9 steps/s  T = 1.0024  eta 59 s
+step   10540/20000  174.8 steps/s  T = 1.0021  eta 54 s
+step   11430/20000  174.9 steps/s  T = 1.0014  eta 49 s
+step   12310/20000  175.0 steps/s  T = 1.0026  eta 44 s
+step   13110/20000  173.8 steps/s  T = 1.0033  eta 40 s
+step   13780/20000  171.2 steps/s  T = 1.0037  eta 36 s
+step   14460/20000  169.1 steps/s  T = 1.0020  eta 33 s
+step   15130/20000  167.1 steps/s  T = 1.0023  eta 29 s
+step   15820/20000  165.5 steps/s  T = 1.0016  eta 25 s
+step   16510/20000  164.1 steps/s  T = 1.0032  eta 21 s
+step   17210/20000  162.9 steps/s  T = 1.0014  eta 17 s
+step   17910/20000  161.8 steps/s  T = 1.0031  eta 13 s
+step   18750/20000  162.1 steps/s  T = 1.0016  eta 8 s
+step   19620/20000  162.5 steps/s  T = 1.0009  eta 2 s
+step   20000/20000  162.7 steps/s  T = 1.0022  eta 0 s
+done: 20000 steps in 122.9 s (162.7 steps/s, 130.8 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m3/surf_c16_1000
+runs/m3/surf_c16_1000: gamma 1.798 +- 0.008, coverage 1.111/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 1.12 nm, tails in water 0.00, reach into air 1.1 nm, detached 0.0

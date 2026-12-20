@@ -1,0 +1,8 @@
+Et: ethane, 8 atoms, charge +0, radii cosmo
+  step   1  E = -79.85357058 Eh  |g|max = 0.00384
+  step   2  E = -79.85381712 Eh  |g|max = 0.00285
+  step   3  E = -79.85401356 Eh  |g|max = 0.00148
+  step   4  E = -79.85407082 Eh  |g|max = 0.00150
+  step   5  E = -79.85414924 Eh  |g|max = 0.00110
+  step   6  E = -79.85416985 Eh  |g|max = 0.00030
+Et done: 6 steps, 36 s, area 78.50 A^2, sigma -0.0035 ... +0.0030, outlying charge +0.0244 e

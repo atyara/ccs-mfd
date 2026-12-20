@@ -1,0 +1,23 @@
+{
+ "final": {
+  "step": 200000,
+  "time_us": 13.471425109001508,
+  "n_agg": 16,
+  "largest": 219,
+  "largest_kind": "micelle",
+  "largest_rank": 0,
+  "hole": NaN,
+  "n_micelle": 16,
+  "n_liposome": 0,
+  "n_tube": 0,
+  "n_sheet": 0,
+  "cavity": 0,
+  "cav_total": 0,
+  "asph": 0.22187566642221052,
+  "rg_A": 31.596597791063555,
+  "kinds": "micelle:219:0;micelle:199:0;micelle:154:0;micelle:127:0;micelle:124:0;micelle:122:0;micelle:120:0;micelle:117:0;micelle:102:0;micelle:93:0;micelle:83:0;micelle:77:0;micelle:74:0;micelle:67:0;micelle:62:0;micelle:60:0"
+ },
+ "n_lipids": 1800,
+ "rc": 5.909760727369907,
+ "frames": 201
+}

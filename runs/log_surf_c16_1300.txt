@@ -1,0 +1,41 @@
+C16E6: 1300 per interface, box 43.198 x 43.198 x 145.977 r_c (30.0 x 101.4 nm), water slab z = 19.40-126.58, r_c = 6.945 A, DME proxy EtOH, air repulsion 50
+== C16E6 x 1300 per interface at water-air (double slab), 600000 water, 160000 air
+N = 817200 beads, box = 43.198^3 r_c (30.0 nm), 762600 molecules, 54600 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 6.945 A, 1 step = 80.1 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     800/20000  157.4 steps/s  T = 1.0086  eta 122 s
+step    1360/20000  133.9 steps/s  T = 1.0096  eta 139 s
+step    1920/20000  126.0 steps/s  T = 1.0052  eta 143 s
+step    2480/20000  122.0 steps/s  T = 1.0027  eta 144 s
+step    3030/20000  119.5 steps/s  T = 1.0059  eta 142 s
+step    3590/20000  118.0 steps/s  T = 1.0033  eta 139 s
+step    4140/20000  116.7 steps/s  T = 1.0052  eta 136 s
+step    4690/20000  115.9 steps/s  T = 1.0057  eta 132 s
+step    5250/20000  115.2 steps/s  T = 1.0040  eta 128 s
+step    5900/20000  116.6 steps/s  T = 1.0016  eta 121 s
+step    6640/20000  119.3 steps/s  T = 1.0028  eta 112 s
+step    7390/20000  121.7 steps/s  T = 1.0043  eta 104 s
+step    8120/20000  123.5 steps/s  T = 1.0000  eta 96 s
+step    8620/20000  121.7 steps/s  T = 1.0024  eta 93 s
+step    9180/20000  121.0 steps/s  T = 1.0015  eta 89 s
+step    9920/20000  122.5 steps/s  T = 1.0035  eta 82 s
+step   10660/20000  124.0 steps/s  T = 1.0038  eta 75 s
+step   11400/20000  125.3 steps/s  T = 1.0027  eta 69 s
+step   12140/20000  126.5 steps/s  T = 1.0029  eta 62 s
+step   12890/20000  127.6 steps/s  T = 1.0028  eta 56 s
+step   13640/20000  128.6 steps/s  T = 1.0026  eta 49 s
+step   14400/20000  129.6 steps/s  T = 1.0027  eta 43 s
+step   14940/20000  128.6 steps/s  T = 1.0044  eta 39 s
+step   15490/20000  127.8 steps/s  T = 1.0020  eta 35 s
+step   16040/20000  127.1 steps/s  T = 1.0023  eta 31 s
+step   16600/20000  126.4 steps/s  T = 1.0023  eta 27 s
+step   17160/20000  125.8 steps/s  T = 1.0032  eta 23 s
+step   17720/20000  125.3 steps/s  T = 1.0013  eta 18 s
+step   18270/20000  124.7 steps/s  T = 1.0013  eta 14 s
+step   18820/20000  124.2 steps/s  T = 1.0029  eta 9 s
+step   19370/20000  123.8 steps/s  T = 1.0039  eta 5 s
+step   19920/20000  123.3 steps/s  T = 1.0023  eta 1 s
+step   20000/20000  123.2 steps/s  T = 1.0005  eta 0 s
+done: 20000 steps in 162.4 s (123.2 steps/s, 100.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/surf_c16_1300
+runs/surf_c16_1300: gamma -0.144 +- 0.021, coverage 0.282/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 3.94 nm

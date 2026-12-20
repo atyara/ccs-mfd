@@ -1,0 +1,9 @@
+EtOH: ethanol, 9 atoms, charge +0, radii cosmo
+  step   1  E = -155.10963163 Eh  |g|max = 0.01373
+  step   2  E = -155.11025611 Eh  |g|max = 0.00356
+  step   3  E = -155.11040933 Eh  |g|max = 0.00271
+  step   4  E = -155.11046539 Eh  |g|max = 0.00265
+  step   5  E = -155.11052107 Eh  |g|max = 0.00136
+  step   6  E = -155.11055720 Eh  |g|max = 0.00089
+  step   7  E = -155.11056274 Eh  |g|max = 0.00046
+EtOH done: 7 steps, 115 s, area 89.91 A^2, sigma -0.0158 ... +0.0161, outlying charge +0.0232 e

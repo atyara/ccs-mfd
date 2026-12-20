@@ -1,0 +1,32 @@
+C10E6: 1200 per interface, box 43.368 x 43.368 x 141.502 r_c (30.0 x 97.9 nm), water slab z = 17.58-123.92, r_c = 6.918 A, DME proxy EtOH, air repulsion 50
+== C10E6 x 1200 per interface at water-air (double slab), 600000 water, 160000 air
+N = 798400 beads, box = 43.368^3 r_c (30.0 nm), 762400 molecules, 36000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 6.918 A, 1 step = 79.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    1040/20000  206.4 steps/s  T = 1.0055  eta 92 s
+step    2100/20000  208.4 steps/s  T = 1.0037  eta 86 s
+step    3210/20000  212.3 steps/s  T = 1.0032  eta 79 s
+step    4310/20000  213.9 steps/s  T = 1.0028  eta 73 s
+step    5430/20000  215.6 steps/s  T = 1.0033  eta 68 s
+step    6550/20000  217.0 steps/s  T = 1.0025  eta 62 s
+step    7680/20000  218.0 steps/s  T = 1.0041  eta 57 s
+step    8600/20000  213.6 steps/s  T = 1.0022  eta 53 s
+step    9300/20000  205.3 steps/s  T = 1.0025  eta 52 s
+step   10030/20000  199.3 steps/s  T = 1.0040  eta 50 s
+step   10760/20000  194.4 steps/s  T = 1.0019  eta 48 s
+step   11490/20000  190.2 steps/s  T = 1.0021  eta 45 s
+step   12220/20000  186.7 steps/s  T = 1.0019  eta 42 s
+step   12950/20000  183.6 steps/s  T = 1.0033  eta 38 s
+step   13670/20000  181.0 steps/s  T = 1.0023  eta 35 s
+step   14390/20000  178.6 steps/s  T = 1.0009  eta 31 s
+step   15110/20000  176.5 steps/s  T = 1.0027  eta 28 s
+step   15830/20000  174.7 steps/s  T = 1.0031  eta 24 s
+step   16550/20000  173.0 steps/s  T = 1.0025  eta 20 s
+step   17270/20000  171.5 steps/s  T = 1.0028  eta 16 s
+step   17990/20000  170.2 steps/s  T = 1.0029  eta 12 s
+step   18710/20000  169.0 steps/s  T = 1.0020  eta 8 s
+step   19430/20000  167.8 steps/s  T = 1.0026  eta 3 s
+step   20000/20000  167.0 steps/s  T = 1.0026  eta 0 s
+done: 20000 steps in 119.8 s (167.0 steps/s, 133.3 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/surf_c10_1200
+runs/surf_c10_1200: gamma -0.158 +- 0.018, coverage 0.212/nm2, micelles 0.9 (1080 mol., persistent 0), Me FWHM 3.52 nm

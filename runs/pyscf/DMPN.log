@@ -1,0 +1,18 @@
+DMPN: dimethyl phosphate anion, 13 atoms, charge -1, radii cosmo
+  step   1  E = -722.56464166 Eh  |g|max = 0.01857
+  step   2  E = -722.56686623 Eh  |g|max = 0.00659
+  step   3  E = -722.56738327 Eh  |g|max = 0.00535
+  step   4  E = -722.56757452 Eh  |g|max = 0.00372
+  step   5  E = -722.56776984 Eh  |g|max = 0.00211
+  step   6  E = -722.56782995 Eh  |g|max = 0.00246
+  step   7  E = -722.56790052 Eh  |g|max = 0.00277
+  step   8  E = -722.56801056 Eh  |g|max = 0.00253
+  step   9  E = -722.56818536 Eh  |g|max = 0.00258
+  step  10  E = -722.56841764 Eh  |g|max = 0.00302
+  step  11  E = -722.56856413 Eh  |g|max = 0.00375
+  step  12  E = -722.56876053 Eh  |g|max = 0.00347
+  step  13  E = -722.56891696 Eh  |g|max = 0.00263
+  step  14  E = -722.56901099 Eh  |g|max = 0.00156
+  step  15  E = -722.56904435 Eh  |g|max = 0.00104
+  step  16  E = -722.56905966 Eh  |g|max = 0.00059
+DMPN done: 16 steps, 629 s, area 149.27 A^2, sigma -0.0061 ... +0.0209, outlying charge +0.0316 e

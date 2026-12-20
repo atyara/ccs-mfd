@@ -1,0 +1,8 @@
+DMOE: 1,2-dimethoxyethane, 16 atoms, charge +0, radii cosmo
+  step   1  E = -308.98225126 Eh  |g|max = 0.00691
+  step   2  E = -308.98304907 Eh  |g|max = 0.00325
+  step   3  E = -308.98319936 Eh  |g|max = 0.00222
+  step   4  E = -308.98325090 Eh  |g|max = 0.00150
+  step   5  E = -308.98331361 Eh  |g|max = 0.00116
+  step   6  E = -308.98334826 Eh  |g|max = 0.00097
+DMOE done: 6 steps, 134 s, area 146.47 A^2, sigma -0.0061 ... +0.0137, outlying charge +0.0313 e

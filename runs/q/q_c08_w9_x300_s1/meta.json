@@ -1,0 +1,10 @@
+{
+  "title": "two DMPC bilayers of 500 lipids under osmotic stress, 1962 water between, marked water x = 0.3",
+  "box": [20.724102020263672, 20.724102020263672, 21.70178985595703],
+  "types": ["H2O", "H2Om", "TriMeNP", "DMPN", "MeAc", "Et"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.08398477688729619,
+  "frame_every": 2500,
+  "water_stride": 1,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

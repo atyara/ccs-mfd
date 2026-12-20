@@ -1,0 +1,10 @@
+{
+  "title": "OLA=0.5,OLN=0.5 bilayer, 3600 lipids, 198200 water",
+  "box": [42.407718658447266, 42.407718658447266, 42.407718658447266],
+  "types": ["H2O", "HAc", "Et", "Pr", "CisButene", "Me", "HAcN", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06785995596190594,
+  "frame_every": 1000,
+  "water_stride": 100,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

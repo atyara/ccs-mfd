@@ -1,0 +1,6 @@
+Isobutane: isobutane, 14 atoms, charge +0, radii cosmo
+  step   1  E = -158.50500648 Eh  |g|max = 0.00824
+  step   2  E = -158.50530601 Eh  |g|max = 0.00549
+  step   3  E = -158.50546198 Eh  |g|max = 0.00199
+  step   4  E = -158.50552083 Eh  |g|max = 0.00094
+Isobutane done: 4 steps, 114 s, area 119.40 A^2, sigma -0.0034 ... +0.0033, outlying charge +0.0317 e

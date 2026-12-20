@@ -1,0 +1,73 @@
+ions: net charge of the solutes -2, 1551 salt pairs (150 mM)
+protein: 1 Ins with centres 5.1 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 3.2 r_c above), 266896 water; k_BB = 2, bb-range all, potentials per molecule [1275]; box 49.59 x 49.59 x 38.78 r_c = 28.0 x 28.0 x 21.9 nm, r_c = 5.646 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcN): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(MeNH2PBB, GuanidineP): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2PBB, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, HAcN): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcN, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcN, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+  a(HAcNBB, GuanidineP): 1.00 -> 17.36 (uncharged parents)
+  a(HAcNBB, MeNH2P): 1.00 -> 12.87 (uncharged parents)
+  a(GuanidineP, GuanidineP): 50.00 -> 23.03 (uncharged parents)
+  a(GuanidineP, MeNH2P): 50.00 -> 17.64 (uncharged parents)
+  a(MeNH2P, MeNH2P): 50.00 -> 23.03 (uncharged parents)
+== Protein (thesis 7): 1 Ins with centres 5.1 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 3.2 r_c above), 266896 water, k_BB = 2, bb-range all
+N = 286125 beads, box = 49.591^3 r_c (28.0 nm), 271001 molecules, 16401 bonds, 3114 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 62.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+anchored: the last bead of 1000 ZnRi2 molecules is fixed for the whole run
+step    1100/50000  213.8 steps/s  T = 1.0383  eta 229 s
+step    2200/50000  213.4 steps/s  T = 1.0445  eta 224 s
+step    3250/50000  211.6 steps/s  T = 1.0370  eta 221 s
+step    4300/50000  209.9 steps/s  T = 1.0403  eta 218 s
+step    5380/50000  211.0 steps/s  T = 1.0365  eta 211 s
+step    6463/50000  210.6 steps/s  T = 1.0349  eta 207 s
+step    7546/50000  210.2 steps/s  T = 1.0335  eta 202 s
+step    8600/50000  209.2 steps/s  T = 1.0349  eta 198 s
+step    9694/50000  210.2 steps/s  T = 1.0356  eta 192 s
+step   10750/50000  209.4 steps/s  T = 1.0360  eta 187 s
+step   11800/50000  209.3 steps/s  T = 1.0341  eta 182 s
+step   12881/50000  209.9 steps/s  T = 1.0362  eta 177 s
+step   13968/50000  209.8 steps/s  T = 1.0359  eta 172 s
+step   15059/50000  209.8 steps/s  T = 1.0328  eta 167 s
+step   16100/50000  209.1 steps/s  T = 1.0340  eta 162 s
+step   17190/50000  209.6 steps/s  T = 1.0340  eta 157 s
+step   18250/50000  209.0 steps/s  T = 1.0362  eta 152 s
+step   19300/50000  209.0 steps/s  T = 1.0346  eta 147 s
+step   20394/50000  209.4 steps/s  T = 1.0379  eta 141 s
+step   21486/50000  209.5 steps/s  T = 1.0353  eta 136 s
+step   22569/50000  209.4 steps/s  T = 1.0334  eta 131 s
+step   23666/50000  209.5 steps/s  T = 1.0327  eta 126 s
+step   24750/50000  209.3 steps/s  T = 1.0357  eta 121 s
+step   25846/50000  209.7 steps/s  T = 1.0349  eta 115 s
+step   26900/50000  209.2 steps/s  T = 1.0367  eta 110 s
+step   27985/50000  209.5 steps/s  T = 1.0363  eta 105 s
+step   29055/50000  209.4 steps/s  T = 1.0356  eta 100 s
+step   30100/50000  209.0 steps/s  T = 1.0356  eta 95 s
+step   31175/50000  209.2 steps/s  T = 1.0338  eta 90 s
+step   32250/50000  208.9 steps/s  T = 1.0331  eta 85 s
+step   33300/50000  208.8 steps/s  T = 1.0353  eta 80 s
+step   34376/50000  209.0 steps/s  T = 1.0339  eta 75 s
+step   35450/50000  208.9 steps/s  T = 1.0336  eta 70 s
+step   36500/50000  208.6 steps/s  T = 1.0329  eta 65 s
+step   37572/50000  208.7 steps/s  T = 1.0352  eta 60 s
+step   38600/50000  208.4 steps/s  T = 1.0336  eta 55 s
+step   39671/50000  208.5 steps/s  T = 1.0349  eta 50 s
+step   40700/50000  208.2 steps/s  T = 1.0373  eta 45 s
+step   41750/50000  208.1 steps/s  T = 1.0352  eta 40 s
+step   42800/50000  208.1 steps/s  T = 1.0369  eta 35 s
+step   43873/50000  208.2 steps/s  T = 1.0322  eta 29 s
+step   44916/50000  208.0 steps/s  T = 1.0365  eta 24 s
+step   46000/50000  208.1 steps/s  T = 1.0341  eta 19 s
+step   47188/50000  208.8 steps/s  T = 1.0351  eta 13 s
+step   48086/50000  208.0 steps/s  T = 1.0351  eta 9 s
+step   48894/50000  206.7 steps/s  T = 1.0332  eta 5 s
+step   49700/50000  205.3 steps/s  T = 1.0332  eta 1 s
+step   50000/50000  204.9 steps/s  T = 1.0348  eta 0 s
+done: 50000 steps in 244.0 s (204.9 steps/s, 58.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m5/prot/inss_wt_s3

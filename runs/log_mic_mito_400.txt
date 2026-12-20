@@ -1,0 +1,18 @@
+== Mito bilayer, 400 lipids, 200000 water
+N = 207800 beads, box = 41.068^3 r_c (29.6 nm), 200400 molecules, 7440 bonds, 840 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.203 A, 1 step = 78.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step    3565/20000  711.7 steps/s  T = 1.0425  eta 23 s
+step    6062/20000  598.9 steps/s  T = 1.0436  eta 23 s
+step    8500/20000  557.8 steps/s  T = 1.0452  eta 21 s
+step   10973/20000  541.9 steps/s  T = 1.0424  eta 17 s
+step   13400/20000  526.7 steps/s  T = 1.0448  eta 13 s
+step   15800/20000  518.0 steps/s  T = 1.0451  eta 8 s
+step   18200/20000  511.4 steps/s  T = 1.0446  eta 4 s
+step   20000/20000  507.3 steps/s  T = 1.0473  eta 0 s
+done: 20000 steps in 39.4 s (507.3 steps/s, 105.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 39.8, total (head flanks) 72.1, head-head 53.4, water 50% 294.4
+area per lipid: 8.433 r_c^2 per leaflet = 437.5 A^2  (thesis convention L^2/N: 218.8 A^2)
+transmembrane exchange: 199 lipids in the other leaflet, 2403 transitions
+output written to runs/mic_mito_400
+runs/mic_mito_400: t = 1.57 us, 1 aggregates, largest 400 (tube, rank 1, hole nan, cavity 0), micelles 0, liposomes 0, tubes 1 | tube:400:0

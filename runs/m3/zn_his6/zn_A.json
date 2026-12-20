@@ -1,0 +1,27 @@
+{
+ "run": "runs/m3/zn_his6",
+ "walls": true,
+ "species": [
+  "His6"
+ ],
+ "n_per_species": {
+  "His6": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06479960115555027,
+ "t_end_us": 3.239980057777513,
+ "end": {
+  "z_surf": 5.445179228782654,
+  "pulled": 175.52,
+  "zone_His6": 0.39759999999999995,
+  "contact_His6": 0.4228,
+  "tails_His6": 0.426,
+  "zoneall_His6": 0.4008,
+  "contactall_His6": 0.42760000000000004,
+  "deep_His6": 0.2836,
+  "cluster": 1.8288,
+  "largest": 5.28
+ },
+ "frames": 251
+}

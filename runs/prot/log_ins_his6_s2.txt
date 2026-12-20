@@ -1,0 +1,11 @@
+protein: 1 InsHis6 with centres 5.3 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 2.9 r_c above), 100000 water; k_BB = 2, bb-range all, potentials per molecule [1275]; box 37.25 x 37.25 x 27.66 r_c = 28.0 x 28.0 x 20.8 nm, r_c = 7.517 A
+== Protein (thesis 7): 1 InsHis6 with centres 5.3 r_c above a Zn(Ri)2 monolayer (1000) at the bottom wall (lowest protein bead 2.9 r_c above), 100000 water, k_BB = 2, bb-range all
+N = 115143 beads, box = 37.251^3 r_c (28.0 nm), 101001 molecules, 15419 bonds, 10 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.517 A, 1 step = 86.7 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step   16400/50000  3277.9 steps/s  T = 1.0296  eta 10 s
+step   32750/50000  3271.2 steps/s  T = 1.0299  eta 5 s
+step   49250/50000  3277.9 steps/s  T = 1.0275  eta 0 s
+step   50000/50000  3278.3 steps/s  T = 1.0305  eta 0 s
+done: 50000 steps in 15.3 s (3278.3 steps/s, 377.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/prot/ins_his6_s2

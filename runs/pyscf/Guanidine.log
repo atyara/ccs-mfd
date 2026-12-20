@@ -1,0 +1,23 @@
+Guanidine: guanidine, 9 atoms, charge +0, radii cosmo
+  step   1  E = -205.47921671 Eh  |g|max = 0.04154
+  step   2  E = -205.48313698 Eh  |g|max = 0.02391
+  step   3  E = -205.48474644 Eh  |g|max = 0.00866
+  step   4  E = -205.48526603 Eh  |g|max = 0.00708
+  step   5  E = -205.48606043 Eh  |g|max = 0.00537
+  step   6  E = -205.48673145 Eh  |g|max = 0.01058
+  step   7  E = -205.48687719 Eh  |g|max = 0.00724
+  step   8  E = -205.48702501 Eh  |g|max = 0.00329
+  step   9  E = -205.48720372 Eh  |g|max = 0.00325
+  step  10  E = -205.48733383 Eh  |g|max = 0.00443
+  step  11  E = -205.48744028 Eh  |g|max = 0.00292
+  step  12  E = -205.48752661 Eh  |g|max = 0.00254
+  step  13  E = -205.48759661 Eh  |g|max = 0.00203
+  step  14  E = -205.48764888 Eh  |g|max = 0.00201
+  step  15  E = -205.48771795 Eh  |g|max = 0.00174
+  step  16  E = -205.48780946 Eh  |g|max = 0.00267
+  step  17  E = -205.48788755 Eh  |g|max = 0.00178
+  step  18  E = -205.48793444 Eh  |g|max = 0.00139
+  step  19  E = -205.48795656 Eh  |g|max = 0.00120
+  step  20  E = -205.48797742 Eh  |g|max = 0.00124
+  step  21  E = -205.48799977 Eh  |g|max = 0.00077
+Guanidine done: 21 steps, 234 s, area 97.76 A^2, sigma -0.0140 ... +0.0219, outlying charge +0.0232 e

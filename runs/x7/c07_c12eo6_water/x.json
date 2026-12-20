@@ -1,0 +1,90 @@
+{
+ "title": "C12EO6 self-assembly (random), 800 lipids, 200000 water",
+ "rc_A": 5.909760727369907,
+ "n_agg": 4,
+ "largest": 289,
+ "largest_kind": "micelle",
+ "cavity": 0,
+ "n_micelle": 4,
+ "n_liposome": 0,
+ "asph": 0.26350515039982225,
+ "rg_A": 26.102024811101586,
+ "kinds": "micelle:289:0;micelle:245:0;micelle:161:0;micelle:105:0",
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 0,
+   "largest": 0,
+   "kind": "none"
+  },
+  {
+   "t_us": 1.279861769570313,
+   "n_agg": 20,
+   "largest": 98,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 2.559723539140626,
+   "n_agg": 11,
+   "largest": 136,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 3.839585308710939,
+   "n_agg": 9,
+   "largest": 136,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 5.119447078281252,
+   "n_agg": 9,
+   "largest": 180,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 6.3993088478515645,
+   "n_agg": 7,
+   "largest": 180,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 7.679170617421878,
+   "n_agg": 6,
+   "largest": 180,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 8.95903238699219,
+   "n_agg": 5,
+   "largest": 245,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 10.238894156562504,
+   "n_agg": 4,
+   "largest": 289,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 11.518755926132817,
+   "n_agg": 4,
+   "largest": 289,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 12.798617695703129,
+   "n_agg": 4,
+   "largest": 289,
+   "kind": "micelle"
+  }
+ ],
+ "n_molecules": 800,
+ "sizes": [
+  289,
+  245,
+  161,
+  105
+ ],
+ "free_fraction": 0.0,
+ "mean_size": 200.0
+}

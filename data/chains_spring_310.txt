@@ -1,0 +1,11 @@
+# Bonded terms of alkyl chains from the real chain at 310 K (tools/ris_chain.py: rotational isomeric
+# states, E_gauche 500 cal/mol, pentane effect 2000 cal/mol, thermal motion inside a state),
+# for mfd --chains FILE --exclude 13. Units: A, kT of the run. MeAc counts as 4 chain atoms.
+# bond A B r0 k: k capped at 150 engine units (r_c = 5.9098 A); real chain in the comment
+# angle A B C r0 k: spring between the outer beads (mean and variance of the real chain)
+# Trial of 2026-12-18, not part of the model.
+bond Et Et 2.2323 4.1286   # real chain 2.432 +- 0.146 A, k 46.7 kT/A^2 = 1695 engine units
+bond Et MeAc 3.3005 4.1286   # real chain 3.441 +- 0.263 A, k 14.5 kT/A^2 = 525 engine units
+angle Et Et Et 7.7740 0.6056   # real chain 4.552 +- 0.373 A (spring gives 4.454 +- 0.373)
+angle Et Et MeAc 9.3893 0.3693   # real chain 5.467 +- 0.489 A (spring gives 5.335 +- 0.489)
+# chain of Et beads, real chain: r12 2.43 +- 0.15, r13 4.55 +- 0.37, r14 6.48 +- 0.63 A

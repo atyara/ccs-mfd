@@ -1,0 +1,10 @@
+{
+  "title": "DMPSH bilayer, 1600 lipids, 200000 water",
+  "box": [42.30863571166992, 42.30863571166992, 42.30863571166992],
+  "types": ["H2O", "HAc", "MeNH2P", "DMPN", "MeAc", "Et"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06743700090297039,
+  "frame_every": 1000,
+  "water_stride": 100,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

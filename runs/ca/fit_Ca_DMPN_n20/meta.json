@@ -1,0 +1,11 @@
+{
+  "title": "20 CaW and 40 DMPN in 81000 water",
+  "box": [30.00740623474121, 30.00740623474121, 30.00740623474121],
+  "types": ["H2O", "CaW", "DMPN"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 298,
+  "step_ns": 0.06384450160662027,
+  "frame_every": 400,
+  "water_stride": 1000,
+  "barostat": "off"
+}

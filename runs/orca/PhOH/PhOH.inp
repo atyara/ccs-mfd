@@ -1,0 +1,37 @@
+# PhOH: phenol (Oc1ccccc1), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz 0 1
+O      2.364569    -0.791404     0.000306
+C      1.066747    -0.372592    -0.001677
+C      0.739005     0.972675     0.142400
+C     -0.603464     1.355374     0.134457
+C     -1.604618     0.394370    -0.016850
+C     -1.265087    -0.951415    -0.160527
+C      0.075547    -1.335870    -0.152860
+H      2.937792    -0.015901     0.113215
+H      1.506715     1.730285     0.260839
+H     -0.870920     2.402929     0.246170
+H     -2.649525     0.693914    -0.022838
+H     -2.043232    -1.700668    -0.278399
+H      0.346472    -2.381697    -0.264235
+*

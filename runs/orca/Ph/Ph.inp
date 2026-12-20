@@ -1,0 +1,35 @@
+# Ph: benzene (c1ccccc1), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+end
+
+* xyz 0 1
+C     -1.321460    -0.446410     0.001036
+C     -0.274252    -1.367321    -0.027530
+C      1.047208    -0.920912    -0.028566
+C      1.321460     0.446410    -0.001036
+C      0.274252     1.367321     0.027530
+C     -1.047208     0.920912     0.028566
+H     -2.351030    -0.794214     0.001843
+H     -0.487926    -2.432622    -0.048979
+H      1.863104    -1.638408    -0.050823
+H      2.351030     0.794214    -0.001843
+H      0.487926     2.432622     0.048979
+H     -1.863104     1.638408     0.050823
+*

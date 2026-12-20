@@ -1,0 +1,35 @@
+# MeAc: methyl acetate (CC(=O)OC), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C     -1.822259    -0.072809     0.079489
+C     -0.415356     0.395616    -0.133459
+O     -0.111171     1.504313    -0.549943
+O      0.459873    -0.590824     0.203950
+C      1.831272    -0.231374     0.032103
+H     -2.515931     0.727228    -0.194628
+H     -1.975185    -0.320357     1.132909
+H     -2.023975    -0.940502    -0.553583
+H      2.088172     0.618279     0.672484
+H      2.445292    -1.086238     0.328684
+H      2.039269    -0.003334    -1.018007
+*

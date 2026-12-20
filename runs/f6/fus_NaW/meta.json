@@ -1,0 +1,10 @@
+{
+  "title": "DMPSZ vesicle fusion: membrane 4989, vesicle 3067/1428, cargo 45000, water 791944",
+  "box": [69.26079559326172, 69.26079559326172, 69.26079559326172],
+  "types": ["H2O", "GlyZ", "DMPN", "MeAc", "Et", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.0691150933526317,
+  "frame_every": 1000,
+  "water_stride": 400,
+  "barostat": "off"
+}

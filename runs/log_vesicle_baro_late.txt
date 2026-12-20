@@ -1,0 +1,34 @@
+vesicle: outer heads r = 20.22 r_c (15.0 nm), inner heads r = 15.70, cargo r = 15.30 (11.3 nm), bead spacing 0.251; centre z = 20.33, membrane z = 45.80 (half slab 4.25), box 68.71 r_c = 51.0 nm, r_c = 7.417 A
+== DMPC vesicle fusion: membrane 4000, vesicle 2200/1800, cargo 45000, water 800000
+N = 973000 beads, box = 68.706^3 r_c (51.0 nm), 853000 molecules, 120000 bonds, 16000 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.417 A, 1 step = 85.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension from step 12000, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    1700/40000  335.3 steps/s  T = 1.0636  eta 114 s
+step    3400/40000  333.3 steps/s  T = 1.0542  eta 110 s
+step    5100/40000  332.3 steps/s  T = 1.0512  eta 105 s
+step    6800/40000  330.7 steps/s  T = 1.0526  eta 100 s
+step    8479/40000  331.7 steps/s  T = 1.0525  eta 95 s
+step   10100/40000  326.9 steps/s  T = 1.0532  eta 91 s
+step   11700/40000  324.1 steps/s  T = 1.0533  eta 87 s
+step   13200/40000  320.6 steps/s  T = 1.0539  eta 84 s
+step   14700/40000  318.1 steps/s  T = 1.0536  eta 80 s
+step   16200/40000  316.0 steps/s  T = 1.0549  eta 75 s
+step   17700/40000  314.3 steps/s  T = 1.0545  eta 71 s
+step   19200/40000  312.8 steps/s  T = 1.0543  eta 66 s
+step   20700/40000  311.3 steps/s  T = 1.0542  eta 62 s
+step   22200/40000  310.1 steps/s  T = 1.0564  eta 57 s
+step   23680/40000  309.2 steps/s  T = 1.0524  eta 53 s
+step   25140/40000  308.1 steps/s  T = 1.0528  eta 48 s
+step   26600/40000  307.0 steps/s  T = 1.0544  eta 44 s
+step   28100/40000  306.2 steps/s  T = 1.0553  eta 39 s
+step   29600/40000  305.8 steps/s  T = 1.0539  eta 34 s
+step   31100/40000  305.5 steps/s  T = 1.0529  eta 29 s
+step   32600/40000  305.1 steps/s  T = 1.0533  eta 24 s
+step   34100/40000  304.6 steps/s  T = 1.0529  eta 19 s
+step   35600/40000  304.2 steps/s  T = 1.0548  eta 14 s
+step   37100/40000  303.8 steps/s  T = 1.0541  eta 10 s
+step   38600/40000  303.5 steps/s  T = 1.0522  eta 5 s
+step   40000/40000  303.3 steps/s  T = 1.0552  eta 0 s
+done: 40000 steps in 131.9 s (303.3 steps/s, 295.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/vesicle_baro_late

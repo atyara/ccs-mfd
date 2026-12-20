@@ -1,0 +1,130 @@
+{
+ "title": "DMPC=1,OLN=4 bilayer, 2666 lipids, 197867 water",
+ "rc_A": 5.909760727369907,
+ "n_agg": 1,
+ "largest": 2666,
+ "largest_kind": "network",
+ "hole": 0.29864724245577523,
+ "kinds": "network:2666:0",
+ "hole_max": 0.325142,
+ "hole_end": 0.251418,
+ "lx_start": 42.208588,
+ "lx_end": 47.027218,
+ "lz_end": 34.001991,
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 0.6653650740694793,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "holes",
+   "hole": 0.10939357907253267
+  },
+  {
+   "t_us": 1.3307301481389586,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.3144444444444444
+  },
+  {
+   "t_us": 1.996095222208438,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.3488888888888889
+  },
+  {
+   "t_us": 2.6614602962779172,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.36108220603537977
+  },
+  {
+   "t_us": 3.3268253703473967,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.34339229968782514
+  },
+  {
+   "t_us": 3.992190444416876,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.34443288241415193
+  },
+  {
+   "t_us": 4.6575555184863555,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.3329864724245577
+  },
+  {
+   "t_us": 5.3229205925558345,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.34963579604578565
+  },
+  {
+   "t_us": 5.9882856666253135,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.3392299687825182
+  },
+  {
+   "t_us": 6.653650740694793,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.32882414151925077
+  },
+  {
+   "t_us": 7.319015814764272,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.34339229968782514
+  },
+  {
+   "t_us": 7.984380888833752,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.331945889698231
+  },
+  {
+   "t_us": 8.64974596290323,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.32882414151925077
+  },
+  {
+   "t_us": 9.315111036972711,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.3121748178980229
+  },
+  {
+   "t_us": 9.98047611104219,
+   "n_agg": 1,
+   "largest": 2666,
+   "kind": "network",
+   "hole": 0.29864724245577523
+  }
+ ],
+ "n_molecules": 2666,
+ "area_per_molecule_A2": 57.943966563491756
+}

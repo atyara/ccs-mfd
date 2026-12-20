@@ -1,0 +1,9 @@
+Toluene: toluene, 15 atoms, charge +0, radii cosmo
+  step   1  E = -271.65740946 Eh  |g|max = 0.00513
+  step   2  E = -271.65764064 Eh  |g|max = 0.00622
+  step   3  E = -271.65788328 Eh  |g|max = 0.00344
+  step   4  E = -271.65802291 Eh  |g|max = 0.00226
+  step   5  E = -271.65806426 Eh  |g|max = 0.00182
+  step   6  E = -271.65811795 Eh  |g|max = 0.00155
+  step   7  E = -271.65813790 Eh  |g|max = 0.00100
+Toluene done: 7 steps, 184 s, area 143.41 A^2, sigma -0.0065 ... +0.0070, outlying charge +0.0301 e

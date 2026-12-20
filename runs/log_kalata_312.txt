@@ -1,0 +1,63 @@
+Kalata B1: 312 x 55 beads, alpha-C radius 1.39 r_c, 406 backbone potentials each (k_BB = 0.1); layer z = 19.6-32.6 r_c, membrane centre z = 11.7 r_c (half slab 6.25), box 43.50 r_c = 33.1 nm, r_c = 7.602 A
+== Kalata B1 x 312 on a plasma membrane (1600 lipids), 200000 water, k_BB = 0.1
+N = 246920 beads, box = 43.499^3 r_c (33.1 nm), 201912 molecules, 173008 bonds, 4064 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 7.602 A, 1 step = 92.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+step    8000/400000  1575.5 steps/s  T = 1.0535  eta 249 s
+step   15900/400000  1575.9 steps/s  T = 1.0469  eta 244 s
+step   23700/400000  1568.5 steps/s  T = 1.0516  eta 240 s
+step   31575/400000  1569.4 steps/s  T = 1.0503  eta 235 s
+step   39380/400000  1565.2 steps/s  T = 1.0506  eta 230 s
+step   47100/400000  1560.1 steps/s  T = 1.0515  eta 226 s
+step   54876/400000  1558.8 steps/s  T = 1.0537  eta 221 s
+step   62383/400000  1551.2 steps/s  T = 1.0508  eta 218 s
+step   69800/400000  1542.5 steps/s  T = 1.0535  eta 214 s
+step   77200/400000  1535.2 steps/s  T = 1.0538  eta 210 s
+step   84600/400000  1529.9 steps/s  T = 1.0526  eta 206 s
+step   92000/400000  1525.4 steps/s  T = 1.0535  eta 202 s
+step   99435/400000  1522.5 steps/s  T = 1.0486  eta 197 s
+step  106700/400000  1516.8 steps/s  T = 1.0502  eta 193 s
+step  114000/400000  1512.9 steps/s  T = 1.0489  eta 189 s
+step  121300/400000  1509.5 steps/s  T = 1.0541  eta 185 s
+step  128600/400000  1506.5 steps/s  T = 1.0522  eta 180 s
+step  135873/400000  1503.6 steps/s  T = 1.0507  eta 176 s
+step  143000/400000  1498.9 steps/s  T = 1.0515  eta 171 s
+step  150300/400000  1496.6 steps/s  T = 1.0526  eta 167 s
+step  157500/400000  1493.8 steps/s  T = 1.0493  eta 162 s
+step  164771/400000  1492.0 steps/s  T = 1.0521  eta 158 s
+step  171987/400000  1489.5 steps/s  T = 1.0542  eta 153 s
+step  179100/400000  1486.4 steps/s  T = 1.0510  eta 149 s
+step  186400/400000  1485.3 steps/s  T = 1.0525  eta 144 s
+step  193719/400000  1484.5 steps/s  T = 1.0497  eta 139 s
+step  201077/400000  1483.8 steps/s  T = 1.0539  eta 134 s
+step  208376/400000  1482.7 steps/s  T = 1.0506  eta 129 s
+step  215573/400000  1480.9 steps/s  T = 1.0521  eta 125 s
+step  222800/400000  1479.5 steps/s  T = 1.0503  eta 120 s
+step  230000/400000  1478.1 steps/s  T = 1.0500  eta 115 s
+step  237200/400000  1476.9 steps/s  T = 1.0540  eta 110 s
+step  244500/400000  1476.3 steps/s  T = 1.0541  eta 105 s
+step  251800/400000  1475.5 steps/s  T = 1.0520  eta 100 s
+step  259100/400000  1474.9 steps/s  T = 1.0513  eta 96 s
+step  266335/400000  1474.1 steps/s  T = 1.0525  eta 91 s
+step  273600/400000  1473.2 steps/s  T = 1.0543  eta 86 s
+step  280850/400000  1472.6 steps/s  T = 1.0531  eta 81 s
+step  288088/400000  1471.7 steps/s  T = 1.0482  eta 76 s
+step  295377/400000  1471.1 steps/s  T = 1.0540  eta 71 s
+step  302694/400000  1470.7 steps/s  T = 1.0539  eta 66 s
+step  310000/400000  1470.0 steps/s  T = 1.0530  eta 61 s
+step  317400/400000  1470.0 steps/s  T = 1.0542  eta 56 s
+step  324624/400000  1469.5 steps/s  T = 1.0497  eta 51 s
+step  331993/400000  1469.5 steps/s  T = 1.0515  eta 46 s
+step  339229/400000  1468.8 steps/s  T = 1.0508  eta 41 s
+step  346400/400000  1467.8 steps/s  T = 1.0507  eta 37 s
+step  353673/400000  1467.4 steps/s  T = 1.0503  eta 32 s
+step  360880/400000  1466.8 steps/s  T = 1.0488  eta 27 s
+step  368000/400000  1465.7 steps/s  T = 1.0515  eta 22 s
+step  375200/400000  1465.1 steps/s  T = 1.0512  eta 17 s
+step  382500/400000  1465.0 steps/s  T = 1.0520  eta 12 s
+step  389875/400000  1465.2 steps/s  T = 1.0515  eta 7 s
+step  397200/400000  1464.9 steps/s  T = 1.0508  eta 2 s
+step  400000/400000  1464.5 steps/s  T = 1.0486  eta 0 s
+done: 400000 steps in 273.1 s (1464.5 steps/s, 361.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/kalata_312
+runs/kalata_312 amp_A=114 max_A=66.7 min_A=-47.7 extracted=0 far=38.4 pore_nm=0.013 adsorbed=0.948 depth_A=-10.1 hp_A=-4.49 loop_A=2.31 chg_A=6.33 chg_head_A=-3.81 amp_A_sd=4.56 max_A_sd=3.38 min_A_sd=2.07 n_kb1=312 n_lipids=1.6e+03 frames=401 t_end_us=37.2 rc=7.6

@@ -1,0 +1,11 @@
+{
+  "title": "300 NaW and 300 DMPN in 81000 water",
+  "box": [30.07389259338379, 30.07389259338379, 30.07389259338379],
+  "types": ["H2O", "NaW", "DMPN"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 298,
+  "step_ns": 0.06444898858906965,
+  "frame_every": 400,
+  "water_stride": 1000,
+  "barostat": "off"
+}

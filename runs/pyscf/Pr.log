@@ -1,0 +1,8 @@
+Pr: propane, 11 atoms, charge +0, radii cosmo
+  step   1  E = -119.17872965 Eh  |g|max = 0.00511
+  step   2  E = -119.17902075 Eh  |g|max = 0.00486
+  step   3  E = -119.17922524 Eh  |g|max = 0.00212
+  step   4  E = -119.17930481 Eh  |g|max = 0.00156
+  step   5  E = -119.17936992 Eh  |g|max = 0.00161
+  step   6  E = -119.17941431 Eh  |g|max = 0.00090
+Pr done: 6 steps, 81 s, area 99.73 A^2, sigma -0.0036 ... +0.0032, outlying charge +0.0284 e

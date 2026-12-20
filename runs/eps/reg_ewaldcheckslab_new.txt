@@ -1,0 +1,6 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+1000 charges (net +0) in 19.13 x 19.13 x 19.13 r_c (slab, walls in z), Gamma = 1.28, sigma = 0.5, mesh spacing <= 0.5
+rms force (exact) 0.70843, rms error of the mesh 3.50e-4 (relative 4.94e-4), largest error 1.39e-3
+net mesh force -2.08e-5 4.66e-6 1.12e-5; largest |f| on an uncharged bead 0.00e0
+time: exact sum 0.26 s, mesh (two force evaluations of the whole system) 0.0074 s

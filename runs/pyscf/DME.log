@@ -1,0 +1,7 @@
+DME: dimethyl ether, 9 atoms, charge +0, radii cosmo
+  step   1  E = -155.09013714 Eh  |g|max = 0.00898
+  step   2  E = -155.09062298 Eh  |g|max = 0.00430
+  step   3  E = -155.09071177 Eh  |g|max = 0.00144
+  step   4  E = -155.09073459 Eh  |g|max = 0.00109
+  step   5  E = -155.09075840 Eh  |g|max = 0.00068
+DME done: 5 steps, 53 s, area 91.12 A^2, sigma -0.0059 ... +0.0145, outlying charge +0.0236 e

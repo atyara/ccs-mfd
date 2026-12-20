@@ -1,0 +1,27 @@
+{
+ "run": "runs/p/zn_anch_his10",
+ "walls": true,
+ "species": [
+  "His10"
+ ],
+ "n_per_species": {
+  "His10": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06248989593840045,
+ "t_end_us": 3.1244947969200227,
+ "end": {
+  "z_surf": 2.373920578956604,
+  "pulled": 0.0,
+  "zone_His10": 0.1408,
+  "contact_His10": 0.13760000000000003,
+  "tails_His10": 0.13760000000000003,
+  "zoneall_His10": 0.14200000000000002,
+  "contactall_His10": 0.1388,
+  "deep_His10": 0.1328,
+  "cluster": 5.581600000000001,
+  "largest": 17.52
+ },
+ "frames": 251
+}

@@ -1,0 +1,10 @@
+MeAc: methyl acetate, 11 atoms, charge +0, radii cosmo
+  step   1  E = -268.50835332 Eh  |g|max = 0.01574
+  step   2  E = -268.50913631 Eh  |g|max = 0.00691
+  step   3  E = -268.50950261 Eh  |g|max = 0.00746
+  step   4  E = -268.50967019 Eh  |g|max = 0.00630
+  step   5  E = -268.50980332 Eh  |g|max = 0.00203
+  step   6  E = -268.50987987 Eh  |g|max = 0.00194
+  step   7  E = -268.50992298 Eh  |g|max = 0.00156
+  step   8  E = -268.50994048 Eh  |g|max = 0.00067
+MeAc done: 8 steps, 179 s, area 116.12 A^2, sigma -0.0074 ... +0.0144, outlying charge +0.0227 e

@@ -1,0 +1,16 @@
+{
+  "title": "DPPC3 bilayer, 512 lipids, 20480 water",
+  "branch_pulse": "off",
+  "branch_traj": "runs/chain/s_PW_DPPC3_f_c0.85/traj.bin",
+  "branch_step": 20000,
+  "branch_seed": 7,
+  "topology_seed": 1,
+  "box": [21.243669509887695, 21.243669509887695, 21.225648880004883],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Pr", "Et"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.0383732882345838,
+  "frame_every": 2000,
+  "water_stride": 1,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

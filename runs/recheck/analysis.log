@@ -1,0 +1,56 @@
+runs\recheck\dmpc: 101 complete frames, 225600 beads
+runs\recheck\dmpc: 51 frames, eps in the middle 2.09, 1/C = 6.38 A / eps0 -> C = 1.39 uF/cm^2 (a slab of eps = 2 would be 12.8 A thick)
+runs\recheck\dmpc: 51 frames, eps in the middle 2.14, 1/C = 6.38 A / eps0 -> C = 1.39 uF/cm^2 (a slab of eps = 2 would be 12.8 A thick)
+runs\recheck\dmpc: 51 frames, eps in the middle 2.16, 1/C = 6.36 A / eps0 -> C = 1.39 uF/cm^2 (a slab of eps = 2 would be 12.7 A thick)
+runs\f0\dmpc: 51 frames, eps in the middle 2.02, 1/C = 6.67 A / eps0 -> C = 1.33 uF/cm^2 (a slab of eps = 2 would be 13.3 A thick)
+runs\recheck\t_k4: 21 complete frames, 232000 beads
+runs\recheck\t_k4: 11 frames, eps in the middle 2.15, 1/C = 5.82 A / eps0 -> C = 1.52 uF/cm^2 (a slab of eps = 2 would be 11.6 A thick)
+runs\recheck\t_k4: 11 frames, eps in the middle 2.18, 1/C = 5.81 A / eps0 -> C = 1.52 uF/cm^2 (a slab of eps = 2 would be 11.6 A thick)
+runs\recheck\t_k4: 11 frames, eps in the middle 2.26, 1/C = 5.80 A / eps0 -> C = 1.53 uF/cm^2 (a slab of eps = 2 would be 11.6 A thick)
+runs\r\t_k4: 11 frames, eps in the middle 2.33, 1/C = 6.85 A / eps0 -> C = 1.29 uF/cm^2 (a slab of eps = 2 would be 13.7 A thick)
+runs/recheck/t_k4: 4000 chains
+   r12  6.35 +- 2.15 A     real chain 2.43 +- 0.14 A
+   r13  8.93 +- 3.34 A     real chain 4.57 +- 0.35 A
+   r14  10.94 +- 4.20 A     real chain 6.53 +- 0.58 A
+   order S of the chain segments -0.004
+runs\recheck\q_c08_w13_x43_s1: 201 complete frames, 28834 beads
+runs\recheck\dmpe: 101 complete frames, 225600 beads
+runs\recheck\dmps_NaW: 101 complete frames, 232000 beads
+runs/recheck/dmps_NaW: NaW, 67.8 A^2 per lipid, 51 frames; 63 % of the cations within r_c of a phosphate (1.51 phosphates each); mid water 0.0071 M cation, 0.0000 M anion
+   d = 0.0 nm: residual charge -0.576 per lipid, theta 0.424, c(0) 5.484 M, K = 0.1 l/mol
+   d = 0.2 nm: residual charge -0.429 per lipid, theta 0.571, c(0) 3.038 M, K = 0.4 l/mol
+   d = 0.3 nm: residual charge -0.367 per lipid, theta 0.633, c(0) 2.233 M, K = 0.8 l/mol
+   d = 0.5 nm: residual charge -0.268 per lipid, theta 0.732, c(0) 1.193 M, K = 2.3 l/mol
+   d = 0.8 nm: residual charge -0.176 per lipid, theta 0.824, c(0) 0.520 M, K = 9.0 l/mol
+   d = 1.2 nm: residual charge -0.113 per lipid, theta 0.887, c(0) 0.219 M, K = 35.7 l/mol
+   d = 2.0 nm: residual charge -0.066 per lipid, theta 0.934, c(0) 0.078 M, K = 182.8 l/mol
+runs\recheck\dmps_CaW: 101 complete frames, 232000 beads
+runs/recheck/dmps_CaW: CaW, 63.3 A^2 per lipid, 51 frames; 75 % of the cations within r_c of a phosphate (1.66 phosphates each); mid water 0.0018 M cation, 0.0000 M anion
+   d = 0.0 nm: residual charge -0.576 per lipid, theta 0.212, c(0) 6.260 M, K = 0.0 l/mol
+   d = 0.2 nm: residual charge -0.375 per lipid, theta 0.312, c(0) 2.666 M, K = 0.2 l/mol
+   d = 0.3 nm: residual charge -0.294 per lipid, theta 0.353, c(0) 1.639 M, K = 0.3 l/mol
+   d = 0.5 nm: residual charge -0.178 per lipid, theta 0.411, c(0) 0.603 M, K = 1.2 l/mol
+   d = 0.8 nm: residual charge -0.089 per lipid, theta 0.455, c(0) 0.153 M, K = 5.5 l/mol
+   d = 1.2 nm: residual charge -0.048 per lipid, theta 0.476, c(0) 0.045 M, K = 20.1 l/mol
+   d = 2.0 nm: residual charge -0.025 per lipid, theta 0.487, c(0) 0.014 M, K = 68.2 l/mol
+runs\recheck\dmps_Ca50: 101 complete frames, 232000 beads
+runs/recheck/dmps_Ca50: CaW, 62.8 A^2 per lipid, 51 frames; 53 % of the cations within r_c of a phosphate (1.66 phosphates each); mid water 0.0506 M cation, 0.1008 M anion
+   d = 0.0 nm: residual charge -0.582 per lipid, theta 0.209, c(0) 6.645 M, K = 0.0 l/mol
+   d = 0.2 nm: residual charge -0.378 per lipid, theta 0.311, c(0) 2.883 M, K = 0.2 l/mol
+   d = 0.3 nm: residual charge -0.294 per lipid, theta 0.353, c(0) 1.799 M, K = 0.3 l/mol
+   d = 0.5 nm: residual charge -0.171 per lipid, theta 0.414, c(0) 0.687 M, K = 1.0 l/mol
+   d = 0.8 nm: residual charge -0.072 per lipid, theta 0.464, c(0) 0.201 M, K = 4.3 l/mol
+   d = 1.2 nm: residual charge -0.022 per lipid, theta 0.489, c(0) 0.081 M, K = 11.8 l/mol
+   d = 2.0 nm: residual charge -0.004 per lipid, theta 0.498, c(0) 0.056 M, K = 17.8 l/mol
+runs\recheck\ol_sheet_f075: 151 complete frames, 228800 beads
+runs/recheck/ol_sheet_f075: 1 aggregates, largest 3600 (sheet, cavity 0), mean size 3600, free 0.00; water around HAc 0.33 (buried 0.24), around HAcN 0.76; Na bound 0.88
+runs\recheck\ol_sheet_f100: 151 complete frames, 228800 beads
+runs/recheck/ol_sheet_f100: 4 aggregates, largest 2293 (micelle, cavity 0), mean size 900, free 0.00; water around HAc nan (buried nan), around HAcN 0.81; Na bound 0.80
+runs\recheck\ol_sheet_f050: 151 complete frames, 228800 beads
+runs/recheck/ol_sheet_f050: 1 aggregates, largest 3600 (sheet, cavity 0), mean size 3600, free 0.00; water around HAc 0.28 (buried 0.34), around HAcN 0.77; Na bound 0.85
+runs\recheck\ol_sheet_f025: 151 complete frames, 228800 beads
+runs/recheck/ol_sheet_f025: 1 aggregates, largest 3600 (sheet, cavity 0), mean size 3600, free 0.00; water around HAc 0.14 (buried 0.68), around HAcN 0.78; Na bound 0.82
+runs\recheck\ol_sheet_f000: 151 complete frames, 228800 beads
+runs/recheck/ol_sheet_f000: 1 aggregates, largest 3600 (sheet, cavity 0), mean size 3600, free 0.00; water around HAc 0.05 (buried 0.90), around HAcN nan; Na bound nan
+runs\recheck\oln_r4: 151 complete frames, 225592 beads
+runs/recheck/oln_r4: 1 aggregates, largest 2666 (sheet, hole fraction 0.000), box 42.2 -> 42.1 r_c wide, 46.5 A^2 per molecule and leaflet | sheet:2666:0

@@ -1,0 +1,23 @@
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, TriMeNH2P): 1.00 -> 18.25 (uncharged parents)
+  a(TriMeNH2P, TriMeNH2P): 50.00 -> 23.03 (uncharged parents)
+a_ij shifted by 37.6: a(H2O, H2O) = 60.63, 1/kappa = 36.3
+== DMPC bilayer, 1600 lipids, 200000 water
+N = 225600 beads, box = 42.209^3 r_c (24.9 nm), 201600 molecules, 24000 bonds, 3200 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 67.3 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    7670/60000  1533.3 steps/s  T = 1.0267  eta 34 s
+step   15360/60000  1534.9 steps/s  T = 1.0250  eta 29 s
+step   23060/60000  1536.1 steps/s  T = 1.0267  eta 24 s
+step   30610/60000  1529.4 steps/s  T = 1.0249  eta 19 s
+step   38180/60000  1526.2 steps/s  T = 1.0268  eta 14 s
+step   45770/60000  1524.7 steps/s  T = 1.0239  eta 9 s
+step   53289/60000  1521.7 steps/s  T = 1.0265  eta 4 s
+step   60000/60000  1518.3 steps/s  T = 1.0255  eta 0 s
+done: 60000 steps in 39.5 s (1518.3 steps/s, 342.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 30.3, total (head flanks) 48.6, head-head 36.6, water 50% 33.8
+area per lipid: 1.776 r_c^2 per leaflet = 62.0 A^2  (thesis convention L^2/N: 31.0 A^2)
+transmembrane exchange: 25 lipids in the other leaflet, 25 transitions
+output written to runs/m3/mem_a60

@@ -1,0 +1,24 @@
+== pv_r0_025
+thickness [A]: hydrophobic (FWHM tails) 28.9, total (head flanks) 45.6, head-head 35.4, water 50% 32.7
+transmembrane exchange: 254 lipids in the other leaflet, 358 transitions
+== pv_r0_05
+thickness [A]: hydrophobic (FWHM tails) 28.8, total (head flanks) 46.2, head-head 35.4, water 50% 32.6
+transmembrane exchange: 112 lipids in the other leaflet, 162 transitions
+== pv_r0_075
+thickness [A]: hydrophobic (FWHM tails) 28.8, total (head flanks) 47.2, head-head 35.4, water 50% 32.4
+transmembrane exchange: 50 lipids in the other leaflet, 60 transitions
+== r0zero series 1400
+thickness [A]: hydrophobic (FWHM tails) 25.5, total (head flanks) 41.4, head-head 30.9, water 50% 29.0
+== r0zero series 1600
+thickness [A]: hydrophobic (FWHM tails) 28.9, total (head flanks) 45.1, head-head 35.4, water 50% 32.8
+== r0zero series 1700
+thickness [A]: hydrophobic (FWHM tails) 30.7, total (head flanks) 47.4, head-head 36.9, water 50% 34.9
+== r0zero series 1800
+thickness [A]: hydrophobic (FWHM tails) 32.6, total (head flanks) 50.3, head-head 37.0, water 50% 36.7
+== r0zero series 2000
+thickness [A]: hydrophobic (FWHM tails) 36.1, total (head flanks) 54.9, head-head 38.6, water 50% 40.1
+== r0zero series 2200
+thickness [A]: hydrophobic (FWHM tails) 39.2, total (head flanks) 55.9, head-head 40.3, water 50% 42.8
+== r0zero series 2400
+thickness [A]: hydrophobic (FWHM tails) 46.0, total (head flanks) 63.4, head-head 38.9, water 50% 47.2
+ALLDONE

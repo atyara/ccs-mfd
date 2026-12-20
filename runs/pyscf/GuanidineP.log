@@ -1,0 +1,5 @@
+GuanidineP: guanidinium, 10 atoms, charge +1, radii cosmo
+  step   1  E = -205.96489848 Eh  |g|max = 0.01223
+  step   2  E = -205.96513885 Eh  |g|max = 0.00865
+  step   3  E = -205.96538393 Eh  |g|max = 0.00065
+GuanidineP done: 3 steps, 59 s, area 99.49 A^2, sigma -0.0214 ... +0.0020, outlying charge +0.0139 e

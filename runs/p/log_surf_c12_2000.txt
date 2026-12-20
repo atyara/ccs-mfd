@@ -1,0 +1,75 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v45.txt)
+C12E6: 2000 per interface, box 58.480 x 58.480 x 81.093 r_c (30.0 x 41.6 nm), water slab z = 11.31-69.79, r_c = 5.130 A, DME proxy EO, air repulsion 50, Me-air 43.9
+== C12E6 x 2000 per interface at water-air (double slab), 600000 water, 160000 air
+N = 832000 beads, box = 58.480^3 r_c (30.0 nm), 764000 molecules, 68000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.130 A, 1 step = 59.5 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     830/40000  163.5 steps/s  T = 1.0052  eta 240 s
+step    1440/40000  142.0 steps/s  T = 1.0030  eta 271 s
+step    2050/40000  135.0 steps/s  T = 1.0029  eta 281 s
+step    2660/40000  131.4 steps/s  T = 1.0031  eta 284 s
+step    3270/40000  129.3 steps/s  T = 1.0016  eta 284 s
+step    3880/40000  128.0 steps/s  T = 1.0019  eta 282 s
+step    4480/40000  126.8 steps/s  T = 1.0023  eta 280 s
+step    5090/40000  125.8 steps/s  T = 1.0023  eta 277 s
+step    5690/40000  125.1 steps/s  T = 1.0023  eta 274 s
+step    6300/40000  124.6 steps/s  T = 1.0014  eta 270 s
+step    6910/40000  124.3 steps/s  T = 1.0022  eta 266 s
+step    7520/40000  123.9 steps/s  T = 1.0022  eta 262 s
+step    8120/40000  123.6 steps/s  T = 1.0011  eta 258 s
+step    8730/40000  123.4 steps/s  T = 1.0009  eta 253 s
+step    9340/40000  123.2 steps/s  T = 1.0026  eta 249 s
+step    9950/40000  123.1 steps/s  T = 1.0021  eta 244 s
+step   10550/40000  122.9 steps/s  T = 1.0016  eta 240 s
+step   11160/40000  122.7 steps/s  T = 1.0012  eta 235 s
+step   11770/40000  122.6 steps/s  T = 1.0021  eta 230 s
+step   12370/40000  122.5 steps/s  T = 1.0025  eta 226 s
+step   12980/40000  122.4 steps/s  T = 1.0031  eta 221 s
+step   13590/40000  122.4 steps/s  T = 1.0022  eta 216 s
+step   14190/40000  122.2 steps/s  T = 1.0014  eta 211 s
+step   14800/40000  122.2 steps/s  T = 1.0019  eta 206 s
+step   15410/40000  122.1 steps/s  T = 1.0027  eta 201 s
+step   16010/40000  122.0 steps/s  T = 1.0009  eta 197 s
+step   16620/40000  122.0 steps/s  T = 1.0035  eta 192 s
+step   17230/40000  121.9 steps/s  T = 1.0019  eta 187 s
+step   17840/40000  121.9 steps/s  T = 1.0013  eta 182 s
+step   18440/40000  121.8 steps/s  T = 1.0009  eta 177 s
+step   19050/40000  121.8 steps/s  T = 1.0009  eta 172 s
+step   19660/40000  121.7 steps/s  T = 1.0012  eta 167 s
+step   20260/40000  121.7 steps/s  T = 1.0014  eta 162 s
+step   20870/40000  121.7 steps/s  T = 1.0007  eta 157 s
+step   21480/40000  121.6 steps/s  T = 1.0024  eta 152 s
+step   22080/40000  121.6 steps/s  T = 1.0014  eta 147 s
+step   22690/40000  121.6 steps/s  T = 1.0020  eta 142 s
+step   23300/40000  121.5 steps/s  T = 1.0024  eta 137 s
+step   23910/40000  121.5 steps/s  T = 1.0022  eta 132 s
+step   24510/40000  121.5 steps/s  T = 1.0028  eta 128 s
+step   25120/40000  121.5 steps/s  T = 1.0028  eta 123 s
+step   25730/40000  121.4 steps/s  T = 1.0027  eta 118 s
+step   26330/40000  121.4 steps/s  T = 1.0011  eta 113 s
+step   26940/40000  121.4 steps/s  T = 1.0020  eta 108 s
+step   27550/40000  121.4 steps/s  T = 1.0016  eta 103 s
+step   28150/40000  121.3 steps/s  T = 1.0000  eta 98 s
+step   28760/40000  121.3 steps/s  T = 1.0031  eta 93 s
+step   29370/40000  121.3 steps/s  T = 1.0019  eta 88 s
+step   29980/40000  121.3 steps/s  T = 1.0032  eta 83 s
+step   30580/40000  121.3 steps/s  T = 1.0010  eta 78 s
+step   31190/40000  121.3 steps/s  T = 1.0010  eta 73 s
+step   31800/40000  121.2 steps/s  T = 1.0024  eta 68 s
+step   32400/40000  121.2 steps/s  T = 1.0012  eta 63 s
+step   33010/40000  121.2 steps/s  T = 1.0033  eta 58 s
+step   33620/40000  121.2 steps/s  T = 1.0011  eta 53 s
+step   34220/40000  121.2 steps/s  T = 1.0015  eta 48 s
+step   34830/40000  121.2 steps/s  T = 1.0036  eta 43 s
+step   35440/40000  121.2 steps/s  T = 1.0018  eta 38 s
+step   36040/40000  121.1 steps/s  T = 1.0027  eta 33 s
+step   36650/40000  121.1 steps/s  T = 1.0026  eta 28 s
+step   37260/40000  121.1 steps/s  T = 1.0023  eta 23 s
+step   37870/40000  121.1 steps/s  T = 1.0014  eta 18 s
+step   38470/40000  121.1 steps/s  T = 1.0019  eta 13 s
+step   39080/40000  121.1 steps/s  T = 1.0023  eta 8 s
+step   39690/40000  121.1 steps/s  T = 1.0017  eta 3 s
+step   40000/40000  121.1 steps/s  T = 1.0040  eta 0 s
+done: 40000 steps in 330.4 s (121.1 steps/s, 100.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/p/surf_c12_2000
+runs/p/surf_c12_2000: gamma 2.873 +- 0.007, coverage 2.220/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 1.12 nm, tails in water 0.00, reach into air 1.5 nm, detached 0.0

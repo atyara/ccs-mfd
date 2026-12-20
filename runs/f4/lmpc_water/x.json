@@ -1,0 +1,165 @@
+{
+ "title": "DMPC bilayer, 1600 lipids, 250000 water, 3200 LMPC in the water",
+ "rc_A": 5.909760727369907,
+ "n_agg": 46,
+ "largest": 1779,
+ "largest_kind": "sheet",
+ "hole": 0.0,
+ "kinds": "sheet:1779:0;micelle:127:0;micelle:104:0;micelle:93:0;micelle:91:0;micelle:91:0;micelle:91:0;micelle:91:0;micelle:87:0;micelle:86:0;micelle:86:0;micelle:85:0;micelle:84:0;micelle:83:0;micelle:83:0;micelle:82:0;micelle:79:0;micelle:77:0;micelle:76:0;micelle:74:0;micelle:74:0;micelle:68:0;micelle:66:0;micelle:65:0;micelle:62:0;micelle:60:0;micelle:60:0;micelle:59:0;micelle:59:0;micelle:56:0;micelle:56:0;micelle:55:0;micelle:53:0;micelle:50:0;micelle:50:0;micelle:49:0;micelle:49:0;micelle:47:0;micelle:46:0;micelle:46:0;micelle:44:0;micelle:41:0;micelle:38:0;micelle:35:0;micelle:32:0;micelle:31:0",
+ "hole_max": 0.0,
+ "hole_end": 0.0,
+ "lx_start": 46.804581,
+ "lx_end": 38.167789,
+ "lz_end": 70.38369,
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 61,
+   "largest": 1651,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 1.0629807675788707,
+   "n_agg": 87,
+   "largest": 1774,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 2.1259615351577414,
+   "n_agg": 73,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 3.188942302736612,
+   "n_agg": 68,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 4.251923070315483,
+   "n_agg": 64,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 5.314903837894353,
+   "n_agg": 63,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 6.377884605473224,
+   "n_agg": 58,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 7.440865373052095,
+   "n_agg": 58,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 8.503846140630966,
+   "n_agg": 56,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 9.566826908209837,
+   "n_agg": 54,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 10.629807675788706,
+   "n_agg": 52,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 11.692788443367577,
+   "n_agg": 49,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 12.755769210946449,
+   "n_agg": 47,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 13.818749978525318,
+   "n_agg": 47,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 14.88173074610419,
+   "n_agg": 47,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 15.94471151368306,
+   "n_agg": 47,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 17.00769228126193,
+   "n_agg": 47,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 18.070673048840803,
+   "n_agg": 46,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 19.133653816419674,
+   "n_agg": 46,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 20.196634583998545,
+   "n_agg": 46,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 21.259615351577413,
+   "n_agg": 46,
+   "largest": 1779,
+   "kind": "sheet",
+   "hole": 0.0
+  }
+ ],
+ "n_molecules": 4800,
+ "area_per_molecule_A2": 21.199350676677746
+}

@@ -1,0 +1,35 @@
+{
+ "run": "runs/p/zn_anch_mix_Pro",
+ "walls": true,
+ "species": [
+  "His",
+  "Pro"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Pro": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06205012752348242,
+ "t_end_us": 2.482005100939297,
+ "end": {
+  "z_surf": 2.365521118044853,
+  "pulled": 0.0,
+  "zone_His": 0.05350000000000001,
+  "contact_His": 0.03550000000000001,
+  "tails_His": 0.046000000000000006,
+  "zoneall_His": 0.06400000000000002,
+  "contactall_His": 0.05600000000000001,
+  "deep_His": 0.029500000000000005,
+  "zone_Pro": 0.019,
+  "contact_Pro": 0.013500000000000002,
+  "tails_Pro": 0.0075,
+  "zoneall_Pro": 0.019,
+  "contactall_Pro": 0.013500000000000002,
+  "deep_Pro": 0.002,
+  "cluster": 1.0815000000000001,
+  "largest": 2.45
+ },
+ "frames": 201
+}

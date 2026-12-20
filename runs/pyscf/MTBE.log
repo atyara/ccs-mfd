@@ -1,0 +1,7 @@
+MTBE: methyl tert-butyl ether, 18 atoms, charge +0, radii cosmo
+  step   1  E = -273.07276214 Eh  |g|max = 0.01823
+  step   2  E = -273.07379878 Eh  |g|max = 0.00462
+  step   3  E = -273.07407808 Eh  |g|max = 0.00234
+  step   4  E = -273.07414894 Eh  |g|max = 0.00148
+  step   5  E = -273.07418660 Eh  |g|max = 0.00090
+MTBE done: 5 steps, 336 s, area 148.09 A^2, sigma -0.0054 ... +0.0152, outlying charge +0.0322 e

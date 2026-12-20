@@ -1,0 +1,7 @@
+TriMeNP: trimethylammonium, 14 atoms, charge +1, radii cosmo
+  step   1  E = -175.00342957 Eh  |g|max = 0.00218
+  step   2  E = -175.00347251 Eh  |g|max = 0.00275
+  step   3  E = -175.00349297 Eh  |g|max = 0.00129
+  step   4  E = -175.00351880 Eh  |g|max = 0.00106
+  step   5  E = -175.00353733 Eh  |g|max = 0.00061
+TriMeNP done: 5 steps, 122 s, area 117.95 A^2, sigma -0.0199 ... -0.0038, outlying charge +0.0186 e

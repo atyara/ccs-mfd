@@ -1,0 +1,10 @@
+PhOH: phenol, 13 atoms, charge +0, radii cosmo
+  step   1  E = -307.59552220 Eh  |g|max = 0.00823
+  step   2  E = -307.59584550 Eh  |g|max = 0.00934
+  step   3  E = -307.59614032 Eh  |g|max = 0.00307
+  step   4  E = -307.59622699 Eh  |g|max = 0.00262
+  step   5  E = -307.59626801 Eh  |g|max = 0.00181
+  step   6  E = -307.59628338 Eh  |g|max = 0.00116
+  step   7  E = -307.59629690 Eh  |g|max = 0.00135
+  step   8  E = -307.59630317 Eh  |g|max = 0.00078
+PhOH done: 8 steps, 324 s, area 133.27 A^2, sigma -0.0182 ... +0.0120, outlying charge +0.0265 e

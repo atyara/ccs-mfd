@@ -1,0 +1,250 @@
+\floatbarrier
+% =====================================================================
+\section{A particle set from COSMO-SAC, anchored on measurement}\label{sec:set}
+% =====================================================================
+
+The repulsions of the original set come from a campaign of force-field calculations that has to be
+repeated for every new fragment against all others. This section replaces them. The new set,
+\set{AA\_C08}, is computed in \num{0.3} seconds from one quantum-chemical surface charge calculation
+per fragment. It has the same 56 fragments and the same file format as \set{AA\_V01}, so that every
+molecule definition of the thesis can be used unchanged, plus three new ones: 1,2-dimethoxyethane, an
+ethylene oxide bead and a zwitterionic glycine bead. With the like pairs these 59 types have 1770
+repulsions. The three ion beads of \cref{sec:rev-ions} are not in the file; the engine adds them as
+charged copies of the water bead.
+
+\floatbarrier
+\subsection{From a sigma profile to a repulsion}\label{sec:cosmo}
+
+COSMO-SAC~\cite{lin2002,hsieh2010} describes a liquid as an ensemble of surface segments in pairwise
+contact. Each molecule is placed in a cavity in a perfect conductor~\cite{klamt1995}; the screening
+charge density $\sigma$ on the cavity surface, averaged over patches of the area
+$a_{\mathrm{eff}}=\qty{7.25}{\angstrom\squared}$, is collected into the sigma profile $p(\sigma)$, the
+distribution of surface area over charge density. In the 2010 version there are three profiles per
+molecule: surface that forms no hydrogen bonds, hydroxyl surface, and other donor or acceptor surface.
+Two segments with the charge densities $\sigma_m$ and $\sigma_n$ in contact have the exchange energy
+\begin{equation}
+  \Delta W(\sigma_m,\sigma_n) = c_{\mathrm{es}}(T)\,(\sigma_m+\sigma_n)^2
+     - c_{\mathrm{hb}}\,(\sigma_m-\sigma_n)^2 ,
+\end{equation}
+the misfit of the two charges and, for segments of opposite sign on hydrogen-bonding surface, the
+hydrogen-bond term. The activity coefficients $\Gamma(\sigma)$ of the segments of a mixture with the
+profile $p$ follow from the self-consistent equation
+\begin{equation}
+  \ln\Gamma(\sigma_m) = -\ln\Bigl[\sum_n p(\sigma_n)\,\Gamma(\sigma_n)\,
+      \exp\!\Bigl(-\frac{\Delta W(\sigma_m,\sigma_n)}{RT}\Bigr)\Bigr].
+\end{equation}
+All constants are those of the reference implementation~\cite{bell2020}; none was changed.
+
+\paragraph{Mapping to beads.}
+A DPD bead has no shape, but it has a volume, and a volume of liquid has a contact surface. We take a
+bead to be $N_{\mathrm{seg}}$ surface segments of its fragment,
+\begin{equation}\label{eq:nseg}
+  N_{\mathrm{seg}} = \frac{s\,V_{\mathrm b}}{a_{\mathrm{eff}}}, \qquad
+  s = \frac{A_{\mathrm{CH_2}}}{V_{\mathrm{CH_2}}} = \qty{0.79}{\perangstrom},
+\end{equation}
+where $s$, the contact area per volume of liquid, is taken from the CH$_2$ group: its cavity area is
+half the difference between hexane and butane, its volume in liquid alkanes is
+\qty{26.98}{\angstrom\cubed}. For $V_{\mathrm b}=\qty{68.8}{\angstrom\cubed}$ this gives
+$N_{\mathrm{seg}}=7.50$. The Flory--Huggins parameter of two beads is the excess free energy of
+mixing their segments at equal surface fractions,
+\begin{equation}\label{eq:chi-cosmo}
+  \chi_{ij} = N_{\mathrm{seg}}\,
+    \frac{\sum_\sigma \bigl[\theta\, p_i(\sigma)\,\bigl(\ln\Gamma_{\mathrm{mix}}-\ln\Gamma_i\bigr)
+        + (1-\theta)\, p_j(\sigma)\,\bigl(\ln\Gamma_{\mathrm{mix}}-\ln\Gamma_j\bigr)\bigr]}
+         {\theta\,(1-\theta)} \Bigg|_{\theta=1/2} ,
+\end{equation}
+and the repulsion follows as in \cref{eq:chi}, $\aij = 23.03 + 3.497\,kT^{*}\chi_{ij}$. Only the residual
+part of the model enters; the combinatorial part describes differences in molecular size and shape,
+which the beads do not have. Since this residual contribution to $\chi_{ij}$ scales with bead volume, a set belongs to
+one length unit, and the engine refuses a set whose bead volume differs from that of the run.
+
+\paragraph{Sigma profiles.}
+The profiles were computed for this work with PySCF~\cite{sun2020}: BP86 functional
+\cite{becke1988,perdew1986}, def2-TZVP basis~\cite{weigend2005}, conductor boundary, and the cavity
+radii that Klamt optimised for COSMO (H~1.30, C~2.00, N~1.83, O~1.72, S~2.16~\si{\angstrom}), because
+the constants of COSMO-SAC were fitted with these radii. With the common alternative of 1.2 times the
+Bondi radii, ethanol comes out too non-polar. Our own profiles make the set independent of profile
+databases whose licences do not allow redistribution.
+
+\paragraph{Two additions to the residual term.}
+The dispersion term of COSMO-SAC-dsp~\cite{hsieh2014} is a one-constant Margules term,
+$G^{\mathrm E}/RT = A\,x_1x_2$ with
+$A = w\bigl[\tfrac12(\epsilon_1+\epsilon_2)-\sqrt{\epsilon_1\epsilon_2}\bigr]$ from atomic dispersion
+parameters. Where both dispersion parameters are available, $A$ is added to $\chi_{ij}$
+independently of bead volume. The second addition concerns hydrogen-bond donors against
+fragments without any hydrogen-bonding surface, such as an alcohol against an alkane. At equal
+surface fractions the donor segments of \cref{eq:chi-cosmo} still pair with each other, so that the
+result is the cost of a contact in an associated liquid. In the particle model association is the
+beads meeting each other; a single donor bead surrounded by alkane has lost its hydrogen bonds. For
+these pairs $\chi$ is therefore taken at infinite dilution of the donor,
+$\chi_{ij}^{\mathrm{res}}=N_{\mathrm{seg}}\sum_\sigma p_i(\sigma)\,[\ln\Gamma_j(\sigma)-\ln\Gamma_i(\sigma)]$.
+At \qty{310}{\kelvin} the two additions together raise the ethane--ethanol repulsion from
+26.2 to 35.2 and the ethane--acetic acid repulsion from 28.1
+to 33.0.
+
+\floatbarrier
+\subsection{Charged fragments}\label{sec:ions}
+
+A sigma profile of a single ion in a conductor cannot be mixed with neutral segments: the model
+requires every segment population to be neutral. Ions are therefore evaluated as neutral pairs. The
+profiles of a cation and an anion are added into one population, $\chi$ of this population against
+every uncharged fragment is computed as above, and the table of all cation--anion combinations is
+split by least squares into one value per ion, with equal means for cations and anions as the one
+convention. This gives the contact statistics of a charged group: how its surface gets along with
+water, with an ester, with an alkyl chain.
+
+\paragraph{The Born energy as a many-body term.}
+What contact statistics cannot give is the energy of the field. An ion of radius $R$ in a medium of
+permittivity $\varepsilon$ carries the Born energy $q^2e^2/(8\pi\varepsilon_0\varepsilon R)$~\cite{born1920};
+moving a monovalent ion of \qty{3}{\angstrom} radius from water into an alkane costs about
+\num{40}\,$\kT$. It is this energy that makes a lipid membrane an insulator. In a pair repulsion it
+cannot be represented, because it depends on the surroundings of the ion as a whole and persists when
+the ion sits in a small water pocket. The engine therefore computes it explicitly, with the local
+permittivity around each charged bead:
+\begin{equation}\label{eq:born}
+  U_i = \frac{q_i^2\,\ell_0\,\kT}{2R_i}
+        \Bigl[\frac{f_i}{\varepsilon_1(i)} + \frac{1-f_i}{\varepsilon_2(i)} - \frac{1}{\varepsilon_{\mathrm w}}\Bigr],
+  \qquad
+  \varepsilon_k(i) = \frac{\sum_j w_k(r_{ij})\,\varepsilon_j}{\sum_j w_k(r_{ij})},
+\end{equation}
+where $\ell_0 = e^2/(4\pi\varepsilon_0\kT)$ is the Bjerrum length of the vacuum. The field energy of a
+charge on a sphere of radius $R_i$ is divided between two shells: the fraction $f_i = 1-R_i/\rc$ lies
+within $\rc$, the rest beyond. $\varepsilon_1$ and $\varepsilon_2$ are averages over the neighbours in
+the first shell ($r<\rc$, weight $w_1=(1-r^4)^2$) and in the second ($\rc<r<2\rc$), and
+$\varepsilon_j$ is the static permittivity of the liquid of fragment $j$: 74 for water, 1.9 for
+ethane, 7.1 for methyl acetate. $R_i$ is the radius of the sphere with the area of the ion's COSMO
+cavity (\qty{3.45}{\angstrom} for the phosphate bead, \qty{3.28}{\angstrom} for choline). The
+forces follow by differentiation; they act on the ion and on every neighbour that contributes to its
+permittivity, pushing water towards the ion and the ion towards water.
+
+The Ewald sum of \cref{sec:rev-ewald} screens every pair of charges with the permittivity of water.
+Where two ions meet in a medium of low permittivity they attract more strongly. A pair term corrects
+this within a range of $4\,\rc$,
+\begin{equation}\label{eq:bornpair}
+  P_{ij} = q_iq_j\,\Gamma_0\,\bigl(s_{ij}-\varepsilon_{\mathrm w}^{-1}\bigr)\,S(r_{ij})\,
+           \frac{\erf(r_{ij}/2\sigma_{\mathrm c})}{r_{ij}},
+  \qquad \frac{1}{s_{ij}} = \frac12\Bigl(\frac{1}{s_i}+\frac{1}{s_j}\Bigr),
+\end{equation}
+with $s_i$ the bracket of \cref{eq:born} without its last term, $\Gamma_0=\ell_0\kT/\rc$ and a
+switching function $S$ that is 1 up to $2\,\rc$ and 0 from $4\,\rc$ on. Without it, zwitterionic head
+groups in a dry environment would pay the Born energy twice and receive nothing for their
+neighbourhood. The Born term costs 17 to \qty{21}{\percent} of the speed.
+
+\floatbarrier
+\subsection{Anchoring the water pairs}\label{sec:anchor}
+
+COSMO-SAC predicts the logarithm of an activity coefficient at infinite dilution in water to within
+about one unit for most of the substances used here (\cref{tab:anchors}). For a membrane model this
+matters, because a bilayer is held together by the repulsion between
+alkyl beads and water, and its area responds to that one number. Where a measured activity
+coefficient $\ginf$ of a molecule in water is available from a readable source, the pair of its
+fragment with water is therefore corrected:
+\begin{equation}\label{eq:anchor}
+  \Delta\chi_{i\mathrm{w}} = N_{\mathrm{seg}}\,
+     \frac{\ln\ginf_{\mathrm{meas}} - \ln\ginf_{\mathrm{model}}}{A_{\mathrm{mol}}/a_{\mathrm{eff}}} .
+\end{equation}
+The deviation of the whole molecule is divided by its number of surface segments and multiplied by
+the segments of one bead. We fit $\ln\ginf$ by least squares against $1/T$ and limit the
+extrapolation to \qty{20}{\kelvin} beyond the measured interval. Beyond this limit we use
+the boundary value. A single measured value is held constant.
+The correction changes 22 of the 1770 pairs of the set; all pairs without water
+and all fragments without a readable measurement (amines, acetic acid, phenol, thiol, imidazole,
+phosphate) remain pure model.
+
+\begin{table}[!ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{The anchors of \set{AA\_C08}. $\ln\ginf$: logarithm of the activity coefficient at infinite
+    dilution in water at \qty{25}{\celsius}, from the measurements as described in the text and
+    from the model (for N-methylacetamide the experimental estimate is capped at
+    \qty{313.15}{\kelvin}); deviation per surface
+    segment of the molecule; correction $\Delta\chi$ of the bead pair; repulsion against water before
+    and after (for the alkyl beads the value of ethane). The peptide backbone beads carry the
+    correction of N-methylacetamide. The three molecules below the line did not enter the set; they
+    estimate the error of the fragments that are not anchored. Dimethyl ether: Henry constant over
+    vapour pressure, both from compilations.}
+  \label{tab:anchors}
+  \resizebox{\textwidth}{!}{\input{tables/anchors}}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.86\textwidth]{anker}
+  \caption{The anchoring of \set{AA\_C08}. Model and measured $\ln\ginf$ in water for the nine anchor
+    molecules and the three check molecules, and the resulting change of the repulsion between the
+    fragment and water.}
+  \label{fig:anchors}
+\end{figure}
+
+\Cref{tab:anchors,fig:anchors} show the size of the correction. Before it, the model was within
+$-0.08$ to $+0.04$ per surface segment of the measurement for all nine substances. For a bead this
+means 0.08 to 0.61 in $\chi$, or 0.3 to 2.2 in the repulsion. Alkyl beads become slightly more
+repulsive towards water (ethane $41.9\to 43.0$), alcohols and ethers slightly more hydrophilic
+(ethylene oxide $26.3\to 24.2$). Three molecules were held back as a check: toluene, 1,4-dioxane and
+dimethyl ether deviate by $+0.02$, $-0.03$ and $-0.05$ per segment, as much as the anchored
+substances did before the correction. This is the error to be expected for the fragments that could
+not be anchored.
+
+\floatbarrier
+\subsection{The new set beside the original one}\label{sec:set-compare}
+
+\Cref{fig:set-compare} shows what goes into the set and what comes out. The sigma profile is the only
+input per fragment (\cref{fig:set-compare}a). Ethane has all of its surface near zero charge density.
+Water has most of its surface far from zero on both sides, the hydrogens at negative and the oxygen
+at positive screening charge. Methyl acetate has the acceptor peak of its carbonyl oxygen and no donor
+surface; ethanol has a little of both next to the surface of its ethyl group. The misfit and
+hydrogen-bond energies between such distributions are all that distinguishes one pair of beads from
+another.
+
+The two sets have 24 uncharged fragments in common, not counting the copies that the file format
+keeps for peptide ends, backbone and disulfide bridges, and these have 276 unlike pairs
+(\cref{fig:set-compare}b). The sets are related, with a correlation coefficient of 0.84, but they are
+not the same table. The repulsions of \set{AA\_V01} lie between 10.6 and 40.2 and those of
+\set{AA\_C08} between 14.2 and 45.9; on average the new value is higher by 6.1, and the
+root-mean-square difference is 7.0. The clearest difference is where the values lie relative to the
+like-bead repulsion of 23.03: in the force-field set 203 of the 276 pairs are below it, so that most
+unlike beads attract each other more than like beads do, and in the new set 73 are. The pairs that
+matter most for a membrane, the alkyl beads against water, are the highest of the water pairs in both
+sets and move from 36.8--40.2 to 42.3--43.9.
+The experiments of \cref{sec:thesis-new} show which of the results of the thesis survive this
+exchange.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{set_compare}
+  \caption{Input and output of the new set. \textbf{a}~Sigma profiles of four fragments, summed over
+    the three kinds of surface: area of the cavity surface against its screening charge density.
+    \textbf{b}~Repulsions of \set{AA\_C08} against those of \set{AA\_V01} at \qty{310}{\kelvin} for
+    the 276 pairs of the 24 uncharged fragments that both sets contain; blue: pairs with water;
+    green: alkyl beads with water; dashed: equal values.}
+  \label{fig:set-compare}
+\end{figure}
+
+\floatbarrier
+\subsection{How the set came about, and what it does not contain}\label{sec:set-history}
+
+No value of \set{AA\_C08} was adjusted to a simulation. But the set did not appear in one step, and the
+order of events matters for what the tests of \cref{sec:new} are worth. A first version, with the
+residual term at equal surface fractions only, was run on the six experiments. Three shortcomings
+showed there. The ethylene oxide beads of C$_{12}$E$_6$ moved into the chain layer of the membrane like
+an oil. The acid groups of oleic acid buried themselves among the chains, so that a bilayer of acid and
+soap did not persist. And the phosphatidylserine membrane was a third wider than DMPC, whereas measured
+phosphatidylserine is not wider than phosphatidylcholine. They led
+to the dispersion term, to the rule for donors at infinite dilution and to the glycine bead. Each of
+the three is a term or rule without an adjustable number, and each was judged on activity
+coefficients and not on the simulations; but the simulations pointed to where the model was lacking.
+The anchoring followed as the last step. All results of \cref{sec:new} come from a complete new pass
+with the final set, which was not changed afterwards. The experiments are therefore not blind tests
+of the model terms. They are blind with respect to every number in the set.
+
+Three limitations follow from the construction. First, the ion beads are hydrated ions with the
+surface of water; an ion has no preference for a particular head group beyond its charge.
+\Cref{sec:b-ca} takes this up for calcium. Second, the permittivities for the Born term are tabulated
+values of the pure liquids, some of them at another temperature than that of the runs and some
+without a stated temperature. Three fragments have no liquid of their own: the phosphate bead takes
+the permittivity of trimethyl phosphate (21.3), the ethylene oxide bead that of triglyme (7.6), and
+the glycine zwitterion that of water at \qty{25}{\celsius}. The value for cis-butene (1.96) could
+not be traced to a source. Further assumptions for the protein and zinc systems are given in
+\cref{sec:p-inputs}. Third, fragments that occur only in a charged form in the molecules of
+interest, above all the phosphate, have no measurement to anchor on, so that their water pairs
+carry the full error of the model.

@@ -1,0 +1,20 @@
+{
+  "title": "Zn(Ri)2 (thesis 7.3): 100 His + 100 Trp above a Zn(Ri)2 monolayer (2360) at the bottom wall, amino acids above z = 19.1 r_c",
+  "n_beads": 306300,
+  "n_lipids": 2360,
+  "box_dpd": [49.59073257446289, 49.59073257446289, 41.516876220703125],
+  "rc_angstrom": 5.646216173286171,
+  "step_ns": 0.06463911588384633,
+  "steps": 40000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 197.9324493,
+  "steps_per_second": 202.08914779492903,
+  "threads": 32,
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "Me", "Imidazole", "HAcNBB", "Pyrrole", "Ph", "NaW", "ClW"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 2360,
+  "box_final": [49.59073257446289, 49.59073257446289, 41.516876220703125],
+  "barostat": "off"
+}

@@ -1,0 +1,65 @@
+C16E6: 500 per interface, box 43.642 x 43.642 x 136.859 r_c (30.0 x 94.1 nm), water slab z = 15.93-120.93, r_c = 6.874 A, DME proxy EtOH, air repulsion 50, Me-air 30
+== C16E6 x 500 per interface at water-air (double slab), 600000 water, 160000 air
+N = 782000 beads, box = 43.642^3 r_c (30.0 nm), 761000 molecules, 21000 bonds, 0 charged, backend = CPU (32 threads, AVX2/FMA)
+units: r_c = 6.874 A, 1 step = 78.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     185/20000  37.0 steps/s  T = 1.0052  eta 536 s
+step     369/20000  36.8 steps/s  T = 1.0050  eta 533 s
+step     548/20000  36.5 steps/s  T = 1.0041  eta 534 s
+step     732/20000  36.5 steps/s  T = 1.0029  eta 527 s
+step     918/20000  36.6 steps/s  T = 1.0017  eta 521 s
+step    1225/20000  40.7 steps/s  T = 1.0043  eta 461 s
+step    1577/20000  45.0 steps/s  T = 1.0036  eta 410 s
+step    1941/20000  48.4 steps/s  T = 1.0024  eta 373 s
+step    2310/20000  51.2 steps/s  T = 1.0029  eta 345 s
+step    2687/20000  53.6 steps/s  T = 1.0014  eta 323 s
+step    3061/20000  55.5 steps/s  T = 1.0026  eta 305 s
+step    3436/20000  57.2 steps/s  T = 1.0033  eta 290 s
+step    3810/20000  58.5 steps/s  T = 1.0018  eta 277 s
+step    4186/20000  59.7 steps/s  T = 1.0031  eta 265 s
+step    4555/20000  60.6 steps/s  T = 1.0014  eta 255 s
+step    4930/20000  61.5 steps/s  T = 1.0033  eta 245 s
+step    5307/20000  62.3 steps/s  T = 1.0034  eta 236 s
+step    5685/20000  63.0 steps/s  T = 1.0036  eta 227 s
+step    6060/20000  63.7 steps/s  T = 1.0020  eta 219 s
+step    6430/20000  64.2 steps/s  T = 1.0006  eta 211 s
+step    6797/20000  64.6 steps/s  T = 1.0024  eta 204 s
+step    7170/20000  65.1 steps/s  T = 1.0015  eta 197 s
+step    7545/20000  65.5 steps/s  T = 1.0023  eta 190 s
+step    7921/20000  65.9 steps/s  T = 1.0009  eta 183 s
+step    8298/20000  66.3 steps/s  T = 1.0015  eta 177 s
+step    8674/20000  66.6 steps/s  T = 1.0023  eta 170 s
+step    9050/20000  66.9 steps/s  T = 1.0018  eta 164 s
+step    9423/20000  67.2 steps/s  T = 1.0034  eta 157 s
+step    9800/20000  67.5 steps/s  T = 1.0003  eta 151 s
+step   10177/20000  67.7 steps/s  T = 1.0018  eta 145 s
+step   10554/20000  68.0 steps/s  T = 1.0018  eta 139 s
+step   10931/20000  68.2 steps/s  T = 1.0018  eta 133 s
+step   11304/20000  68.4 steps/s  T = 1.0017  eta 127 s
+step   11677/20000  68.6 steps/s  T = 1.0020  eta 121 s
+step   12052/20000  68.7 steps/s  T = 1.0027  eta 116 s
+step   12429/20000  68.9 steps/s  T = 1.0015  eta 110 s
+step   12805/20000  69.1 steps/s  T = 1.0031  eta 104 s
+step   13182/20000  69.3 steps/s  T = 1.0036  eta 98 s
+step   13560/20000  69.4 steps/s  T = 1.0007  eta 93 s
+step   13937/20000  69.6 steps/s  T = 1.0014  eta 87 s
+step   14310/20000  69.7 steps/s  T = 1.0020  eta 82 s
+step   14682/20000  69.8 steps/s  T = 1.0011  eta 76 s
+step   15058/20000  69.9 steps/s  T = 1.0012  eta 71 s
+step   15434/20000  70.0 steps/s  T = 1.0019  eta 65 s
+step   15811/20000  70.1 steps/s  T = 1.0015  eta 60 s
+step   16185/20000  70.2 steps/s  T = 1.0027  eta 54 s
+step   16555/20000  70.3 steps/s  T = 1.0018  eta 49 s
+step   16931/20000  70.4 steps/s  T = 1.0029  eta 44 s
+step   17307/20000  70.5 steps/s  T = 1.0020  eta 38 s
+step   17684/20000  70.6 steps/s  T = 1.0017  eta 33 s
+step   18060/20000  70.7 steps/s  T = 1.0021  eta 27 s
+step   18437/20000  70.8 steps/s  T = 1.0025  eta 22 s
+step   18813/20000  70.9 steps/s  T = 1.0025  eta 17 s
+step   19185/20000  70.9 steps/s  T = 1.0003  eta 11 s
+step   19559/20000  71.0 steps/s  T = 1.0031  eta 6 s
+step   19934/20000  71.1 steps/s  T = 1.0010  eta 1 s
+step   20000/20000  71.1 steps/s  T = 1.0013  eta 0 s
+done: 20000 steps in 281.4 s (71.1 steps/s, 55.6 M bead-steps/s); per step [ms]: bin 1.488 sort 0.829 gather 2.722 pair+bond 8.878 elec 0.000
+output written to runs/surfma30_c16_500
+runs/surfma30_c16_500: gamma 2.038 +- 0.014, coverage 0.555/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 2.03 nm, tails in water 0.00, reach into air 1.2 nm, detached 0.0

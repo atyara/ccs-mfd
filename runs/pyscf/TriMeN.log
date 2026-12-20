@@ -1,0 +1,8 @@
+TriMeN: trimethylamine, 13 atoms, charge +0, radii cosmo
+  step   1  E = -174.53533267 Eh  |g|max = 0.00946
+  step   2  E = -174.53594158 Eh  |g|max = 0.00340
+  step   3  E = -174.53609831 Eh  |g|max = 0.00174
+  step   4  E = -174.53615425 Eh  |g|max = 0.00127
+  step   5  E = -174.53617704 Eh  |g|max = 0.00109
+  step   6  E = -174.53620622 Eh  |g|max = 0.00053
+TriMeN done: 6 steps, 134 s, area 114.72 A^2, sigma -0.0046 ... +0.0189, outlying charge +0.0308 e

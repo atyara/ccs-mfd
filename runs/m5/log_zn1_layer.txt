@@ -1,0 +1,4 @@
+znw_his8         1000 Zn(Ri)2, frame 125: 0 of 196 cells empty, 0 thin, CV 0.19; heads at 1.3 1.6 1.9 2.1 2.5 nm; layer top (95 %) 2.1 nm, even film 1.1 nm
+znw_his8         1000 Zn(Ri)2, frame 250: 0 of 196 cells empty, 0 thin, CV 0.22; heads at 1.3 1.7 1.9 2.2 2.6 nm; layer top (95 %) 2.2 nm, even film 1.1 nm
+zns_his8         1000 Zn(Ri)2, frame 125: 0 of 196 cells empty, 0 thin, CV 0.15; heads at 0.5 1.0 1.2 1.4 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm
+zns_his8         1000 Zn(Ri)2, frame 250: 0 of 196 cells empty, 0 thin, CV 0.14; heads at 0.4 1.0 1.2 1.5 1.8 nm; layer top (95 %) 1.3 nm, even film 1.2 nm

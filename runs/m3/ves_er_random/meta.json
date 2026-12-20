@@ -1,0 +1,10 @@
+{
+  "title": "ER self-assembly (random), 1800 lipids, 294956 water",
+  "box": [48.07770919799805, 48.07770919799805, 48.07770919799805],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06701497373819908,
+  "frame_every": 1000,
+  "water_stride": 50,
+  "barostat": "off"
+}

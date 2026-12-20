@@ -1,0 +1,39 @@
+# DMP: dimethyl phosphate (COP(=O)(O)OC), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+   radius[15] 2.12
+end
+
+* xyz 0 1
+C      1.857296    -0.622540     0.459624
+O      0.892281     0.240198     1.024016
+P     -0.121770     0.998028     0.039231
+O     -1.016130     2.005564     0.682067
+O      0.829685     1.667731    -1.062242
+O     -0.876986    -0.148446    -0.792155
+C     -1.879624    -0.866143    -0.101680
+H      2.377493    -1.140856     1.269244
+H      1.381797    -1.367858    -0.183162
+H      2.589177    -0.047696    -0.113626
+H      0.396340     2.459041    -1.430510
+H     -1.466993    -1.320368     0.803309
+H     -2.257136    -1.657501    -0.753978
+H     -2.705429    -0.199154     0.159861
+*

@@ -1,0 +1,20 @@
+{
+  "title": "Kalata B1 x 216 on a plasma membrane (1450 lipids), 196668 water, k_BB = 0.1",
+  "n_beads": 238851,
+  "n_lipids": 1450,
+  "box_dpd": [43.01982116699219, 43.01982116699219, 43.01982116699219],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.07063832644451097,
+  "steps": 300000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1181.4769515,
+  "steps_per_second": 253.91946886405256,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "MeAcNH", "MeAcNHBB", "MeSHSS", "MeAcNHPD2", "Me", "PrOH", "AcNH2", "AzolidBB", "MeAcNHPD1", "Pyrrole", "Ph", "AzolidPD1", "MeAcNHPD3", "GuanidineP", "NaW", "ClW"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1450,
+  "box_final": [43.01982116699219, 43.01982116699219, 43.01982116699219],
+  "barostat": "off"
+}

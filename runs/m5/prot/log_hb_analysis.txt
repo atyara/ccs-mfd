@@ -1,0 +1,11 @@
+runs/m5/prot/hb_c10: Rg 23.36 +- 0.21 A [22.7, 24.0] (start 24.43); d12 41.0 (40.9) d13 34.6 (32.8) d14 50.4 (49.1) d23 50.7 (49.4) d24 42.2 (40.1) d34 41.4 (41.0) a134 82.7 (82.5) a243 74.8 (75.1) a234 53.4 (51.6) a143 42.9 (41.5)
+Traceback (most recent call last):
+  File "C:\Projects\ccs-dpd\tools\protein_analysis.py", line 174, in <module>
+    main()
+  File "C:\Projects\ccs-dpd\tools\protein_analysis.py", line 164, in main
+    o = analyse(run, from_step)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\ccs-dpd\tools\protein_analysis.py", line 65, in analyse
+    meta = json.load(open(os.path.join(run, "meta.json")))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/m5/prot/hb_c8\\meta.json'

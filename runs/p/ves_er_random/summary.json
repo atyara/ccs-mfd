@@ -1,0 +1,21 @@
+{
+  "title": "ER self-assembly (random), 1800 lipids, 294956 water",
+  "n_beads": 333390,
+  "n_lipids": 1800,
+  "box_dpd": [48.07770919799805, 48.07770919799805, 48.07770919799805],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06701497373819908,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1457.1003364,
+  "steps_per_second": 137.25890729950146,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN", "NaW", "ClW"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 24,
+  "final_largest_aggregate": 215,
+  "box_final": [48.07770919799805, 48.07770919799805, 48.07770919799805],
+  "barostat": "off"
+}

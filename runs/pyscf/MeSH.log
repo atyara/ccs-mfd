@@ -1,0 +1,10 @@
+MeSH: methanethiol, 6 atoms, charge +0, radii cosmo
+  step   1  E = -438.77536976 Eh  |g|max = 0.01095
+  step   2  E = -438.77576667 Eh  |g|max = 0.00407
+  step   3  E = -438.77587319 Eh  |g|max = 0.00226
+  step   4  E = -438.77592019 Eh  |g|max = 0.00185
+  step   5  E = -438.77596939 Eh  |g|max = 0.00220
+  step   6  E = -438.77603732 Eh  |g|max = 0.00191
+  step   7  E = -438.77607045 Eh  |g|max = 0.00140
+  step   8  E = -438.77608352 Eh  |g|max = 0.00084
+MeSH done: 8 steps, 34 s, area 84.78 A^2, sigma -0.0096 ... +0.0111, outlying charge +0.0227 e

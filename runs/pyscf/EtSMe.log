@@ -1,0 +1,10 @@
+EtSMe: ethyl methyl sulfide, 12 atoms, charge +0, radii cosmo
+  step   1  E = -517.42651308 Eh  |g|max = 0.00711
+  step   2  E = -517.42693154 Eh  |g|max = 0.00379
+  step   3  E = -517.42722870 Eh  |g|max = 0.00378
+  step   4  E = -517.42730284 Eh  |g|max = 0.00301
+  step   5  E = -517.42740199 Eh  |g|max = 0.00140
+  step   6  E = -517.42743871 Eh  |g|max = 0.00107
+  step   7  E = -517.42746376 Eh  |g|max = 0.00108
+  step   8  E = -517.42749197 Eh  |g|max = 0.00094
+EtSMe done: 8 steps, 159 s, area 124.95 A^2, sigma -0.0066 ... +0.0118, outlying charge +0.0288 e

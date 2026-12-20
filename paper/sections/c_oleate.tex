@@ -1,0 +1,125 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Rupture of a periodic DMPC--oleate sheet}\label{sec:oleate}
+
+One periodic sheet of DMPC with four oleates per lipid tore in the detergent experiment of
+\cref{sec:det}, and three repeats did not. This appendix settles by counting what a single run
+cannot: eight further starts, each followed more than three times as long as the original run,
+and the same eight starts in a box of fixed area.
+
+\paragraph{Matched conditions.}
+The rupture in \cref{fig:det} was absent from the first three repeats.
+We used the same conditions (\cref{sec:repeats}) for seeds 4 to 11, varying the
+molecular arrangement, velocities and pair noise. At $\Rdet=4$ we used 533 DMPC,
+2133 oleates, 2133 hydrated sodium ions and \num{197867} water beads with \set{AA\_C08}
+at \qty{310}{\kelvin}. Each seed ran for \num{500000} steps at zero target tension
+(\qty{33.27}{\micro\second} on the thesis clock) and, after separate minimisation,
+for \num{150000} steps at fixed box lengths (\qty{46.68}{\angstrom\squared} per
+molecule). We saved every bead every 1000 steps.
+
+\paragraph{What counts as an opening.}
+We projected all hydrophobic beads onto a square grid with
+$\lfloor L_x/(2\rc)\rfloor$ cells per side. The fraction $H$ of empty cells depends on
+grid resolution and measures neither pore area exactly nor permeability.
+We counted an opening at the first of ten consecutive samples with $H>0.01$.
+All ten must fall within the observation window. For local measurements we traced
+the episode back to the first nonzero sample after the last zero, denoted by $t_0$.
+
+\paragraph{Observation time.}
+Only seeds 4 and 10 opened by \num{150000} steps. Seeds 9, 11, 5 and 8 followed
+between steps \num{315000} and \num{410000} (\cref{tab:oleate,fig:oleate}).
+Seeds 6 and 7 had $H=0$ throughout. All six openings remained above \qty{1}{\percent}
+and ended with $H$ between \qty{31}{\percent} and \qty{41}{\percent}.
+Treating seeds as independent trials, exact \qty{95}{\percent} binomial intervals for
+the two cumulative fractions are 3--65 and 35--97\%. Shifting the grid by half a cell
+in both directions leaves both counts unchanged. Raising the threshold to 5 or
+\qty{10}{\percent} gives one opening in the short window and six in the long one.
+Seed 10 had insufficient time to meet either stricter criterion by step \num{150000}.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering\small
+  \captionof{table}{DMPC and oleate at $\Rdet=4$. Onset and subscripts give steps in
+    thousands. A dash means no sustained opening by the end of the run. $H$ is in
+    percent. $B$ counts frames with a water path before $t_0$ or over the entire
+    run if there was no opening. Exposure times differ.}
+  \label{tab:oleate}
+  \input{tables/oleate}
+\end{minipage}\par
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.84\linewidth]{p_oleate}
+  \captionof{figure}{\textbf{a}~Projected openings under zero target tension.
+    The dashed line marks the end of the original run. \textbf{b}~Box area divided by
+    1333 for trajectories that open, aligned at $t_0$. The dotted line gives the
+    area used in the fixed-box controls. After rupture this measure includes the hole.}
+  \label{fig:oleate}
+\end{minipage}\par
+
+\clearpage
+\paragraph{Box response.}
+Over the \num{10000} steps after $t_0$ the projected area per molecule increased
+by 1.6 to \qty{2.5}{\angstrom\squared} in the six runs. Expansion is not required
+for rupture. By \num{150000} steps three sheets had opened at fixed area and two
+under zero target tension. Only seed 4 opened in both. The three discordant pairs
+give little information about the effect of area control on incidence.
+
+\paragraph{Water paths in the long runs.}
+For each complete solvent trajectory we searched for water paths until one sample
+after $t_0$, or the end of a run without an opening. We located candidate paths in
+the core relative to a smoothed local chain midplane. In a cylinder of radius
+$2\rc$ we required a connected set of water beads with neighbour distances at most
+$\rc$ to reach beyond $\pm3.5\rc$ on both sides. A path in one sample is evidence of
+hydration. It gives no flux. In the first three repeats (\cref{sec:repeats}) we found
+four isolated samples in total, two for seed 1 and one each for seeds 2 and 3.
+For seed 4 paths appeared at steps 6000 to 9000 and the first empty cell at step 8000
+(\cref{fig:oleate-section}). In all six long runs with rupture a water path was
+present in both preceding frames, within \qty{1.7}{\nano\metre} of the future opening
+centre. In the two runs without rupture all seven detections were isolated.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{p_oleate_section}
+  \captionof{figure}{Seed 4 under zero target tension. Each section shows
+    \qty{8}{\nano\metre} by \qty{8}{\nano\metre} through a slab of depth $2\rc$
+    at the same fractional lateral coordinates, centred on the opening at step 8000.
+    The water-path test uses the three-dimensional coordinates.}
+  \label{fig:oleate-section}
+\end{minipage}\par
+
+\paragraph{Local changes in the original run.}
+Only one water bead in 100 was saved, so we used the complete chain and head positions.
+At step \num{58000} the largest projected disc free of chain beads had radius
+$1.59\rc$, up from $0.51\rc$ one sample earlier. At step \num{57000} a disc of radius
+$2.5\rc$ at the subsequent opening contained 178 chain beads, against a median of 246
+at $20\times20$ uniformly spaced sites. Head separation was \qty{2.49}{\nano\metre}
+against a median of \qty{3.38}{\nano\metre}, using the mean phosphate and carboxylate
+heights on either side of the chain midplane. Of 26 heads there, 17 were oleate.
+This retrospective comparison identifies a locally depleted patch. It gives no evidence
+for an oleate-rich precursor at this site.
+
+\paragraph{The growing rim.}
+In the six long runs with openings we located points farther than $1.2\rc$ from every
+projected chain bead on a $110\times110$ grid. Heads within $2\rc$ of these points
+defined the rim. From 4000 to \num{12000} steps after $t_0$ the median oleate fraction
+across these runs was \qty{87.4}{\percent} at the rim and \qty{79.5}{\percent}
+elsewhere, pooling head counts over time within each run. The corresponding fractions
+of molecular axes within \qty{30}{\degree} of the sheet plane were 61 and
+\qty{10}{\percent}, using the vector from the chain centroid to the head.
+These changes describe the exposed edge after opening.
+
+\paragraph{Numerical repeatability.}
+Two short seed-1 runs with the same executable and GPU started with identical bead
+positions. After 100 minimisation steps the root mean square distance between matching
+beads was $1.54\times10^{-4}\rc$. It reached $2.00\rc$ after 100 integration steps
+and $11.05\rc$ after 1000, allowing for periodicity and box scaling. Small numerical
+differences therefore suffice to separate trajectories at a fixed seed. We could
+reconstruct all 5996 successive box updates in the four earlier runs to within
+$1.6\times10^{-7}$ in log length. The tests identify no unique trigger for rupture.
+
+\paragraph{Reproduction.}
+Run \code{tools/run\_oleate.py} with Python once without arguments and once with
+\code{--fixed}. The commands and input hashes accompany the runs in \code{runs/oleate}.
+Run \code{tools/oleate\_analysis.py} to write \code{thesis2/oleate\_long.json},
+then \code{tools/paper\_oleate.py} for the table and figures.
+The separate short runs use \code{tools/oleate\_repeatability.py}.

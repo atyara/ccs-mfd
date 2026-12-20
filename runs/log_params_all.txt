@@ -1,0 +1,38 @@
+== seed2 --seed 2
+done: 50000 steps in 36.3 s (1376.0 steps/s, 310.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.7, total (head flanks) 49.2, head-head 38.4, water 50% 32.0
+transmembrane exchange: 8 lipids in the other leaflet, 12 transitions
+== seed3 --seed 3
+done: 50000 steps in 36.5 s (1370.1 steps/s, 309.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.7, total (head flanks) 49.3, head-head 38.4, water 50% 32.0
+transmembrane exchange: 13 lipids in the other leaflet, 17 transitions
+== kt1 --kt 1.0
+done: 50000 steps in 36.6 s (1366.2 steps/s, 308.2 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.7, total (head flanks) 49.1, head-head 38.4, water 50% 32.0
+transmembrane exchange: 5 lipids in the other leaflet, 11 transitions
+== T298 --temperature 298
+done: 50000 steps in 36.9 s (1355.7 steps/s, 305.8 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.8, total (head flanks) 49.2, head-head 38.4, water 50% 32.0
+transmembrane exchange: 9 lipids in the other leaflet, 17 transitions
+== lambda05 --lambda 0.5
+done: 50000 steps in 37.1 s (1346.4 steps/s, 303.7 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.7, total (head flanks) 49.4, head-head 38.4, water 50% 32.0
+transmembrane exchange: 14 lipids in the other leaflet, 26 transitions
+== r0zero --bond-r0 0
+done: 50000 steps in 38.4 s (1303.4 steps/s, 294.0 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.9, total (head flanks) 45.3, head-head 35.4, water 50% 32.9
+transmembrane exchange: 456 lipids in the other leaflet, 822 transitions
+== masses --masses molar
+done: 50000 steps in 37.1 s (1349.3 steps/s, 304.4 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.6, total (head flanks) 47.1, head-head 38.4, water 50% 32.1
+transmembrane exchange: 6 lipids in the other leaflet, 10 transitions
+== kt12 --kt 1.2
+done: 50000 steps in 37.5 s (1332.3 steps/s, 300.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 28.6, total (head flanks) 50.0, head-head 38.4, water 50% 31.9
+transmembrane exchange: 41 lipids in the other leaflet, 69 transitions
+== micelle
+micelle: 200 lipids, radius 6.34 r_c, centre z = 16.68, membrane z = 28.27 (half slab 4.25)
+done: 40000 steps in 33.3 s (1203.0 steps/s, 275.2 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+micelle: 200 lipids, radius 6.34 r_c, centre z = 16.68, membrane z = 28.27 (half slab 4.25)
+done: 40000 steps in 31.4 s (1274.1 steps/s, 291.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+ALLDONE

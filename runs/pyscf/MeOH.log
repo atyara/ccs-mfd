@@ -1,0 +1,10 @@
+MeOH: methanol, 6 atoms, charge +0, radii cosmo
+  step   1  E = -115.77894535 Eh  |g|max = 0.01410
+  step   2  E = -115.77958824 Eh  |g|max = 0.00421
+  step   3  E = -115.77974856 Eh  |g|max = 0.00267
+  step   4  E = -115.77982330 Eh  |g|max = 0.00281
+  step   5  E = -115.77992784 Eh  |g|max = 0.00243
+  step   6  E = -115.77997928 Eh  |g|max = 0.00218
+  step   7  E = -115.77999265 Eh  |g|max = 0.00113
+  step   8  E = -115.77999902 Eh  |g|max = 0.00048
+MeOH done: 8 steps, 53 s, area 68.32 A^2, sigma -0.0160 ... +0.0159, outlying charge +0.0182 e

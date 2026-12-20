@@ -1,0 +1,39 @@
+# AzolidP: pyrrolidinium (C1CC[NH2+]C1), charge 1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 1 1
+C      0.989862    -0.732122    -0.317068
+C     -0.311681    -1.192904     0.310156
+C     -1.269475    -0.066083    -0.019130
+N     -0.410472     1.165131     0.004183
+C      1.030616     0.744086     0.021564
+H      0.958968    -0.872296    -1.404233
+H      1.858449    -1.271370     0.071094
+H     -0.197302    -1.289703     1.396470
+H     -0.651346    -2.155009    -0.083397
+H     -2.075903     0.056081     0.708146
+H     -1.673023    -0.151602    -1.032796
+H     -0.621850     1.740942     0.830685
+H     -0.608544     1.751550    -0.818145
+H      1.580764     1.349381    -0.703098
+H      1.400936     0.923918     1.035570
+*

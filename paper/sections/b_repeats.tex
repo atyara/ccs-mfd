@@ -1,0 +1,120 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Repeats with complete solvent trajectories}\label{sec:repeats}
+
+Most conditions of the main text were run once, and the membrane runs stored only a sample of
+the water beads (one in 25 or one in 100). This appendix collects the checks made afterwards on
+the archive and on the evaluation: an audit of all long trajectories, a re-evaluation of the
+osmotic series frame by frame, and repeats of thirteen systems with every water bead saved.
+Where a check changed a number, the main text gives the corrected value. One repeat, the DMPC
+sheet with oleate, did not return the outcome of the original run; it is the starting point of
+\cref{sec:oleate,sec:bridges,sec:composition}.
+
+\paragraph{Audit of the archive.}
+For all 297 archived trajectories of at least \num{100000} steps we verified the file sizes and
+the last saved step. A correction of the counter-ion count for vesicles of mixed lipids leaves
+all 57 fusion systems with a single lipid species unchanged. Both stiff phosphate--choline runs logged all 1000 springs and gave a mean
+final distance of \qty{4.67}{\angstrom}, against 7.13 and \qty{7.29}{\angstrom} with the soft bond.
+
+\paragraph{Repeat protocol.}
+We repeated 13 systems with the same seed, particle set, time step, length and output
+interval, saving all water beads. We report the repeats separately. Two short osmotic
+runs with the same executable and seed gave identical coordinates before minimisation.
+Their root mean square separation reached $0.00024\,\rc$ after 100 minimisation steps
+and $1.65\,\rc$ after 100 integration steps.
+
+\paragraph{Single membranes.}
+We repeated DMPC, DMPE and three DMPS systems (\cref{tab:base}), the $k=4$ control
+(\cref{tab:chain}), five fatty-acid sheets (\cref{tab:soap}) and DMPC with oleate at
+$\Rdet=4$ (\cref{tab:det}). Choline peak separation is undefined without choline.
+Each density bin uses only frames covering its full width.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering\small
+  \captionof{table}{Single membranes that retained a sheet. The area per molecule in one
+    leaflet and the full width at half maximum of the chain density are taken over the
+    second half of each run. The last two columns count molecules in the opposite leaflet
+    at the end, irrespective of how often they crossed.}
+  \label{tab:repeats}
+  \input{tables/repeats}
+\end{minipage}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=0.94\textwidth]{p_repeats}
+  \captionof{figure}{Matched checks on DMPC. \textbf{a}~Capacitance using all water beads
+    and every possible offset of a systematic sample of one bead in 100 (left) or 25 (right)
+    on the same frames. Each point uses the same subset of beads throughout a trajectory.
+    \textbf{b}~Fraction of lipids closer to the other bilayer in the osmotic system started
+    at 13 water molecules per lipid, $x=0.043$, seed 1.}
+  \label{fig:repeats}
+\end{minipage}
+
+\clearpage
+\paragraph{Water sampling.}
+For the two runs of \cref{fig:repeats}a the weighted samples give
+$1.36\pm0.03$ and $1.49\pm\qty{0.03}{\micro\farad\per\centi\metre\squared}$
+(mean and standard deviation across offsets). Taking the reciprocal of the layer
+permittivity amplifies the effect of water-poor samples. The subsets share lipid
+coordinates and cannot give an uncertainty across independent runs.
+
+\paragraph{Two bilayers.}
+Reprocessing all \num{28829} frames of the 29 osmotic runs (\num{72000000} steps)
+reproduced the 13 recorded quantities per frame. The area per lipid of one leaflet
+is $4L_xL_y/N$ for $N$ lipids in two bilayers. The original summary used a factor of
+two. For seed 1 in \cref{fig:repeats}b the corrected second-half mean is
+\qty{61.13}{\angstrom\squared} and the repeat gives \qty{60.25}{\angstrom\squared}.
+The original run crosses the mixing threshold at step \num{167500}, the repeat never
+does. At the end 176 and 4 lipids, respectively, are closer to the other bilayer.
+The gap pressures are $46\pm19$ and $83\pm\qty{20}{\atm}$, with counting errors only.
+Replacing this run changes the five-run estimate by \qty{7}{\atm} and leaves it above
+the measured pressure (\cref{tab:p-osmotic}).
+
+\paragraph{Ion contacts.}
+With counter-ions alone the share of sodium ions within $\rc$ of a phosphate is
+\qty{63}{\percent} in both runs. For calcium the respective shares are
+\qty{76}{\percent} and \qty{75}{\percent}. Each calcium ion in contact touches
+1.66 phosphates on average in both runs (\cref{tab:bind}).
+
+\paragraph{Oleate.}
+At four oleate molecules per DMPC the fraction of empty grid cells first exceeded
+\qty{1}{\percent} at step \num{61000} in the original run. The repeat with seed 1 and
+two further runs with seeds 2 and 3 gave zero at all 150 sampling times.
+All four runs covered \num{150000} steps. The first two share a seed, so the four
+outcomes cannot be interpreted as four independent trials. \Cref{sec:oleate} examines
+the discrepancy with eight additional seeds.
+
+\paragraph{Earlier particle sets.}
+Twenty preliminary runs with \set{AA\_C02}, \set{AA\_C04} or \set{AA\_C07} also had
+an undefined choline distance or a box that contracted in the profile window.
+Their trajectories retained one water bead in 100. We repeated them with their own
+particle sets and all water beads saved, keeping them separate from the \set{AA\_C08} tests.
+Across the 297 original long runs, 17 water profiles lacked a pair of half-bulk
+crossings around a water-poor core. For these profiles the water-based thickness
+is undefined. The chain widths in \cref{tab:repeats} use a separate density profile.
+
+\paragraph{Reproduction.}
+Run \code{tools/check\_archived\_runs.py} and \code{tools/recheck\_osmotic.py} with Python.
+For the pressure tables and curves set \code{MFD\_Q\_ANALYSIS=runs/recheck/q}.
+Run \code{tools/repeat\_membranes.py} first without arguments, then with \code{--probe}
+and finally with \code{--analyse}. The results are in \code{thesis2/repeats.json}.
+The script \code{tools/paper\_repeats.py} writes \cref{tab:repeats} and draws \cref{fig:repeats}.
+Use \code{--oleate} for the additional seeds and \code{tools/repeat\_preliminary.py} for
+the earlier particle sets.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    file in \code{thesis2} & unit of observation \\
+    \midrule
+    \code{run\_audit.json} & original runs with a recorded summary \\
+    \code{recheck\_osmotic.json} & 29 osmotic series reanalysed frame by frame \\
+    \code{repeats.json} & 13 matched runs with complete water coordinates \\
+    \code{oleate\_long.json} & four earlier trajectories, eight long runs and eight fixed boxes \\
+    \code{bridge\_trials.csv} & 252 restarts at a water path and 42 from the preceding frame \\
+    \code{bridge\_energy.json} & 16 unforced branches at four sites with both outcomes \\
+    \code{oleate\_composition.csv} & 24 new runs and eight windows from the long runs \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}\par

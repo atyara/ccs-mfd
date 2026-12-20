@@ -1,0 +1,14 @@
+{
+ "run": "runs/p/edge_noborn_1000_s2",
+ "gamma_mN_m": 3.8962703148555393,
+ "gamma_sem": 0.1354190663213016,
+ "box_nm": 24.585595657816725,
+ "membrane_share": 0.5300841873100407,
+ "rank": 2,
+ "rank_share": 1.0,
+ "steps": 100000,
+ "shape": "hole",
+ "radius_nm": 9.508583576393955,
+ "lambda_pN": 37.048011925026685,
+ "lambda_sem": 1.287643509953332
+}

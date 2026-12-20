@@ -1,0 +1,34 @@
+# GuanidineP: guanidinium (NC(N)=[NH2+]), charge 1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[7] 1.83
+end
+
+* xyz 1 1
+N      0.705058     1.114323    -0.043585
+C     -0.000001     0.000001    -0.201345
+N     -1.308110     0.067318    -0.420485
+N      0.603051    -1.181641    -0.139963
+H      1.702858     1.090637     0.124518
+H      0.269820     2.027124    -0.085823
+H     -1.868228    -0.766606    -0.544024
+H     -1.791725     0.954955    -0.471809
+H      0.088881    -2.045584    -0.256795
+H      1.598394    -1.260528     0.025824
+*

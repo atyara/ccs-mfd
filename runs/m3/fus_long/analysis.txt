@@ -1,0 +1,402 @@
+{'n_out': 2200, 'n_in': 1800, 'n_mem': 4000, 'n_cargo': 45000, 'stride': 200}
+     0 0.000us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     0 lumen 45000 out     0 | water      0 | pore    0.0 | com -25.54 bulge  0.12 rin 15.36
+   300 0.020us hc   44 c     5 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     0 lumen 45000 out     0 | water      0 | pore    0.0 | com -24.38 bulge  0.54 rin 15.24
+   600 0.041us hc   41 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     0 lumen 44988 out    12 | water      0 | pore    0.0 | com -24.36 bulge  0.64 rin 15.03
+   900 0.061us hc   20 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     0 lumen 44977 out    23 | water    600 | pore    0.0 | com -25.19 bulge  0.81 rin 14.94
+  1200 0.082us hc   19 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     0 lumen 44951 out    47 | water    800 | pore    0.0 | com -24.49 bulge  1.01 rin 15.12
+  1500 0.102us hc   15 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44922 out    76 | water    800 | pore    0.0 | com -24.39 bulge  0.89 rin 15.02
+  1800 0.122us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44911 out    87 | water   1000 | pore    0.0 | com -25.03 bulge  1.12 rin 14.95
+  2100 0.143us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44897 out   101 | water    800 | pore    0.0 | com -24.51 bulge  0.88 rin 14.99
+  2400 0.163us hc   17 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     0 lumen 44869 out   125 | water    800 | pore    0.0 | com -24.35 bulge  0.86 rin 14.96
+  2700 0.184us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44849 out   149 | water   1200 | pore    0.0 | com -24.88 bulge  0.98 rin 14.93
+  3000 0.204us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44816 out   180 | water   1200 | pore    0.0 | com -24.48 bulge  0.80 rin 14.95
+  3300 0.225us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44800 out   194 | water   1200 | pore    0.0 | com -24.32 bulge  0.75 rin 14.98
+  3600 0.245us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44787 out   210 | water    800 | pore    0.0 | com -24.77 bulge  0.66 rin 14.95
+  3900 0.265us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44754 out   244 | water   1000 | pore    0.0 | com -24.54 bulge  0.80 rin 14.99
+  4200 0.286us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     0 lumen 44727 out   268 | water   1000 | pore    0.0 | com -24.33 bulge  0.72 rin 14.98
+  4500 0.306us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44712 out   280 | water   1400 | pore    0.0 | com -24.66 bulge  0.61 rin 14.98
+  4800 0.327us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     1 lumen 44684 out   309 | water   1400 | pore    0.0 | com -24.51 bulge  0.86 rin 15.01
+  5100 0.347us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44662 out   331 | water   1600 | pore    0.0 | com -24.32 bulge  1.01 rin 15.01
+  5400 0.367us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44627 out   358 | water   1800 | pore    0.0 | com -24.66 bulge  0.90 rin 15.07
+  5700 0.388us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44610 out   382 | water   2000 | pore    0.0 | com -24.60 bulge  0.98 rin 15.05
+  6000 0.408us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44600 out   390 | water   2400 | pore    0.0 | com -24.41 bulge  0.64 rin 15.04
+  6300 0.429us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44562 out   432 | water   2000 | pore    0.0 | com -24.65 bulge  0.67 rin 15.03
+  6600 0.449us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44553 out   438 | water   2400 | pore    0.0 | com -24.62 bulge  0.95 rin 15.03
+  6900 0.470us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44524 out   463 | water   2400 | pore    0.0 | com -24.40 bulge  0.93 rin 15.02
+  7200 0.490us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44511 out   480 | water   2600 | pore    0.0 | com -24.53 bulge  0.75 rin 15.01
+  7500 0.510us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44502 out   484 | water   2400 | pore    0.0 | com -24.55 bulge  0.92 rin 15.01
+  7800 0.531us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44462 out   527 | water   2800 | pore    0.0 | com -24.42 bulge  1.05 rin 15.02
+  8100 0.551us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44449 out   542 | water   2800 | pore    0.0 | com -24.57 bulge  0.91 rin 14.99
+  8400 0.572us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44422 out   561 | water   2800 | pore    0.0 | com -24.63 bulge  0.86 rin 14.95
+  8700 0.592us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44288 out   698 | water   2800 | pore    0.0 | com -24.51 bulge  0.92 rin 14.98
+  9000 0.612us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44374 out   612 | water   3200 | pore    0.0 | com -24.61 bulge  1.01 rin 15.01
+  9300 0.633us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44350 out   636 | water   3000 | pore    0.0 | com -24.71 bulge  1.25 rin 14.99
+  9600 0.653us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    1 | cargo trans     3 lumen 44335 out   654 | water   2800 | pore    0.0 | com -24.62 bulge  1.34 rin 14.99
+  9900 0.674us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44297 out   686 | water   3200 | pore    0.0 | com -24.71 bulge  1.14 rin 15.04
+ 10200 0.694us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44303 out   678 | water   3200 | pore    0.0 | com -24.82 bulge  1.18 rin 14.97
+ 10500 0.714us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 44264 out   721 | water   3200 | pore    0.0 | com -24.71 bulge  0.93 rin 14.96
+ 10800 0.735us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44258 out   728 | water   3800 | pore    0.0 | com -24.74 bulge  0.93 rin 15.02
+ 11100 0.755us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44233 out   755 | water   3600 | pore    0.0 | com -24.81 bulge  0.78 rin 15.01
+ 11400 0.776us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44213 out   771 | water   3400 | pore    0.0 | com -24.74 bulge  0.75 rin 15.02
+ 11700 0.796us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44175 out   810 | water   3800 | pore    0.0 | com -24.77 bulge  0.79 rin 15.02
+ 12000 0.817us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44154 out   829 | water   3800 | pore    0.0 | com -24.88 bulge  1.03 rin 14.98
+ 12300 0.837us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44121 out   861 | water   4000 | pore    0.0 | com -24.86 bulge  0.98 rin 15.00
+ 12600 0.857us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44101 out   885 | water   4000 | pore    0.0 | com -24.85 bulge  1.27 rin 15.01
+ 12900 0.878us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44070 out   917 | water   3800 | pore    0.0 | com -24.96 bulge  0.99 rin 15.02
+ 13200 0.898us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44047 out   939 | water   4000 | pore    0.0 | com -24.92 bulge  1.06 rin 14.95
+ 13500 0.919us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     3 lumen 44012 out   969 | water   3600 | pore    0.0 | com -24.92 bulge  1.09 rin 15.00
+ 13800 0.939us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     2 lumen 43990 out   991 | water   4200 | pore    0.0 | com -24.99 bulge  1.35 rin 15.01
+ 14100 0.959us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     4 lumen 43975 out  1005 | water   4400 | pore    0.0 | com -24.95 bulge  1.42 rin 15.00
+ 14400 0.980us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     4 lumen 43945 out  1037 | water   4600 | pore    0.0 | com -24.92 bulge  1.28 rin 14.96
+ 14700 1.000us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43936 out  1041 | water   4200 | pore    0.0 | com -25.03 bulge  1.25 rin 14.98
+ 15000 1.021us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43911 out  1060 | water   4400 | pore    0.0 | com -25.01 bulge  0.95 rin 15.01
+ 15300 1.041us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     4 lumen 43880 out  1102 | water   4400 | pore    0.0 | com -24.92 bulge  0.72 rin 14.99
+ 15600 1.062us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43864 out  1117 | water   4800 | pore    0.0 | com -24.96 bulge  0.73 rin 15.00
+ 15900 1.082us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43830 out  1154 | water   4600 | pore    0.0 | com -24.98 bulge  0.94 rin 14.93
+ 16200 1.102us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43806 out  1166 | water   4600 | pore    0.0 | com -24.95 bulge  0.82 rin 14.99
+ 16500 1.123us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43785 out  1190 | water   5000 | pore    0.0 | com -25.00 bulge  0.78 rin 14.97
+ 16800 1.143us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43759 out  1223 | water   4600 | pore    0.0 | com -24.96 bulge  0.72 rin 15.00
+ 17100 1.164us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43742 out  1239 | water   5000 | pore    0.0 | com -24.88 bulge  0.93 rin 15.01
+ 17400 1.184us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43716 out  1256 | water   5000 | pore    0.0 | com -24.89 bulge  0.95 rin 15.02
+ 17700 1.204us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     4 lumen 43695 out  1276 | water   5200 | pore    0.0 | com -24.83 bulge  1.06 rin 14.98
+ 18000 1.225us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43684 out  1296 | water   5400 | pore    0.0 | com -24.77 bulge  1.12 rin 14.97
+ 18300 1.245us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43664 out  1304 | water   5800 | pore    0.0 | com -24.77 bulge  0.86 rin 14.97
+ 18600 1.266us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43632 out  1344 | water   5800 | pore    0.0 | com -24.76 bulge  0.73 rin 14.97
+ 18900 1.286us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43616 out  1359 | water   5800 | pore    0.0 | com -24.74 bulge  0.87 rin 14.97
+ 19200 1.306us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43581 out  1393 | water   5800 | pore    0.0 | com -24.76 bulge  0.85 rin 15.03
+ 19500 1.327us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43555 out  1419 | water   6000 | pore    0.0 | com -24.82 bulge  0.81 rin 14.99
+ 19800 1.347us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43519 out  1446 | water   6000 | pore    0.0 | com -24.78 bulge  0.73 rin 15.04
+ 20100 1.368us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43510 out  1458 | water   6000 | pore    0.0 | com -24.77 bulge  0.96 rin 15.04
+ 20400 1.388us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43486 out  1481 | water   6200 | pore    0.0 | com -24.80 bulge  1.12 rin 15.00
+ 20700 1.409us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43475 out  1495 | water   6200 | pore    0.0 | com -24.77 bulge  0.99 rin 15.04
+ 21000 1.429us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43442 out  1535 | water   6000 | pore    0.0 | com -24.77 bulge  1.05 rin 15.05
+ 21300 1.449us hc   17 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43422 out  1541 | water   6400 | pore    0.0 | com -24.79 bulge  1.15 rin 15.01
+ 21600 1.470us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43393 out  1576 | water   6000 | pore    0.0 | com -24.72 bulge  0.98 rin 15.02
+ 21900 1.490us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43376 out  1599 | water   6400 | pore    0.0 | com -24.70 bulge  0.85 rin 15.04
+ 22200 1.511us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43361 out  1607 | water   6400 | pore    0.0 | com -24.67 bulge  0.86 rin 14.96
+ 22500 1.531us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43321 out  1656 | water   6200 | pore    0.0 | com -24.63 bulge  0.90 rin 15.04
+ 22800 1.551us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     5 lumen 43296 out  1670 | water   6600 | pore    0.0 | com -24.64 bulge  0.91 rin 14.98
+ 23100 1.572us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43264 out  1708 | water   6600 | pore    0.0 | com -24.63 bulge  0.80 rin 14.98
+ 23400 1.592us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43227 out  1741 | water   6800 | pore    0.0 | com -24.57 bulge  0.92 rin 15.01
+ 23700 1.613us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43220 out  1735 | water   6800 | pore    0.0 | com -24.52 bulge  0.74 rin 15.00
+ 24000 1.633us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43225 out  1745 | water   7200 | pore    0.0 | com -24.53 bulge  0.87 rin 15.01
+ 24300 1.654us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 43173 out  1793 | water   7200 | pore    0.0 | com -24.42 bulge  0.86 rin 15.00
+ 24600 1.674us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 43164 out  1807 | water   7200 | pore    0.0 | com -24.41 bulge  0.82 rin 15.00
+ 24900 1.694us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 43126 out  1833 | water   7200 | pore    0.0 | com -24.43 bulge  1.10 rin 14.96
+ 25200 1.715us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 43118 out  1846 | water   7000 | pore    0.0 | com -24.36 bulge  0.95 rin 14.98
+ 25500 1.735us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     6 lumen 43085 out  1883 | water   7200 | pore    0.0 | com -24.32 bulge  0.71 rin 14.97
+ 25800 1.756us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 43068 out  1888 | water   7200 | pore    0.0 | com -24.34 bulge  0.97 rin 15.04
+ 26100 1.776us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 43025 out  1941 | water   6800 | pore    0.0 | com -24.27 bulge  0.86 rin 15.04
+ 26400 1.796us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 43016 out  1944 | water   7400 | pore    0.0 | com -24.29 bulge  0.80 rin 15.01
+ 26700 1.817us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42996 out  1957 | water   7400 | pore    0.0 | com -24.31 bulge  0.94 rin 14.98
+ 27000 1.837us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42966 out  1996 | water   7000 | pore    0.0 | com -24.27 bulge  0.94 rin 15.04
+ 27300 1.858us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42977 out  1983 | water   7000 | pore    0.0 | com -24.21 bulge  0.97 rin 15.00
+ 27600 1.878us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42821 out  2130 | water   7400 | pore    0.0 | com -24.25 bulge  0.80 rin 14.99
+ 27900 1.898us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42916 out  2048 | water   7600 | pore    0.0 | com -24.22 bulge  0.71 rin 15.00
+ 28200 1.919us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42892 out  2071 | water   7600 | pore    0.0 | com -24.24 bulge  0.68 rin 15.01
+ 28500 1.939us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42868 out  2088 | water   7400 | pore    0.0 | com -24.24 bulge  0.73 rin 15.00
+ 28800 1.960us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42855 out  2110 | water   7800 | pore    0.0 | com -24.24 bulge  0.68 rin 15.00
+ 29100 1.980us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42807 out  2148 | water   7600 | pore    0.0 | com -24.24 bulge  0.71 rin 15.01
+ 29400 2.001us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42793 out  2162 | water   7600 | pore    0.0 | com -24.24 bulge  0.69 rin 15.02
+ 29700 2.021us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42788 out  2174 | water   7600 | pore    0.0 | com -24.27 bulge  0.77 rin 14.99
+ 30000 2.041us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42753 out  2199 | water   8400 | pore    0.0 | com -24.26 bulge  0.84 rin 15.00
+ 30300 2.062us hc   17 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42743 out  2222 | water   8600 | pore    0.0 | com -24.29 bulge  0.75 rin 14.99
+ 30600 2.082us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42690 out  2270 | water   8400 | pore    0.0 | com -24.26 bulge  0.72 rin 15.00
+ 30900 2.103us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42702 out  2263 | water   8000 | pore    0.0 | com -24.23 bulge  0.81 rin 15.03
+ 31200 2.123us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42680 out  2284 | water   8600 | pore    0.0 | com -24.24 bulge  0.70 rin 14.99
+ 31500 2.143us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     8 lumen 42651 out  2314 | water   8600 | pore    0.0 | com -24.21 bulge  0.85 rin 15.07
+ 31800 2.164us hc    7 c     3 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     8 lumen 42615 out  2350 | water   8600 | pore    0.0 | com -24.18 bulge  0.63 rin 15.01
+ 32100 2.184us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     8 lumen 42600 out  2360 | water   8600 | pore    0.0 | com -24.17 bulge  0.75 rin 15.02
+ 32400 2.205us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     8 lumen 42593 out  2366 | water   8600 | pore    0.0 | com -24.11 bulge  0.73 rin 15.02
+ 32700 2.225us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     8 lumen 42555 out  2398 | water   8200 | pore    0.0 | com -24.10 bulge  0.99 rin 15.06
+ 33000 2.246us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     7 lumen 42524 out  2435 | water   8600 | pore    0.0 | com -24.11 bulge  1.04 rin 15.00
+ 33300 2.266us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     9 lumen 42493 out  2460 | water   8800 | pore    0.0 | com -24.07 bulge  0.92 rin 15.02
+ 33600 2.286us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     9 lumen 42482 out  2476 | water   9000 | pore    0.0 | com -24.03 bulge  1.03 rin 15.01
+ 33900 2.307us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     9 lumen 42446 out  2501 | water   9200 | pore    0.0 | com -24.00 bulge  1.14 rin 15.04
+ 34200 2.327us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     9 lumen 42445 out  2507 | water   9000 | pore    0.0 | com -23.97 bulge  1.07 rin 14.98
+ 34500 2.348us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     8 lumen 42409 out  2541 | water   8600 | pore    0.0 | com -23.95 bulge  0.86 rin 14.96
+ 34800 2.368us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     9 lumen 42391 out  2563 | water   9000 | pore    0.0 | com -23.95 bulge  0.78 rin 14.99
+ 35100 2.388us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     8 lumen 42368 out  2587 | water   9200 | pore    0.0 | com -23.96 bulge  0.99 rin 14.96
+ 35400 2.409us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     9 lumen 42347 out  2601 | water   9000 | pore    0.0 | com -23.90 bulge  0.95 rin 14.99
+ 35700 2.429us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans     9 lumen 42315 out  2640 | water   9400 | pore    0.0 | com -23.89 bulge  0.85 rin 15.01
+ 36000 2.450us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    10 lumen 42276 out  2669 | water   9400 | pore    0.0 | com -23.87 bulge  0.97 rin 14.99
+ 36300 2.470us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42261 out  2689 | water   9200 | pore    0.0 | com -23.85 bulge  0.92 rin 14.95
+ 36600 2.490us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42234 out  2704 | water   9400 | pore    0.0 | com -23.86 bulge  0.96 rin 15.03
+ 36900 2.511us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    10 lumen 42126 out  2825 | water   9200 | pore    0.0 | com -23.80 bulge  0.91 rin 14.95
+ 37200 2.531us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42171 out  2771 | water   9400 | pore    0.0 | com -23.79 bulge  0.91 rin 14.99
+ 37500 2.552us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42178 out  2768 | water   9600 | pore    0.0 | com -23.78 bulge  0.84 rin 15.02
+ 37800 2.572us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42140 out  2796 | water   9200 | pore    0.0 | com -23.72 bulge  0.92 rin 14.96
+ 38100 2.593us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42135 out  2814 | water   9600 | pore    0.0 | com -23.65 bulge  1.13 rin 14.98
+ 38400 2.613us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    10 lumen 42097 out  2850 | water   9600 | pore    0.0 | com -23.58 bulge  1.16 rin 14.98
+ 38700 2.633us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42053 out  2892 | water   9800 | pore    0.0 | com -23.56 bulge  1.26 rin 15.02
+ 39000 2.654us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    10 lumen 42040 out  2899 | water   9800 | pore    0.0 | com -23.45 bulge  1.42 rin 14.99
+ 39300 2.674us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 42012 out  2927 | water  10000 | pore    0.0 | com -23.44 bulge  1.23 rin 14.98
+ 39600 2.695us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41985 out  2954 | water  10000 | pore    0.0 | com -23.45 bulge  0.77 rin 14.97
+ 39900 2.715us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41966 out  2974 | water  10000 | pore    0.0 | com -23.43 bulge  0.80 rin 14.99
+ 40200 2.735us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41957 out  2990 | water  10000 | pore    0.0 | com -23.42 bulge  0.76 rin 15.00
+ 40500 2.756us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41944 out  2995 | water   9800 | pore    0.0 | com -23.42 bulge  0.92 rin 15.03
+ 40800 2.776us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41893 out  3048 | water  10000 | pore    0.0 | com -23.39 bulge  0.70 rin 15.02
+ 41100 2.797us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41913 out  3030 | water   9800 | pore    0.0 | com -23.39 bulge  0.98 rin 15.00
+ 41400 2.817us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41860 out  3082 | water  10200 | pore    0.0 | com -23.40 bulge  0.79 rin 15.01
+ 41700 2.838us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41843 out  3094 | water  10200 | pore    0.0 | com -23.36 bulge  0.80 rin 15.03
+ 42000 2.858us hc   14 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41810 out  3134 | water  10200 | pore    0.0 | com -23.39 bulge  0.95 rin 14.99
+ 42300 2.878us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41791 out  3153 | water  10600 | pore    0.0 | com -23.38 bulge  1.40 rin 14.99
+ 42600 2.899us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41779 out  3167 | water  10400 | pore    0.0 | com -23.34 bulge  0.71 rin 14.99
+ 42900 2.919us hc   20 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    10 lumen 41779 out  3171 | water  10600 | pore    0.0 | com -23.33 bulge  0.87 rin 15.00
+ 43200 2.940us hc   17 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41744 out  3186 | water  10600 | pore    0.0 | com -23.29 bulge  0.88 rin 15.02
+ 43500 2.960us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    11 lumen 41726 out  3213 | water  10400 | pore    0.0 | com -23.31 bulge  0.95 rin 14.99
+ 43800 2.980us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    13 lumen 41699 out  3238 | water  10400 | pore    0.0 | com -23.28 bulge  0.98 rin 15.01
+ 44100 3.001us hc   19 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    13 lumen 41684 out  3241 | water  10600 | pore    0.0 | com -23.24 bulge  1.07 rin 15.01
+ 44400 3.021us hc   18 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    14 lumen 41651 out  3285 | water  10400 | pore    0.0 | com -23.25 bulge  1.10 rin 14.98
+ 44700 3.042us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    16 lumen 41631 out  3296 | water  10400 | pore    0.0 | com -23.30 bulge  1.00 rin 14.99
+ 45000 3.062us hc   16 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    16 lumen 41544 out  3380 | water  10600 | pore    0.0 | com -23.31 bulge  0.95 rin 14.97
+ 45300 3.082us hc   17 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    15 lumen 41566 out  3359 | water  10400 | pore    0.0 | com -23.32 bulge  0.77 rin 14.98
+ 45600 3.103us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    15 lumen 41558 out  3384 | water  11000 | pore    0.0 | com -23.31 bulge  0.95 rin 14.95
+ 45900 3.123us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    14 lumen 41563 out  3378 | water  10800 | pore    0.0 | com -23.31 bulge  0.89 rin 15.01
+ 46200 3.144us hc   18 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    15 lumen 41508 out  3421 | water  10800 | pore    0.0 | com -23.41 bulge  1.03 rin 14.97
+ 46500 3.164us hc   18 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    16 lumen 41498 out  3436 | water  10400 | pore    0.0 | com -23.45 bulge  1.05 rin 15.00
+ 46800 3.185us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    15 lumen 41473 out  3451 | water  10800 | pore    0.0 | com -23.50 bulge  1.04 rin 15.03
+ 47100 3.205us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    18 lumen 41458 out  3473 | water  11000 | pore    0.0 | com -23.55 bulge  1.00 rin 15.02
+ 47400 3.225us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    18 lumen 41436 out  3488 | water  11000 | pore    0.0 | com -23.58 bulge  1.21 rin 15.04
+ 47700 3.246us hc   19 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    18 lumen 41383 out  3551 | water  11000 | pore    0.0 | com -23.59 bulge  1.16 rin 15.02
+ 48000 3.266us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    19 lumen 41369 out  3553 | water  11000 | pore    0.0 | com -23.65 bulge  1.33 rin 15.01
+ 48300 3.287us hc   17 c     2 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    20 lumen 41350 out  3578 | water  11000 | pore    0.0 | com -23.73 bulge  1.13 rin 14.99
+ 48600 3.307us hc   15 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    18 lumen 41353 out  3565 | water  11000 | pore    0.0 | com -23.81 bulge  1.16 rin 15.04
+ 48900 3.327us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    19 lumen 41324 out  3590 | water  11000 | pore    0.0 | com -23.88 bulge  1.13 rin 14.96
+ 49200 3.348us hc   15 c     2 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    20 lumen 41327 out  3607 | water  10800 | pore    0.0 | com -23.94 bulge  1.22 rin 15.00
+ 49500 3.368us hc   15 c     3 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    20 lumen 41268 out  3654 | water  10200 | pore    0.0 | com -24.01 bulge  1.05 rin 15.00
+ 49800 3.389us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    20 lumen 41169 out  3756 | water  11200 | pore    0.0 | com -24.02 bulge  1.24 rin 14.96
+ 50100 3.409us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    19 lumen 41241 out  3693 | water  11200 | pore    0.0 | com -24.08 bulge  1.04 rin 15.00
+ 50400 3.429us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    21 lumen 41211 out  3706 | water  11200 | pore    0.0 | com -24.11 bulge  1.00 rin 14.98
+ 50700 3.450us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    21 lumen 41167 out  3760 | water  11200 | pore    0.0 | com -24.13 bulge  1.05 rin 15.04
+ 51000 3.470us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    21 lumen 41170 out  3742 | water  11200 | pore    0.0 | com -24.17 bulge  0.77 rin 15.04
+ 51300 3.491us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    19 lumen 41122 out  3794 | water  11200 | pore    0.0 | com -24.17 bulge  0.62 rin 15.06
+ 51600 3.511us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    20 lumen 41119 out  3806 | water  11000 | pore    0.0 | com -24.25 bulge  0.83 rin 15.01
+ 51900 3.532us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    22 lumen 41079 out  3847 | water  11200 | pore    0.0 | com -24.29 bulge  0.73 rin 14.97
+ 52200 3.552us hc   18 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    22 lumen 41070 out  3839 | water  11400 | pore    0.0 | com -24.30 bulge  0.88 rin 15.02
+ 52500 3.572us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    21 lumen 41048 out  3872 | water  11400 | pore    0.0 | com -24.39 bulge  0.74 rin 15.00
+ 52800 3.593us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    22 lumen 41031 out  3892 | water  11600 | pore    0.0 | com -24.44 bulge  0.87 rin 15.04
+ 53100 3.613us hc   18 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    23 lumen 41012 out  3914 | water  11600 | pore    0.0 | com -24.46 bulge  0.83 rin 15.03
+ 53400 3.634us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    23 lumen 40973 out  3946 | water  11600 | pore    0.0 | com -24.54 bulge  1.07 rin 14.97
+ 53700 3.654us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    23 lumen 40947 out  3981 | water  11600 | pore    0.0 | com -24.61 bulge  1.08 rin 14.99
+ 54000 3.674us hc   10 c     2 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    24 lumen 40941 out  3976 | water  11400 | pore    0.0 | com -24.59 bulge  1.01 rin 15.03
+ 54300 3.695us hc   15 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    24 lumen 40913 out  4004 | water  11600 | pore    0.0 | com -24.65 bulge  1.11 rin 14.97
+ 54600 3.715us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    25 lumen 40893 out  4032 | water  11400 | pore    0.0 | com -24.71 bulge  0.95 rin 14.94
+ 54900 3.736us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    24 lumen 40897 out  4018 | water  11400 | pore    0.0 | com -24.77 bulge  1.05 rin 14.99
+ 55200 3.756us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    27 lumen 40856 out  4065 | water  11600 | pore    0.0 | com -24.79 bulge  1.28 rin 14.97
+ 55500 3.777us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    28 lumen 40843 out  4076 | water  11800 | pore    0.0 | com -24.86 bulge  1.03 rin 15.00
+ 55800 3.797us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    29 lumen 40816 out  4098 | water  11600 | pore    0.0 | com -24.89 bulge  1.13 rin 14.94
+ 56100 3.817us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    30 lumen 40774 out  4133 | water  11600 | pore    0.0 | com -24.94 bulge  1.26 rin 14.98
+ 56400 3.838us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    31 lumen 40751 out  4162 | water  11600 | pore    0.0 | com -24.99 bulge  1.40 rin 14.98
+ 56700 3.858us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    32 lumen 40757 out  4158 | water  11600 | pore    0.0 | com -25.01 bulge  1.47 rin 14.99
+ 57000 3.879us hc   18 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    31 lumen 40711 out  4207 | water  11800 | pore    0.0 | com -25.01 bulge  1.32 rin 14.99
+ 57300 3.899us hc   19 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    31 lumen 40682 out  4224 | water  11400 | pore    0.0 | com -25.04 bulge  1.23 rin 15.01
+ 57600 3.919us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    32 lumen 40670 out  4232 | water  11600 | pore    0.0 | com -25.03 bulge  1.28 rin 15.00
+ 57900 3.940us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    33 lumen 40672 out  4249 | water  11600 | pore    0.0 | com -25.02 bulge  0.88 rin 15.00
+ 58200 3.960us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    34 lumen 40622 out  4292 | water  11800 | pore    0.0 | com -25.01 bulge  0.93 rin 14.97
+ 58500 3.981us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    33 lumen 40596 out  4312 | water  11600 | pore    0.0 | com -25.02 bulge  0.99 rin 15.03
+ 58800 4.001us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    34 lumen 40571 out  4322 | water  12000 | pore    0.0 | com -24.99 bulge  0.97 rin 14.99
+ 59100 4.021us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    35 lumen 40571 out  4335 | water  12000 | pore    0.0 | com -24.92 bulge  1.42 rin 15.01
+ 59400 4.042us hc   11 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    35 lumen 40523 out  4367 | water  11800 | pore    0.0 | com -24.90 bulge  1.23 rin 15.01
+ 59700 4.062us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    36 lumen 40508 out  4372 | water  12000 | pore    0.0 | com -24.89 bulge  0.81 rin 15.01
+ 60000 4.083us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    36 lumen 40489 out  4417 | water  12200 | pore    0.0 | com -24.86 bulge  0.67 rin 15.00
+ 60300 4.103us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    35 lumen 40456 out  4432 | water  12200 | pore    0.0 | com -24.87 bulge  0.72 rin 15.00
+ 60600 4.124us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    36 lumen 40464 out  4439 | water  12000 | pore    0.0 | com -24.85 bulge  0.69 rin 15.08
+ 60900 4.144us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    36 lumen 40413 out  4500 | water  12000 | pore    0.0 | com -24.90 bulge  0.74 rin 14.98
+ 61200 4.164us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    38 lumen 40314 out  4582 | water  12200 | pore    0.0 | com -24.90 bulge  0.93 rin 14.97
+ 61500 4.185us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    38 lumen 40376 out  4509 | water  12400 | pore    0.0 | com -24.90 bulge  0.82 rin 14.96
+ 61800 4.205us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    37 lumen 40360 out  4523 | water  12600 | pore    0.0 | com -24.89 bulge  0.89 rin 14.98
+ 62100 4.226us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    37 lumen 40332 out  4564 | water  12800 | pore    0.0 | com -24.91 bulge  0.84 rin 15.00
+ 62400 4.246us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    39 lumen 40330 out  4565 | water  12600 | pore    0.0 | com -24.90 bulge  0.76 rin 15.00
+ 62700 4.266us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    38 lumen 40309 out  4584 | water  12600 | pore    0.0 | com -24.85 bulge  1.03 rin 14.98
+ 63000 4.287us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    40 lumen 40289 out  4598 | water  12600 | pore    0.0 | com -24.82 bulge  0.95 rin 15.01
+ 63300 4.307us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    38 lumen 40298 out  4592 | water  12800 | pore    0.0 | com -24.79 bulge  0.70 rin 15.00
+ 63600 4.328us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    39 lumen 40262 out  4644 | water  13200 | pore    0.0 | com -24.74 bulge  0.78 rin 15.00
+ 63900 4.348us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    39 lumen 40245 out  4654 | water  13000 | pore    0.0 | com -24.76 bulge  0.74 rin 14.98
+ 64200 4.369us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    40 lumen 40231 out  4671 | water  13400 | pore    0.0 | com -24.72 bulge  0.76 rin 14.99
+ 64500 4.389us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    38 lumen 40214 out  4683 | water  13000 | pore    0.0 | com -24.66 bulge  0.96 rin 14.99
+ 64800 4.409us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    39 lumen 40187 out  4713 | water  13000 | pore    0.0 | com -24.70 bulge  0.96 rin 14.99
+ 65100 4.430us hc   17 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    39 lumen 40164 out  4736 | water  13200 | pore    0.0 | com -24.70 bulge  1.14 rin 14.99
+ 65400 4.450us hc   14 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    38 lumen 40152 out  4754 | water  13000 | pore    0.0 | com -24.71 bulge  0.92 rin 14.98
+ 65700 4.471us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    40 lumen 40109 out  4799 | water  13400 | pore    0.0 | com -24.67 bulge  1.02 rin 15.00
+ 66000 4.491us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    40 lumen 40112 out  4780 | water  13200 | pore    0.0 | com -24.65 bulge  0.98 rin 15.00
+ 66300 4.511us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    39 lumen 39998 out  4904 | water  13000 | pore    0.0 | com -24.68 bulge  0.93 rin 14.97
+ 66600 4.532us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    1 | cargo trans    39 lumen 40077 out  4821 | water  13400 | pore    0.0 | com -24.72 bulge  0.95 rin 14.99
+ 66900 4.552us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    40 lumen 40062 out  4837 | water  13200 | pore    0.0 | com -24.78 bulge  0.88 rin 15.00
+ 67200 4.573us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    40 lumen 39907 out  5004 | water  13400 | pore    0.0 | com -24.78 bulge  0.86 rin 14.98
+ 67500 4.593us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    42 lumen 39989 out  4907 | water  13200 | pore    0.0 | com -24.80 bulge  0.67 rin 15.02
+ 67800 4.613us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    42 lumen 39939 out  4959 | water  13800 | pore    0.0 | com -24.83 bulge  0.73 rin 15.00
+ 68100 4.634us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    41 lumen 39937 out  4956 | water  13600 | pore    0.0 | com -24.75 bulge  0.71 rin 14.97
+ 68400 4.654us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    41 lumen 39899 out  4991 | water  13800 | pore    0.0 | com -24.81 bulge  0.76 rin 14.96
+ 68700 4.675us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    41 lumen 39923 out  4964 | water  13600 | pore    0.0 | com -24.81 bulge  0.98 rin 15.00
+ 69000 4.695us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    41 lumen 39903 out  4983 | water  13800 | pore    0.0 | com -24.84 bulge  0.71 rin 14.99
+ 69300 4.716us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    42 lumen 39836 out  5048 | water  13600 | pore    0.0 | com -24.88 bulge  0.72 rin 15.01
+ 69600 4.736us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    43 lumen 39865 out  5029 | water  13600 | pore    0.0 | com -24.84 bulge  0.82 rin 14.97
+ 69900 4.756us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    41 lumen 39814 out  5070 | water  13600 | pore    0.0 | com -24.86 bulge  0.95 rin 14.99
+ 70200 4.777us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    42 lumen 39796 out  5105 | water  13600 | pore    0.0 | com -24.83 bulge  1.14 rin 15.01
+ 70500 4.797us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    41 lumen 39790 out  5104 | water  14000 | pore    0.0 | com -24.84 bulge  0.79 rin 15.02
+ 70800 4.818us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    43 lumen 39738 out  5152 | water  13600 | pore    0.0 | com -24.87 bulge  0.97 rin 14.96
+ 71100 4.838us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    43 lumen 39707 out  5191 | water  13600 | pore    0.0 | com -24.87 bulge  1.14 rin 14.97
+ 71400 4.858us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    43 lumen 39708 out  5174 | water  14000 | pore    0.0 | com -24.85 bulge  1.02 rin 14.96
+ 71700 4.879us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    41 lumen 39666 out  5233 | water  14000 | pore    0.0 | com -24.82 bulge  0.83 rin 15.00
+ 72000 4.899us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    44 lumen 39655 out  5229 | water  13600 | pore    0.0 | com -24.84 bulge  1.09 rin 14.96
+ 72300 4.920us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    43 lumen 39654 out  5227 | water  13800 | pore    0.0 | com -24.78 bulge  0.99 rin 14.96
+ 72600 4.940us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    44 lumen 39626 out  5260 | water  14000 | pore    0.0 | com -24.76 bulge  1.13 rin 15.00
+ 72900 4.961us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    48 lumen 39623 out  5262 | water  14000 | pore    0.0 | com -24.81 bulge  0.88 rin 14.97
+ 73200 4.981us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    47 lumen 39494 out  5404 | water  13800 | pore    0.0 | com -24.84 bulge  0.96 rin 14.99
+ 73500 5.001us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    50 lumen 39584 out  5307 | water  13800 | pore    0.0 | com -24.85 bulge  0.89 rin 14.97
+ 73800 5.022us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    48 lumen 39557 out  5333 | water  14000 | pore    0.0 | com -24.87 bulge  1.26 rin 14.99
+ 74100 5.042us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    49 lumen 39535 out  5356 | water  13800 | pore    0.0 | com -24.87 bulge  1.00 rin 14.97
+ 74400 5.063us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    50 lumen 39504 out  5375 | water  14200 | pore    0.0 | com -24.84 bulge  0.87 rin 14.97
+ 74700 5.083us hc    6 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    50 lumen 39497 out  5396 | water  14400 | pore    0.0 | com -24.81 bulge  0.89 rin 15.00
+ 75000 5.103us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    49 lumen 39462 out  5404 | water  14400 | pore    0.0 | com -24.81 bulge  0.60 rin 15.03
+ 75300 5.124us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    52 lumen 39431 out  5433 | water  14600 | pore    0.0 | com -24.78 bulge  1.09 rin 14.98
+ 75600 5.144us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    50 lumen 39410 out  5472 | water  14600 | pore    0.0 | com -24.81 bulge  0.77 rin 14.96
+ 75900 5.165us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    49 lumen 39409 out  5479 | water  14000 | pore    0.0 | com -24.79 bulge  0.74 rin 14.96
+ 76200 5.185us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    51 lumen 39346 out  5513 | water  14000 | pore    0.0 | com -24.74 bulge  0.94 rin 15.00
+ 76500 5.205us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    51 lumen 39330 out  5537 | water  14600 | pore    0.0 | com -24.71 bulge  1.02 rin 14.95
+ 76800 5.226us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    52 lumen 39352 out  5531 | water  14600 | pore    0.0 | com -24.67 bulge  1.00 rin 14.98
+ 77100 5.246us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    53 lumen 39339 out  5540 | water  14400 | pore    0.0 | com -24.67 bulge  0.85 rin 15.03
+ 77400 5.267us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    53 lumen 39305 out  5570 | water  14800 | pore    0.0 | com -24.62 bulge  0.89 rin 15.02
+ 77700 5.287us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    53 lumen 39288 out  5587 | water  14800 | pore    0.0 | com -24.58 bulge  0.65 rin 14.97
+ 78000 5.308us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    54 lumen 39245 out  5639 | water  14800 | pore    0.0 | com -24.56 bulge  0.92 rin 15.00
+ 78300 5.328us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    54 lumen 39222 out  5652 | water  14600 | pore    0.0 | com -24.52 bulge  0.90 rin 14.96
+ 78600 5.348us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    55 lumen 39231 out  5659 | water  14600 | pore    0.0 | com -24.45 bulge  1.11 rin 14.96
+ 78900 5.369us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    54 lumen 39182 out  5692 | water  14600 | pore    0.0 | com -24.45 bulge  0.85 rin 15.01
+ 79200 5.389us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    58 lumen 39198 out  5653 | water  14400 | pore    0.0 | com -24.50 bulge  0.70 rin 14.97
+ 79500 5.410us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    56 lumen 39139 out  5738 | water  15000 | pore    0.0 | com -24.53 bulge  0.71 rin 14.95
+ 79800 5.430us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    58 lumen 39129 out  5739 | water  14800 | pore    0.0 | com -24.54 bulge  0.79 rin 14.98
+ 80100 5.450us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    59 lumen 39126 out  5760 | water  14800 | pore    0.0 | com -24.53 bulge  0.78 rin 15.01
+ 80400 5.471us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    59 lumen 39059 out  5809 | water  15000 | pore    0.0 | com -24.51 bulge  0.81 rin 15.01
+ 80700 5.491us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    59 lumen 39017 out  5846 | water  15200 | pore    0.0 | com -24.54 bulge  0.95 rin 15.01
+ 81000 5.512us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    60 lumen 39010 out  5862 | water  14800 | pore    0.0 | com -24.53 bulge  1.04 rin 15.02
+ 81300 5.532us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    60 lumen 38992 out  5867 | water  15000 | pore    0.0 | com -24.58 bulge  1.06 rin 14.96
+ 81600 5.553us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    60 lumen 38957 out  5900 | water  15200 | pore    0.0 | com -24.58 bulge  1.02 rin 14.99
+ 81900 5.573us hc    2 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    60 lumen 38957 out  5900 | water  15200 | pore    0.0 | com -24.58 bulge  0.70 rin 14.96
+ 82200 5.593us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    59 lumen 38956 out  5915 | water  15400 | pore    0.0 | com -24.59 bulge  0.84 rin 14.96
+ 82500 5.614us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    60 lumen 38945 out  5914 | water  15400 | pore    0.0 | com -24.60 bulge  0.99 rin 14.99
+ 82800 5.634us hc    2 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    60 lumen 38903 out  5964 | water  15400 | pore    0.0 | com -24.62 bulge  0.81 rin 14.98
+ 83100 5.655us hc    2 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    63 lumen 38881 out  5975 | water  15400 | pore    0.0 | com -24.58 bulge  0.71 rin 14.97
+ 83400 5.675us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    62 lumen 38869 out  6003 | water  15400 | pore    0.0 | com -24.60 bulge  0.82 rin 15.01
+ 83700 5.695us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    62 lumen 38817 out  6041 | water  15400 | pore    0.0 | com -24.64 bulge  0.79 rin 14.96
+ 84000 5.716us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    61 lumen 38810 out  6048 | water  15200 | pore    0.0 | com -24.69 bulge  0.86 rin 14.97
+ 84300 5.736us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    61 lumen 38797 out  6061 | water  15400 | pore    0.0 | com -24.72 bulge  0.83 rin 14.95
+ 84600 5.757us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    63 lumen 38792 out  6060 | water  15400 | pore    0.0 | com -24.74 bulge  0.72 rin 14.99
+ 84900 5.777us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    63 lumen 38752 out  6103 | water  15200 | pore    0.0 | com -24.80 bulge  0.81 rin 14.95
+ 85200 5.797us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    64 lumen 38736 out  6122 | water  15600 | pore    0.0 | com -24.88 bulge  0.82 rin 14.99
+ 85500 5.818us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    65 lumen 38713 out  6128 | water  15600 | pore    0.0 | com -24.89 bulge  0.76 rin 14.98
+ 85800 5.838us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    65 lumen 38660 out  6196 | water  15400 | pore    0.0 | com -24.94 bulge  0.72 rin 15.01
+ 86100 5.859us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    64 lumen 38662 out  6186 | water  15400 | pore    0.0 | com -25.00 bulge  0.93 rin 14.98
+ 86400 5.879us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    65 lumen 38632 out  6210 | water  15200 | pore    0.0 | com -24.97 bulge  0.81 rin 14.97
+ 86700 5.900us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    66 lumen 38595 out  6257 | water  15400 | pore    0.0 | com -24.96 bulge  0.58 rin 14.95
+ 87000 5.920us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    64 lumen 38583 out  6268 | water  15800 | pore    0.0 | com -24.93 bulge  0.89 rin 14.97
+ 87300 5.940us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    65 lumen 38566 out  6291 | water  15800 | pore    0.0 | com -24.91 bulge  0.84 rin 15.03
+ 87600 5.961us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    63 lumen 38588 out  6268 | water  15800 | pore    0.0 | com -24.91 bulge  0.76 rin 14.94
+ 87900 5.981us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    67 lumen 38547 out  6316 | water  16000 | pore    0.0 | com -24.91 bulge  0.92 rin 14.99
+ 88200 6.002us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    64 lumen 38516 out  6332 | water  16000 | pore    0.0 | com -24.89 bulge  0.92 rin 14.98
+ 88500 6.022us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    65 lumen 38532 out  6298 | water  16000 | pore    0.0 | com -24.82 bulge  1.05 rin 14.99
+ 88800 6.042us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    63 lumen 38488 out  6355 | water  15600 | pore    0.0 | com -24.83 bulge  0.91 rin 14.97
+ 89100 6.063us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    63 lumen 38469 out  6380 | water  15800 | pore    0.0 | com -24.77 bulge  0.86 rin 15.01
+ 89400 6.083us hc   16 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    69 lumen 38437 out  6409 | water  15400 | pore    0.0 | com -24.74 bulge  0.81 rin 14.98
+ 89700 6.104us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    68 lumen 38320 out  6524 | water  15800 | pore    0.0 | com -24.73 bulge  0.82 rin 15.00
+ 90000 6.124us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    68 lumen 38412 out  6438 | water  16200 | pore    0.0 | com -24.67 bulge  0.84 rin 14.97
+ 90300 6.145us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    66 lumen 38386 out  6473 | water  16200 | pore    1.0 | com -24.63 bulge  0.84 rin 14.94
+ 90600 6.165us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    70 lumen 38349 out  6506 | water  16200 | pore    0.0 | com -24.63 bulge  1.02 rin 14.97
+ 90900 6.185us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    70 lumen 38362 out  6486 | water  16000 | pore    0.0 | com -24.65 bulge  1.19 rin 14.94
+ 91200 6.206us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    70 lumen 38339 out  6513 | water  16200 | pore    0.0 | com -24.64 bulge  1.24 rin 14.97
+ 91500 6.226us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    70 lumen 38320 out  6512 | water  16400 | pore    0.0 | com -24.67 bulge  1.11 rin 15.01
+ 91800 6.247us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    71 lumen 38318 out  6524 | water  16400 | pore    0.0 | com -24.65 bulge  1.01 rin 15.00
+ 92100 6.267us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    1 | cargo trans    71 lumen 38284 out  6557 | water  16600 | pore    0.0 | com -24.68 bulge  1.20 rin 14.95
+ 92400 6.287us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    69 lumen 38255 out  6584 | water  16800 | pore    0.0 | com -24.71 bulge  1.08 rin 14.94
+ 92700 6.308us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    72 lumen 38233 out  6618 | water  16600 | pore    0.0 | com -24.71 bulge  0.96 rin 15.02
+ 93000 6.328us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    72 lumen 38208 out  6639 | water  16400 | pore    0.0 | com -24.70 bulge  0.90 rin 14.96
+ 93300 6.349us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    68 lumen 38177 out  6669 | water  17000 | pore    0.0 | com -24.68 bulge  0.82 rin 14.98
+ 93600 6.369us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    69 lumen 38147 out  6711 | water  16600 | pore    0.0 | com -24.66 bulge  0.65 rin 14.97
+ 93900 6.389us hc   10 c     1 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    72 lumen 38143 out  6706 | water  17000 | pore    0.0 | com -24.66 bulge  0.93 rin 14.98
+ 94200 6.410us hc    1 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    74 lumen 38110 out  6745 | water  16600 | pore    0.0 | com -24.60 bulge  0.76 rin 15.00
+ 94500 6.430us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    72 lumen 38083 out  6771 | water  16800 | pore    0.0 | com -24.55 bulge  0.75 rin 15.00
+ 94800 6.451us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    73 lumen 38067 out  6765 | water  16400 | pore    0.0 | com -24.52 bulge  0.98 rin 15.04
+ 95100 6.471us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    72 lumen 38050 out  6790 | water  16600 | pore    0.0 | com -24.54 bulge  0.73 rin 15.02
+ 95400 6.492us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    73 lumen 38064 out  6771 | water  16600 | pore    0.0 | com -24.61 bulge  1.00 rin 14.96
+ 95700 6.512us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    75 lumen 38026 out  6824 | water  16800 | pore    0.0 | com -24.61 bulge  0.97 rin 14.99
+ 96000 6.532us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    75 lumen 38000 out  6835 | water  16600 | pore    0.0 | com -24.56 bulge  1.06 rin 14.99
+ 96300 6.553us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    74 lumen 37965 out  6871 | water  17200 | pore    0.0 | com -24.53 bulge  1.15 rin 15.00
+ 96600 6.573us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    73 lumen 37930 out  6902 | water  17200 | pore    0.0 | com -24.49 bulge  1.13 rin 14.99
+ 96900 6.594us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    75 lumen 37950 out  6898 | water  16800 | pore    0.0 | com -24.44 bulge  0.83 rin 14.95
+ 97200 6.614us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    75 lumen 37927 out  6917 | water  16800 | pore    0.0 | com -24.43 bulge  1.03 rin 15.01
+ 97500 6.634us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    75 lumen 37874 out  6951 | water  16800 | pore    0.0 | com -24.39 bulge  0.76 rin 14.99
+ 97800 6.655us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    75 lumen 37866 out  6969 | water  17000 | pore    0.0 | com -24.35 bulge  1.05 rin 14.97
+ 98100 6.675us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    75 lumen 37851 out  6989 | water  17000 | pore    0.0 | com -24.37 bulge  1.07 rin 14.98
+ 98400 6.696us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    76 lumen 37829 out  7019 | water  16800 | pore    0.0 | com -24.35 bulge  1.20 rin 14.96
+ 98700 6.716us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    79 lumen 37799 out  7051 | water  16400 | pore    0.0 | com -24.30 bulge  1.19 rin 15.00
+ 99000 6.737us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    78 lumen 37756 out  7069 | water  17000 | pore    0.0 | com -24.26 bulge  1.11 rin 15.00
+ 99300 6.757us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    78 lumen 37746 out  7083 | water  17200 | pore    0.0 | com -24.26 bulge  1.10 rin 14.97
+ 99600 6.777us hc   17 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    79 lumen 37717 out  7103 | water  17000 | pore    0.0 | com -24.23 bulge  1.06 rin 15.00
+ 99900 6.798us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    80 lumen 37730 out  7102 | water  17200 | pore    0.0 | com -24.18 bulge  1.20 rin 15.01
+100200 6.818us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    83 lumen 37707 out  7110 | water  17200 | pore    0.0 | com -24.17 bulge  0.93 rin 14.98
+100500 6.839us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    82 lumen 37701 out  7127 | water  17400 | pore    0.0 | com -24.16 bulge  0.72 rin 14.96
+100800 6.859us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    80 lumen 37658 out  7165 | water  17200 | pore    0.0 | com -24.18 bulge  0.72 rin 14.98
+101100 6.879us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    82 lumen 37654 out  7182 | water  17400 | pore    0.0 | com -24.25 bulge  0.89 rin 14.97
+101400 6.900us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    82 lumen 37647 out  7170 | water  17600 | pore    0.0 | com -24.26 bulge  0.77 rin 14.95
+101700 6.920us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    84 lumen 37625 out  7200 | water  17200 | pore    0.0 | com -24.29 bulge  0.80 rin 14.97
+102000 6.941us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    78 lumen 37586 out  7251 | water  17200 | pore    0.0 | com -24.32 bulge  0.84 rin 14.93
+102300 6.961us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    85 lumen 37578 out  7256 | water  17200 | pore    0.0 | com -24.31 bulge  0.86 rin 14.95
+102600 6.981us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    83 lumen 37552 out  7274 | water  17600 | pore    0.0 | com -24.33 bulge  0.67 rin 14.95
+102900 7.002us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    84 lumen 37509 out  7322 | water  17800 | pore    0.0 | com -24.37 bulge  0.83 rin 14.97
+103200 7.022us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    83 lumen 37533 out  7282 | water  17600 | pore    0.0 | com -24.39 bulge  0.91 rin 14.95
+103500 7.043us hc   15 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    83 lumen 37493 out  7333 | water  17600 | pore    0.0 | com -24.40 bulge  0.97 rin 14.94
+103800 7.063us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    84 lumen 37487 out  7332 | water  17600 | pore    0.0 | com -24.43 bulge  0.84 rin 14.95
+104100 7.084us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    85 lumen 37455 out  7365 | water  17400 | pore    0.0 | com -24.43 bulge  1.12 rin 14.98
+104400 7.104us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    87 lumen 37426 out  7395 | water  17800 | pore    0.0 | com -24.47 bulge  1.05 rin 14.97
+104700 7.124us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    85 lumen 37418 out  7405 | water  17600 | pore    0.0 | com -24.46 bulge  1.09 rin 14.98
+105000 7.145us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    89 lumen 37427 out  7396 | water  17800 | pore    0.0 | com -24.47 bulge  1.11 rin 14.97
+105300 7.165us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    90 lumen 37331 out  7484 | water  17800 | pore    0.0 | com -24.51 bulge  1.33 rin 14.99
+105600 7.186us hc    1 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    88 lumen 37250 out  7588 | water  17600 | pore    0.0 | com -24.52 bulge  1.32 rin 14.92
+105900 7.206us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    91 lumen 37289 out  7504 | water  18000 | pore    0.0 | com -24.53 bulge  1.23 rin 14.97
+106200 7.226us hc    2 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    91 lumen 37289 out  7509 | water  17800 | pore    0.0 | com -24.57 bulge  1.27 rin 14.96
+106500 7.247us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    91 lumen 37273 out  7541 | water  18200 | pore    0.0 | com -24.65 bulge  1.07 rin 14.98
+106800 7.267us hc    2 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    92 lumen 37264 out  7544 | water  18000 | pore    0.0 | com -24.71 bulge  0.93 rin 14.94
+107100 7.288us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    92 lumen 37245 out  7557 | water  17800 | pore    0.0 | com -24.72 bulge  1.03 rin 14.98
+107400 7.308us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    90 lumen 37193 out  7610 | water  17600 | pore    0.0 | com -24.75 bulge  1.11 rin 14.98
+107700 7.329us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    94 lumen 37189 out  7618 | water  17800 | pore    0.0 | com -24.77 bulge  0.92 rin 14.97
+108000 7.349us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    96 lumen 37142 out  7655 | water  18000 | pore    0.0 | com -24.76 bulge  1.04 rin 15.00
+108300 7.369us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    95 lumen 37128 out  7685 | water  18000 | pore    0.0 | com -24.73 bulge  1.38 rin 14.98
+108600 7.390us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    95 lumen 37113 out  7700 | water  18200 | pore    0.0 | com -24.69 bulge  1.32 rin 14.94
+108900 7.410us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    99 lumen 37100 out  7707 | water  18000 | pore    0.0 | com -24.72 bulge  1.19 rin 14.96
+109200 7.431us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans    98 lumen 37072 out  7726 | water  18200 | pore    0.0 | com -24.74 bulge  1.07 rin 14.95
+109500 7.451us hc    3 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   101 lumen 37077 out  7700 | water  18000 | pore    0.0 | com -24.75 bulge  0.87 rin 14.95
+109800 7.471us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   100 lumen 37040 out  7773 | water  17600 | pore    0.0 | com -24.72 bulge  0.83 rin 14.97
+110100 7.492us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   100 lumen 37032 out  7760 | water  18000 | pore    0.0 | com -24.72 bulge  1.21 rin 14.94
+110400 7.512us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   102 lumen 37038 out  7769 | water  18000 | pore    0.0 | com -24.71 bulge  1.11 rin 14.97
+110700 7.533us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   102 lumen 37006 out  7791 | water  17600 | pore    0.0 | com -24.66 bulge  0.68 rin 14.99
+111000 7.553us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   102 lumen 36987 out  7828 | water  18000 | pore    0.0 | com -24.61 bulge  0.86 rin 15.03
+111300 7.573us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   103 lumen 36961 out  7834 | water  17800 | pore    0.0 | com -24.59 bulge  1.19 rin 14.97
+111600 7.594us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   103 lumen 36914 out  7881 | water  18400 | pore    0.0 | com -24.55 bulge  0.87 rin 14.98
+111900 7.614us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   104 lumen 36895 out  7922 | water  18200 | pore    0.0 | com -24.57 bulge  1.06 rin 14.96
+112200 7.635us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   103 lumen 36863 out  7929 | water  18200 | pore    0.0 | com -24.60 bulge  0.95 rin 14.95
+112500 7.655us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   105 lumen 36854 out  7957 | water  18400 | pore    0.0 | com -24.67 bulge  1.17 rin 14.95
+112800 7.676us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   103 lumen 36849 out  7949 | water  18400 | pore    0.0 | com -24.70 bulge  1.32 rin 14.99
+113100 7.696us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   105 lumen 36824 out  7953 | water  18600 | pore    0.0 | com -24.73 bulge  1.11 rin 14.95
+113400 7.716us hc    5 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   107 lumen 36822 out  7968 | water  18600 | pore    0.0 | com -24.74 bulge  1.09 rin 14.96
+113700 7.737us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   110 lumen 36785 out  8003 | water  18400 | pore    0.0 | com -24.74 bulge  1.24 rin 14.92
+114000 7.757us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   109 lumen 36761 out  8044 | water  18600 | pore    0.0 | com -24.76 bulge  1.06 rin 15.00
+114300 7.778us hc    6 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   107 lumen 36720 out  8077 | water  18600 | pore    0.0 | com -24.78 bulge  0.82 rin 14.97
+114600 7.798us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   112 lumen 36732 out  8061 | water  18400 | pore    0.0 | com -24.80 bulge  0.89 rin 14.96
+114900 7.818us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   112 lumen 36695 out  8104 | water  18800 | pore    0.0 | com -24.82 bulge  1.01 rin 14.94
+115200 7.839us hc    8 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   112 lumen 36691 out  8088 | water  18600 | pore    0.0 | com -24.81 bulge  0.92 rin 14.93
+115500 7.859us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   113 lumen 36678 out  8096 | water  18600 | pore    0.0 | com -24.86 bulge  0.80 rin 14.97
+115800 7.880us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   113 lumen 36636 out  8156 | water  19000 | pore    0.0 | com -24.88 bulge  1.15 rin 14.95
+116100 7.900us hc   13 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   113 lumen 36633 out  8140 | water  18600 | pore    0.0 | com -24.86 bulge  1.28 rin 14.99
+116400 7.921us hc   14 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   114 lumen 36633 out  8151 | water  18800 | pore    0.0 | com -24.84 bulge  1.31 rin 14.95
+116700 7.941us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   115 lumen 36575 out  8218 | water  18600 | pore    0.0 | com -24.82 bulge  1.09 rin 14.92
+117000 7.961us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   113 lumen 36557 out  8240 | water  18800 | pore    0.0 | com -24.73 bulge  1.11 rin 14.95
+117300 7.982us hc    4 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   115 lumen 36568 out  8220 | water  18800 | pore    0.0 | com -24.64 bulge  1.06 rin 14.99
+117600 8.002us hc   12 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   116 lumen 36568 out  8212 | water  18400 | pore    0.0 | com -24.60 bulge  0.73 rin 14.97
+117900 8.023us hc   20 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   113 lumen 36515 out  8265 | water  18800 | pore    0.0 | com -24.53 bulge  0.78 rin 14.97
+118200 8.043us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   117 lumen 36509 out  8276 | water  18600 | pore    0.0 | com -24.46 bulge  0.86 rin 15.03
+118500 8.063us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   117 lumen 36490 out  8285 | water  18600 | pore    0.0 | com -24.39 bulge  0.82 rin 14.99
+118800 8.084us hc   11 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   117 lumen 36433 out  8355 | water  18600 | pore    0.0 | com -24.37 bulge  0.89 rin 14.99
+119100 8.104us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   120 lumen 36467 out  8323 | water  18400 | pore    0.0 | com -24.32 bulge  1.04 rin 14.97
+119400 8.125us hc   10 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   117 lumen 36421 out  8365 | water  18800 | pore    0.0 | com -24.29 bulge  0.90 rin 15.01
+119700 8.145us hc    7 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   120 lumen 36410 out  8350 | water  18800 | pore    0.0 | com -24.29 bulge  1.13 rin 14.98
+120000 8.165us hc    9 c     0 out_mem    0 in_mem    0 out_up    0 in_up    0 mem_down    0 | cargo trans   119 lumen 36411 out  8373 | water  18800 | pore    0.0 | com -24.26 bulge  1.29 rin 14.96

@@ -1,0 +1,416 @@
+\floatbarrier
+% =====================================================================
+\section{Results with the original parameters}\label{sec:original}
+% =====================================================================
+
+All runs of this section use the particle set \set{AA\_V01} and the conventions of \cref{sec:orig-param}.
+System sizes, temperatures and run lengths are those of the thesis. \Cref{tab:verdict-old} gives the
+outcome for each of the thirteen experiments, with the chapter of the thesis in the first column. We
+take the membranes first (bilayer, break-up, vesicles, fusion), then the proteins and peptides
+(calmodulin, haemoglobin, the zinc ricinoleate layer, kalata~B1) and last the two experiments that the
+thesis uses to calibrate single interactions (surfactants at the water surface, ion pairs). The later
+sections keep this order.
+\enquote{Thesis} always refers to~\cite{truszkowski2014}; thesis values were read from its tables and,
+where it gives only a figure, from the figure.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{The thirteen experiments of the thesis, recomputed with the original particle set and the
+    original conventions. \vok: the numbers of the thesis are met within the scatter of the runs.
+    \vpart: the trend is met, numbers or individual outcomes are not. \vdev: neither.}
+  \label{tab:verdict-old}
+  \begin{tabularx}{\textwidth}{@{}l l X l@{}}
+    \toprule
+    thesis & experiment & outcome of the recomputation & \\
+    \midrule
+    6.1.1 & DMPC bilayer             & thickness and its dependence on the lipid number & \vok \\
+    6.1.2 & flip-flop                & 7 lipids change the leaflet, thesis 156 & \vdev \\
+    6.1.3 & break-up into micelles   & 10 of 20 end states as in the thesis, 4 related, 6 different & \vpart \\
+    6.1.4 & vesicle formation        & vesicles from a bilayer patch; none from a dispersed start & \vpart \\
+    6.1.5 & vesicle fusion           & all event times within \qty{0.1}{\micro\second} & \vok \\
+    7.1   & calmodulin               & plateau of $R_{\mathrm g}$ against $k_{\mathrm{BB}}$, \qty{1}{\angstrom} lower & \vpart \\
+    7.2   & haemoglobin              & $R_{\mathrm g}$, probe distances and angles within the scatter & \vok \\
+    7.3.1 & amino acids on Zn(Ri)$_2$ & histidine at the zinc, hydrophobic partners mostly more & \vpart \\
+    7.3.2 & histidine peptides       & 51, 10 and 44\,\% bound; thesis 58, 50, 55\,\% & \vpart \\
+    7.3.3 & insulin                  & His-tagged insulin binds; so does the wild type & \vpart \\
+    7.4   & kalata B1                & deflection grows with the peptide number, more steeply; pore forms & \vpart \\
+    4     & C$_x$E$_6$ at the water surface & tension falls and micelles form, but no air repulsion gives both the chain-length trend and the micelles & \vpart \\
+    5     & ion pairs                & pairs hold from $c_{\mathrm{eff}}=4$ on, but separate 2--3 times faster & \vpart \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\floatbarrier
+\subsection{DMPC bilayers}\label{sec:old-dmpc}
+
+A box of \qty{31.1}{\nano\metre} holds 1600 DMPC and \num{200000} water beads at \qty{310}{\kelvin}
+(\num{225600} beads, \num{20000} steps, \qty{1.7}{\micro\second}). The bilayer is stable. Its total
+thickness, measured between the points where the lipid density falls to \qty{10}{\percent}, is
+\qty{49.2}{\angstrom} (thesis 46); the hydrophobic core is \qty{20.9}{\angstrom} (thesis 20). The series
+from 1400 to 2400 lipids in the same box (\cref{fig:old-dmpc}b) follows the thesis: the hydrophobic
+thickness within \qty{1}{\angstrom} up to 2000 lipids and 4 to \qty{7}{\angstrom} below it for 2200 and
+2400, the total thickness \qtyrange{3}{13}{\angstrom} above it throughout.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{old_dmpc}
+  \caption{DMPC with the original parameters. \textbf{a}~Density profile of the bilayer of 1600 lipids
+    across the membrane. \textbf{b}~Total thickness and hydrophobic core against the number of lipids in
+    the fixed box, compared with the values of the thesis. \textbf{c}~Lipids found in the other leaflet
+    after \num{50000} steps, for runs in which all bonds were given one rest length $r_0$; the diamond
+    is the run with the volume-based bond lengths of the original set.}
+  \label{fig:old-dmpc}
+\end{figure}
+
+\paragraph{The box stretches the membrane.}
+The box of the thesis gives each lipid $L^2/N = \qty{60.6}{\angstrom\squared}$, that is
+\qty{121}{\angstrom\squared} per lipid in one leaflet, twice the measured area. The pressure tensor shows
+what this means: the membrane is under a tension of $3.19\pm 0.03\ \kT/\rc^2$, about
+\qty{24}{\milli\newton\per\metre}. With the barostat set to zero tension the box contracts laterally to
+$33.6\,\rc$ and the membrane takes \qty{77.6}{\angstrom\squared} per lipid, with a head-to-head distance
+of \qty{53.1}{\angstrom}. Measured are \qty{60.6}{\angstrom\squared} and
+\qty{35.3}{\angstrom}~\cite{kucerka2005}. The model lipid is too large in every direction because its
+beads are: at $\rho=3$ each bead occupies $\rc^3/3\approx\qty{134}{\angstrom\cubed}$, while an ethane
+fragment of a lipid chain fills about \qty{54}{\angstrom\cubed}. The agreement of the thicknesses with
+the thesis is therefore an agreement of two computations of a stretched membrane. This tension is the
+key to the fusion experiment below.
+
+\paragraph{Flip-flop.}
+The thesis reports that 156 of 1600 lipids are found in the opposite leaflet after \num{50000} steps. In
+our runs 7 are (three seeds: 7, 8, 13). No setting of the thermostat explains the difference: without
+electrostatics 8, at $kT^{*}=1$ 5, with $\lambda=0.5$ 14, with molar masses 6, at $kT^{*}=1.2$ 41. Only the
+bond length does (\cref{fig:old-dmpc}c). If all bonds are given the rest length $0.4\,\rc$ instead of
+about $1.05\,\rc$, 158 lipids change sides, since a shorter lipid crosses a membrane of the same
+thickness more easily. But this membrane has a core of only \qty{17.3}{\angstrom}, and it fuses late
+and incompletely (see below). No single bond length reproduces the
+thicknesses, the flip-flop rate and the fusion of the thesis together. The rate cannot be reproduced
+from the stated method; which setting of the original run differed is not known.
+
+For orientation: the measured half-time of flip-flop in fluid DPPC is 38 to 147
+hours~\cite{marquardt2017}. Seven lipids in \qty{4}{\micro\second} is already too fast by many orders
+of magnitude; 156 is further from the measurement, not closer.
+
+\floatbarrier
+\subsection{Break-up into tubes and micelles, and vesicle formation}\label{sec:old-mic}
+
+\paragraph{Fewer lipids in the same box.}
+The thesis removes lipids from the periodic bilayer and follows what the rest forms. For four membrane
+compositions (DMPC and models of the endoplasmic reticulum, the mitochondrial and the plasma membrane)
+and 1200 to 400 lipids, 10 of 20 end states agree with the description in the thesis, 4 are related (a
+network where the thesis has branched tubes), 6 differ. The sequence is the same in all four membranes:
+perforated bilayer, network, tube (\cref{fig:old-mic}). The thesis reports three micelles for 600 DMPC
+and a liposome for 400; our runs end with a tube in both cases. A run of 400 DMPC five times as long
+shows where the tube goes: it breaks after \qty{3.2}{\micro\second} and has become one compact aggregate
+without water inside after \qty{7.8}{\micro\second}. The end states at \num{20000} steps are snapshots
+of a relaxation, and differences between two such snapshots carry little weight.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{bild_old_micelles}
+  \caption{DMPC with the original parameters after \num{20000} steps when the box holds fewer lipids
+    than the bilayer needs, seen along the membrane normal: network, tube, and at 400 lipids a tube
+    that is about to break. Water is not shown.}
+  \label{fig:old-mic}
+\end{figure}
+
+\paragraph{Vesicles.}
+1800 lipids in \num{300000} water beads were started in two ways and followed for \num{200000} steps
+(\qty{16}{\micro\second}). A rectangular patch of bilayer closes into a vesicle within
+\qty{0.4}{\micro\second} in all four membranes, with a lipid-free core of 630 to 1030 $\rc^3$ (250 to
+\qty{410}{\nano\metre\cubed}). From randomly
+dispersed lipids no vesicle forms (\cref{fig:old-ves}). Micelles grow and merge, and after
+\qty{16}{\micro\second} the largest aggregates hold 784 (DMPC), 384, 437 and 1350 (plasma membrane) of
+the 1800 lipids. None has a water core; only the last encloses a pocket, of 38 $\rc^3$. The thesis
+shows a DMPC vesicle with a water core at this time. A single run of a coarsening process cannot decide whether that is a difference in the model or
+in the realisation; the merging of the last two or three aggregates is a rare event.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{bild_old_vesicles}\\[1ex]
+  \includegraphics[width=0.92\textwidth]{old_vesicles}
+  \caption{Vesicle formation with the original parameters. Top row: DMPC from a dispersed start;
+    second row: from a bilayer patch, which closes into a vesicle. Bottom: number of aggregates
+    (\textbf{a}) and size of the largest (\textbf{b}) for the dispersed starts of the four membranes.}
+  \label{fig:old-ves}
+\end{figure}
+
+\floatbarrier
+\subsection{Fusion of a vesicle with a membrane}\label{sec:old-fusion}
+
+A vesicle of \qty{30}{\nano\metre} diameter (4000 DMPC, \num{45000} beads of enclosed water marked as
+cargo) is placed under a planar membrane of 4000 DMPC in a box of \qty{51}{\nano\metre}; the system has
+\num{973000} beads and runs for \num{40000} steps (\qty{3.4}{\micro\second}). This is the experiment
+the recomputation reproduces best (\cref{fig:old-fusion-pic,fig:old-fusion}). The head groups touch
+after \qty{0.01}{\micro\second} in the thesis and in both of our runs. The first cargo crosses after
+\qty{0.47}{\micro\second} in the thesis, after 0.43 and \qty{0.50}{\micro\second} here; the pore opens
+at 0.60 against 0.58 and \qty{0.56}{\micro\second} and is widest at 0.97 against 1.05 and
+\qty{1.10}{\micro\second}, with a diameter of \qty{21}{\nano\metre}. At the end \qty{92}{\percent} of
+the cargo is on the far side in both runs.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.94\textwidth]{bild_old_fusion}
+  \caption{Fusion of a DMPC vesicle with a DMPC membrane, original parameters. A slab of
+    \qty{2.4}{\nano\metre} through the centre of the vesicle at the six times at which the thesis
+    shows the process (its Fig.~6.17); only the upper half of the vesicle is in the frame. Surrounding
+    water is not shown.}
+  \label{fig:old-fusion-pic}
+  \par\bigskip
+  \includegraphics[width=\textwidth]{old_fusion}
+  \caption{\textbf{a}~Area of the fusion pore and \textbf{b}~share of the cargo that has crossed the
+    membrane, for two runs in the box of the thesis. \textbf{c}~Cargo across after
+    \qty{3.4}{\micro\second} when the tension of the planar membrane is set by a barostat; the point at
+    \qty{24}{\milli\newton\per\metre} is the fixed box of the thesis.}
+  \label{fig:old-fusion}
+\end{figure}
+
+\paragraph{Fusion needs the tension.}
+The planar membrane of this box is as stretched as the bilayer of \cref{sec:old-dmpc}. When the barostat
+lowers its tension, the outcome changes (\cref{fig:old-fusion}c). At 15 and
+\qty{11}{\milli\newton\per\metre} the pore opens after 0.61 and \qty{0.67}{\micro\second} and
+\qty{95}{\percent} of the cargo crosses. At \qty{7.5}{\milli\newton\per\metre} and without tension no
+pore opens within \qty{3.4}{\micro\second}; the cargo that crosses stays at 1 to \qty{2}{\percent}, and
+at \qty{5}{\percent} after \qty{10}{\micro\second}. The threshold lies between 7.5 and
+\qty{11}{\milli\newton\per\metre}. That tension controls fusion in DPD models of this kind is
+known~\cite{shillcock2005}. What the recomputation adds is that the result of the thesis belongs to
+this regime: its times are reproduced because its box is reproduced, and a relaxed membrane of the
+same model does not fuse on this time scale. Short bonds do not help either: with all bonds at
+$0.5\,\rc$ no pore opens in the box of the thesis, and with $0.4\,\rc$, the setting that gives its
+flip-flop rate, the pore opens only after \qty{0.97}{\micro\second} and \qty{54}{\percent} of the cargo
+crosses.
+
+\floatbarrier
+\subsection{Proteins}\label{sec:old-prot}
+
+\paragraph{Calmodulin.}
+The protein (PDB 4BW8, 144 residues) is simulated in \num{50000} water beads for \num{20000} steps with
+backbone springs between all pairs of $\alpha$-carbon beads. Without springs it collapses to a radius
+of gyration of \qty{20.1}{\angstrom} (thesis 21.0). From $k_{\mathrm{BB}}=0.1$ on $R_{\mathrm g}$ is
+constant, as in the thesis, but at \qtyrange{22.2}{22.6}{\angstrom} instead of 23.2 to
+\qty{23.6}{\angstrom} (\cref{fig:old-prot}a). The backbone alone has \qty{21.4}{\angstrom}, the value
+of the crystal structure; the excess sits in the side chains, which the large beads push outwards. \Cref{fig:old-prot-pic} shows the two states. A
+window study shows that the 1326 springs between residues far apart in the sequence are enough to keep
+the dumbbell shape. The calcium ions of the structure are not part of the model.
+
+\paragraph{Haemoglobin.}
+The tetramer (PDB 2HHB) with springs of $k_{\mathrm{BB}}=2$ inside each subunit and none between them
+was followed for $10^6$ steps (\qty{77}{\micro\second}), a single run as in the thesis. All five
+measures agree with the thesis within the fluctuation: $R_{\mathrm g}=27.8\pm\qty{0.3}{\angstrom}$
+(thesis $28.5\pm 0.5$), the two probe distances $46.9\pm 6.0$ and $42.7\pm\qty{7.1}{\angstrom}$
+($47.9\pm 5.3$, $44.8\pm 8.8$), the two angles $65.5\pm 11.0$ and $54.9\pm\qty{11.0}{\degree}$
+($63.0\pm 10.0$, $56.3\pm 16.9$). The two excursions to an almost planar arrangement that the thesis
+describes do not occur in our run. The subunits fluctuate strongly against each other
+(\cref{fig:old-prot}b): the distance $d_{13}$ varies between 25 and \qty{65}{\angstrom}. In the
+pictures of \cref{fig:old-prot-pic} the tetramer nevertheless stays one compact body over the whole run,
+although no spring acts between the subunits. The haem
+groups are not part of the model.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{bild_old_proteins}
+  \caption{The two proteins with the original parameters; water is not shown. Left three panels:
+    calmodulin at the end of the runs without backbone springs and with $k_{\mathrm{BB}}=0.1$ and 2.
+    Without springs the two lobes have collapsed into one globule; with springs the dumbbell of the
+    crystal structure is kept. Right three panels: the haemoglobin tetramer at the start, after
+    \qty{38}{\micro\second} and at the end of the run. The four subunits have their own colours, the
+    side-chain beads are drawn small, and the probe residues between which the distances and angles
+    are measured are red.}
+  \label{fig:old-prot-pic}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{old_proteins}
+  \caption{\textbf{a}~Radius of gyration of calmodulin against the force constant of the backbone
+    springs: median, quartiles and range over the run, this work and thesis. \textbf{b}~Haemoglobin
+    over \qty{77}{\micro\second}: radius of gyration and distance between the probe residues of
+    subunits 1 and 3; dashed lines are the means of the thesis.}
+  \label{fig:old-prot}
+\end{figure}
+
+\floatbarrier
+\subsection{Zinc ricinoleate, histidine tags and insulin}\label{sec:old-zn}
+
+Thesis chapter~7.3 asks whether a histidine tag binds a protein to a layer of zinc ricinoleate, the
+idea being that the imidazole group of histidine coordinates the zinc of the layer. The experiment has
+three steps of growing size: single amino acids, peptides of six to ten histidines, and insulin with
+and without such a peptide as a tag.
+
+\paragraph{The system.}
+A molecule of zinc ricinoleate is one zinc acetate bead with two chains of seven beads, each of which
+carries a methanol bead for the hydroxyl group of ricinoleic acid. 1000 of these molecules form a
+layer on the bottom of a box of $28\times 28\times\qty{21}{\nano\metre}$ with \num{100000} water beads;
+the box is periodic along the layer and closed by reflecting walls across it. All runs of this part
+rest on the zinc acetate bead whose repulsions were read from a colour scale
+(\cref{sec:reconstructed}), and all are at \qty{310}{\kelvin}.
+
+\paragraph{Amino acids.}
+100 histidine molecules and 100 molecules of one other amino acid start at random in the upper part of
+the water and are followed for \num{40000} steps. The imidazole bead is within $\rc$ of a zinc bead in
+21 to \qty{35}{\percent} of the frames. Phenylalanine and tryptophan are at the layer more often than
+histidine (51 and \qty{45}{\percent}), alanine as often, leucine and isoleucine somewhat more often
+(\qty{30}{\percent}), proline hardly at all (\qty{6}{\percent}). In this model the layer is first of
+all a hydrophobic surface: the amino acids that go to it most are the aromatic ones, and histidine is
+not preferred over a small hydrophobic residue.
+
+\paragraph{Histidine peptides.}
+100 peptides His$_6$, His$_8$ or His$_{10}$ start as straight rods \qty{5}{\nano\metre} above the
+layer and are followed for \num{50000} steps. At the end 51, 10 and \qty{44}{\percent} are bound; the
+thesis reports 58, 50 and \qty{55}{\percent} (\cref{fig:old-zn}a). The pictures of the end states
+(\cref{fig:old-zn-pic}) show why single runs of this experiment scatter so much: the peptides
+aggregate with each other in the water, and whether an aggregate is counted as bound depends on where
+it happens to be. His$_6$ forms many small clusters, several of them on the layer. About 80 of the
+His$_8$ peptides have formed one aggregate at the opposite wall, which is the trivial cause of the low
+value of this run. His$_{10}$ forms two aggregates, one of which touches the layer.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{bild_old_zinc}
+  \caption{Histidine peptides above the zinc ricinoleate layer at the end of the three runs with the
+    original parameters; the whole box seen from the side, water not shown. The peptides aggregate in
+    the water; in the run with His$_8$ one aggregate lies at the upper wall, away from the layer.}
+  \label{fig:old-zn-pic}
+\end{figure}
+
+\paragraph{Insulin.}
+One molecule of insulin (PDB 4INS) with backbone springs of $k_{\mathrm{BB}}=2$ starts with
+its centre \qty{4}{\nano\metre} above the layer, as the wild type and with a tag of six or eight histidines; each
+form was run five times for \num{50000} steps. Three further runs hold five wild-type and five tagged
+molecules together. Tagged insulin ends at the layer in 4 of 5 (His$_6$) and 5 of 5 runs (His$_8$), but
+so does the wild type in 4 of 5. What distinguishes them is the contact: 2.4 and 3.6 imidazole beads
+at zinc for the tagged forms, 0.6 for the wild type (\cref{fig:old-zn}b). The pictures show what
+\enquote{at the layer} means here (\cref{fig:old-ins-pic}): in the stored end states of all three
+forms the molecule does not lie on the layer but in it, at the height of the chains and between the
+zinc beads of the two faces. The model shows that the tag finds the zinc; it does not show that the
+tag is needed for adsorption, because the hydrophobic interior of the layer takes up the protein by
+itself.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{bild_old_insulin}
+  \caption{Insulin in the zinc ricinoleate layer at the end of one run each, original parameters. A
+    slab of a fifth of the box through the molecule, seen from the side; the chain beads of the layer
+    and water are not drawn, so that the layer appears as its two faces of zinc acetate and hydroxyl
+    beads. The wild type and both tagged forms have sunk in between the faces.}
+  \label{fig:old-ins-pic}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.86\textwidth]{old_zinc}
+  \caption{\textbf{a}~Share of histidine peptides bound to the zinc ricinoleate layer at the end of the
+    run. \textbf{b}~Insulin at the layer at the end of the run (five runs each; mixtures: fifteen
+    molecules) and mean number of imidazole beads in contact with zinc.}
+  \label{fig:old-zn}
+\end{figure}
+
+\floatbarrier
+\subsection{Kalata B1}\label{sec:old-kb1}
+
+Between 24 and 350 molecules of the cyclotide kalata~B1 were placed on a plasma-membrane model of
+1600 lipids and followed for \num{400000} steps (\qty{35}{\micro\second}). The thesis measures the
+amplitude of the membrane's deflection. Up to 216 peptides the amplitudes agree within
+\qty{6}{\angstrom} (\cref{fig:old-kb1}a). Above, ours rise more steeply: \qty{147}{\angstrom} at 350
+peptides against 99 in the thesis. In the run with fewer lipids (1450) and 216 peptides, in which the
+thesis observes a pore of \qty{8.0}{\nano\metre}, a pore opens here after \qty{25}{\micro\second} and
+grows to \qty{13.8}{\nano\metre} within two more microseconds (\cref{fig:old-kb1}b). It is toroidal:
+44 head-group beads line it at the mid-plane. Both runs are single realisations of a rare event; the
+time at which a pore opens in one of them fixes neither its rate nor its final size. Measured pores
+of kalata~B1 are 4 to \qty{5}{\nano\metre} wide~\cite{huang2009}.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{old_kalata}\\[1ex]
+  \includegraphics[width=0.9\textwidth]{bild_old_kalata}
+  \caption{Kalata~B1 on a plasma-membrane model, original parameters. \textbf{a}~Deflection amplitude
+    of the membrane against the number of peptides. \textbf{b}~Width of the pore in the run with 1450
+    lipids and 216 peptides. Bottom: slabs through the membrane at the end of the runs with 24 and
+    350 peptides and of the run with the pore.}
+  \label{fig:old-kb1}
+\end{figure}
+
+\floatbarrier
+\subsection{Surfactants at the water surface}\label{sec:old-surf}
+
+Two water--air interfaces of $30\times\qty{30}{\nano\metre}$ carry 100 to 1500 molecules of C$_6$E$_6$,
+C$_{10}$E$_6$, C$_{12}$E$_6$ or C$_{16}$E$_6$ each (about \num{800000} beads, \num{20000} steps,
+\qty{298}{\kelvin}). The surface tension follows from the pressure tensor; as in the thesis, two points
+fix the scale (pure water \qty{72}{\milli\newton\per\metre}, 1000 C$_6$E$_6$
+\qty{32}{\milli\newton\per\metre}). The repulsion between the methyl bead of the chain and air, which
+the thesis does not give, was set to 23.03 (ideal) and to 30, with probes at 26.5 and 36.8.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{old_surf}
+  \caption{Surface tension against the number of surfactant molecules per interface for four chain
+    lengths: thesis (squares) and this work for two values of the repulsion between methyl beads and
+    air. Dotted line: loading at which the thesis sees the first micelles.}
+  \label{fig:old-surf}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{bild_old_surfactants}
+  \caption{1500 surfactant molecules at one interface; air is above, water (not shown) below. With the
+    ideal air repulsion the chains mix with the air phase; those of C$_{16}$E$_6$ spread far into it. With
+    $a=30$ a compact layer forms and the excess goes into micelles below it.}
+  \label{fig:old-surf-pic}
+\end{figure}
+
+For C$_6$E$_6$ both settings follow the thesis to within a few \unit{\milli\newton\per\metre} up to the
+point of saturation (\cref{fig:old-surf}). For longer chains the thesis finds that the tension falls
+faster with the loading and saturates earlier and higher (\qty{37}{\milli\newton\per\metre} for
+C$_{16}$E$_6$ from 600 molecules on). Neither setting gives this. With ideal air the chains do not form
+a layer but mix with the air beads (\cref{fig:old-surf-pic}): the chain profile is 2.5 to
+\qty{3.7}{\nano\metre} wide at half maximum, against about \qty{1.5}{\nano\metre} in the thesis, and in
+runs five times as long the zone of C$_{16}$E$_6$ grows beyond \qty{20}{\nano\metre}. Micelles appear in
+3 of 60 runs. With $a=30$
+the layer is compact and micelles form under it, but longer chains now pack more densely, up to
+\qty{1.4}{\pernmsq}, and the tension falls to \qty{8}{\milli\newton\per\metre}. With
+$a=36.8$ the surfactants leave the interface altogether. The tension at a low loading of 400 molecules
+shows the opposite trends most clearly: in the thesis it falls with the chain length (58, 54, 51,
+\qty{47}{\milli\newton\per\metre}), with $a=30$ it rises (64, 69, 68, \qty{70}{\milli\newton\per\metre}).
+No value of the missing parameter reproduces both the chain-length trend of the thesis and its micelles.
+
+\floatbarrier
+\subsection{Ion pairs}\label{sec:old-ions}
+
+Thesis chapter~5 calibrates the effective charge $c_{\mathrm{eff}}$ of \cref{eq:elec-old}: 1000 pairs of
+methylammonium and acetate start in contact in \num{100000} water beads, and the radius of gyration of
+the set of original partners is followed. \Cref{fig:old-ions} compares the curves. The qualitative
+finding is the same: up to $c_{\mathrm{eff}}=3$ the partners separate about as fast as uncharged beads,
+and above they are held. The share of cations with an anion in contact at the end rises from
+\qty{17}{\percent} without charge to 95 and \qty{99}{\percent} at $c_{\mathrm{eff}}=4$ and 5. But at
+$c_{\mathrm{eff}}=4$ the original partners stay together in the thesis
+($R_{\mathrm g}=\qty{33}{\angstrom}$ after \qty{380}{\nano\second}), while ours have exchanged partners
+and drifted apart (\qty{68}{\angstrom}), and at 5 ours reach \qty{36}{\angstrom} against 15. The original
+pairs separate two to three times faster than in the thesis. With
+molar masses instead of unit masses all pairs stay together at $c_{\mathrm{eff}}=5$; which masses the
+original runs used is open.
+
+The control runs of \cref{sec:rev-ewald} show why this experiment is so sensitive: the pair is held by
+a potential well that is \num{19}\,$\kT$ deep and $0.1\,\rc$ wide, while a bead moves about $0.04\,\rc$
+per step. What the experiment measures is how often the integrator steps over the well.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.52\textwidth]{old_ions}
+  \caption{Radius of gyration of 1000 ion pairs that start in contact, for seven values of the
+    effective charge $c_{\mathrm{eff}}$ (labels at the right). Lines: this work; squares: thesis.}
+  \label{fig:old-ions}
+\end{figure}
+
+\floatbarrier
+\subsection{What the recomputation shows}\label{sec:old-summary}
+
+The method of the thesis can be re-implemented from public sources, and where an experiment is
+determined by the stated inputs (bilayer thickness, fusion, haemoglobin) the numbers return. Where an
+input is missing (air repulsion, zinc bead, masses), the experiment cannot be decided. Where the
+outcome is a snapshot of a slow relaxation or a rare event (micelle shapes, vesicle formation, pores),
+single runs differ, and they would differ between two runs of the original code as well.
+
+Three findings concern the model and not the reproduction. The membrane of the thesis is stretched by
+its box to a tension that real membranes do not sustain, and its most prominent result, fusion, depends
+on that tension. The model lipid is too large because the length unit is tied to solvent-accessible
+volumes. And the electrostatic force has a contact well that the integrator cannot resolve. The next
+section removes these three causes.

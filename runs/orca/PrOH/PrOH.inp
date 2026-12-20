@@ -1,0 +1,36 @@
+# PrOH: 1-propanol (CCCO), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+end
+
+* xyz 0 1
+C     -1.522458     0.229454     0.284927
+C     -0.327929    -0.370272    -0.434648
+C      0.988572     0.127691     0.141985
+O      2.059544    -0.470668    -0.574853
+H     -1.523367     1.320922     0.201154
+H     -1.513016    -0.033813     1.347434
+H     -2.454528    -0.145238    -0.149487
+H     -0.366577    -1.464434    -0.372259
+H     -0.376787    -0.128002    -1.503055
+H      1.080782    -0.145392     1.198042
+H      1.070390     1.215158     0.046839
+H      2.885375    -0.135405    -0.186080
+*

@@ -1,0 +1,46 @@
+runs/f1/ol_random_f000: 2 aggregates, largest 1211 (micelle, cavity 0), mean size 750, free 0.00; water around HAc 0.30 (buried 0.39), around HAcN nan; Na bound nan
+runs/f1/ol_random_f025: 17 aggregates, largest 204 (micelle, cavity 0), mean size 88, free 0.00; water around HAc 0.51 (buried 0.07), around HAcN 0.88; Na bound 0.20
+runs/f2/imb_25: net charge above the membrane +26 -> +26, largest hole fraction 0.000 (end 0.000), ions in the core 0.00 per frame, potential step 1.80 kT/e = 0.048 V (uniform permittivity of water)
+runs/f2/imb_400: net charge above the membrane +429 -> +139, largest hole fraction 0.000 (end 0.000), ions in the core 0.01 per frame, potential step 8.43 kT/e = 0.225 V (uniform permittivity of water)
+runs/f2/imb_600: net charge above the membrane +631 -> +96, largest hole fraction 0.000 (end 0.000), ions in the core 0.01 per frame, potential step 5.93 kT/e = 0.158 V (uniform permittivity of water)
+runs/f2/noborn_0: net charge above the membrane -1 -> -3, largest hole fraction 0.000 (end 0.000), ions in the core 0.18 per frame, potential step -0.17 kT/e = -0.004 V (uniform permittivity of water)
+runs/f2/noborn_200: net charge above the membrane +218 -> +37, largest hole fraction 0.000 (end 0.000), ions in the core 0.29 per frame, potential step 2.18 kT/e = 0.058 V (uniform permittivity of water)
+runs/f3/pex_pc_s1: of 32 peptides bound 8.8 (above 6.4, below 2.4), below the phosphates 6.7, reaching the mid-plane 4.2; half bound after nan us; hole fraction max 0.000, water beads at the mid-plane 0.1 (stored subset)
+runs/f3/pex_pc_s2: of 32 peptides bound 9.9 (above 9.4, below 0.4), below the phosphates 7.4, reaching the mid-plane 4.8; half bound after nan us; hole fraction max 0.000, water beads at the mid-plane 0.1 (stored subset)
+runs/f4/c12eo6_r4: 1 aggregates, largest 2666 (sheet, hole fraction 0.000), box 42.9 -> 42.6 r_c wide, 47.5 A^2 per molecule and leaflet | sheet:2666:0
+runs/f4/lmpc_r05: 1 aggregates, largest 1920 (sheet, hole fraction 0.000), box 42.3 -> 38.0 r_c wide, 52.4 A^2 per molecule and leaflet | sheet:1920:0
+runs/f4/lmpc_r4: 1 aggregates, largest 2666 (sheet, hole fraction 0.000), box 42.5 -> 41.4 r_c wide, 44.9 A^2 per molecule and leaflet | sheet:2666:0
+runs/f4/oln_r4: 1 aggregates, largest 2666 (network, hole fraction 0.441), box 42.2 -> 45.3 r_c wide, 53.9 A^2 per molecule and leaflet | network:2666:0
+runs/f5/drop_EtOH_OLAin: contact angle through the oil 148 deg, height 16.5, base radius 7.7, share of oil beads at the surface 0.030; amphiphile at the drop 0.97, at the bare surface 0.01, in the water 0.03
+runs/f5/drop_EtOH_OLNin: contact angle through the oil 149 deg, height 33.6, base radius 0.0, share of oil beads at the surface 0.000; amphiphile at the drop 0.96, at the bare surface 0.00, in the water 0.04
+runs/f5/drop_Et_OLA: contact angle through the oil 52 deg, height 7.1, base radius 14.9, share of oil beads at the surface 0.273; amphiphile at the drop 0.27, at the bare surface 0.00, in the water 0.73
+runs/f5/drop_Et_OLN: contact angle through the oil 53 deg, height 7.1, base radius 14.6, share of oil beads at the surface 0.269; amphiphile at the drop 0.16, at the bare surface 0.00, in the water 0.84
+runs/f5/drop_Et_none: contact angle through the oil 56 deg, height 7.2, base radius 14.3, share of oil beads at the surface 0.262
+runs/f5/drop_MeAc_OLA: contact angle through the oil 96 deg, height 11.2, base radius 10.7, share of oil beads at the surface 0.131; amphiphile at the drop 0.23, at the bare surface 0.00, in the water 0.77
+runs/f5/drop_MeAc_OLAin: contact angle through the oil 95 deg, height 12.0, base radius 11.7, share of oil beads at the surface 0.113; amphiphile at the drop 0.97, at the bare surface 0.01, in the water 0.02
+runs/f5/drop_MeAc_OLNin: contact angle through the oil 109 deg, height 12.9, base radius 10.9, share of oil beads at the surface 0.129; amphiphile at the drop 0.91, at the bare surface 0.02, in the water 0.07
+runs/f6/fus_Ca50: distance of the centres 27.5 -> 29.3 r_c, head contacts 0, tail contacts 0, bridging cations 0, cargo beads outside the vesicle 1308; gap of the surfaces 1.3 -> 5.1 r_c, cations at a head 0.55
+runs/f6/fus_NaW: distance of the centres 27.5 -> 34.0 r_c, head contacts 0, tail contacts 0, bridging cations 0, cargo beads outside the vesicle 1856; gap of the surfaces 1.5 -> 11.0 r_c, cations at a head 0.63
+x1/random_000       6 time points,   375 kB
+x1/random_025       6 time points,   387 kB
+x2/imb_25           5 time points,   964 kB
+x2/imb_400          5 time points + 10 of the pore,  1686 kB
+x2/imb_600          5 time points + 8 of the pore,  1555 kB
+x2/noborn_0         5 time points + 13 of the pore,  1856 kB
+x2/noborn_200       5 time points,   973 kB
+x3/pc_s1            6 time points,  1122 kB
+x3/pc_s2            6 time points,  1122 kB
+x4/lmpc_r05         4 time points,   560 kB
+x4/lmpc_r4          4 time points,   622 kB
+x4/oln_r4           4 time points,   533 kB
+x4/c12eo6_r4        4 time points,   755 kB
+x5/EtOH_OLNin       8 time points,   625 kB
+x5/EtOH_OLAin       8 time points,   602 kB
+x5/MeAc_OLA         6 time points,   413 kB
+x5/MeAc_OLNin       8 time points,   625 kB
+x5/MeAc_OLAin       8 time points,   602 kB
+x5/Et_none          6 time points,   301 kB
+x5/Et_OLN           6 time points,   427 kB
+x5/Et_OLA           6 time points,   414 kB
+x6/NaW              5 time points,  1534 kB
+x6/Ca50             5 time points,  1595 kB

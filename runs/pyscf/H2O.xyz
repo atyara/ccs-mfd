@@ -1,0 +1,5 @@
+3
+H2O, PySCF, BP86/def2-TZVP (density fitting), conductor, outlying-charge correction, E = -76.47493515 Eh
+O      0.009883     0.401514     0.000000
+H      0.760493    -0.219606    -0.000000
+H     -0.770384    -0.181921     0.000000

@@ -1,0 +1,18 @@
+DMP: dimethyl phosphate, 14 atoms, charge +0, radii cosmo
+  step   1  E = -723.01233200 Eh  |g|max = 0.02235
+  step   2  E = -723.01515049 Eh  |g|max = 0.01386
+  step   3  E = -723.01575645 Eh  |g|max = 0.01073
+  step   4  E = -723.01614780 Eh  |g|max = 0.00438
+  step   5  E = -723.01636833 Eh  |g|max = 0.00389
+  step   6  E = -723.01673005 Eh  |g|max = 0.00495
+  step   7  E = -723.01713355 Eh  |g|max = 0.00443
+  step   8  E = -723.01722709 Eh  |g|max = 0.00262
+  step   9  E = -723.01731621 Eh  |g|max = 0.00207
+  step  10  E = -723.01737527 Eh  |g|max = 0.00189
+  step  11  E = -723.01743165 Eh  |g|max = 0.00200
+  step  12  E = -723.01748060 Eh  |g|max = 0.00175
+  step  13  E = -723.01752792 Eh  |g|max = 0.00130
+  step  14  E = -723.01757171 Eh  |g|max = 0.00143
+  step  15  E = -723.01761457 Eh  |g|max = 0.00135
+  step  16  E = -723.01765695 Eh  |g|max = 0.00098
+DMP done: 16 steps, 708 s, area 151.04 A^2, sigma -0.0202 ... +0.0155, outlying charge +0.0245 e

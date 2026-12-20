@@ -1,0 +1,23 @@
+{
+ "run": "runs/surfma30_c6_900",
+ "gamma_raw": 1.1136671156242774,
+ "gamma_sem": 0.01328221940370894,
+ "rc": 6.885576526009888,
+ "step_ns": 0.07946520636801571,
+ "area_nm2": 899.9999807105341,
+ "n_per_interface": 900,
+ "coverage": 0.9148333529407185,
+ "micelles": 0.4,
+ "in_micelles": 6.4,
+ "persistent_in_micelles": 0,
+ "tail_fwhm_nm": 1.5492547183522247,
+ "frames": 10,
+ "tails_in_water": 0.009722222222222224,
+ "tail_reach_nm": 1.2405619827510452,
+ "detached": 0.0,
+ "gibbs": [
+  -53.59205229950428,
+  53.8166112634687
+ ],
+ "slab_nm": 73.95705725193002
+}

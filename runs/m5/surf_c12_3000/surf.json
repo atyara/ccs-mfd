@@ -1,0 +1,23 @@
+{
+ "run": "runs/m5/surf_c12_3000",
+ "gamma_raw": 2.0902803890355726,
+ "gamma_sem": 0.007573094010353219,
+ "rc": 5.129927840030091,
+ "step_ns": 0.059906707627165726,
+ "area_nm2": 899.9999859899017,
+ "n_per_interface": 3000,
+ "coverage": 2.1582222558187842,
+ "micelles": 14.0,
+ "in_micelles": 2115.0,
+ "persistent_in_micelles": 2115,
+ "tail_fwhm_nm": 1.0772848464063192,
+ "frames": 10,
+ "tails_in_water": 0.3525,
+ "tail_reach_nm": 1.1111506500667931,
+ "detached": 14.0,
+ "gibbs": [
+  -31.22911593898512,
+  32.586219677011776
+ ],
+ "slab_nm": 32.73680667973663
+}

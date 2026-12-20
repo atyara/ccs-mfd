@@ -1,0 +1,290 @@
+{
+  "scope": "Fixed-seed numerical sensitivity only. Temporary probes are excluded from seed statistics.",
+  "distance": "Minimum-image fractional displacement scaled to the first box at each step, in r_c.",
+  "seed_1_archive_vs_recheck": [
+    {
+      "step": 0,
+      "common_beads": 29704,
+      "rms_rc": 0.00010800129159388893,
+      "max_rc": 0.003227847065853148
+    },
+    {
+      "step": 1000,
+      "common_beads": 29704,
+      "rms_rc": 5.400365473227625,
+      "max_rc": 29.754511366746918
+    }
+  ],
+  "barostat_checks": [
+    {
+      "run": "runs/f4/oln_r4",
+      "updates": 1499,
+      "capped_updates": 8,
+      "max_abs_log_length_error": 1.478876397590284e-07,
+      "max_relative_volume_drift": 3.164097301833202e-06,
+      "windows": [
+        {
+          "start_exclusive": 5000,
+          "end_inclusive": 57500,
+          "mean_kT_star": 1.0426904057142856,
+          "mean_tension": 0.018444656601661277,
+          "sd_tension": 0.19163213757961217
+        },
+        {
+          "start_exclusive": 56000,
+          "end_inclusive": 58000,
+          "mean_kT_star": 1.0433206000000002,
+          "mean_tension": 0.03974529258884524,
+          "sd_tension": 0.1789129093161488
+        },
+        {
+          "start_exclusive": 58000,
+          "end_inclusive": 62000,
+          "mean_kT_star": 1.042337525,
+          "mean_tension": -0.10311278393858711,
+          "sd_tension": 0.20198620831615124
+        },
+        {
+          "start_exclusive": 62000,
+          "end_inclusive": 70000,
+          "mean_kT_star": 1.0426572125,
+          "mean_tension": -0.17121178732418932,
+          "sd_tension": 0.18721739602404058
+        }
+      ]
+    },
+    {
+      "run": "runs/recheck/oln_r4",
+      "updates": 1499,
+      "capped_updates": 8,
+      "max_abs_log_length_error": 1.5032651741356258e-07,
+      "max_relative_volume_drift": 4.435732484320276e-06,
+      "windows": [
+        {
+          "start_exclusive": 5000,
+          "end_inclusive": 57500,
+          "mean_kT_star": 1.042501003809524,
+          "mean_tension": 0.01920607286209766,
+          "sd_tension": 0.1984550253047445
+        },
+        {
+          "start_exclusive": 56000,
+          "end_inclusive": 58000,
+          "mean_kT_star": 1.04182365,
+          "mean_tension": 0.004604993046093716,
+          "sd_tension": 0.20605832258868984
+        },
+        {
+          "start_exclusive": 58000,
+          "end_inclusive": 62000,
+          "mean_kT_star": 1.042398025,
+          "mean_tension": -0.04943633853082012,
+          "sd_tension": 0.18577587916045626
+        },
+        {
+          "start_exclusive": 62000,
+          "end_inclusive": 70000,
+          "mean_kT_star": 1.0426619625,
+          "mean_tension": 0.001954085623291672,
+          "sd_tension": 0.2225267113817828
+        }
+      ]
+    },
+    {
+      "run": "runs/recheck/oln_r4_s2",
+      "updates": 1499,
+      "capped_updates": 8,
+      "max_abs_log_length_error": 1.3919802179743895e-07,
+      "max_relative_volume_drift": 2.18827462628024e-06,
+      "windows": [
+        {
+          "start_exclusive": 5000,
+          "end_inclusive": 57500,
+          "mean_kT_star": 1.0425482552380951,
+          "mean_tension": 0.013043586154576712,
+          "sd_tension": 0.20638782549641446
+        },
+        {
+          "start_exclusive": 56000,
+          "end_inclusive": 58000,
+          "mean_kT_star": 1.04276845,
+          "mean_tension": 0.05123167537116648,
+          "sd_tension": 0.22930174679123957
+        },
+        {
+          "start_exclusive": 58000,
+          "end_inclusive": 62000,
+          "mean_kT_star": 1.042508375,
+          "mean_tension": 0.00536374215559664,
+          "sd_tension": 0.23290386274148006
+        },
+        {
+          "start_exclusive": 62000,
+          "end_inclusive": 70000,
+          "mean_kT_star": 1.042758,
+          "mean_tension": 0.018724624398690316,
+          "sd_tension": 0.19120176974955255
+        }
+      ]
+    },
+    {
+      "run": "runs/recheck/oln_r4_s3",
+      "updates": 1499,
+      "capped_updates": 8,
+      "max_abs_log_length_error": 1.5035757998507543e-07,
+      "max_relative_volume_drift": 4.768377049657602e-06,
+      "windows": [
+        {
+          "start_exclusive": 5000,
+          "end_inclusive": 57500,
+          "mean_kT_star": 1.0427133047619048,
+          "mean_tension": 0.014484795812306907,
+          "sd_tension": 0.19849868766562673
+        },
+        {
+          "start_exclusive": 56000,
+          "end_inclusive": 58000,
+          "mean_kT_star": 1.0432274000000004,
+          "mean_tension": 0.0016716723971974463,
+          "sd_tension": 0.1759894481192059
+        },
+        {
+          "start_exclusive": 58000,
+          "end_inclusive": 62000,
+          "mean_kT_star": 1.0424622,
+          "mean_tension": -0.027480012506479006,
+          "sd_tension": 0.20684152156155938
+        },
+        {
+          "start_exclusive": 62000,
+          "end_inclusive": 70000,
+          "mean_kT_star": 1.0426602125,
+          "mean_tension": 0.03157102864958422,
+          "sd_tension": 0.20141526436458512
+        }
+      ]
+    }
+  ],
+  "probe_sha256": {
+    "mfd.exe": "ceeb7286610ec94174fd2dd0effa8d3bb3506fea3a5eecc3cf9e4bd86f421c18",
+    "AA_C08_v68.8.txt": "476ead3f2b99b6ecd6f4feec11201b3dc272a2b384566e334b46090c20bae477"
+  },
+  "seed_1_unminimized": {
+    "backend": "CUDA (NVIDIA RTX A4000)",
+    "arguments": [
+      "membrane",
+      "--mix",
+      "DMPC=1,OLN=4",
+      "--lipids",
+      "2666",
+      "--water",
+      "200000",
+      "--ions",
+      "0",
+      "--temperature",
+      "310",
+      "--barostat",
+      "tension",
+      "--born",
+      "local",
+      "--set",
+      "data/AA_C08_v68.8.txt",
+      "--bead-volume",
+      "68.8",
+      "--bonds",
+      "geom",
+      "--elec",
+      "ewald",
+      "--seed",
+      "1",
+      "--steps",
+      "2",
+      "--frames",
+      "2",
+      "--water-stride",
+      "1",
+      "--backend",
+      "gpu",
+      "--out",
+      "<temporary>",
+      "--minimize",
+      "0"
+    ],
+    "offsets": [
+      {
+        "step": 0,
+        "common_beads": 225592,
+        "rms_rc": 0.0,
+        "max_rc": 0.0
+      }
+    ]
+  },
+  "seed_1_minimized": {
+    "backend": "CUDA (NVIDIA RTX A4000)",
+    "arguments": [
+      "membrane",
+      "--mix",
+      "DMPC=1,OLN=4",
+      "--lipids",
+      "2666",
+      "--water",
+      "200000",
+      "--ions",
+      "0",
+      "--temperature",
+      "310",
+      "--barostat",
+      "tension",
+      "--born",
+      "local",
+      "--set",
+      "data/AA_C08_v68.8.txt",
+      "--bead-volume",
+      "68.8",
+      "--bonds",
+      "geom",
+      "--elec",
+      "ewald",
+      "--seed",
+      "1",
+      "--steps",
+      "1000",
+      "--frames",
+      "100",
+      "--water-stride",
+      "1",
+      "--backend",
+      "gpu",
+      "--out",
+      "<temporary>",
+      "--minimize",
+      "100"
+    ],
+    "offsets": [
+      {
+        "step": 0,
+        "common_beads": 225592,
+        "rms_rc": 0.0001540691384008881,
+        "max_rc": 0.009347252665612496
+      },
+      {
+        "step": 10,
+        "common_beads": 225592,
+        "rms_rc": 0.000314683435773441,
+        "max_rc": 0.035241068830504464
+      },
+      {
+        "step": 100,
+        "common_beads": 225592,
+        "rms_rc": 1.9956436542240443,
+        "max_rc": 6.463631975611341
+      },
+      {
+        "step": 1000,
+        "common_beads": 225592,
+        "rms_rc": 11.052059333152807,
+        "max_rc": 32.34031600998364
+      }
+    ]
+  }
+}

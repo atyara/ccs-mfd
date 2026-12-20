@@ -1,0 +1,16 @@
+{
+  "title": "DMPC=1,OLN=4 bilayer, 2666 lipids, 197867 water",
+  "branch_pulse": "HAcN,0.2879030908645833,0.1217505191804241,0.492804453454339,3,6,500",
+  "branch_traj": "runs/oleate/s9/traj.bin",
+  "branch_step": 254000,
+  "branch_seed": 731115,
+  "topology_seed": 9,
+  "box": [42.350589752197266, 42.350589752197266, 41.925941467285156],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "HAcN", "Pr", "CisButene", "Me", "NaW", "ClW"],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 310,
+  "step_ns": 0.06653650740694793,
+  "frame_every": 100,
+  "water_stride": 1,
+  "barostat": "Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps"
+}

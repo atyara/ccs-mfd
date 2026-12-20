@@ -1,0 +1,10 @@
+{
+  "title": "ER bilayer, 1200 lipids, 200000 water",
+  "box": [41.99974822998047, 41.99974822998047, 41.99974822998047],
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "Pr", "CisButene", "MeNH2P", "MeOH", "HAcN"],
+  "rc_angstrom": 7.355558940296664,
+  "step_ns": 0.08340990641648736,
+  "frame_every": 200,
+  "water_stride": 25,
+  "barostat": "off"
+}

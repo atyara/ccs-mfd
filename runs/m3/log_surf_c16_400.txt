@@ -1,0 +1,30 @@
+C16E6: 400 per interface, box 58.480 x 58.480 x 75.791 r_c (30.0 x 38.9 nm), water slab z = 8.66-67.14, r_c = 5.130 A, DME proxy EtOH, air repulsion 50, Me-air 30
+== C16E6 x 400 per interface at water-air (double slab), 600000 water, 160000 air
+N = 777600 beads, box = 58.480^3 r_c (30.0 nm), 760800 molecules, 16800 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.130 A, 1 step = 58.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     930/20000  185.7 steps/s  T = 1.0024  eta 103 s
+step    1870/20000  185.8 steps/s  T = 1.0001  eta 98 s
+step    2800/20000  185.5 steps/s  T = 1.0027  eta 93 s
+step    3730/20000  185.3 steps/s  T = 1.0025  eta 88 s
+step    4660/20000  185.2 steps/s  T = 1.0013  eta 83 s
+step    5590/20000  185.3 steps/s  T = 1.0006  eta 78 s
+step    6540/20000  185.8 steps/s  T = 1.0034  eta 72 s
+step    7560/20000  187.9 steps/s  T = 1.0024  eta 66 s
+step    8500/20000  187.8 steps/s  T = 1.0018  eta 61 s
+step    9430/20000  187.6 steps/s  T = 1.0031  eta 56 s
+step   10370/20000  187.5 steps/s  T = 1.0017  eta 51 s
+step   11300/20000  187.3 steps/s  T = 1.0026  eta 46 s
+step   12230/20000  187.2 steps/s  T = 1.0033  eta 42 s
+step   13160/20000  187.1 steps/s  T = 1.0024  eta 37 s
+step   14090/20000  187.0 steps/s  T = 1.0038  eta 32 s
+step   15030/20000  186.9 steps/s  T = 1.0011  eta 27 s
+step   15970/20000  186.9 steps/s  T = 1.0019  eta 22 s
+step   16900/20000  186.8 steps/s  T = 1.0014  eta 17 s
+step   17830/20000  186.7 steps/s  T = 1.0007  eta 12 s
+step   18760/20000  186.6 steps/s  T = 1.0033  eta 7 s
+step   19680/20000  186.4 steps/s  T = 1.0037  eta 2 s
+step   20000/20000  186.4 steps/s  T = 1.0002  eta 0 s
+done: 20000 steps in 107.3 s (186.4 steps/s, 144.9 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m3/surf_c16_400
+runs/m3/surf_c16_400: gamma 2.037 +- 0.008, coverage 0.444/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 1.00 nm, tails in water 0.00, reach into air 0.8 nm, detached 0.0

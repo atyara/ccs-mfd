@@ -1,0 +1,29 @@
+particle set: Amino Acids / Biomembrane (COSMO-SAC 2010 with Born term, diagnostic: MeAc_TriMeNP without the Born term) 2.0.0.0 (runs/c01/diag_c03_ester_n.txt)
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, TriMeNH2P): 1.00 -> 24.13 (uncharged parents)
+  a(TriMeNH2P, TriMeNH2P): 50.00 -> 23.03 (uncharged parents)
+== DMPC bilayer, 1600 lipids, 200000 water
+N = 225600 beads, box = 42.209^3 r_c (24.9 nm), 201600 molecules, 24000 bonds, 3200 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 67.3 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step    7170/100000  1433.0 steps/s  T = 1.0406  eta 65 s
+step   14350/100000  1434.1 steps/s  T = 1.0398  eta 60 s
+step   21530/100000  1434.5 steps/s  T = 1.0446  eta 55 s
+step   28700/100000  1434.2 steps/s  T = 1.0441  eta 50 s
+step   35880/100000  1434.4 steps/s  T = 1.0390  eta 45 s
+step   43030/100000  1433.5 steps/s  T = 1.0440  eta 40 s
+step   50170/100000  1432.7 steps/s  T = 1.0426  eta 35 s
+step   57320/100000  1432.2 steps/s  T = 1.0439  eta 30 s
+step   64440/100000  1431.3 steps/s  T = 1.0466  eta 25 s
+step   71580/100000  1430.8 steps/s  T = 1.0436  eta 20 s
+step   78680/100000  1429.8 steps/s  T = 1.0422  eta 15 s
+step   85801/100000  1429.4 steps/s  T = 1.0408  eta 10 s
+step   92900/100000  1428.4 steps/s  T = 1.0431  eta 5 s
+step  100000/100000  1427.8 steps/s  T = 1.0412  eta 0 s
+done: 100000 steps in 70.0 s (1427.8 steps/s, 322.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+thickness [A]: hydrophobic (FWHM tails) 29.4, total (head flanks) 49.2, head-head 37.8, water 50% 32.7
+area per lipid: 1.755 r_c^2 per leaflet = 61.3 A^2  (thesis convention L^2/N: 30.7 A^2)
+transmembrane exchange: 0 lipids in the other leaflet, 0 transitions
+output written to runs/c01/mem_diag_c03_ester_n

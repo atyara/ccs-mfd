@@ -1,0 +1,20 @@
+{
+  "title": "Protein (thesis 7): 1 InsHis6 with centres 7.1 r_c above a Zn(Ri)2 monolayer (2360) at the bottom wall (lowest protein bead 3.9 r_c above), 266686 water, k_BB = 2, bb-range all",
+  "n_beads": 305543,
+  "n_lipids": 2360,
+  "box_dpd": [49.59073257446289, 49.59073257446289, 41.414268493652344],
+  "rc_angstrom": 5.646216173286171,
+  "step_ns": 0.06454335628252408,
+  "steps": 50000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 102.186324,
+  "steps_per_second": 489.30226710180904,
+  "threads": 32,
+  "types": ["H2O", "ZnAc", "Et", "CisButene", "MeOH", "MeNH2PBB", "MeAcNHBB", "Pr", "Me", "HAcN", "AcNH2", "MeSHSS", "PrOH", "PhOH", "HAcNBB", "Ph", "Imidazole", "GuanidineP", "AzolidBB", "MeNH2P", "NaW", "ClW"],
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 2360,
+  "box_final": [49.59073257446289, 49.59073257446289, 41.414268493652344],
+  "barostat": "off"
+}

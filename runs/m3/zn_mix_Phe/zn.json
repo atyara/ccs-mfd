@@ -1,0 +1,34 @@
+{
+ "run": "runs/m3/zn_mix_Phe",
+ "walls": true,
+ "species": [
+  "His",
+  "Phe"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Phe": 100
+ },
+ "rc": 5.646216173286171,
+ "step_ns": 0.06461612659235211,
+ "t_end_us": 2.5846450636940843,
+ "end": {
+  "z_surf": 5.326425325870514,
+  "pulled": 258.0,
+  "zone_His": 0.07050000000000002,
+  "contact_His": 0.045000000000000005,
+  "tails_His": 0.08950000000000001,
+  "zoneall_His": 0.07300000000000002,
+  "contactall_His": 0.07900000000000001,
+  "deep_His": 0.030500000000000006,
+  "zone_Phe": 0.131,
+  "contact_Phe": 0.14600000000000002,
+  "tails_Phe": 0.1815,
+  "zoneall_Phe": 0.131,
+  "contactall_Phe": 0.14600000000000002,
+  "deep_Phe": 0.07850000000000001,
+  "cluster": 1.076,
+  "largest": 2.3
+ },
+ "frames": 201
+}

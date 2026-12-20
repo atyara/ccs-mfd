@@ -1,0 +1,14 @@
+# Repulsion of the hydrated calcium ion CaW against the two anionic fragments, for `mfd --pair @data/ion_pairs_ca.txt`
+# (set AA_C08, bead volume 68.8 A^3, --elec ewald --born local). Without this file CaW is a water bead with the
+# charge +2 in every pair. The two values are anchored on measured association constants of the molecules that
+# the beads stand for: with them `mfd electrolyte` (60 CaW, 120 anions, 81000 water, 298 K) read by
+# tools/ion_assoc.py (pair = beads closer than r_c, Davies extrapolation) gives the measured log K0.
+#   Ca2+ + dimethyl phosphate-: log K0 = 1.34 +- 0.06 (21 C, dielectric relaxation; Kutus, Wagner, Wagner, Hunger,
+#     J. Mol. Liq. 363 (2022) 119868, table 1). Model with the value of water (9.89): 0.68.
+#   Ca2+ + acetate-: log K1 = 1.18 (table of stepwise association constants after Martell and Smith, Critical
+#     Stability Constants; conditions not read from the original). Model with the value of water (4.67): 0.64.
+# A pair distance of 0.75 or 1.25 r_c instead of r_c moves the values to -7.3 / -5.0 and -9.8 / -5.9.
+# Negative values: the soft potential a/2 (1 - r)^2 is then attractive (the ion gives up water for the anion).
+# No temperature dependence is known; the values are used unchanged at 310 K.
+CaW DMPN -6.3
+CaW HAcN -8.3

@@ -1,0 +1,34 @@
+# Pr: propane (CCC), charge 0
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+end
+
+* xyz 0 1
+C     -1.267153     0.085269     0.317959
+C      0.056626    -0.598710     0.021054
+C      1.224419     0.366554     0.134604
+H     -2.091459    -0.629331     0.229849
+H     -1.451426     0.904856    -0.383989
+H     -1.278620     0.493749     1.333548
+H      0.030049    -1.021840    -0.989225
+H      0.201913    -1.430708     0.718965
+H      2.165054    -0.148794    -0.083387
+H      1.118897     1.195031    -0.573139
+H      1.291701     0.783924     1.144398
+*

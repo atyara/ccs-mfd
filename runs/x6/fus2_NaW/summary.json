@@ -1,0 +1,21 @@
+{
+  "title": "DMPS vesicle fusion: membrane 4214, vesicle 2584/1203, cargo 45000, water 793202",
+  "n_beads": 981017,
+  "n_lipids": 8001,
+  "box_dpd": [68.89458465576172, 68.89458465576172, 68.89458465576172],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.0681843369381403,
+  "steps": 100000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 2503.1059082,
+  "steps_per_second": 39.950367130854104,
+  "threads": 32,
+  "types": ["H2O", "HAcN", "MeNH2P", "DMPN", "MeAc", "Et", "NaW", "ClW"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 2,
+  "final_largest_aggregate": 4214,
+  "box_final": [68.89458465576172, 68.89458465576172, 68.89458465576172],
+  "barostat": "off"
+}

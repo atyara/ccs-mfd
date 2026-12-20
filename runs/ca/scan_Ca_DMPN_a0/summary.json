@@ -1,0 +1,23 @@
+{
+  "title": "60 CaW and 120 DMPN in 81000 water",
+  "n_beads": 81180,
+  "n_lipids": 0,
+  "box_dpd": [30.022205352783203, 30.022205352783203, 30.022205352783203],
+  "rc_angstrom": 5.909760727369907,
+  "temperature_k": 298,
+  "step_ns": 0.06403212280624675,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 79.6129055,
+  "steps_per_second": 2512.1555198107926,
+  "threads": 32,
+  "types": ["H2O", "CaW", "DMPN"],
+  "born": "local",
+  "born_shells": "both",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 0,
+  "final_largest_aggregate": 0,
+  "box_final": [30.022205352783203, 30.022205352783203, 30.022205352783203],
+  "barostat": "off"
+}

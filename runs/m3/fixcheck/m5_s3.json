@@ -1,0 +1,34 @@
+{
+ "run": "runs/m3/tmp/zn_m5_s3",
+ "walls": true,
+ "species": [
+  "His",
+  "Phe"
+ ],
+ "n_per_species": {
+  "His": 100,
+  "Phe": 100
+ },
+ "rc": 7.5246534719323455,
+ "step_ns": 0.08708396928215938,
+ "t_end_us": 3.483358771286375,
+ "end": {
+  "z_surf": 4.624336564540863,
+  "pulled": 0.85,
+  "zone_His": 0.184,
+  "contact_His": 0.096,
+  "tails_His": 0.18450000000000003,
+  "zoneall_His": 0.20250000000000004,
+  "contactall_His": 0.17950000000000002,
+  "deep_His": 0.11949999999999998,
+  "zone_Phe": 0.47999999999999987,
+  "contact_Phe": 0.40449999999999997,
+  "tails_Phe": 0.477,
+  "zoneall_Phe": 0.47999999999999987,
+  "contactall_Phe": 0.40449999999999997,
+  "deep_Phe": 0.4290000000000001,
+  "cluster": 1.3735000000000002,
+  "largest": 3.65
+ },
+ "frames": 201
+}

@@ -1,0 +1,102 @@
+vesicle: outer heads r = 20.34 r_c (12.0 nm), inner heads r = 15.70, cargo r = 15.30 (9.0 nm), bead spacing 0.259; centre z = 20.22, membrane z = 45.80 (half slab 4.25), box 68.71 r_c = 40.6 nm, r_c = 5.910 A
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, TriMeNH2P): 1.00 -> 18.25 (uncharged parents)
+  a(TriMeNH2P, TriMeNH2P): 50.00 -> 23.03 (uncharged parents)
+== DMPC vesicle fusion: membrane 4000, vesicle 2200/1800, cargo 45000, water 800000
+N = 973000 beads, box = 68.706^3 r_c (40.6 nm), 853000 molecules, 120000 bonds, 16000 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 68.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 100 steps
+step     700/40000  130.3 steps/s  T = 1.0470  eta 302 s
+step    1297/40000  125.0 steps/s  T = 1.0515  eta 310 s
+step    1883/40000  119.5 steps/s  T = 1.0524  eta 319 s
+step    2475/40000  117.4 steps/s  T = 1.0454  eta 320 s
+step    3059/40000  115.6 steps/s  T = 1.0463  eta 320 s
+step    3756/40000  118.0 steps/s  T = 1.0447  eta 307 s
+step    4300/40000  115.0 steps/s  T = 1.0450  eta 310 s
+step    4899/40000  115.6 steps/s  T = 1.0428  eta 304 s
+step    5481/40000  114.8 steps/s  T = 1.0455  eta 301 s
+step    6059/40000  114.1 steps/s  T = 1.0408  eta 297 s
+step    6600/40000  112.9 steps/s  T = 1.0421  eta 296 s
+step    7184/40000  113.2 steps/s  T = 1.0429  eta 290 s
+step    7770/40000  112.9 steps/s  T = 1.0429  eta 286 s
+step    8300/40000  111.8 steps/s  T = 1.0429  eta 284 s
+step    8889/40000  112.2 steps/s  T = 1.0421  eta 277 s
+step    9459/40000  111.8 steps/s  T = 1.0429  eta 273 s
+step   10000/40000  110.7 steps/s  T = 1.0435  eta 271 s
+step   10576/40000  110.9 steps/s  T = 1.0436  eta 265 s
+step   11100/40000  110.2 steps/s  T = 1.0438  eta 262 s
+step   11690/40000  110.6 steps/s  T = 1.0428  eta 256 s
+step   12263/40000  110.4 steps/s  T = 1.0424  eta 251 s
+step   12847/40000  110.3 steps/s  T = 1.0419  eta 246 s
+step   13400/40000  109.8 steps/s  T = 1.0423  eta 242 s
+step   13846/40000  109.0 steps/s  T = 1.0438  eta 240 s
+step   14248/40000  107.4 steps/s  T = 1.0419  eta 240 s
+step   14648/40000  106.0 steps/s  T = 1.0425  eta 239 s
+step   15052/40000  104.7 steps/s  T = 1.0415  eta 238 s
+step   15456/40000  103.5 steps/s  T = 1.0422  eta 237 s
+step   15859/40000  102.4 steps/s  T = 1.0419  eta 236 s
+step   16263/40000  101.3 steps/s  T = 1.0425  eta 234 s
+step   16664/40000  100.4 steps/s  T = 1.0427  eta 233 s
+step   17068/40000  99.4 steps/s  T = 1.0429  eta 231 s
+step   17471/40000  98.6 steps/s  T = 1.0434  eta 228 s
+step   17874/40000  97.8 steps/s  T = 1.0430  eta 226 s
+step   18276/40000  97.1 steps/s  T = 1.0434  eta 224 s
+step   18680/40000  96.3 steps/s  T = 1.0428  eta 221 s
+step   19085/40000  95.7 steps/s  T = 1.0441  eta 219 s
+step   19486/40000  95.0 steps/s  T = 1.0430  eta 216 s
+step   19889/40000  94.4 steps/s  T = 1.0437  eta 213 s
+step   20293/40000  93.9 steps/s  T = 1.0421  eta 210 s
+step   20800/40000  93.6 steps/s  T = 1.0433  eta 205 s
+step   21200/40000  93.3 steps/s  T = 1.0434  eta 202 s
+step   21600/40000  92.8 steps/s  T = 1.0421  eta 198 s
+step   22000/40000  92.4 steps/s  T = 1.0434  eta 195 s
+step   22400/40000  92.0 steps/s  T = 1.0426  eta 191 s
+step   22800/40000  91.6 steps/s  T = 1.0434  eta 188 s
+step   23200/40000  91.3 steps/s  T = 1.0425  eta 184 s
+step   23600/40000  90.9 steps/s  T = 1.0425  eta 180 s
+step   24000/40000  90.6 steps/s  T = 1.0425  eta 177 s
+step   24400/40000  90.2 steps/s  T = 1.0425  eta 173 s
+step   24800/40000  89.9 steps/s  T = 1.0427  eta 169 s
+step   25200/40000  89.5 steps/s  T = 1.0442  eta 165 s
+step   25600/40000  89.2 steps/s  T = 1.0425  eta 161 s
+step   26000/40000  88.9 steps/s  T = 1.0423  eta 158 s
+step   26400/40000  88.6 steps/s  T = 1.0416  eta 154 s
+step   26800/40000  88.3 steps/s  T = 1.0425  eta 150 s
+step   27200/40000  88.0 steps/s  T = 1.0422  eta 145 s
+step   27600/40000  87.7 steps/s  T = 1.0427  eta 141 s
+step   28000/40000  87.5 steps/s  T = 1.0428  eta 137 s
+step   28400/40000  87.2 steps/s  T = 1.0436  eta 133 s
+step   28800/40000  87.0 steps/s  T = 1.0424  eta 129 s
+step   29200/40000  86.7 steps/s  T = 1.0405  eta 125 s
+step   29600/40000  86.5 steps/s  T = 1.0426  eta 120 s
+step   30000/40000  86.3 steps/s  T = 1.0436  eta 116 s
+step   30400/40000  86.1 steps/s  T = 1.0426  eta 112 s
+step   30800/40000  85.9 steps/s  T = 1.0419  eta 107 s
+step   31300/40000  86.1 steps/s  T = 1.0437  eta 101 s
+step   31891/40000  86.5 steps/s  T = 1.0424  eta 94 s
+step   32490/40000  86.9 steps/s  T = 1.0436  eta 86 s
+step   32900/40000  86.6 steps/s  T = 1.0424  eta 82 s
+step   33300/40000  86.4 steps/s  T = 1.0425  eta 78 s
+step   33700/40000  86.1 steps/s  T = 1.0426  eta 73 s
+step   34100/40000  85.9 steps/s  T = 1.0416  eta 69 s
+step   34500/40000  85.7 steps/s  T = 1.0426  eta 64 s
+step   34900/40000  85.5 steps/s  T = 1.0410  eta 60 s
+step   35300/40000  85.3 steps/s  T = 1.0415  eta 55 s
+step   35700/40000  85.2 steps/s  T = 1.0442  eta 50 s
+step   36100/40000  85.0 steps/s  T = 1.0422  eta 46 s
+step   36500/40000  84.8 steps/s  T = 1.0437  eta 41 s
+step   36800/40000  84.5 steps/s  T = 1.0422  eta 38 s
+step   37100/40000  84.1 steps/s  T = 1.0428  eta 34 s
+step   37400/40000  83.8 steps/s  T = 1.0428  eta 31 s
+step   37700/40000  83.5 steps/s  T = 1.0426  eta 28 s
+step   38000/40000  83.2 steps/s  T = 1.0430  eta 24 s
+step   38300/40000  82.9 steps/s  T = 1.0430  eta 21 s
+step   38600/40000  82.6 steps/s  T = 1.0447  eta 17 s
+step   38900/40000  82.3 steps/s  T = 1.0430  eta 13 s
+step   39200/40000  82.0 steps/s  T = 1.0433  eta 10 s
+step   39500/40000  81.7 steps/s  T = 1.0423  eta 6 s
+step   39800/40000  81.5 steps/s  T = 1.0421  eta 2 s
+step   40000/40000  81.3 steps/s  T = 1.0434  eta 0 s
+done: 40000 steps in 492.2 s (81.3 steps/s, 79.1 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m3/fus_fixed_s2

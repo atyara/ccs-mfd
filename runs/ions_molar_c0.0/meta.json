@@ -1,0 +1,10 @@
+{
+  "title": "1000 methylammonium acetate ion pairs in 100000 water, c_eff = 0",
+  "box": [32.3961181640625, 32.3961181640625, 32.3961181640625],
+  "types": ["H2O", "MeNH2P", "HAcN"],
+  "rc_angstrom": 7.1456671856838625,
+  "step_ns": 0.07669952588529978,
+  "frame_every": 20,
+  "water_stride": 50,
+  "barostat": "off"
+}

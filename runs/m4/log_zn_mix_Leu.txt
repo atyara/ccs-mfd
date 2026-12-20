@@ -1,0 +1,42 @@
+ions: net charge of the solutes +0, 1549 salt pairs (150 mM)
+Zn(Ri)2: 100 His + 100 Leu above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 18.0 r_c; box 49.59 x 49.59 x 38.74 r_c = 28.0 x 28.0 x 21.9 nm, r_c = 5.646 A, walls in z: true
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.82 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.3384; contact energy of an opposite pair -1.45 kT
+  a(MeNH2PBB, MeNH2PBB): 50.00 -> 23.03 (uncharged parents)
+  a(MeNH2PBB, HAcNBB): 1.00 -> 12.87 (uncharged parents)
+  a(HAcNBB, HAcNBB): 50.00 -> 23.03 (uncharged parents)
+== Zn(Ri)2 (thesis 7.3): 100 His + 100 Leu above a Zn(Ri)2 monolayer (1000) at the bottom wall, amino acids above z = 18.0 r_c
+N = 285800 beads, box = 49.591^3 r_c (28.0 nm), 271200 molecules, 14600 bonds, 3498 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.646 A, 1 step = 62.0 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+minimised 300 steps
+anchored: the last bead of 1000 ZnRi2 molecules is fixed for the whole run
+fixed phase: 800 beads (tag 8) frozen for 5000 steps
+step    1387/40000  277.0 steps/s  T = 1.0385  eta 139 s
+step    2747/40000  270.5 steps/s  T = 1.0384  eta 138 s
+step    4169/40000  272.3 steps/s  T = 1.0331  eta 132 s
+fixed phase ended at step 5000
+step    5675/40000  278.1 steps/s  T = 1.0344  eta 123 s
+step    7000/40000  273.6 steps/s  T = 1.0315  eta 121 s
+step    8364/40000  273.4 steps/s  T = 1.0341  eta 116 s
+step    9700/40000  270.6 steps/s  T = 1.0365  eta 112 s
+step   11067/40000  270.8 steps/s  T = 1.0327  eta 107 s
+step   12400/40000  269.2 steps/s  T = 1.0333  eta 103 s
+step   14200/40000  277.6 steps/s  T = 1.0321  eta 93 s
+step   16155/40000  287.7 steps/s  T = 1.0351  eta 83 s
+step   17800/40000  290.0 steps/s  T = 1.0360  eta 77 s
+step   19165/40000  288.7 steps/s  T = 1.0342  eta 72 s
+step   20538/40000  287.1 steps/s  T = 1.0358  eta 68 s
+step   21900/40000  285.3 steps/s  T = 1.0347  eta 63 s
+step   23255/40000  284.4 steps/s  T = 1.0344  eta 59 s
+step   24600/40000  282.9 steps/s  T = 1.0323  eta 54 s
+step   25985/40000  282.6 steps/s  T = 1.0366  eta 50 s
+step   27360/40000  281.7 steps/s  T = 1.0358  eta 45 s
+step   28700/40000  280.6 steps/s  T = 1.0363  eta 40 s
+step   30400/40000  283.1 steps/s  T = 1.0348  eta 34 s
+step   32400/40000  288.0 steps/s  T = 1.0340  eta 26 s
+step   34800/40000  295.8 steps/s  T = 1.0318  eta 18 s
+step   36200/40000  294.7 steps/s  T = 1.0340  eta 13 s
+step   37600/40000  293.8 steps/s  T = 1.0335  eta 8 s
+step   38997/40000  293.2 steps/s  T = 1.0344  eta 3 s
+step   40000/40000  292.3 steps/s  T = 1.0337  eta 0 s
+done: 40000 steps in 136.9 s (292.3 steps/s, 83.5 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m4/zn_mix_Leu

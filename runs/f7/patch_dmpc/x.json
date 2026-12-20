@@ -1,0 +1,163 @@
+{
+ "title": "DMPC self-assembly (brick), 1200 lipids, 250000 water",
+ "rc_A": 5.909760727369907,
+ "n_molecules": 1200,
+ "n_lipid": 1200,
+ "n_detergent": 0,
+ "n_agg": 1,
+ "free": 0,
+ "aggregates": [
+  {
+   "n": 1200,
+   "lipid": 1200,
+   "detergent": 0,
+   "axes_nm": [
+    3.253117560453525,
+    3.332769621892623,
+    3.47905123891063
+   ],
+   "shape": "globule"
+  }
+ ],
+ "largest": 1200,
+ "largest_shape": "globule",
+ "largest_axes_nm": [
+  3.253117560453525,
+  3.332769621892623,
+  3.47905123891063
+ ],
+ "largest_lipid_fraction": 1.0,
+ "lipid_in_largest": 1.0,
+ "mean_size": 1200.0,
+ "flatness": 0.9341253824572034,
+ "cavity": 668,
+ "largest_kind": "liposome",
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 0.6556670888923632,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.3113341777847265,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 1.9670012666770897,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "micelle"
+  },
+  {
+   "t_us": 2.622668355569453,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 3.2783354444618165,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 3.9340025333541795,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 4.589669622246543,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 5.245336711138906,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 5.901003800031269,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 6.556670888923633,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 7.212337977815996,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 7.868005066708359,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 8.523672155600721,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 9.179339244493086,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 9.835006333385449,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 10.490673422277812,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 11.146340511170177,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 11.802007600062538,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 12.457674688954901,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  },
+  {
+   "t_us": 13.113341777847266,
+   "n_agg": 1,
+   "largest": 1200,
+   "kind": "liposome"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "DMPC=1,C12EO6=1 self-assembly (brick), 1200 lipids, 250000 water",
+  "n_beads": 267400,
+  "n_lipids": 1200,
+  "box_dpd": [44.669734954833984, 44.669734954833984, 44.669734954833984],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06492571743659557,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1466.9596346,
+  "steps_per_second": 136.33640304938217,
+  "threads": 32,
+  "types": ["H2O", "TriMeNP", "DMPN", "MeAc", "Et", "MeOH", "EO", "Me"],
+  "born": "local",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1200,
+  "box_final": [44.669734954833984, 44.669734954833984, 44.669734954833984],
+  "barostat": "off"
+}

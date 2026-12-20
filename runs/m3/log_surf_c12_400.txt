@@ -1,0 +1,29 @@
+C12E6: 400 per interface, box 58.480 x 58.480 x 75.479 r_c (30.0 x 38.7 nm), water slab z = 8.50-66.98, r_c = 5.130 A, DME proxy EtOH, air repulsion 50, Me-air 30
+== C12E6 x 400 per interface at water-air (double slab), 600000 water, 160000 air
+N = 774400 beads, box = 58.480^3 r_c (30.0 nm), 760800 molecules, 13600 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.130 A, 1 step = 58.9 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step     950/20000  189.4 steps/s  T = 1.0004  eta 101 s
+step    1900/20000  189.2 steps/s  T = 1.0030  eta 96 s
+step    2850/20000  189.2 steps/s  T = 1.0016  eta 91 s
+step    3800/20000  189.2 steps/s  T = 1.0027  eta 86 s
+step    4750/20000  189.3 steps/s  T = 1.0033  eta 81 s
+step    5700/20000  189.3 steps/s  T = 1.0010  eta 76 s
+step    6930/20000  197.3 steps/s  T = 1.0011  eta 66 s
+step    8020/20000  199.7 steps/s  T = 1.0041  eta 60 s
+step    8950/20000  198.1 steps/s  T = 1.0035  eta 56 s
+step    9880/20000  196.8 steps/s  T = 1.0027  eta 51 s
+step   10810/20000  195.6 steps/s  T = 1.0014  eta 47 s
+step   11740/20000  194.8 steps/s  T = 1.0010  eta 42 s
+step   12750/20000  195.3 steps/s  T = 1.0011  eta 37 s
+step   13690/20000  194.6 steps/s  T = 1.0015  eta 32 s
+step   14630/20000  194.1 steps/s  T = 1.0025  eta 28 s
+step   15570/20000  193.7 steps/s  T = 1.0021  eta 23 s
+step   16510/20000  193.2 steps/s  T = 1.0028  eta 18 s
+step   17440/20000  192.8 steps/s  T = 1.0004  eta 13 s
+step   18370/20000  192.4 steps/s  T = 1.0017  eta 8 s
+step   19310/20000  192.1 steps/s  T = 1.0026  eta 4 s
+step   20000/20000  191.8 steps/s  T = 1.0029  eta 0 s
+done: 20000 steps in 104.3 s (191.8 steps/s, 148.6 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/m3/surf_c12_400
+runs/m3/surf_c12_400: gamma 2.013 +- 0.008, coverage 0.444/nm2, micelles 0.0 (0 mol., persistent 0), Me FWHM 0.85 nm, tails in water 0.00, reach into air 0.6 nm, detached 0.0

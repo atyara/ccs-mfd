@@ -1,0 +1,27 @@
+{
+ "run": "runs/p/ctl_zn_his8_znw",
+ "walls": true,
+ "species": [
+  "His8"
+ ],
+ "n_per_species": {
+  "His8": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06238183977082463,
+ "t_end_us": 3.1190919885412316,
+ "end": {
+  "z_surf": 2.3911022329330445,
+  "pulled": 0.04,
+  "zone_His8": 0.284,
+  "contact_His8": 0.2772,
+  "tails_His8": 0.272,
+  "zoneall_His8": 0.2856,
+  "contactall_His8": 0.2804,
+  "deep_His8": 0.25,
+  "cluster": 1.8824,
+  "largest": 5.32
+ },
+ "frames": 251
+}

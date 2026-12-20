@@ -1,0 +1,22 @@
+{
+ "run": "runs/m3/zn_single",
+ "walls": false,
+ "species": [
+  "His"
+ ],
+ "n_per_species": {
+  "His": 1
+ },
+ "rc": 5.646216173286171,
+ "step_ns": 0.06416970874642472,
+ "t_end_us": 1.2833941749284943,
+ "end": {
+  "zone_His": 0.0,
+  "contact_His": 0.0,
+  "tails_His": 0.0,
+  "zoneall_His": 0.0,
+  "contactall_His": 0.0,
+  "d_zn": 7.216022245198222
+ },
+ "frames": 201
+}

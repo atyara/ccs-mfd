@@ -1,0 +1,38 @@
+# DMPN: dimethyl phosphate anion (COP(=O)([O-])OC), charge -1
+# conductor-like screening for a COSMO-SAC sigma profile, written by tools/orca_profiles.py
+! BP86 def2-TZVP TightSCF CPCMC DEFGRID3 Opt
+
+%maxcore 1500
+
+%scf
+   MaxIter 200
+end
+
+%geom
+   MaxIter 200
+end
+
+%cpcm
+   epsilon 999999999
+   scale_gauss 1.0
+   radius[1] 1.30
+   radius[6] 2.00
+   radius[8] 1.72
+   radius[15] 2.12
+end
+
+* xyz -1 1
+C     -2.453016     0.159829    -0.709849
+O     -1.208815    -0.496219    -0.804453
+P      0.002264     0.226382     0.001563
+O      0.299517     1.547670    -0.661931
+O     -0.282710     0.134677     1.479658
+O      1.195738    -0.814290    -0.360594
+C      2.449731    -0.488709     0.195181
+H     -2.385686     1.168986    -1.125382
+H     -2.781828     0.207550     0.331885
+H     -3.191743    -0.405620    -1.283718
+H      2.392555    -0.476960     1.287053
+H      3.175230    -1.247817    -0.108431
+H      2.788764     0.484521    -0.170160
+*

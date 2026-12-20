@@ -1,0 +1,130 @@
+{
+ "title": "DMPC=1,LMPC=2 bilayer, 2400 lipids, 200000 water",
+ "rc_A": 5.909760727369907,
+ "n_agg": 1,
+ "largest": 2400,
+ "largest_kind": "sheet",
+ "hole": 0.0,
+ "kinds": "sheet:2400:0",
+ "hole_max": 0.0,
+ "hole_end": 0.0,
+ "lx_start": 42.407719,
+ "lx_end": 40.044994,
+ "lz_end": 47.559597,
+ "series": [
+  {
+   "t_us": 0.0,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 0.6823758376837082,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 1.3647516753674165,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 2.047127513051125,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 2.729503350734833,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 3.4118791884185415,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 4.09425502610225,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 4.776630863785958,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 5.459006701469666,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 6.1413825391533745,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 6.823758376837083,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 7.506134214520791,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 8.1885100522045,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 8.870885889888209,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 9.553261727571916,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  },
+  {
+   "t_us": 10.235637565255626,
+   "n_agg": 1,
+   "largest": 2400,
+   "kind": "sheet",
+   "hole": 0.0
+  }
+ ],
+ "n_molecules": 2400,
+ "area_per_molecule_A2": 46.671849905821404
+}

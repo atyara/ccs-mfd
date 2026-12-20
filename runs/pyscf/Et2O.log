@@ -1,0 +1,7 @@
+Et2O: diethyl ether, 15 atoms, charge +0, radii cosmo
+  step   1  E = -233.75042137 Eh  |g|max = 0.00770
+  step   2  E = -233.75100245 Eh  |g|max = 0.00500
+  step   3  E = -233.75122624 Eh  |g|max = 0.00184
+  step   4  E = -233.75130512 Eh  |g|max = 0.00123
+  step   5  E = -233.75134005 Eh  |g|max = 0.00095
+Et2O done: 5 steps, 217 s, area 134.15 A^2, sigma -0.0049 ... +0.0147, outlying charge +0.0318 e

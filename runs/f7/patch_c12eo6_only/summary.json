@@ -1,0 +1,21 @@
+{
+  "title": "C12EO6 self-assembly (brick), 1200 lipids, 250000 water",
+  "n_beads": 265600,
+  "n_lipids": 1200,
+  "box_dpd": [44.569278717041016, 44.569278717041016, 44.569278717041016],
+  "rc_angstrom": 5.909760727369907,
+  "step_ns": 0.06426951469125368,
+  "steps": 200000,
+  "dt": 0.03999999910593033,
+  "lambda": 0.6499999761581421,
+  "wall_seconds": 1034.7015361,
+  "steps_per_second": 193.29245489848267,
+  "threads": 32,
+  "types": ["H2O", "MeOH", "EO", "Et", "Me"],
+  "born": "off",
+  "backend": "CUDA (NVIDIA RTX A4000)",
+  "final_aggregates": 1,
+  "final_largest_aggregate": 1200,
+  "box_final": [44.569278717041016, 44.569278717041016, 44.569278717041016],
+  "barostat": "off"
+}

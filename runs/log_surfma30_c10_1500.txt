@@ -1,0 +1,15 @@
+C10E6: 1500 per interface, box 43.235 x 43.235 x 144.084 r_c (30.0 x 100.0 nm), water slab z = 18.55-125.54, r_c = 6.939 A, DME proxy EtOH, air repulsion 50, Me-air 30
+== C10E6 x 1500 per interface at water-air (double slab), 600000 water, 160000 air
+N = 808000 beads, box = 43.235^3 r_c (30.0 nm), 763000 molecules, 45000 bonds, 0 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 6.939 A, 1 step = 80.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    3270/20000  653.6 steps/s  T = 1.0055  eta 26 s
+step    6530/20000  652.3 steps/s  T = 1.0025  eta 21 s
+step    9780/20000  651.4 steps/s  T = 1.0035  eta 16 s
+step   13020/20000  650.2 steps/s  T = 1.0029  eta 11 s
+step   16270/20000  650.1 steps/s  T = 1.0021  eta 6 s
+step   19520/20000  650.0 steps/s  T = 1.0027  eta 1 s
+step   20000/20000  649.6 steps/s  T = 1.0026  eta 0 s
+done: 20000 steps in 30.8 s (649.6 steps/s, 524.9 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+output written to runs/surfma30_c10_1500
+runs/surfma30_c10_1500: gamma 0.848 +- 0.021, coverage 1.046/nm2, micelles 2.5 (598 mol., persistent 151), Me FWHM 3.12 nm, tails in water 0.32, reach into air 2.5 nm, detached 0.0

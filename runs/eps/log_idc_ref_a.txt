@@ -1,0 +1,22 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.264 A (eps_r = 74.20), Gamma = 1.2787; contact energy of an opposite pair -1.39 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+  a(DMPN, TriMeNH2P): 1.00 -> 24.13 (uncharged parents)
+  a(TriMeNH2P, TriMeNH2P): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 74.20)
+  charged beads interact with the mean of their two effective permittivities instead of water: full to 2 r_c, switched off at 4 r_c (clouds of 0.5 r_c)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 78.2 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  TriMeNH2P: R = 3.28 A (cavity of the ion), Born energy in a vacuum 82.2 kT, shell 1 holds 45 % of it; neighbour permittivity 2.44 (TriMeN)
+  permittivities: H2O 74.20, Et 1.94, MeAc 7.07, DMPN 21.26, TriMeNH2P 2.44
+== DMPC bilayer, 128 lipids, 4900 water
+N = 6948 beads, box = 13.231 x 13.231 x 13.231 r_c (7.8 x 7.8 x 7.8 nm), 5028 molecules, 1920 bonds, 256 charged, backend = CPU (32 threads, AVX2/FMA)
+units: r_c = 5.910 A, 1 step = 74.3 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0403, gamma = 4.326
+barostat: Tension, tau = 0.5 (DPD time), beta = 0.02, virial every 10 steps, box update every 100 steps
+minimised 100 steps
+step     200/200  112.9 steps/s  T = 1.0294  eta 0 s
+done: 200 steps in 1.8 s (112.9 steps/s, 0.8 M bead-steps/s); per step [ms]: bin 0.141 sort 0.127 gather 0.076 pair+bond 0.345 elec 8.018
+thickness [A]: hydrophobic (FWHM tails) 19.1, total (head flanks) 36.7, head-head 27.2, water 50% 21.6
+area per lipid: 2.728 r_c^2 per leaflet = 95.3 A^2  (thesis convention L^2/N: 47.6 A^2)
+transmembrane exchange: 0 lipids in the other leaflet, 0 transitions
+output written to runs/eps/idc_ref_a

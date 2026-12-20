@@ -1,0 +1,9 @@
+bench_ref_1 done: 1000 steps in 3.0 s (337.5 steps/s, 9.7 M bead-steps/s) | 
+bench_tol1e-4_1 done: 1000 steps in 14.9 s (67.0 steps/s, 1.9 M bead-steps/s) | local permittivity: 13.82 iterations per step, mean residual 5.51e-5, 0 of 1102 solutions stopped at the largest number of iterations
+bench_tol1e-3_1 done: 1000 steps in 10.1 s (99.3 steps/s, 2.9 M bead-steps/s) | local permittivity: 8.61 iterations per step, mean residual 6.77e-4, 0 of 1102 solutions stopped at the largest number of iterations
+bench_ref_2 done: 1000 steps in 2.4 s (422.6 steps/s, 12.2 M bead-steps/s) | 
+bench_tol1e-4_2 done: 1000 steps in 14.5 s (69.0 steps/s, 2.0 M bead-steps/s) | local permittivity: 13.47 iterations per step, mean residual 5.69e-5, 0 of 1102 solutions stopped at the largest number of iterations
+bench_tol1e-3_2 done: 1000 steps in 12.1 s (82.8 steps/s, 2.4 M bead-steps/s) | local permittivity: 8.67 iterations per step, mean residual 6.59e-4, 0 of 1102 solutions stopped at the largest number of iterations
+bench_ref_3 done: 1000 steps in 3.0 s (332.9 steps/s, 9.6 M bead-steps/s) | 
+bench_tol1e-4_3 done: 1000 steps in 15.3 s (65.5 steps/s, 1.9 M bead-steps/s) | local permittivity: 13.18 iterations per step, mean residual 5.82e-5, 0 of 1102 solutions stopped at the largest number of iterations
+bench_tol1e-3_3 done: 1000 steps in 11.5 s (87.3 steps/s, 2.5 M bead-steps/s) | local permittivity: 8.53 iterations per step, mean residual 6.65e-4, 0 of 1102 solutions stopped at the largest number of iterations

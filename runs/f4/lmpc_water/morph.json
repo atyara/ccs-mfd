@@ -1,0 +1,23 @@
+{
+ "final": {
+  "step": 300000,
+  "time_us": 21.259615351577413,
+  "n_agg": 46,
+  "largest": 1779,
+  "largest_kind": "sheet",
+  "largest_rank": 2,
+  "hole": 0.0,
+  "n_micelle": 45,
+  "n_liposome": 0,
+  "n_tube": 0,
+  "n_sheet": 1,
+  "cavity": 0,
+  "cav_total": 0,
+  "asph": 0.22383748431922842,
+  "rg_A": 19.598917956076015,
+  "kinds": "sheet:1779:0;micelle:127:0;micelle:104:0;micelle:93:0;micelle:91:0;micelle:91:0;micelle:91:0;micelle:91:0;micelle:87:0;micelle:86:0;micelle:86:0;micelle:85:0;micelle:84:0;micelle:83:0;micelle:83:0;micelle:82:0;micelle:79:0;micelle:77:0;micelle:76:0;micelle:74:0;micelle:74:0;micelle:68:0;micelle:66:0;micelle:65:0;micelle:62:0;micelle:60:0;micelle:60:0;micelle:59:0;micelle:59:0;micelle:56:0;micelle:56:0;micelle:55:0;micelle:53:0;micelle:50:0;micelle:50:0;micelle:49:0;micelle:49:0;micelle:47:0;micelle:46:0;micelle:46:0;micelle:44:0;micelle:41:0;micelle:38:0;micelle:35:0;micelle:32:0;micelle:31:0"
+ },
+ "n_lipids": 4800,
+ "rc": 5.909760727369907,
+ "frames": 21
+}

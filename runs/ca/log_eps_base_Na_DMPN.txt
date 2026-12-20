@@ -1,0 +1,40 @@
+particle set: Amino Acids / Biomembrane (a_ij from COSMO-SAC 2010 with the dispersion term) 2.0.0.0 (data/AA_C08_v68.8.txt)
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+electrostatics: Gaussian charge clouds, sigma = 0.5 r_c = 2.95 A, Bjerrum length 7.156 A (eps_r = 78.36), Gamma = 1.2109; contact energy of an opposite pair -1.37 kT
+ZnAc: no estimate against DME, EO, GlyZ; like-bead value 23.03 used
+  a(DMPN, DMPN): 50.00 -> 23.03 (uncharged parents)
+Born term with the local permittivity: shell 1 within r_c, shell 2 from r_c to 2 r_c, zero in water (eps_r = 78.36)
+  no pair term (--born-pairs off): charged beads interact as in water
+  NaW: R = 2.54 A (no radius in the set: sphere of the bead volume), Born energy in a vacuum 110.3 kT, shell 1 holds 57 % of it; neighbour permittivity 78.36 (H2O)
+  DMPN: R = 3.45 A (cavity of the ion), Born energy in a vacuum 81.3 kT, shell 1 holds 42 % of it; neighbour permittivity 21.26 (DMP)
+  permittivities: H2O 78.36, NaW 78.36, DMPN 21.26
+long-range sum with the local permittivity: div(eps grad phi) = -4 pi rho on the mesh, eps = 78.36 where there are no beads; conjugate gradients to the residual 1e-4 (at most 200 iterations per step)
+  Born term of NaW: shells keep 0.479 and 0.036 of the Born energy (without the mesh permittivity 0.570 and 0.430); the mesh holds the part beyond the clouds
+  Born term of DMPN: shells keep 0.293 and 0.049 of the Born energy (without the mesh permittivity 0.417 and 0.583); the mesh holds the part beyond the clouds
+== 300 NaW and 300 DMPN in 81000 water
+N = 81600 beads, box = 30.074 x 30.074 x 30.074 r_c (17.8 x 17.8 x 17.8 nm), 81600 molecules, 0 bonds, 600 charged, backend = CUDA (NVIDIA RTX A4000)
+units: r_c = 5.910 A, 1 step = 64.4 ps (MFsim/thesis convention), dt = 0.04, lambda = 0.65, kT* = 1.0000, gamma = 4.500
+minimised 100 steps
+step    3067/60000  613.4 steps/s  T = 1.0033  eta 93 s
+step    6110/60000  611.0 steps/s  T = 1.0007  eta 88 s
+step    9164/60000  610.9 steps/s  T = 0.9963  eta 83 s
+step   12211/60000  610.5 steps/s  T = 1.0044  eta 78 s
+step   15263/60000  610.4 steps/s  T = 1.0064  eta 73 s
+step   18309/60000  610.2 steps/s  T = 1.0062  eta 68 s
+step   21362/60000  610.2 steps/s  T = 1.0005  eta 63 s
+step   24409/60000  610.1 steps/s  T = 0.9984  eta 58 s
+step   27444/60000  609.7 steps/s  T = 1.0015  eta 53 s
+step   30480/60000  609.5 steps/s  T = 1.0049  eta 48 s
+step   33504/60000  609.0 steps/s  T = 1.0032  eta 44 s
+step   36530/60000  608.7 steps/s  T = 0.9983  eta 39 s
+step   39576/60000  608.7 steps/s  T = 0.9993  eta 34 s
+step   42603/60000  608.5 steps/s  T = 0.9979  eta 29 s
+step   45630/60000  608.3 steps/s  T = 1.0031  eta 24 s
+step   48673/60000  608.3 steps/s  T = 1.0002  eta 19 s
+step   51720/60000  608.3 steps/s  T = 1.0066  eta 14 s
+step   54807/60000  608.8 steps/s  T = 1.0042  eta 9 s
+step   57951/60000  609.9 steps/s  T = 1.0002  eta 3 s
+step   60000/60000  610.5 steps/s  T = 1.0038  eta 0 s
+done: 60000 steps in 98.3 s (610.5 steps/s, 49.8 M bead-steps/s); per step [ms]: bin 0.000 sort 0.000 gather 0.000 pair+bond 0.000 elec 0.000
+local permittivity: 3.00 iterations per step, mean residual 1.08e-5, 0 of 60102 solutions stopped at the largest number of iterations
+output written to runs/ca/eps_base_Na_DMPN

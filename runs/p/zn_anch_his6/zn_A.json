@@ -1,0 +1,27 @@
+{
+ "run": "runs/p/zn_anch_his6",
+ "walls": true,
+ "species": [
+  "His6"
+ ],
+ "n_per_species": {
+  "His6": 100
+ },
+ "rc": 5.646216173286171,
+ "contact_rc": 1.3283232114782637,
+ "step_ns": 0.06227314296653359,
+ "t_end_us": 3.1136571483266797,
+ "end": {
+  "z_surf": 2.3661052083969114,
+  "pulled": 0.0,
+  "zone_His6": 0.2104,
+  "contact_His6": 0.2036,
+  "tails_His6": 0.2048,
+  "zoneall_His6": 0.212,
+  "contactall_His6": 0.2084,
+  "deep_His6": 0.19120000000000004,
+  "cluster": 1.6472,
+  "largest": 4.48
+ },
+ "frames": 251
+}
